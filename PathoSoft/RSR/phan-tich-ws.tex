@@ -1,0 +1,205 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[utf8]{vietnam}
+\usepackage{geometry}
+\geometry{a4paper, margin=1in}
+\usepackage{amsmath}
+\usepackage{enumitem}
+\usepackage{longtable}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\title{Phân tích Hệ thống Quản lý Kho}
+\author{Grok 3}
+\date{Ngày 26 tháng 6 năm 2025}
+
+\begin{document}
+
+\maketitle
+\tableofcontents
+\newpage
+
+\section{Tổng quan hệ thống}
+Hệ thống quản lý kho được thiết kế để quản lý các hoạt động liên quan đến hàng hóa, đơn đặt hàng, nhập/xuất kho, hóa đơn VAT, thanh toán, và công nợ. Mục tiêu chính của hệ thống là:
+\begin{itemize}
+    \item Tự động hóa quy trình quản lý kho, giảm thiểu sai sót thủ công.
+    \item Theo dõi trạng thái hàng hóa, đơn đặt hàng, và công nợ một cách chính xác.
+    \item Cung cấp audit log để theo dõi lịch sử thao tác, đảm bảo minh bạch.
+    \item Hỗ trợ các báo cáo và phân tích dữ liệu liên quan đến tồn kho và thanh toán.
+\end{itemize}
+
+Chức năng chính của hệ thống bao gồm:
+\begin{itemize}
+    \item Quản lý danh mục: hàng hóa, nhà cung cấp, nhà sản xuất, đơn vị tính, phương thức thanh toán, quy đổi đơn vị tính.
+    \item Quản lý nghiệp vụ: phiếu đề xuất, đơn đặt hàng, nhập/xuất kho, hóa đơn VAT, đề xuất thanh toán, book toán thanh toán, và công nợ.
+    \item Theo dõi và báo cáo: tồn kho, công nợ, audit log.
+\end{itemize}
+
+\section{Mô hình dữ liệu}
+Mô hình dữ liệu của hệ thống bao gồm các bảng chính sau, được thiết kế để đảm bảo tính toàn vẹn dữ liệu và hiệu quả truy vấn:
+
+\begin{longtable}{|p{4cm}|p{8cm}|}
+    \hline
+    \textbf{Tên bảng} & \textbf{Mô tả} \\
+    \hline
+    \texttt{GPB\_HCDM\_HANGHOA} & Lưu thông tin hàng hóa (mã, tên, đơn vị tính, nhà cung cấp, nhà sản xuất, trạng thái). \\
+    \texttt{GPB\_HCDM\_DONVITINH} & Lưu danh sách đơn vị tính (mã, tên, cấp đơn vị, trạng thái). \\
+    \texttt{GPB\_HCDM\_NHACUNGCAP} & Lưu thông tin nhà cung cấp (mã, tên, địa chỉ, số điện thoại, email, mã số thuế). \\
+    \texttt{GPB\_HCDM\_NHASANXUAT} & Lưu thông tin nhà sản xuất (mã, tên, trạng thái). \\
+    \texttt{GPB\_HCDM\_PHUONGTHUCTT} & Lưu phương thức thanh toán (mã, tên, ngân hàng, trạng thái). \\
+    \texttt{GPB\_HCDM\_DONVITINH\_QUYDOI} & Lưu quy đổi đơn vị tính (đơn vị gốc, đơn vị quy đổi, tỷ lệ quy đổi). \\
+    \texttt{GPB\_HC\_PHIEUDEXUAT} & Lưu phiếu đề xuất mua hàng (mã, người đề xuất, thời gian, trạng thái). \\
+    \texttt{GPB\_HC\_PHIEUDEXUAT\_CT} & Lưu chi tiết phiếu đề xuất (mã phiếu, mã hàng hóa, số lượng). \\
+    \texttt{GPB\_HC\_DONDATHANG} & Lưu đơn đặt hàng (mã, nhà cung cấp, ngày đặt, trạng thái). \\
+    \texttt{GPB\_HC\_DONDATHANG\_CT} & Lưu chi tiết đơn đặt hàng (mã đơn, mã hàng hóa, số lượng, đơn giá). \\
+    \texttt{GPB\_HC\_PHIEUNHAPKHO} & Lưu phiếu nhập kho (mã, mã đơn đặt hàng, người tạo, trạng thái). \\
+    \texttt{GPB\_HC\_PHIEUNHAPKHO\_CT} & Lưu chi tiết phiếu nhập kho (mã phiếu, mã hàng hóa, số lượng, lô, ngày hết hạn). \\
+    \texttt{GPB\_HC\_PHIEUXUATKHO} & Lưu phiếu xuất kho (mã, người tạo, lý do xuất, trạng thái). \\
+    \texttt{GPB\_HC\_PHIEUXUATKHO\_CT} & Lưu chi tiết phiếu xuất kho (mã phiếu, mã hàng hóa, số lượng). \\
+    \texttt{GPB\_HC\_TONKHO} & Lưu thông tin tồn kho (mã, mã hàng hóa, số lượng tồn, lô, ngày hết hạn). \\
+    \texttt{GPB\_HC\_HOADONVAT} & Lưu hóa đơn VAT (mã, mã đơn đặt hàng, số hóa đơn, ngày phát hành). \\
+    \texttt{GPB\_HC\_DEXUATTT} & Lưu đề xuất thanh toán (mã, mã đơn đặt hàng, người đề xuất, trạng thái). \\
+    \texttt{GPB\_HC\_DEXUATTT\_CT} & Lưu chi tiết đề xuất thanh toán (mã đề xuất, mã hàng hóa, số tiền). \\
+    \texttt{GPB\_HC\_BOOK\_THANHTOAN} & Lưu book toán thanh toán (mã, mã đề xuất, phương thức, số tiền). \\
+    \texttt{GPB\_HC\_CONGNO} & Lưu công nợ (mã, mã đơn đặt hàng, mã hàng hóa, số tiền còn nợ). \\
+    \texttt{GPB\_HC\_AUDITLOG} & Lưu lịch sử thao tác (mã, thời gian, người thực hiện, hành động, dữ liệu trước/sau). \\
+    \hline
+\end{longtable}
+
+\subsection{Mối quan hệ giữa các bảng}
+\begin{itemize}
+    \item \texttt{GPB\_HCDM\_HANGHOA} liên kết với \texttt{GPB\_HCDM\_NHACUNGCAP}, \texttt{GPB\_HCDM\_NHASANXUAT}, \texttt{GPB\_HCDM\_DONVITINH} qua các khóa ngoại.
+    \item \texttt{GPB\_HC\_DONDATHANG} liên kết với \texttt{GPB\_HCDM\_NHACUNGCAP} và \texttt{GPB\_HC\_PHIEUDEXUAT}.
+    \item \texttt{GPB\_HC\_PHIEUNHAPKHO} và \texttt{GPB\_HC\_PHIEUXUATKHO} liên kết với \texttt{GPB\_HC\_DONDATHANG} và \texttt{GPB\_HCDM\_HANGHOA}.
+    \item \texttt{GPB\_HC\_TONKHO} liên kết với \texttt{GPB\_HC\_PHIEUNHAPKHO} và \texttt{GPB\_HCDM\_HANGHOA}.
+    \item \texttt{GPB\_HC\_HOADONVAT}, \texttt{GPB\_HC\_DEXUATTT}, \texttt{GPB\_HC\_BOOK\_THANHTOAN}, \texttt{GPB\_HC\_CONGNO} liên kết với \texttt{GPB\_HC\_DONDATHANG}.
+\end{itemize}
+
+\section{Quy trình nghiệp vụ}
+Hệ thống quản lý kho hỗ trợ các quy trình nghiệp vụ sau:
+
+\subsection{Quản lý danh mục}
+\begin{itemize}
+    \item \textbf{Hàng hóa}: Thêm, sửa, xóa (chuyển trạng thái ngừng sử dụng), lấy danh sách hàng hóa.
+    \item \textbf{Đơn vị tính}: Thêm, sửa, xóa (chuyển trạng thái), lấy danh sách, quản lý quy đổi đơn vị tính.
+    \item \textbf{Nhà cung cấp}: Thêm, sửa, xóa (chuyển trạng thái), lấy danh sách.
+    \item \textbf{Nhà sản xuất}: Thêm, sửa, xóa (chuyển trạng thái), lấy danh sách.
+    \item \textbf{Phương thức thanh toán}: Thêm, sửa, xóa (chuyển trạng thái), lấy danh sách.
+\end{itemize}
+
+\subsection{Quản lý phiếu đề xuất}
+\begin{itemize}
+    \item Thêm phiếu đề xuất và chi tiết phiếu đề xuất.
+    \item Chuyển duyệt và duyệt phiếu đề xuất.
+    \item Hủy chuyển duyệt phiếu đề xuất.
+    \item các trạng thái là:-- 0: Khởi tạo, 1: Chuyển duyệt, 2: Đã duyệt, 3: Đã đặt hàng, 4: Đã mua hàng
+\end{itemize}
+
+\subsection{Quản lý đơn đặt hàng}
+\begin{itemize}
+    \item lấy danh sách mặt hàng được đề xuất từ phiếu đề xuất đã được duyệt
+    \item Thêm đơn đặt hàng và chi tiết đơn đặt hàng từ các phiếu đề xuất đã được chọn
+    \item sau khi lưu đơn đặt hàng thì cập nhật trạng thái cho phiếu đề xuất.
+    \item trường TrangThai nhận các giá trị: -- 0: Khởi tạo, 1: Chuyển duyệt, 2: Đã duyệt, 3: Đang nhập hàng, 4: Đã nhập hàng, 5: Nhập đủ hàng
+    \item trường TrangThaiThanhToan nhận các giá trị: -- 0: Chưa thanh toán, 1: Thanh toán 1 phần, 2: Hoàn tất
+\end{itemize}
+
+\subsection{Quản lý nhập/xuất kho}
+\begin{itemize}
+    \item Thêm phiếu nhập kho, chi tiết phiếu nhập kho, xác nhận nhập kho, hủy xác nhận nhập kho.
+    \item Thêm phiếu xuất kho, chi tiết phiếu xuất kho, xác nhận xuất kho.
+    \item Tự động cập nhật tồn kho sau khi xác nhận nhập/xuất kho.
+\end{itemize}
+
+\subsection{Quản lý hóa đơn VAT}
+\begin{itemize}
+    \item Thêm hóa đơn VAT và xác nhận hóa đơn VAT.
+    \item Liên kết với đơn đặt hàng.
+\end{itemize}
+
+\subsection{Quản lý thanh toán và công nợ}
+\begin{itemize}
+    \item Thêm đề xuất thanh toán, chi tiết đề xuất thanh toán.
+    \item Chuyển duyệt và duyệt đề xuất thanh toán.
+    \item Thêm book toán thanh toán, tự động cập nhật công nợ.
+\end{itemize}
+
+\subsection{Audit log}
+\begin{itemize}
+    \item Ghi lại lịch sử thao tác cho tất cả các thay đổi trong hệ thống (thêm, sửa, xóa, xác nhận, hủy).
+    \item Lưu dữ liệu trước và sau thay đổi dưới dạng JSON.
+\end{itemize}
+
+\section{Các Stored Procedure}
+Danh sách các Stored Procedure (SP) được xây dựng để hỗ trợ hệ thống:
+
+\begin{longtable}{|p{5cm}|p{7cm}|}
+    \hline
+    \textbf{Tên SP} & \textbf{Mục đích} \\
+    \hline
+    \texttt{USP\_HC\_ThemHangHoa} & Thêm mới hàng hóa vào danh mục. \\
+    \texttt{USP\_HC\_SuaHangHoa} & Cập nhật thông tin hàng hóa. \\
+    \texttt{USP\_HC\_XoaHangHoa} & Chuyển trạng thái hàng hóa sang ngừng sử dụng. \\
+    \texttt{USP\_HC\_LayDanhSachHangHoa} & Lấy danh sách hàng hóa theo trạng thái. \\
+    \texttt{USP\_HC\_ThemDonViTinh} & Thêm mới đơn vị tính. \\
+    \texttt{USP\_HC\_SuaDonViTinh} & Cập nhật thông tin đơn vị tính. \\
+    \texttt{USP\_HC\_XoaDonViTinh} & Chuyển trạng thái đơn vị tính sang ngừng sử dụng. \\
+    \texttt{USP\_HC\_LayDanhSachDonViTinh} & Lấy danh sách đơn vị tính theo trạng thái. \\
+    \texttt{USP\_HC\_ThemNhaCungCap} & Thêm mới nhà cung cấp. \\
+    \texttt{USP\_HC\_SuaNhaCungCap} & Cập nhật thông tin nhà cung cấp. \\
+    \texttt{USP\_HC\_XoaNhaCungCap} & Chuyển trạng thái nhà cung cấp sang ngừng sử dụng. \\
+    \texttt{USP\_HC\_LayDanhSachNhaCungCap} & Lấy danh sách nhà cung cấp theo trạng thái. \\
+    \texttt{USP\_HC\_ThemNhaSanXuat} & Thêm mới nhà sản xuất. \\
+    \texttt{USP\_HC\_SuaNhaSanXuat} & Cập nhật thông tin nhà sản xuất. \\
+    \texttt{USP\_HC\_XoaNhaSanXuat} & Chuyển trạng thái nhà sản xuất sang ngừng sử dụng. \\
+    \texttt{USP\_HC\_LayDanhSachNhaSanXuat} & Lấy danh sách nhà sản xuất theo trạng thái. \\
+    \texttt{USP\_HC\_ThemPhuongThucTT} & Thêm mới phương thức thanh toán. \\
+    \texttt{USP\_HC\_SuaPhuongThucTT} & Cập nhật thông tin phương thức thanh toán. \\
+    \texttt{USP\_HC\_XoaPhuongThucTT} & Chuyển trạng thái phương thức thanh toán sang ngừng sử dụng. \\
+    \texttt{USP\_HC\_LayDanhSachPhuongThucTT} & Lấy danh sách phương thức thanh toán theo trạng thái. \\
+    \texttt{USP\_HC\_ThemPhieuDeXuat} & Thêm mới phiếu đề xuất mua hàng. \\
+    \texttt{USP\_HC\_ThemPhieuDeXuatCT} & Thêm chi tiết phiếu đề xuất. \\
+    \texttt{USP\_HC\_ChuyenDuyetPhieuDeXuat} & Chuyển phiếu đề xuất sang trạng thái chuyển duyệt. \\
+    \texttt{USP\_HC\_DuyetPhieuDeXuat} & Duyệt phiếu đề xuất. \\
+    \texttt{USP\_HC\_HuyChuyenDuyetPhieuDeXuat} & Hủy chuyển duyệt phiếu đề xuất. \\
+    \texttt{USP\_HC\_ThemDonDatHang} & Thêm mới đơn đặt hàng. \\
+    \texttt{USP\_HC\_ThemDonDatHangCT} & Thêm chi tiết đơn đặt hàng. \\
+    \texttt{USP\_HC\_XacNhanNhapKho} & Xác nhận nhập kho, cập nhật tồn kho. \\
+    \texttt{USP\_HC\_HuyXacNhanNhapKho} & Hủy xác nhận nhập kho, khôi phục tồn kho. \\
+    \texttt{USP\_HC\_XacNhanXuatKho} & Xác nhận xuất kho, giảm tồn kho. \\
+    \texttt{USP\_HC\_ThemDeXuatTT} & Thêm mới đề xuất thanh toán. \\
+    \texttt{USP\_HC\_ThemDeXuatTTCT} & Thêm chi tiết đề xuất thanh toán. \\
+    \texttt{USP\_HC\_ChuyenDuyetDeXuatTT} & Chuyển đề xuất thanh toán sang trạng thái chuyển duyệt. \\
+    \texttt{USP\_HC\_DuyetDeXuatTT} & Duyệt đề xuất thanh toán (chấp thuận/từ chối). \\
+    \texttt{USP\_HC\_ThemBookThanhToan} & Thêm book toán thanh toán, cập nhật công nợ. \\
+    \texttt{USP\_HC\_ThemHoaDonVAT} & Thêm mới hóa đơn VAT. \\
+    \texttt{USP\_HC\_XacNhanHoaDonVAT} & Xác nhận hóa đơn VAT. \\
+    \texttt{USP\_HC\_CapNhatCongNo} & Cập nhật hoặc thêm mới công nợ. \\
+    \texttt{USP\_HC\_ThemPhieuNhapKho} & Thêm mới phiếu nhập kho. \\
+    \texttt{USP\_HC\_ThemPhieuNhapKhoCT} & Thêm chi tiết phiếu nhập kho. \\
+    \texttt{USP\_HC\_ThemPhieuXuatKho} & Thêm mới phiếu xuất kho. \\
+    \texttt{USP\_HC\_ThemPhieuXuatKhoCT} & Thêm chi tiết phiếu xuất kho. \\
+    \texttt{USP\_HC\_ThemDonViTinhQuyDoi} & Thêm quy đổi đơn vị tính. \\
+    \texttt{USP\_HC\_SuaDonViTinhQuyDoi} & Cập nhật quy đổi đơn vị tính. \\
+    \texttt{USP\_HC\_XoaDonViTinhQuyDoi} & Chuyển trạng thái quy đổi đơn vị tính sang ngừng sử dụng. \\
+    \texttt{USP\_HC\_LayDanhSachTonKho} & Lấy danh sách tồn kho theo mã hàng hóa. \\
+    \texttt{USP\_HC\_LayDanhSachCongNo} & Lấy danh sách công nợ theo mã đơn đặt hàng. \\
+    \texttt{USP\_HC\_LayDanhSachAuditLog} & Lấy danh sách audit log theo bảng. \\
+    \hline
+\end{longtable}
+
+\section{Đề xuất tối ưu hóa}
+Để cải thiện hiệu năng và tính toàn vẹn của hệ thống, các đề xuất sau được đưa ra:
+\begin{itemize}
+    \item \textbf{Tạo chỉ số (INDEX)}: Tạo các chỉ số trên các cột thường xuyên được truy vấn như \texttt{MaHangHoa}, \texttt{MaDonDatHang}, \texttt{MaPhieuNhapKho}, \texttt{MaPhieuXuatKho} để tăng tốc độ truy vấn.
+    \item \textbf{Sử dụng trigger}: Tạo các trigger để tự động cập nhật công nợ hoặc trạng thái tồn kho sau các thao tác nhập/xuất kho, book toán thanh toán.
+    \item \textbf{Kiểm tra ràng buộc}: Thêm các ràng buộc kiểm tra giá trị âm (ví dụ: số lượng tồn kho, số tiền công nợ) để đảm bảo tính toàn vẹn dữ liệu.
+    \item \textbf{Giao dịch lồng nhau}: Sử dụng giao dịch lồng nhau (nested transactions) cho các quy trình phức tạp như xác nhận nhập/xuất kho để đảm bảo tính nhất quán.
+    \item \textbf{Tối ưu hóa audit log}: Xem xét lưu trữ audit log trong một cơ sở dữ liệu riêng hoặc sử dụng các giải pháp lưu trữ log hiệu quả hơn (như Elasticsearch) để giảm tải cho cơ sở dữ liệu chính.
+    \item \textbf{Báo cáo và phân tích}: Xây dựng các SP bổ sung để tạo báo cáo tổng hợp về tồn kho, công nợ, và hiệu suất nhà cung cấp.
+\end{itemize}
+
+\section{Kết luận}
+Hệ thống quản lý kho được thiết kế với kiến trúc rõ ràng, đảm bảo tính toàn vẹn dữ liệu và minh bạch thông qua audit log. Các Stored Procedure được xây dựng đầy đủ để hỗ trợ quản lý danh mục và nghiệp vụ, với khả năng mở rộng và tối ưu hóa trong tương lai. Nếu có yêu cầu bổ sung hoặc điều chỉnh, hệ thống có thể được mở rộng để đáp ứng các nhu cầu cụ thể.
+
+\end{document}

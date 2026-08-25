@@ -1,0 +1,295 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+using System.Data;
+using DTO;
+using System.Data.SqlClient;
+namespace DAO
+{
+    public class TTXacNhanDAO
+    {
+        //public static Boolean InsertDaXacNhan(TTXacNhanDTO tt, SqlConnection conpk)
+        //{
+        //    bool ok = false;
+
+        //    string sp = "usp_GPB_InsertDaXacNhan ";
+        //    sp += String.Format(" {0},{1},{2},{3},{4}"
+        //                        + ",{5},{6},{7},{8},{9}"
+        //                        + ",{10},{11},{12},{13},{14}"
+        //                        + ",{15},{16},{17},{18},{19}"
+        //                        + ",{20},{21},{22},{23},{24}"
+        //                        + ",{25},{26},{27},{28},{29}"
+        //                        + ",{30},{31},{32},{33}, {34}"
+        //                        + ",{35},{36},{37},{38}",
+        //        tt.SoHS, tt.SoBN, tt.SoNV,tt.LoaiBN, tt.HoTen
+        //        , tt.NamSinh, tt.Gioi, tt.NgayLayMau, tt.NgayNhan, tt.ChuanDoan
+        //        , tt.DViChiDinh, tt.PTVien, tt.DVuCode, tt.IDDviTHien,tt.IDBacSiCD
+        //        , tt.Nghe, tt.IDDViGuiMau,tt.ThanhTien,tt.Diachi ,tt.SoTieuBan
+        //        , tt.Tuoi,tt.ChatBP, tt.DienThoai , "'2025-01-01'", tt.SlgMau
+        //        , tt.DDCoDinhMau, tt.Slg, tt.NgayDongTien, tt.NgayChiDinh, tt.PPMo, tt.Para
+        //        , tt.DoiTuong, tt.DonGia, tt.IDDoiTac,tt.Ver, tt.IDNhanVienSale, tt.TyleCK
+        //        , tt.DienGiaiPPMo, tt.ListMarker);
+        //    ok = Uit.it_SQL.ExecuteNonQuery(sp, conpk);
+
+        //    return ok;
+        //}
+        public static Boolean InsertDaXacNhan(TTXacNhanDTO dto, SqlConnection conn)
+        {
+            
+            using (SqlCommand cmd = new SqlCommand("usp_GPB_InsertDaXacNhan", conn))
+            {
+                cmd.CommandType = CommandType.StoredProcedure;
+
+                // ====== STRING ======
+                cmd.Parameters.Add("@SoHS", SqlDbType.VarChar).Value = dto.SoHS ?? "";
+                cmd.Parameters.Add("@SoBN", SqlDbType.VarChar).Value = dto.SoBN ?? "";
+                cmd.Parameters.Add("@SoNhapVien", SqlDbType.VarChar).Value = dto.SoNV ?? "";
+                cmd.Parameters.Add("@HoTen", SqlDbType.NVarChar).Value = dto.HoTen ?? "";
+                cmd.Parameters.Add("@ChuanDoan", SqlDbType.NVarChar).Value = dto.ChuanDoan ?? "";
+                cmd.Parameters.Add("@DViChiDinh", SqlDbType.NVarChar).Value = dto.DViChiDinh ?? "";
+                cmd.Parameters.Add("@PTVien", SqlDbType.NVarChar).Value = dto.PTVien ?? "";
+                cmd.Parameters.Add("@DVuCode", SqlDbType.VarChar).Value = dto.DVuCode ?? "";
+                cmd.Parameters.Add("@DViThucHien", SqlDbType.NVarChar).Value = dto.IDDviTHien ?? "";
+                cmd.Parameters.Add("@Nghe", SqlDbType.NVarChar).Value = dto.Nghe ?? "";
+                cmd.Parameters.Add("@IDDViGuiMau", SqlDbType.NVarChar).Value = dto.IDDViGuiMau ?? "";
+                cmd.Parameters.Add("@DiaChi", SqlDbType.NVarChar).Value = dto.Diachi ?? "";
+                cmd.Parameters.Add("@SoTieuBan", SqlDbType.VarChar).Value = dto.SoTieuBan ?? "";
+                cmd.Parameters.Add("@ChatBP", SqlDbType.NVarChar).Value = dto.ChatBP ?? "";
+                cmd.Parameters.Add("@DienThoai", SqlDbType.VarChar).Value = dto.DienThoai ?? "";
+                cmd.Parameters.Add("@PPMo", SqlDbType.VarChar).Value = dto.PPMo ?? "";
+                cmd.Parameters.Add("@Para", SqlDbType.VarChar).Value = dto.Para ?? "";
+                cmd.Parameters.Add("@Ver", SqlDbType.VarChar).Value = dto.Ver ?? "";
+                cmd.Parameters.Add("@DienGiaiPPMo", SqlDbType.NVarChar).Value = dto.DienGiaiPPMo ?? "";
+                cmd.Parameters.Add("@ListMarker", SqlDbType.VarChar).Value = dto.ListMarker ?? "";
+
+                // ====== INT / BIT ======
+                cmd.Parameters.Add("@LoaiBN", SqlDbType.Int).Value = ToInt(dto.LoaiBN);
+                cmd.Parameters.Add("@NamSinh", SqlDbType.Int).Value = ToInt(dto.NamSinh);
+                cmd.Parameters.Add("@GioiTinh", SqlDbType.Bit).Value = ToGioiTinh(dto.Gioi);
+                cmd.Parameters.Add("@BSiChiDinh", SqlDbType.Int).Value = ToInt(dto.IDBacSiCD);
+                cmd.Parameters.Add("@ThanhTien", SqlDbType.Int).Value = dto.ThanhTien;
+                cmd.Parameters.Add("@Tuoi", SqlDbType.Int).Value = ToInt(dto.Tuoi);
+                cmd.Parameters.Add("@SlgMau", SqlDbType.Int).Value = dto.SlgMau;
+                cmd.Parameters.Add("@DDCoDinhMau", SqlDbType.Int).Value = ToInt(dto.DDCoDinhMau);
+                cmd.Parameters.Add("@Slg", SqlDbType.Int).Value = ToInt(dto.Slg);
+                cmd.Parameters.Add("@DoiTuong", SqlDbType.Int).Value = dto.DoiTuong;
+                cmd.Parameters.Add("@DonGia", SqlDbType.Int).Value = dto.DonGia;
+                cmd.Parameters.Add("@DoiTac", SqlDbType.Int).Value = dto.IDDoiTac;
+                cmd.Parameters.Add("@IDNhanVienSale", SqlDbType.Int).Value = dto.IDNhanVienSale;
+                cmd.Parameters.Add("@TyleCK", SqlDbType.Int).Value = dto.TyleCK;
+                cmd.Parameters.Add("@SlgLo", SqlDbType.Int).Value = dto.SlgLo;
+                cmd.Parameters.Add("@IDMoTang", SqlDbType.Int).Value = dto.IDMoTang;
+
+                // ====== DATE (VARCHAR NHƯNG PHẢI NULL ĐÚNG CÁCH) ======
+                cmd.Parameters.Add("@NgayLayMau", SqlDbType.VarChar)
+                    .Value = ToDbNull(dto.NgayLayMau);
+
+                cmd.Parameters.Add("@NgayNhan", SqlDbType.VarChar)
+                    .Value = ToDbNull(dto.NgayNhan);
+
+                cmd.Parameters.Add("@NgayGioCDMau", SqlDbType.VarChar)
+                    .Value = DBNull.Value; // SP dùng GETDATE()
+
+                cmd.Parameters.Add("@NgayDongTien", SqlDbType.VarChar)
+                    .Value = ToDbNull(dto.NgayDongTien);
+
+                cmd.Parameters.Add("@NgayChiDinh", SqlDbType.VarChar)
+                    .Value = ToDbNull(dto.NgayChiDinh);
+
+                string sqlDebug = cmd.ToExecutableSql();
+                cmd.ExecuteNonQuery();
+                return true;
+            }
+        }
+
+        #region ===== HELPER =====
+
+        private static int ToInt(string value)
+        {
+            int.TryParse(value, out int result);
+            return result;
+        }
+
+        private static bool ToGioiTinh(string gioi)
+        {
+            if (string.IsNullOrEmpty(gioi)) return false;
+            return gioi == "1" || gioi.ToLower() == "nam";
+        }
+
+        private static object ToDbNull(string value)
+        {
+            if (string.IsNullOrWhiteSpace(value) ||
+                value.Trim().ToUpper() == "NULL")
+                return DBNull.Value;
+
+            return value;
+        }
+
+        #endregion
+
+        /// <summary>
+        /// Cập nhật trạng thái yêu cầu đã import sau khi tiếp nhận thành công.
+        /// 0 = chưa xác nhận, 1 = đã nhận, 2 = đã có kết quả.
+        /// </summary>
+        public static Boolean UpdateTrangThaiYeuCau(int idYeuCau, int trangThai, SqlConnection conn)
+        {
+            using (SqlCommand cmd = new SqlCommand("usp_GPB_DSYEUCAUDVU_UpdateTrangThai", conn))
+            {
+                cmd.CommandType = CommandType.StoredProcedure;
+                cmd.Parameters.Add("@ID", SqlDbType.Int).Value = idYeuCau;
+                cmd.Parameters.Add("@TrangThai", SqlDbType.Int).Value = trangThai;
+
+                if (conn.State != ConnectionState.Open)
+                    conn.Open();
+
+                object result = cmd.ExecuteScalar();
+                return result != null && result != DBNull.Value && Convert.ToInt32(result) == 1;
+            }
+        }
+
+        public static Boolean DeleteDaXacNhan(string SoTieuBan, SqlConnection conpk)
+        {
+            bool ok = false;
+
+            string sp = "usp_GPB_DeleteDaXacNhanDV ";
+            sp += String.Format("'{0}'", @SoTieuBan);
+            ok = Uit.it_SQL.ExecuteNonQuery(sp, conpk);
+            return ok;
+        }
+
+        public static DataTable GetMax(int LoaiSo, int Nam, int Thang, SqlConnection conpk)
+        {
+            DataTable dtKQ = new DataTable();
+            string sp = "usp_GPB_GetSoMax ";
+            sp += String.Format(" {0},{1},{2}", LoaiSo, Nam, Thang);
+            dtKQ = Uit.it_SQL.getDataTable(sp, conpk);
+
+            return dtKQ;
+        }
+
+        /// <summary>
+        /// Lấy danh sách số tiếp theo của các loại số trong GPB_SOMAX.
+        /// Chỉ dùng để hiển thị cảnh báo/preview, không dùng để cấp số chính thức.
+        /// </summary>
+        public static DataTable GetDanhSachSoTiepTheo(SqlConnection conpk)
+        {
+            DataTable dt = new DataTable();
+
+            using (SqlCommand cmd = new SqlCommand("usp_GPB_GetDanhSachSoTiepTheo", conpk))
+            {
+                cmd.CommandType = CommandType.StoredProcedure;
+
+                if (conpk.State != ConnectionState.Open)
+                    conpk.Open();
+
+                using (SqlDataAdapter da = new SqlDataAdapter(cmd))
+                {
+                    da.Fill(dt);
+                }
+            }
+
+            return dt;
+        }
+
+        public static Boolean UpdateMax(int Loai , int Nam, int Thang, int Max, SqlConnection conpk)
+        {
+            bool ok = false;
+
+            string sp = "usp_GPB_UpdateSoMax ";
+            sp += String.Format(" {0},{1},{2},{3}", Loai, Nam, Thang, Max);
+            ok = Uit.it_SQL.ExecuteNonQuery(sp, conpk);
+
+            return ok;
+        }
+
+        //public static Boolean Upd_TT_BenhNhan(TTXacNhanDTO tt, SqlConnection conpk)
+        //{
+        //    bool ok = false;
+
+        //    string sp = "usp_GPB_Upd_DaXacNhan ";
+        //    sp += String.Format(" {0},{1},{2},{3},{4}"
+        //                        + ",{5},{6},{7},{8},{9}"
+        //                        + ",{10},{11},{12},{13},{14}"
+        //                        + ",{15},{16},{17},{18},{19}"
+        //                        + ",{20},{21},{22},{23},{24}"
+        //                        + ",{25},{26},{27},{28},{29}"
+        //                        + ",{30},{31},{32}",
+        //        tt.HoTen, tt.NamSinh, tt.Gioi, tt.NgayLayMau, tt.NgayNhan
+        //        , tt.ChuanDoan, tt.DViChiDinh, tt.PTVien, tt.DVuCode, tt.IDBacSiCD
+        //        , tt.Nghe, tt.IDDViGuiMau, tt.ThanhTien, tt.Diachi, tt.SoTieuBan
+        //        , tt.Tuoi, tt.ChatBP, tt.DienThoai, tt.NgayGioCDMau, tt.SlgMau
+        //        , tt.DDCoDinhMau,tt.SoBN, tt.SoHS, tt.SoNV, tt.PPMo, tt.Para
+        //        , tt.DoiTuong, tt.DonGia,tt.IDDoiTac,tt.Ver
+        //        , tt.IDNhanVienSale, tt.TyleCK, tt.DienGiaiPPMo, tt.SlgLo, tt.IDMoTang);
+        //    ok = Uit.it_SQL.ExecuteNonQuery(sp, conpk);
+
+        //    return ok;
+        //}
+        public static bool Upd_TT_BenhNhan(TTXacNhanDTO tt, SqlConnection conpk)
+        {
+            using (SqlCommand cmd = new SqlCommand("usp_GPB_Upd_DaXacNhan", conpk))
+            {
+                cmd.CommandType = CommandType.StoredProcedure;
+
+                // ===== STRING / NVARCHAR =====
+                cmd.Parameters.Add("@HoTen", SqlDbType.NVarChar, 150).Value = tt.HoTen ?? "";
+                cmd.Parameters.Add("@ChuanDoan", SqlDbType.NVarChar, 900).Value = tt.ChuanDoan ?? "";
+                cmd.Parameters.Add("@DViChiDinh", SqlDbType.NVarChar, 900).Value = tt.DViChiDinh ?? "";
+                cmd.Parameters.Add("@PTVien", SqlDbType.NVarChar, 50).Value = tt.PTVien ?? "";
+                cmd.Parameters.Add("@DVuCode", SqlDbType.VarChar, 30).Value = tt.DVuCode ?? "";
+                cmd.Parameters.Add("@Nghe", SqlDbType.NVarChar, 50).Value = tt.Nghe ?? "";
+                cmd.Parameters.Add("@IDDViGuiMau", SqlDbType.NVarChar, 50).Value = tt.IDDViGuiMau ?? "";
+                cmd.Parameters.Add("@DiaChi", SqlDbType.NVarChar, 850).Value = tt.Diachi ?? "";
+                cmd.Parameters.Add("@SoTieuBan", SqlDbType.VarChar, 20).Value = tt.SoTieuBan ?? "";
+                cmd.Parameters.Add("@ChatBP", SqlDbType.NVarChar, 1050).Value = tt.ChatBP ?? "";
+                cmd.Parameters.Add("@DienThoai", SqlDbType.VarChar, 22).Value = tt.DienThoai ?? "";
+                cmd.Parameters.Add("@PPMo", SqlDbType.VarChar, 50).Value = tt.PPMo ?? "";
+                cmd.Parameters.Add("@Para", SqlDbType.VarChar, 10).Value = tt.Para ?? "";
+                cmd.Parameters.Add("@Ver", SqlDbType.VarChar, 550).Value = tt.Ver ?? "TEST";
+                cmd.Parameters.Add("@DienGiaiPPMo", SqlDbType.NVarChar, 500).Value = tt.DienGiaiPPMo ?? "";
+
+                // ===== INT / BIT =====
+                cmd.Parameters.Add("@NamSinh", SqlDbType.Int).Value = ToInt(tt.NamSinh);
+                cmd.Parameters.Add("@GioiTinh", SqlDbType.Bit).Value = ToGioiTinh(tt.Gioi);
+                cmd.Parameters.Add("@BSiChiDinh", SqlDbType.Int).Value = ToInt(tt.IDBacSiCD);
+                cmd.Parameters.Add("@SoTien", SqlDbType.Int).Value = tt.ThanhTien;
+                cmd.Parameters.Add("@Tuoi", SqlDbType.Int).Value = ToInt(tt.Tuoi);
+                cmd.Parameters.Add("@SlgMau", SqlDbType.Int).Value = tt.SlgMau;
+                cmd.Parameters.Add("@DDCoDinhMau", SqlDbType.Int).Value = ToInt(tt.DDCoDinhMau);
+                cmd.Parameters.Add("@DoiTuong", SqlDbType.Int).Value = tt.DoiTuong;
+                cmd.Parameters.Add("@DonGia", SqlDbType.Int).Value = tt.DonGia;
+                cmd.Parameters.Add("@DoiTac", SqlDbType.Int).Value = tt.IDDoiTac;
+                cmd.Parameters.Add("@IDNhanVienSale", SqlDbType.Int).Value = tt.IDNhanVienSale;
+                cmd.Parameters.Add("@TyleCK", SqlDbType.Int).Value = tt.TyleCK;
+                cmd.Parameters.Add("@SlgLo", SqlDbType.Int).Value = tt.SlgLo;
+                cmd.Parameters.Add("@IDMoTang", SqlDbType.Int).Value = tt.IDMoTang;
+
+                // ===== KEY =====
+                cmd.Parameters.Add("@SoBN", SqlDbType.VarChar, 20).Value = tt.SoBN ?? "";
+                cmd.Parameters.Add("@SoHS", SqlDbType.VarChar, 20).Value = tt.SoHS ?? "";
+                cmd.Parameters.Add("@SoNhapVien", SqlDbType.VarChar, 20).Value = tt.SoNV ?? "";
+
+                // ===== DATE (VARCHAR nhưng NULL chuẩn) =====
+                cmd.Parameters.Add("@NgayLayMau", SqlDbType.VarChar, 30).Value = ToDbNull(tt.NgayLayMau);
+                cmd.Parameters.Add("@NgayNhan", SqlDbType.VarChar, 30).Value = ToDbNull(tt.NgayNhan);
+                cmd.Parameters.Add("@NgayGioCDMau", SqlDbType.VarChar, 50).Value = DBNull.Value;
+
+                if (conpk.State != ConnectionState.Open)
+                    conpk.Open();
+
+                return cmd.ExecuteNonQuery() > 0;
+            }
+        }
+
+
+        public static Boolean del_KQPAP(string SoTieuBan, SqlConnection conpk)
+        {
+            bool ok = false;
+
+            string sp = "usp_GPB_DeleteDaXacNhanDV ";
+            sp += String.Format("'{0}'", @SoTieuBan);
+            ok = Uit.it_SQL.ExecuteNonQuery(sp, conpk);
+            return ok;
+        }
+    }
+}

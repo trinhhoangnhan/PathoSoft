@@ -1,0 +1,5 @@
+<Project>
+  <ItemGroup>
+    <Compile Remove="Sample_code\toupcam.cs" />
+  </ItemGroup>
+</Project>
