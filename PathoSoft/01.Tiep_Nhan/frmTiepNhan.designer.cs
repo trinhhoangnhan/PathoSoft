@@ -64,15 +64,6 @@
             this.barRpDaXacNhan = new DevExpress.XtraBars.BarButtonItem();
             this.panelControl1 = new DevExpress.XtraEditors.PanelControl();
             this.panel1 = new System.Windows.Forms.Panel();
-            this.btnImport = new DevExpress.XtraEditors.SimpleButton();
-            this.btnUpdInf_BN = new DevExpress.XtraEditors.SimpleButton();
-            this.comBNNgoai = new DevExpress.XtraEditors.SearchLookUpEdit();
-            this.gridView9 = new DevExpress.XtraGrid.Views.Grid.GridView();
-            this.gridColumn31 = new DevExpress.XtraGrid.Columns.GridColumn();
-            this.gridColumn32 = new DevExpress.XtraGrid.Columns.GridColumn();
-            this.gridColumn33 = new DevExpress.XtraGrid.Columns.GridColumn();
-            this.gridColumn34 = new DevExpress.XtraGrid.Columns.GridColumn();
-            this.btnDocFileCSV = new DevExpress.XtraEditors.SimpleButton();
             this.groupControl1 = new DevExpress.XtraEditors.GroupControl();
             this.radTrangThaiGetData = new DevExpress.XtraEditors.RadioGroup();
             this.labelControl5 = new DevExpress.XtraEditors.LabelControl();
@@ -82,10 +73,20 @@
             this.datTuNgay = new DevExpress.XtraEditors.DateEdit();
             this.lblDVCode = new DevExpress.XtraEditors.LabelControl();
             this.simpleButton1 = new DevExpress.XtraEditors.SimpleButton();
+            this.groupControl4 = new DevExpress.XtraEditors.GroupControl();
+            this.btnImport = new DevExpress.XtraEditors.SimpleButton();
+            this.btnUpdInf_BN = new DevExpress.XtraEditors.SimpleButton();
             this.btnXacNhan = new DevExpress.XtraEditors.SimpleButton();
             this.btnTaoMoi = new DevExpress.XtraEditors.SimpleButton();
             this.txtSoTieuBan = new DevExpress.XtraEditors.TextEdit();
             this.labelControl16 = new DevExpress.XtraEditors.LabelControl();
+            this.comBNNgoai = new DevExpress.XtraEditors.SearchLookUpEdit();
+            this.gridView9 = new DevExpress.XtraGrid.Views.Grid.GridView();
+            this.gridColumn31 = new DevExpress.XtraGrid.Columns.GridColumn();
+            this.gridColumn32 = new DevExpress.XtraGrid.Columns.GridColumn();
+            this.gridColumn33 = new DevExpress.XtraGrid.Columns.GridColumn();
+            this.gridColumn34 = new DevExpress.XtraGrid.Columns.GridColumn();
+            this.btnDocFileCSV = new DevExpress.XtraEditors.SimpleButton();
             this.groupControl2 = new DevExpress.XtraEditors.GroupControl();
             this.txtSlgLo = new DevExpress.XtraEditors.TextEdit();
             this.labelControl28 = new DevExpress.XtraEditors.LabelControl();
@@ -195,8 +196,6 @@
             ((System.ComponentModel.ISupportInitialize)(this.panelControl1)).BeginInit();
             this.panelControl1.SuspendLayout();
             this.panel1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.comBNNgoai.Properties)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.gridView9)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.groupControl1)).BeginInit();
             this.groupControl1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.radTrangThaiGetData.Properties)).BeginInit();
@@ -204,7 +203,11 @@
             ((System.ComponentModel.ISupportInitialize)(this.datDenNgay.Properties.CalendarTimeProperties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.datTuNgay.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.datTuNgay.Properties.CalendarTimeProperties)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.groupControl4)).BeginInit();
+            this.groupControl4.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.txtSoTieuBan.Properties)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.comBNNgoai.Properties)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.gridView9)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.groupControl2)).BeginInit();
             this.groupControl2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.txtSlgLo.Properties)).BeginInit();
@@ -694,138 +697,15 @@
             // 
             // panel1
             // 
-            this.panel1.Controls.Add(this.btnImport);
-            this.panel1.Controls.Add(this.btnUpdInf_BN);
+            this.panel1.Controls.Add(this.groupControl1);
+            this.panel1.Controls.Add(this.groupControl4);
             this.panel1.Controls.Add(this.comBNNgoai);
             this.panel1.Controls.Add(this.btnDocFileCSV);
-            this.panel1.Controls.Add(this.groupControl1);
-            this.panel1.Controls.Add(this.btnXacNhan);
-            this.panel1.Controls.Add(this.btnTaoMoi);
-            this.panel1.Controls.Add(this.txtSoTieuBan);
-            this.panel1.Controls.Add(this.labelControl16);
             this.panel1.Dock = System.Windows.Forms.DockStyle.Right;
             this.panel1.Location = new System.Drawing.Point(962, 2);
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(441, 476);
             this.panel1.TabIndex = 109;
-            // 
-            // btnImport
-            // 
-            this.btnImport.Appearance.Font = new System.Drawing.Font("Tahoma", 9F, System.Drawing.FontStyle.Bold);
-            this.btnImport.Appearance.ForeColor = System.Drawing.Color.Fuchsia;
-            this.btnImport.Appearance.Options.UseFont = true;
-            this.btnImport.Appearance.Options.UseForeColor = true;
-            this.btnImport.Appearance.Options.UseTextOptions = true;
-            this.btnImport.Appearance.TextOptions.WordWrap = DevExpress.Utils.WordWrap.Wrap;
-            this.btnImport.ImageOptions.Location = DevExpress.XtraEditors.ImageLocation.MiddleCenter;
-            this.btnImport.Location = new System.Drawing.Point(283, 147);
-            this.btnImport.Name = "btnImport";
-            this.btnImport.Size = new System.Drawing.Size(85, 52);
-            this.btnImport.TabIndex = 119;
-            this.btnImport.Text = "Import";
-            this.btnImport.ToolTip = "Import";
-            this.btnImport.ToolTipTitle = "Đọc File";
-            this.btnImport.Click += new System.EventHandler(this.btnImport_Click);
-            // 
-            // btnUpdInf_BN
-            // 
-            this.btnUpdInf_BN.Appearance.Font = new System.Drawing.Font("Tahoma", 11F, System.Drawing.FontStyle.Bold);
-            this.btnUpdInf_BN.Appearance.ForeColor = System.Drawing.Color.Green;
-            this.btnUpdInf_BN.Appearance.Options.UseFont = true;
-            this.btnUpdInf_BN.Appearance.Options.UseForeColor = true;
-            this.btnUpdInf_BN.Appearance.Options.UseTextOptions = true;
-            this.btnUpdInf_BN.Appearance.TextOptions.WordWrap = DevExpress.Utils.WordWrap.Wrap;
-            this.btnUpdInf_BN.ImageOptions.Image = ((System.Drawing.Image)(resources.GetObject("btnUpdInf_BN.ImageOptions.Image")));
-            this.btnUpdInf_BN.Location = new System.Drawing.Point(45, 147);
-            this.btnUpdInf_BN.Name = "btnUpdInf_BN";
-            this.btnUpdInf_BN.Size = new System.Drawing.Size(112, 52);
-            this.btnUpdInf_BN.TabIndex = 118;
-            this.btnUpdInf_BN.Text = "Cập nhật";
-            this.btnUpdInf_BN.Click += new System.EventHandler(this.btnUpdInf_BN_Click);
-            // 
-            // comBNNgoai
-            // 
-            this.comBNNgoai.EditValue = "...";
-            this.comBNNgoai.Location = new System.Drawing.Point(12, 206);
-            this.comBNNgoai.Name = "comBNNgoai";
-            this.comBNNgoai.Properties.Appearance.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.comBNNgoai.Properties.Appearance.Options.UseFont = true;
-            this.comBNNgoai.Properties.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.Simple;
-            this.comBNNgoai.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
-            new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)});
-            this.comBNNgoai.Properties.DisplayMember = "tenbn";
-            this.comBNNgoai.Properties.NullText = " ...";
-            this.comBNNgoai.Properties.PopupView = this.gridView9;
-            this.comBNNgoai.Properties.ValidateOnEnterKey = true;
-            this.comBNNgoai.Properties.ValueMember = "idbn";
-            this.comBNNgoai.Size = new System.Drawing.Size(418, 30);
-            this.comBNNgoai.TabIndex = 115;
-            this.comBNNgoai.Tag = "";
-            this.comBNNgoai.Visible = false;
-            this.comBNNgoai.EditValueChanged += new System.EventHandler(this.comBNNgoai_EditValueChanged);
-            // 
-            // gridView9
-            // 
-            this.gridView9.Columns.AddRange(new DevExpress.XtraGrid.Columns.GridColumn[] {
-            this.gridColumn31,
-            this.gridColumn32,
-            this.gridColumn33,
-            this.gridColumn34});
-            this.gridView9.FocusRectStyle = DevExpress.XtraGrid.Views.Grid.DrawFocusRectStyle.RowFocus;
-            this.gridView9.Name = "gridView9";
-            this.gridView9.OptionsSelection.EnableAppearanceFocusedCell = false;
-            this.gridView9.OptionsView.ShowGroupPanel = false;
-            // 
-            // gridColumn31
-            // 
-            this.gridColumn31.Caption = "Tên BN";
-            this.gridColumn31.FieldName = "tenbn";
-            this.gridColumn31.Name = "gridColumn31";
-            this.gridColumn31.Visible = true;
-            this.gridColumn31.VisibleIndex = 0;
-            this.gridColumn31.Width = 657;
-            // 
-            // gridColumn32
-            // 
-            this.gridColumn32.Caption = "Năm sinh";
-            this.gridColumn32.FieldName = "namsinh";
-            this.gridColumn32.Name = "gridColumn32";
-            this.gridColumn32.Visible = true;
-            this.gridColumn32.VisibleIndex = 1;
-            this.gridColumn32.Width = 145;
-            // 
-            // gridColumn33
-            // 
-            this.gridColumn33.Caption = "Mã BN";
-            this.gridColumn33.FieldName = "idbn";
-            this.gridColumn33.Name = "gridColumn33";
-            // 
-            // gridColumn34
-            // 
-            this.gridColumn34.Caption = "Chẩn đoán";
-            this.gridColumn34.FieldName = "chandoan";
-            this.gridColumn34.Name = "gridColumn34";
-            this.gridColumn34.Visible = true;
-            this.gridColumn34.VisibleIndex = 2;
-            // 
-            // btnDocFileCSV
-            // 
-            this.btnDocFileCSV.Appearance.Font = new System.Drawing.Font("Tahoma", 9F, System.Drawing.FontStyle.Bold);
-            this.btnDocFileCSV.Appearance.ForeColor = System.Drawing.Color.Fuchsia;
-            this.btnDocFileCSV.Appearance.Options.UseFont = true;
-            this.btnDocFileCSV.Appearance.Options.UseForeColor = true;
-            this.btnDocFileCSV.Appearance.Options.UseTextOptions = true;
-            this.btnDocFileCSV.Appearance.TextOptions.WordWrap = DevExpress.Utils.WordWrap.Wrap;
-            this.btnDocFileCSV.ImageOptions.Location = DevExpress.XtraEditors.ImageLocation.MiddleCenter;
-            this.btnDocFileCSV.Location = new System.Drawing.Point(283, 90);
-            this.btnDocFileCSV.Name = "btnDocFileCSV";
-            this.btnDocFileCSV.Size = new System.Drawing.Size(85, 52);
-            this.btnDocFileCSV.TabIndex = 117;
-            this.btnDocFileCSV.Text = "Đọc file CSV";
-            this.btnDocFileCSV.ToolTip = "Đọc file CSV";
-            this.btnDocFileCSV.ToolTipTitle = "Đọc File";
-            this.btnDocFileCSV.Visible = false;
-            this.btnDocFileCSV.Click += new System.EventHandler(this.btnDocFileCSV_Click);
             // 
             // groupControl1
             // 
@@ -837,10 +717,10 @@
             this.groupControl1.Controls.Add(this.datTuNgay);
             this.groupControl1.Controls.Add(this.lblDVCode);
             this.groupControl1.Controls.Add(this.simpleButton1);
-            this.groupControl1.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.groupControl1.Location = new System.Drawing.Point(0, 281);
+            this.groupControl1.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.groupControl1.Location = new System.Drawing.Point(0, 233);
             this.groupControl1.Name = "groupControl1";
-            this.groupControl1.Size = new System.Drawing.Size(441, 195);
+            this.groupControl1.Size = new System.Drawing.Size(441, 243);
             this.groupControl1.TabIndex = 26;
             this.groupControl1.Text = "Tìm kiếm";
             // 
@@ -962,6 +842,56 @@
             this.simpleButton1.Text = "Thoát";
             this.simpleButton1.Click += new System.EventHandler(this.btnThoat_Click);
             // 
+            // groupControl4
+            // 
+            this.groupControl4.Controls.Add(this.btnImport);
+            this.groupControl4.Controls.Add(this.btnUpdInf_BN);
+            this.groupControl4.Controls.Add(this.btnXacNhan);
+            this.groupControl4.Controls.Add(this.btnTaoMoi);
+            this.groupControl4.Controls.Add(this.txtSoTieuBan);
+            this.groupControl4.Controls.Add(this.labelControl16);
+            this.groupControl4.Dock = System.Windows.Forms.DockStyle.Top;
+            this.groupControl4.Location = new System.Drawing.Point(0, 0);
+            this.groupControl4.Name = "groupControl4";
+            this.groupControl4.Size = new System.Drawing.Size(441, 233);
+            this.groupControl4.TabIndex = 120;
+            this.groupControl4.Text = "Nhận Mẫu";
+            // 
+            // btnImport
+            // 
+            this.btnImport.Appearance.Font = new System.Drawing.Font("Tahoma", 9F, System.Drawing.FontStyle.Bold);
+            this.btnImport.Appearance.ForeColor = System.Drawing.Color.Fuchsia;
+            this.btnImport.Appearance.Options.UseFont = true;
+            this.btnImport.Appearance.Options.UseForeColor = true;
+            this.btnImport.Appearance.Options.UseTextOptions = true;
+            this.btnImport.Appearance.TextOptions.WordWrap = DevExpress.Utils.WordWrap.Wrap;
+            this.btnImport.ImageOptions.Location = DevExpress.XtraEditors.ImageLocation.MiddleCenter;
+            this.btnImport.Location = new System.Drawing.Point(288, 133);
+            this.btnImport.Name = "btnImport";
+            this.btnImport.Size = new System.Drawing.Size(112, 52);
+            this.btnImport.TabIndex = 119;
+            this.btnImport.Text = "Import";
+            this.btnImport.ToolTip = "Import";
+            this.btnImport.ToolTipTitle = "Đọc File";
+            this.btnImport.Click += new System.EventHandler(this.btnImport_Click);
+            // 
+            // btnUpdInf_BN
+            // 
+            this.btnUpdInf_BN.Appearance.Font = new System.Drawing.Font("Tahoma", 11F, System.Drawing.FontStyle.Bold);
+            this.btnUpdInf_BN.Appearance.ForeColor = System.Drawing.Color.Green;
+            this.btnUpdInf_BN.Appearance.Options.UseFont = true;
+            this.btnUpdInf_BN.Appearance.Options.UseForeColor = true;
+            this.btnUpdInf_BN.Appearance.Options.UseTextOptions = true;
+            this.btnUpdInf_BN.Appearance.TextOptions.WordWrap = DevExpress.Utils.WordWrap.Wrap;
+            this.btnUpdInf_BN.ImageOptions.Image = ((System.Drawing.Image)(resources.GetObject("btnUpdInf_BN.ImageOptions.Image")));
+            this.btnUpdInf_BN.Location = new System.Drawing.Point(364, 71);
+            this.btnUpdInf_BN.Name = "btnUpdInf_BN";
+            this.btnUpdInf_BN.Size = new System.Drawing.Size(35, 52);
+            this.btnUpdInf_BN.TabIndex = 118;
+            this.btnUpdInf_BN.Text = "Cập nhật";
+            this.btnUpdInf_BN.Visible = false;
+            this.btnUpdInf_BN.Click += new System.EventHandler(this.btnUpdInf_BN_Click);
+            // 
             // btnXacNhan
             // 
             this.btnXacNhan.Appearance.Font = new System.Drawing.Font("Tahoma", 9F, System.Drawing.FontStyle.Bold);
@@ -970,9 +900,9 @@
             this.btnXacNhan.Appearance.Options.UseForeColor = true;
             this.btnXacNhan.Appearance.Options.UseTextOptions = true;
             this.btnXacNhan.Appearance.TextOptions.WordWrap = DevExpress.Utils.WordWrap.Wrap;
-            this.btnXacNhan.Location = new System.Drawing.Point(161, 90);
+            this.btnXacNhan.Location = new System.Drawing.Point(161, 133);
             this.btnXacNhan.Name = "btnXacNhan";
-            this.btnXacNhan.Size = new System.Drawing.Size(116, 109);
+            this.btnXacNhan.Size = new System.Drawing.Size(116, 52);
             this.btnXacNhan.TabIndex = 1;
             this.btnXacNhan.Text = "Xác Nhận";
             this.btnXacNhan.Click += new System.EventHandler(this.btnXacNhan_Click);
@@ -986,7 +916,7 @@
             this.btnTaoMoi.Appearance.Options.UseTextOptions = true;
             this.btnTaoMoi.Appearance.TextOptions.WordWrap = DevExpress.Utils.WordWrap.Wrap;
             this.btnTaoMoi.ImageOptions.Image = ((System.Drawing.Image)(resources.GetObject("btnTaoMoi.ImageOptions.Image")));
-            this.btnTaoMoi.Location = new System.Drawing.Point(45, 90);
+            this.btnTaoMoi.Location = new System.Drawing.Point(36, 133);
             this.btnTaoMoi.Name = "btnTaoMoi";
             this.btnTaoMoi.Size = new System.Drawing.Size(112, 52);
             this.btnTaoMoi.TabIndex = 0;
@@ -997,7 +927,7 @@
             // 
             this.txtSoTieuBan.EditValue = "";
             this.txtSoTieuBan.Enabled = false;
-            this.txtSoTieuBan.Location = new System.Drawing.Point(179, 28);
+            this.txtSoTieuBan.Location = new System.Drawing.Point(155, 71);
             this.txtSoTieuBan.Name = "txtSoTieuBan";
             this.txtSoTieuBan.Properties.Appearance.BackColor = System.Drawing.SystemColors.Info;
             this.txtSoTieuBan.Properties.Appearance.Font = new System.Drawing.Font("Tahoma", 14F, System.Drawing.FontStyle.Bold);
@@ -1009,7 +939,7 @@
             this.txtSoTieuBan.Properties.Appearance.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
             this.txtSoTieuBan.Properties.Appearance.TextOptions.VAlignment = DevExpress.Utils.VertAlignment.Center;
             this.txtSoTieuBan.Properties.AutoHeight = false;
-            this.txtSoTieuBan.Size = new System.Drawing.Size(194, 51);
+            this.txtSoTieuBan.Size = new System.Drawing.Size(245, 51);
             this.txtSoTieuBan.TabIndex = 2;
             this.txtSoTieuBan.Tag = "";
             // 
@@ -1021,11 +951,95 @@
             this.labelControl16.Appearance.ForeColor = System.Drawing.Color.Red;
             this.labelControl16.Appearance.Options.UseFont = true;
             this.labelControl16.Appearance.Options.UseForeColor = true;
-            this.labelControl16.Location = new System.Drawing.Point(60, 42);
+            this.labelControl16.Location = new System.Drawing.Point(36, 85);
             this.labelControl16.Name = "labelControl16";
             this.labelControl16.Size = new System.Drawing.Size(115, 23);
             this.labelControl16.TabIndex = 54;
             this.labelControl16.Text = "Số tiêu bản:";
+            // 
+            // comBNNgoai
+            // 
+            this.comBNNgoai.EditValue = "...";
+            this.comBNNgoai.Location = new System.Drawing.Point(413, 206);
+            this.comBNNgoai.Name = "comBNNgoai";
+            this.comBNNgoai.Properties.Appearance.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.comBNNgoai.Properties.Appearance.Options.UseFont = true;
+            this.comBNNgoai.Properties.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.Simple;
+            this.comBNNgoai.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
+            new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)});
+            this.comBNNgoai.Properties.DisplayMember = "tenbn";
+            this.comBNNgoai.Properties.NullText = " ...";
+            this.comBNNgoai.Properties.PopupView = this.gridView9;
+            this.comBNNgoai.Properties.ValidateOnEnterKey = true;
+            this.comBNNgoai.Properties.ValueMember = "idbn";
+            this.comBNNgoai.Size = new System.Drawing.Size(17, 30);
+            this.comBNNgoai.TabIndex = 115;
+            this.comBNNgoai.Tag = "";
+            this.comBNNgoai.Visible = false;
+            this.comBNNgoai.EditValueChanged += new System.EventHandler(this.comBNNgoai_EditValueChanged);
+            // 
+            // gridView9
+            // 
+            this.gridView9.Columns.AddRange(new DevExpress.XtraGrid.Columns.GridColumn[] {
+            this.gridColumn31,
+            this.gridColumn32,
+            this.gridColumn33,
+            this.gridColumn34});
+            this.gridView9.FocusRectStyle = DevExpress.XtraGrid.Views.Grid.DrawFocusRectStyle.RowFocus;
+            this.gridView9.Name = "gridView9";
+            this.gridView9.OptionsSelection.EnableAppearanceFocusedCell = false;
+            this.gridView9.OptionsView.ShowGroupPanel = false;
+            // 
+            // gridColumn31
+            // 
+            this.gridColumn31.Caption = "Tên BN";
+            this.gridColumn31.FieldName = "tenbn";
+            this.gridColumn31.Name = "gridColumn31";
+            this.gridColumn31.Visible = true;
+            this.gridColumn31.VisibleIndex = 0;
+            this.gridColumn31.Width = 657;
+            // 
+            // gridColumn32
+            // 
+            this.gridColumn32.Caption = "Năm sinh";
+            this.gridColumn32.FieldName = "namsinh";
+            this.gridColumn32.Name = "gridColumn32";
+            this.gridColumn32.Visible = true;
+            this.gridColumn32.VisibleIndex = 1;
+            this.gridColumn32.Width = 145;
+            // 
+            // gridColumn33
+            // 
+            this.gridColumn33.Caption = "Mã BN";
+            this.gridColumn33.FieldName = "idbn";
+            this.gridColumn33.Name = "gridColumn33";
+            // 
+            // gridColumn34
+            // 
+            this.gridColumn34.Caption = "Chẩn đoán";
+            this.gridColumn34.FieldName = "chandoan";
+            this.gridColumn34.Name = "gridColumn34";
+            this.gridColumn34.Visible = true;
+            this.gridColumn34.VisibleIndex = 2;
+            // 
+            // btnDocFileCSV
+            // 
+            this.btnDocFileCSV.Appearance.Font = new System.Drawing.Font("Tahoma", 9F, System.Drawing.FontStyle.Bold);
+            this.btnDocFileCSV.Appearance.ForeColor = System.Drawing.Color.Fuchsia;
+            this.btnDocFileCSV.Appearance.Options.UseFont = true;
+            this.btnDocFileCSV.Appearance.Options.UseForeColor = true;
+            this.btnDocFileCSV.Appearance.Options.UseTextOptions = true;
+            this.btnDocFileCSV.Appearance.TextOptions.WordWrap = DevExpress.Utils.WordWrap.Wrap;
+            this.btnDocFileCSV.ImageOptions.Location = DevExpress.XtraEditors.ImageLocation.MiddleCenter;
+            this.btnDocFileCSV.Location = new System.Drawing.Point(381, 212);
+            this.btnDocFileCSV.Name = "btnDocFileCSV";
+            this.btnDocFileCSV.Size = new System.Drawing.Size(26, 21);
+            this.btnDocFileCSV.TabIndex = 117;
+            this.btnDocFileCSV.Text = "Đọc file CSV";
+            this.btnDocFileCSV.ToolTip = "Đọc file CSV";
+            this.btnDocFileCSV.ToolTipTitle = "Đọc File";
+            this.btnDocFileCSV.Visible = false;
+            this.btnDocFileCSV.Click += new System.EventHandler(this.btnDocFileCSV_Click);
             // 
             // groupControl2
             // 
@@ -1157,6 +1171,7 @@
             new DevExpress.XtraEditors.Controls.CheckedListBoxItem(0, "sdsad")});
             this.listMoTang.Size = new System.Drawing.Size(288, 28);
             this.listMoTang.TabIndex = 118;
+            this.listMoTang.Visible = false;
             // 
             // labelControl1
             // 
@@ -1167,6 +1182,7 @@
             this.labelControl1.Size = new System.Drawing.Size(82, 23);
             this.labelControl1.TabIndex = 117;
             this.labelControl1.Text = "Mô/Tạng:";
+            this.labelControl1.Visible = false;
             // 
             // labelControl10
             // 
@@ -2406,9 +2422,6 @@
             ((System.ComponentModel.ISupportInitialize)(this.panelControl1)).EndInit();
             this.panelControl1.ResumeLayout(false);
             this.panel1.ResumeLayout(false);
-            this.panel1.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.comBNNgoai.Properties)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.gridView9)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.groupControl1)).EndInit();
             this.groupControl1.ResumeLayout(false);
             this.groupControl1.PerformLayout();
@@ -2417,7 +2430,12 @@
             ((System.ComponentModel.ISupportInitialize)(this.datDenNgay.Properties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.datTuNgay.Properties.CalendarTimeProperties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.datTuNgay.Properties)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.groupControl4)).EndInit();
+            this.groupControl4.ResumeLayout(false);
+            this.groupControl4.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.txtSoTieuBan.Properties)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.comBNNgoai.Properties)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.gridView9)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.groupControl2)).EndInit();
             this.groupControl2.ResumeLayout(false);
             this.groupControl2.PerformLayout();
@@ -2620,5 +2638,6 @@
         private DevExpress.XtraGrid.Columns.GridColumn gridColumn25;
         private DevExpress.XtraGrid.Columns.GridColumn gridColumn26;
         private DevExpress.XtraBars.Alerter.AlertControl alertSoTiepTheo;
+        private DevExpress.XtraEditors.GroupControl groupControl4;
     }
 }

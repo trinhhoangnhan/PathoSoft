@@ -29,7 +29,6 @@
         private void InitializeComponent()
         {
             DevExpress.XtraPrinting.BarCode.Code128Generator code128Generator1 = new DevExpress.XtraPrinting.BarCode.Code128Generator();
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(rptKQFNA));
             DevExpress.XtraPrinting.BarCode.Code128Generator code128Generator2 = new DevExpress.XtraPrinting.BarCode.Code128Generator();
             DevExpress.XtraReports.UI.XRWatermark xrWatermark1 = new DevExpress.XtraReports.UI.XRWatermark();
             this.Detail = new DevExpress.XtraReports.UI.DetailBand();
@@ -88,9 +87,9 @@
             this.txtchatbenhpham_ENG = new DevExpress.XtraReports.UI.XRLabel();
             this.GroupDaiTheEng = new DevExpress.XtraReports.UI.GroupHeaderBand();
             this.ReportFooter = new DevExpress.XtraReports.UI.ReportFooterBand();
+            this.lblGhiChuMo = new DevExpress.XtraReports.UI.XRLabel();
             this.GroupFooter2 = new DevExpress.XtraReports.UI.GroupFooterBand();
             this.GroupHeader2 = new DevExpress.XtraReports.UI.GroupHeaderBand();
-            this.lblGhiChuMo = new DevExpress.XtraReports.UI.XRLabel();
             ((System.ComponentModel.ISupportInitialize)(this)).BeginInit();
             // 
             // Detail
@@ -351,7 +350,6 @@
             // picLogo
             // 
             this.picLogo.ImageAlignment = DevExpress.XtraPrinting.ImageAlignment.MiddleCenter;
-            this.picLogo.ImageSource = new DevExpress.XtraPrinting.Drawing.ImageSource("img", resources.GetString("picLogo.ImageSource"));
             this.picLogo.LocationFloat = new DevExpress.Utils.PointFloat(0F, 2.083333F);
             this.picLogo.Name = "picLogo";
             this.picLogo.SizeF = new System.Drawing.SizeF(734.4554F, 63.125F);
@@ -817,6 +815,23 @@
             this.ReportFooter.PrintAtBottom = true;
             this.ReportFooter.StylePriority.UseFont = false;
             // 
+            // lblGhiChuMo
+            // 
+            this.lblGhiChuMo.AutoWidth = true;
+            this.lblGhiChuMo.CanShrink = true;
+            this.lblGhiChuMo.Font = new DevExpress.Drawing.DXFont("Times New Roman", 12F);
+            this.lblGhiChuMo.ForeColor = System.Drawing.Color.MediumBlue;
+            this.lblGhiChuMo.LocationFloat = new DevExpress.Utils.PointFloat(22.1439F, 0F);
+            this.lblGhiChuMo.Multiline = true;
+            this.lblGhiChuMo.Name = "lblGhiChuMo";
+            this.lblGhiChuMo.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 0, 0, 0, 100F);
+            this.lblGhiChuMo.SizeF = new System.Drawing.SizeF(395.0404F, 123.5384F);
+            this.lblGhiChuMo.StylePriority.UseFont = false;
+            this.lblGhiChuMo.StylePriority.UseForeColor = false;
+            this.lblGhiChuMo.StylePriority.UsePadding = false;
+            this.lblGhiChuMo.StylePriority.UseTextAlignment = false;
+            this.lblGhiChuMo.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleLeft;
+            // 
             // GroupFooter2
             // 
             this.GroupFooter2.Controls.AddRange(new DevExpress.XtraReports.UI.XRControl[] {
@@ -834,23 +849,6 @@
             this.GroupHeader2.HeightF = 47.33334F;
             this.GroupHeader2.Level = 1;
             this.GroupHeader2.Name = "GroupHeader2";
-            // 
-            // lblGhiChuMo
-            // 
-            this.lblGhiChuMo.AutoWidth = true;
-            this.lblGhiChuMo.CanShrink = true;
-            this.lblGhiChuMo.Font = new DevExpress.Drawing.DXFont("Times New Roman", 12F);
-            this.lblGhiChuMo.ForeColor = System.Drawing.Color.MediumBlue;
-            this.lblGhiChuMo.LocationFloat = new DevExpress.Utils.PointFloat(22.1439F, 0F);
-            this.lblGhiChuMo.Multiline = true;
-            this.lblGhiChuMo.Name = "lblGhiChuMo";
-            this.lblGhiChuMo.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 0, 0, 0, 100F);
-            this.lblGhiChuMo.SizeF = new System.Drawing.SizeF(395.0404F, 123.5384F);
-            this.lblGhiChuMo.StylePriority.UseFont = false;
-            this.lblGhiChuMo.StylePriority.UseForeColor = false;
-            this.lblGhiChuMo.StylePriority.UsePadding = false;
-            this.lblGhiChuMo.StylePriority.UseTextAlignment = false;
-            this.lblGhiChuMo.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleLeft;
             // 
             // rptKQFNA
             // 

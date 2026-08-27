@@ -1087,12 +1087,11 @@
             // 
             // picLogo
             // 
-            this.picLogo.ImageSource = new DevExpress.XtraPrinting.Drawing.ImageSource("img", resources.GetString("picLogo.ImageSource"));
+            this.picLogo.ImageAlignment = DevExpress.XtraPrinting.ImageAlignment.MiddleCenter;
             this.picLogo.LocationFloat = new DevExpress.Utils.PointFloat(8.94324F, 0.4326502F);
             this.picLogo.Name = "picLogo";
             this.picLogo.SizeF = new System.Drawing.SizeF(722.14F, 63.125F);
             this.picLogo.Sizing = DevExpress.XtraPrinting.ImageSizeMode.ZoomImage;
-            this.picLogo.ImageAlignment = DevExpress.XtraPrinting.ImageAlignment.MiddleCenter;
             this.picLogo.BeforePrint += new DevExpress.XtraReports.UI.BeforePrintEventHandler(this.picLogo_BeforePrint);
             // 
             // GroupHeader3

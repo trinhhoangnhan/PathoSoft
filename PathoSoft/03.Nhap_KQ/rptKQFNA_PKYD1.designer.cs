@@ -28,7 +28,6 @@
         /// </summary>
         private void InitializeComponent()
         {
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(rptKQFNA_PKYD1));
             DevExpress.XtraPrinting.BarCode.Code128Generator code128Generator1 = new DevExpress.XtraPrinting.BarCode.Code128Generator();
             this.Detail = new DevExpress.XtraReports.UI.DetailBand();
             this.txtketluan = new DevExpress.XtraReports.UI.XRLabel();
@@ -214,12 +213,11 @@
             // 
             // picLogo
             // 
-            this.picLogo.Image = ((System.Drawing.Image)(resources.GetObject("picLogo.Image")));
+            this.picLogo.ImageAlignment = DevExpress.XtraPrinting.ImageAlignment.MiddleCenter;
             this.picLogo.LocationFloat = new DevExpress.Utils.PointFloat(0F, 2.083333F);
             this.picLogo.Name = "picLogo";
             this.picLogo.SizeF = new System.Drawing.SizeF(385.7487F, 88.04169F);
             this.picLogo.Sizing = DevExpress.XtraPrinting.ImageSizeMode.ZoomImage;
-            this.picLogo.ImageAlignment = DevExpress.XtraPrinting.ImageAlignment.MiddleCenter;
             this.picLogo.BeforePrint += new DevExpress.XtraReports.UI.BeforePrintEventHandler(this.picLogo_BeforePrint);
             // 
             // xrLabel4
@@ -685,10 +683,10 @@
             this.ReportFooter,
             this.GroupFooter2});
             this.Font = new DevExpress.Drawing.DXFont("Times New Roman", 9.75F);
-            this.Margins = new DevExpress.Drawing.DXMargins(46, 40, 34, 27);
-            this.ScriptsSource = "\r\nprivate void piclan2_BeforePrint(object sender, System.Drawing.Printing.PrintEv" +
-                "entArgs e) {\r\n\r\n}\r\n";
-            this.Version = "11.1";
+            this.Margins = new DevExpress.Drawing.DXMargins(46F, 40F, 34F, 27F);
+            this.ScriptsSource = "\r\nprivate void piclan2_BeforePrint(object sender, System.ComponentModel.CancelEve" +
+    "ntArgs e) {\r\n\r\n}\r\n";
+            this.Version = "23.2";
             ((System.ComponentModel.ISupportInitialize)(this)).EndInit();
 
         }

@@ -202,7 +202,7 @@ namespace PathoSoft
             new DevExpress.XtraEditors.Controls.RadioGroupItem(1, "Báo cáo tổng hợp"),
             new DevExpress.XtraEditors.Controls.RadioGroupItem(4, "Báo cảo chi tiết"),
             new DevExpress.XtraEditors.Controls.RadioGroupItem(3, "Báo cáo chi tiết V2"),
-            new DevExpress.XtraEditors.Controls.RadioGroupItem(2, "Tổng hợp đối chiếu")});
+            new DevExpress.XtraEditors.Controls.RadioGroupItem(2, "Tổng hợp đối chiếu", false)});
             this.radLoaiBaoCao.Size = new System.Drawing.Size(371, 85);
             this.radLoaiBaoCao.TabIndex = 110;
             // 

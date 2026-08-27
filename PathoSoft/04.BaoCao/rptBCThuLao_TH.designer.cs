@@ -37,6 +37,7 @@
             DevExpress.XtraReports.UI.XRSummary xrSummary6 = new DevExpress.XtraReports.UI.XRSummary();
             DevExpress.XtraReports.UI.XRSummary xrSummary7 = new DevExpress.XtraReports.UI.XRSummary();
             DevExpress.XtraReports.UI.XRSummary xrSummary8 = new DevExpress.XtraReports.UI.XRSummary();
+            DevExpress.XtraReports.UI.XRWatermark xrWatermark1 = new DevExpress.XtraReports.UI.XRWatermark();
             this.Detail = new DevExpress.XtraReports.UI.DetailBand();
             this.xrTable1 = new DevExpress.XtraReports.UI.XRTable();
             this.xrTableRow1 = new DevExpress.XtraReports.UI.XRTableRow();
@@ -57,7 +58,6 @@
             this.txtTitle = new DevExpress.XtraReports.UI.XRLabel();
             this.lblBenhVien = new DevExpress.XtraReports.UI.XRLabel();
             this.lblDCBenhVien = new DevExpress.XtraReports.UI.XRRichText();
-            this.picLogo = new DevExpress.XtraReports.UI.XRPictureBox();
             this.txtNgayBaoCao = new DevExpress.XtraReports.UI.XRLabel();
             this.PageHeader = new DevExpress.XtraReports.UI.PageHeaderBand();
             this.xrLabel14 = new DevExpress.XtraReports.UI.XRLabel();
@@ -89,6 +89,7 @@
             this.xrTableCell18 = new DevExpress.XtraReports.UI.XRTableCell();
             this.txtTongGiaTri1 = new DevExpress.XtraReports.UI.XRTableCell();
             this.dsXacNhan1 = new PathoSoft.dsXacNhan();
+            this.picLogo = new DevExpress.XtraReports.UI.XRPictureBox();
             ((System.ComponentModel.ISupportInitialize)(this.xrTable1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.lblDCBenhVien)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.xrTable2)).BeginInit();
@@ -310,10 +311,10 @@
             // ReportHeader
             // 
             this.ReportHeader.Controls.AddRange(new DevExpress.XtraReports.UI.XRControl[] {
+            this.picLogo,
             this.txtTitle,
             this.lblBenhVien,
             this.lblDCBenhVien,
-            this.picLogo,
             this.txtNgayBaoCao});
             this.ReportHeader.HeightF = 130.2084F;
             this.ReportHeader.Name = "ReportHeader";
@@ -336,7 +337,7 @@
             // 
             this.lblBenhVien.Font = new DevExpress.Drawing.DXFont("Times New Roman", 11F, DevExpress.Drawing.DXFontStyle.Bold);
             this.lblBenhVien.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(9)))), ((int)(((byte)(102)))), ((int)(((byte)(168)))));
-            this.lblBenhVien.LocationFloat = new DevExpress.Utils.PointFloat(129.625F, 0F);
+            this.lblBenhVien.LocationFloat = new DevExpress.Utils.PointFloat(286.2183F, 0F);
             this.lblBenhVien.Name = "lblBenhVien";
             this.lblBenhVien.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
             this.lblBenhVien.SizeF = new System.Drawing.SizeF(414.6152F, 22.99999F);
@@ -345,27 +346,21 @@
             this.lblBenhVien.StylePriority.UseTextAlignment = false;
             this.lblBenhVien.Text = "BỆNH VIỆN ";
             this.lblBenhVien.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleLeft;
+            this.lblBenhVien.Visible = false;
             // 
             // lblDCBenhVien
             // 
             this.lblDCBenhVien.CanShrink = true;
             this.lblDCBenhVien.Font = new DevExpress.Drawing.DXFont("Times New Roman", 9F);
             this.lblDCBenhVien.KeepTogether = true;
-            this.lblDCBenhVien.LocationFloat = new DevExpress.Utils.PointFloat(129.625F, 22.99999F);
+            this.lblDCBenhVien.LocationFloat = new DevExpress.Utils.PointFloat(286.2183F, 23.00001F);
             this.lblDCBenhVien.Name = "lblDCBenhVien";
             this.lblDCBenhVien.Padding = new DevExpress.XtraPrinting.PaddingInfo(3, 0, 0, 0, 100F);
             this.lblDCBenhVien.SerializableRtfString = resources.GetString("lblDCBenhVien.SerializableRtfString");
             this.lblDCBenhVien.SizeF = new System.Drawing.SizeF(414.6152F, 35.31742F);
             this.lblDCBenhVien.StylePriority.UseFont = false;
             this.lblDCBenhVien.StylePriority.UsePadding = false;
-            // 
-            // picLogo
-            // 
-            this.picLogo.ImageSource = new DevExpress.XtraPrinting.Drawing.ImageSource("img", resources.GetString("picLogo.ImageSource"));
-            this.picLogo.LocationFloat = new DevExpress.Utils.PointFloat(0F, 0F);
-            this.picLogo.Name = "picLogo";
-            this.picLogo.SizeF = new System.Drawing.SizeF(129.625F, 58.3174F);
-            this.picLogo.Sizing = DevExpress.XtraPrinting.ImageSizeMode.StretchImage;
+            this.lblDCBenhVien.Visible = false;
             // 
             // txtNgayBaoCao
             // 
@@ -824,6 +819,14 @@
             this.dsXacNhan1.DataSetName = "dsXacNhan";
             this.dsXacNhan1.SchemaSerializationMode = System.Data.SchemaSerializationMode.IncludeSchema;
             // 
+            // picLogo
+            // 
+            this.picLogo.ImageSource = new DevExpress.XtraPrinting.Drawing.ImageSource(global::PathoSoft.Properties.Resources.log0_175, true);
+            this.picLogo.LocationFloat = new DevExpress.Utils.PointFloat(0.0001398722F, 0F);
+            this.picLogo.Name = "picLogo";
+            this.picLogo.SizeF = new System.Drawing.SizeF(234.625F, 58.3174F);
+            this.picLogo.Sizing = DevExpress.XtraPrinting.ImageSizeMode.StretchImage;
+            // 
             // rptBCThuLao_TH
             // 
             this.Bands.AddRange(new DevExpress.XtraReports.UI.Band[] {
@@ -840,6 +843,8 @@
             this.PageWidth = 827;
             this.PaperKind = DevExpress.Drawing.Printing.DXPaperKind.A4;
             this.Version = "23.2";
+            xrWatermark1.Id = "Watermark1";
+            this.Watermarks.Add(xrWatermark1);
             ((System.ComponentModel.ISupportInitialize)(this.xrTable1)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.lblDCBenhVien)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.xrTable2)).EndInit();
@@ -900,7 +905,7 @@
         public DevExpress.XtraReports.UI.XRTableCell txtTongGiaTri;
         public DevExpress.XtraReports.UI.XRLabel lblBenhVien;
         public DevExpress.XtraReports.UI.XRRichText lblDCBenhVien;
-        public DevExpress.XtraReports.UI.XRPictureBox picLogo;
         public DevExpress.XtraReports.UI.XRLabel txtTitle;
+        public DevExpress.XtraReports.UI.XRPictureBox picLogo;
     }
 }
