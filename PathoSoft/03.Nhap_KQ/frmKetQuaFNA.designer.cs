@@ -29,18 +29,18 @@
         private void InitializeComponent()
         {
             this.components = new System.ComponentModel.Container();
+            DevExpress.Utils.SuperToolTip superToolTip4 = new DevExpress.Utils.SuperToolTip();
+            DevExpress.Utils.ToolTipTitleItem toolTipTitleItem5 = new DevExpress.Utils.ToolTipTitleItem();
+            DevExpress.Utils.ToolTipItem toolTipItem4 = new DevExpress.Utils.ToolTipItem();
+            DevExpress.Utils.ToolTipSeparatorItem toolTipSeparatorItem2 = new DevExpress.Utils.ToolTipSeparatorItem();
+            DevExpress.Utils.ToolTipTitleItem toolTipTitleItem6 = new DevExpress.Utils.ToolTipTitleItem();
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmKetQuaFNA));
             DevExpress.Utils.SuperToolTip superToolTip1 = new DevExpress.Utils.SuperToolTip();
             DevExpress.Utils.ToolTipTitleItem toolTipTitleItem1 = new DevExpress.Utils.ToolTipTitleItem();
             DevExpress.Utils.ToolTipItem toolTipItem1 = new DevExpress.Utils.ToolTipItem();
-            DevExpress.Utils.ToolTipSeparatorItem toolTipSeparatorItem1 = new DevExpress.Utils.ToolTipSeparatorItem();
+            DevExpress.Utils.SuperToolTip superToolTip5 = new DevExpress.Utils.SuperToolTip();
             DevExpress.Utils.ToolTipTitleItem toolTipTitleItem2 = new DevExpress.Utils.ToolTipTitleItem();
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmKetQuaFNA));
-            DevExpress.Utils.SuperToolTip superToolTip2 = new DevExpress.Utils.SuperToolTip();
-            DevExpress.Utils.ToolTipTitleItem toolTipTitleItem3 = new DevExpress.Utils.ToolTipTitleItem();
-            DevExpress.Utils.ToolTipItem toolTipItem2 = new DevExpress.Utils.ToolTipItem();
-            DevExpress.Utils.SuperToolTip superToolTip3 = new DevExpress.Utils.SuperToolTip();
-            DevExpress.Utils.ToolTipTitleItem toolTipTitleItem4 = new DevExpress.Utils.ToolTipTitleItem();
-            DevExpress.Utils.ToolTipItem toolTipItem3 = new DevExpress.Utils.ToolTipItem();
+            DevExpress.Utils.ToolTipItem toolTipItem5 = new DevExpress.Utils.ToolTipItem();
             this.groupControl2 = new DevExpress.XtraEditors.GroupControl();
             this.comDSDoiTac = new DevExpress.XtraEditors.SearchLookUpEdit();
             this.gridView7 = new DevExpress.XtraGrid.Views.Grid.GridView();
@@ -122,7 +122,6 @@
             this.groupControl1 = new DevExpress.XtraEditors.GroupControl();
             this.txtKetLuan_VIE = new DevExpress.XtraEditors.MemoEdit();
             this.panelControl1 = new DevExpress.XtraEditors.PanelControl();
-            this.ucl_ToupcamViewerControl1 = new PathoSoft.ucl_ToupcamViewerControl();
             this.panelControl4 = new DevExpress.XtraEditors.PanelControl();
             this.pic1 = new DevExpress.XtraEditors.PictureEdit();
             this.pic2 = new DevExpress.XtraEditors.PictureEdit();
@@ -141,6 +140,9 @@
             this.txtDaiThe_ENG = new DevExpress.XtraEditors.MemoEdit();
             this.groupControl7 = new DevExpress.XtraEditors.GroupControl();
             this.txtKetLuan_ENG = new DevExpress.XtraEditors.MemoEdit();
+            this.uct_ChupHinhDev1 = new PathoSoft.uct_ChupHinhDev();
+            this.panelControl3 = new DevExpress.XtraEditors.PanelControl();
+            this.panelControl5 = new DevExpress.XtraEditors.PanelControl();
             ((System.ComponentModel.ISupportInitialize)(this.groupControl2)).BeginInit();
             this.groupControl2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.comDSDoiTac.Properties)).BeginInit();
@@ -202,6 +204,10 @@
             ((System.ComponentModel.ISupportInitialize)(this.groupControl7)).BeginInit();
             this.groupControl7.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.txtKetLuan_ENG.Properties)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.panelControl3)).BeginInit();
+            this.panelControl3.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.panelControl5)).BeginInit();
+            this.panelControl5.SuspendLayout();
             this.SuspendLayout();
             // 
             // groupControl2
@@ -1028,18 +1034,18 @@
             this.txtSoTieuBan.Properties.MaskSettings.Set("ignoreMaskBlank", false);
             this.txtSoTieuBan.Properties.MaxLength = 9;
             this.txtSoTieuBan.Size = new System.Drawing.Size(161, 34);
-            superToolTip1.AllowHtmlText = DevExpress.Utils.DefaultBoolean.True;
-            toolTipTitleItem1.Text = "Số tiêu bản theo chuẩn sau:";
-            toolTipItem1.LeftIndent = 6;
-            toolTipItem1.Text = "Cyy-xxxxx\r\n<b>C:</b> mã dành cho FNA\r\n<b>yy:</b> 2 số cuối của năm\r\n<b>xxxxx:</b>" +
+            superToolTip4.AllowHtmlText = DevExpress.Utils.DefaultBoolean.True;
+            toolTipTitleItem5.Text = "Số tiêu bản theo chuẩn sau:";
+            toolTipItem4.LeftIndent = 6;
+            toolTipItem4.Text = "Cyy-xxxxx\r\n<b>C:</b> mã dành cho FNA\r\n<b>yy:</b> 2 số cuối của năm\r\n<b>xxxxx:</b>" +
     " 5 số thứ tự tăng dần trong năm.\r\n";
-            toolTipTitleItem2.LeftIndent = 6;
-            toolTipTitleItem2.Text = "VD: C13-12345";
-            superToolTip1.Items.Add(toolTipTitleItem1);
-            superToolTip1.Items.Add(toolTipItem1);
-            superToolTip1.Items.Add(toolTipSeparatorItem1);
-            superToolTip1.Items.Add(toolTipTitleItem2);
-            this.txtSoTieuBan.SuperTip = superToolTip1;
+            toolTipTitleItem6.LeftIndent = 6;
+            toolTipTitleItem6.Text = "VD: C13-12345";
+            superToolTip4.Items.Add(toolTipTitleItem5);
+            superToolTip4.Items.Add(toolTipItem4);
+            superToolTip4.Items.Add(toolTipSeparatorItem2);
+            superToolTip4.Items.Add(toolTipTitleItem6);
+            this.txtSoTieuBan.SuperTip = superToolTip4;
             this.txtSoTieuBan.TabIndex = 0;
             this.txtSoTieuBan.Tag = "";
             this.txtSoTieuBan.ToolTip = "Số tiêu bản FNA";
@@ -1073,12 +1079,12 @@
             this.btnPrevious.Margin = new System.Windows.Forms.Padding(4);
             this.btnPrevious.Name = "btnPrevious";
             this.btnPrevious.Size = new System.Drawing.Size(56, 59);
-            toolTipTitleItem3.Text = "Phím tắt";
-            toolTipItem2.LeftIndent = 6;
-            toolTipItem2.Text = "F11";
-            superToolTip2.Items.Add(toolTipTitleItem3);
-            superToolTip2.Items.Add(toolTipItem2);
-            this.btnPrevious.SuperTip = superToolTip2;
+            toolTipTitleItem1.Text = "Phím tắt";
+            toolTipItem1.LeftIndent = 6;
+            toolTipItem1.Text = "F11";
+            superToolTip1.Items.Add(toolTipTitleItem1);
+            superToolTip1.Items.Add(toolTipItem1);
+            this.btnPrevious.SuperTip = superToolTip1;
             this.btnPrevious.TabIndex = 1;
             this.btnPrevious.Click += new System.EventHandler(this.btnPrevious_Click);
             // 
@@ -1094,12 +1100,12 @@
             this.btnNext.Margin = new System.Windows.Forms.Padding(4);
             this.btnNext.Name = "btnNext";
             this.btnNext.Size = new System.Drawing.Size(56, 59);
-            toolTipTitleItem4.Text = "Phím tắt";
-            toolTipItem3.LeftIndent = 6;
-            toolTipItem3.Text = "F12";
-            superToolTip3.Items.Add(toolTipTitleItem4);
-            superToolTip3.Items.Add(toolTipItem3);
-            this.btnNext.SuperTip = superToolTip3;
+            toolTipTitleItem2.Text = "Phím tắt";
+            toolTipItem5.LeftIndent = 6;
+            toolTipItem5.Text = "F12";
+            superToolTip5.Items.Add(toolTipTitleItem2);
+            superToolTip5.Items.Add(toolTipItem5);
+            this.btnNext.SuperTip = superToolTip5;
             this.btnNext.TabIndex = 2;
             this.btnNext.Click += new System.EventHandler(this.btnNext_Click);
             // 
@@ -1380,29 +1386,15 @@
             // 
             // panelControl1
             // 
-            this.panelControl1.Controls.Add(this.ucl_ToupcamViewerControl1);
+            this.panelControl1.Controls.Add(this.panelControl5);
+            this.panelControl1.Controls.Add(this.panelControl3);
             this.panelControl1.Controls.Add(this.panelControl4);
-            this.panelControl1.Controls.Add(this.pic1);
-            this.panelControl1.Controls.Add(this.pic2);
             this.panelControl1.Dock = System.Windows.Forms.DockStyle.Right;
             this.panelControl1.Location = new System.Drawing.Point(1165, 0);
             this.panelControl1.Margin = new System.Windows.Forms.Padding(4);
             this.panelControl1.Name = "panelControl1";
             this.panelControl1.Size = new System.Drawing.Size(753, 1024);
             this.panelControl1.TabIndex = 3;
-            // 
-            // ucl_ToupcamViewerControl1
-            // 
-            this.ucl_ToupcamViewerControl1.Brightness = 0;
-            this.ucl_ToupcamViewerControl1.Contrast = 0;
-            this.ucl_ToupcamViewerControl1.Dock = System.Windows.Forms.DockStyle.Top;
-            this.ucl_ToupcamViewerControl1.Gamma = 100;
-            this.ucl_ToupcamViewerControl1.Location = new System.Drawing.Point(2, 80);
-            this.ucl_ToupcamViewerControl1.Margin = new System.Windows.Forms.Padding(4);
-            this.ucl_ToupcamViewerControl1.Name = "ucl_ToupcamViewerControl1";
-            this.ucl_ToupcamViewerControl1.Saturation = 128;
-            this.ucl_ToupcamViewerControl1.Size = new System.Drawing.Size(749, 603);
-            this.ucl_ToupcamViewerControl1.TabIndex = 51;
             // 
             // panelControl4
             // 
@@ -1421,21 +1413,23 @@
             // 
             // pic1
             // 
-            this.pic1.Location = new System.Drawing.Point(2, 720);
+            this.pic1.Dock = System.Windows.Forms.DockStyle.Left;
+            this.pic1.Location = new System.Drawing.Point(2, 2);
             this.pic1.Margin = new System.Windows.Forms.Padding(4);
             this.pic1.Name = "pic1";
             this.pic1.Properties.SizeMode = DevExpress.XtraEditors.Controls.PictureSizeMode.Stretch;
-            this.pic1.Size = new System.Drawing.Size(373, 276);
+            this.pic1.Size = new System.Drawing.Size(373, 237);
             this.pic1.TabIndex = 49;
             this.pic1.DoubleClick += new System.EventHandler(this.pic1_DoubleClick);
             // 
             // pic2
             // 
-            this.pic2.Location = new System.Drawing.Point(378, 720);
+            this.pic2.Dock = System.Windows.Forms.DockStyle.Right;
+            this.pic2.Location = new System.Drawing.Point(374, 2);
             this.pic2.Margin = new System.Windows.Forms.Padding(4);
             this.pic2.Name = "pic2";
             this.pic2.Properties.SizeMode = DevExpress.XtraEditors.Controls.PictureSizeMode.Stretch;
-            this.pic2.Size = new System.Drawing.Size(373, 276);
+            this.pic2.Size = new System.Drawing.Size(373, 237);
             this.pic2.TabIndex = 50;
             this.pic2.DoubleClick += new System.EventHandler(this.pic2_DoubleClick);
             // 
@@ -1623,6 +1617,34 @@
             this.txtKetLuan_ENG.Size = new System.Drawing.Size(1159, 198);
             this.txtKetLuan_ENG.TabIndex = 0;
             // 
+            // uct_ChupHinhDev1
+            // 
+            this.uct_ChupHinhDev1.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.uct_ChupHinhDev1.Location = new System.Drawing.Point(2, 2);
+            this.uct_ChupHinhDev1.Name = "uct_ChupHinhDev1";
+            this.uct_ChupHinhDev1.SelectedCameraName = "Integrated Webcam";
+            this.uct_ChupHinhDev1.Size = new System.Drawing.Size(745, 697);
+            this.uct_ChupHinhDev1.TabIndex = 51;
+            // 
+            // panelControl3
+            // 
+            this.panelControl3.Controls.Add(this.uct_ChupHinhDev1);
+            this.panelControl3.Dock = System.Windows.Forms.DockStyle.Top;
+            this.panelControl3.Location = new System.Drawing.Point(2, 80);
+            this.panelControl3.Name = "panelControl3";
+            this.panelControl3.Size = new System.Drawing.Size(749, 701);
+            this.panelControl3.TabIndex = 52;
+            // 
+            // panelControl5
+            // 
+            this.panelControl5.Controls.Add(this.pic1);
+            this.panelControl5.Controls.Add(this.pic2);
+            this.panelControl5.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.panelControl5.Location = new System.Drawing.Point(2, 781);
+            this.panelControl5.Name = "panelControl5";
+            this.panelControl5.Size = new System.Drawing.Size(749, 241);
+            this.panelControl5.TabIndex = 53;
+            // 
             // frmKetQuaFNA
             // 
             this.Appearance.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(235)))), ((int)(((byte)(236)))), ((int)(((byte)(239)))));
@@ -1707,6 +1729,10 @@
             ((System.ComponentModel.ISupportInitialize)(this.groupControl7)).EndInit();
             this.groupControl7.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.txtKetLuan_ENG.Properties)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.panelControl3)).EndInit();
+            this.panelControl3.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.panelControl5)).EndInit();
+            this.panelControl5.ResumeLayout(false);
             this.ResumeLayout(false);
 
         }
@@ -1813,6 +1839,8 @@
         private DevExpress.XtraEditors.MemoEdit txtDaiThe_ENG;
         private DevExpress.XtraEditors.GroupControl groupControl7;
         private DevExpress.XtraEditors.MemoEdit txtKetLuan_ENG;
-        private ucl_ToupcamViewerControl ucl_ToupcamViewerControl1;
+        private uct_ChupHinhDev uct_ChupHinhDev1;
+        private DevExpress.XtraEditors.PanelControl panelControl5;
+        private DevExpress.XtraEditors.PanelControl panelControl3;
     }
 }

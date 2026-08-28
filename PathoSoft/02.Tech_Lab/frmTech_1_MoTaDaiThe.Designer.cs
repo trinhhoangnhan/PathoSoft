@@ -43,6 +43,8 @@
             this.pnlContent = new DevExpress.XtraEditors.PanelControl();
             this.pnlHinhAnh = new DevExpress.XtraEditors.PanelControl();
             this.groupControl2 = new DevExpress.XtraEditors.GroupControl();
+            this.uct_ChupHinh = new PathoSoft.uct_ChupHinhAForgePTZ();
+            this.uct_AnomationCapture2 = new PathoSoft.uct_AnomationCapture();
             this.groupControl1 = new DevExpress.XtraEditors.GroupControl();
             this.splitterControl2 = new DevExpress.XtraEditors.SplitterControl();
             this.pnlNoiDung = new DevExpress.XtraEditors.PanelControl();
@@ -53,7 +55,6 @@
             this.panelControl1 = new DevExpress.XtraEditors.PanelControl();
             this.pnlDieuKienCamera = new DevExpress.XtraEditors.PanelControl();
             this.chkNhapTayMoTa = new DevExpress.XtraEditors.CheckEdit();
-            this.radTrangThaiSoTieuBan = new DevExpress.XtraEditors.RadioGroup();
             this.labelKichThuocTong = new DevExpress.XtraEditors.LabelControl();
             this.txtKichThuocTong = new DevExpress.XtraEditors.TextEdit();
             this.labelViTriLayMau = new DevExpress.XtraEditors.LabelControl();
@@ -82,8 +83,6 @@
             this.btnTaoMoi = new DevExpress.XtraEditors.SimpleButton();
             this.splitterControl5 = new DevExpress.XtraEditors.SplitterControl();
             this.behaviorManager1 = new DevExpress.Utils.Behaviors.BehaviorManager(this.components);
-            this.uct_AnomationCapture2 = new PathoSoft.uct_AnomationCapture();
-            this.uct_ChupHinh = new PathoSoft.uct_ChupHinhAForgePTZ();
             ((System.ComponentModel.ISupportInitialize)(this.ptnByTB)).BeginInit();
             this.ptnByTB.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.txtSoTieuBan.Properties)).BeginInit();
@@ -114,7 +113,6 @@
             this.panelControl1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pnlDieuKienCamera)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.chkNhapTayMoTa.Properties)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.radTrangThaiSoTieuBan.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtKichThuocTong.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtViTriLayMau.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtKichThuoc.Properties)).BeginInit();
@@ -573,6 +571,25 @@
             this.groupControl2.TabIndex = 2;
             this.groupControl2.Text = "Chụp hình";
             // 
+            // uct_ChupHinh
+            // 
+            this.uct_ChupHinh.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.uct_ChupHinh.FlipVerticalImage = false;
+            this.uct_ChupHinh.ImageBrightness = 0;
+            this.uct_ChupHinh.Location = new System.Drawing.Point(73, 28);
+            this.uct_ChupHinh.Name = "uct_ChupHinh";
+            this.uct_ChupHinh.SelectedCameraName = "Integrated Webcam";
+            this.uct_ChupHinh.Size = new System.Drawing.Size(643, 606);
+            this.uct_ChupHinh.TabIndex = 1;
+            // 
+            // uct_AnomationCapture2
+            // 
+            this.uct_AnomationCapture2.Dock = System.Windows.Forms.DockStyle.Left;
+            this.uct_AnomationCapture2.Location = new System.Drawing.Point(2, 28);
+            this.uct_AnomationCapture2.Name = "uct_AnomationCapture2";
+            this.uct_AnomationCapture2.Size = new System.Drawing.Size(71, 606);
+            this.uct_AnomationCapture2.TabIndex = 0;
+            // 
             // groupControl1
             // 
             this.groupControl1.Location = new System.Drawing.Point(0, 0);
@@ -645,7 +662,6 @@
             // 
             this.panelControl1.Controls.Add(this.pnlDieuKienCamera);
             this.panelControl1.Controls.Add(this.chkNhapTayMoTa);
-            this.panelControl1.Controls.Add(this.radTrangThaiSoTieuBan);
             this.panelControl1.Controls.Add(this.labelKichThuocTong);
             this.panelControl1.Controls.Add(this.txtKichThuocTong);
             this.panelControl1.Controls.Add(this.labelViTriLayMau);
@@ -685,7 +701,7 @@
             // chkNhapTayMoTa
             // 
             this.chkNhapTayMoTa.EditValue = true;
-            this.chkNhapTayMoTa.Location = new System.Drawing.Point(245, 170);
+            this.chkNhapTayMoTa.Location = new System.Drawing.Point(176, 147);
             this.chkNhapTayMoTa.Name = "chkNhapTayMoTa";
             this.chkNhapTayMoTa.Properties.Appearance.Font = new System.Drawing.Font("Tahoma", 9F, System.Drawing.FontStyle.Bold);
             this.chkNhapTayMoTa.Properties.Appearance.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(192)))));
@@ -696,20 +712,6 @@
             this.chkNhapTayMoTa.TabIndex = 72;
             this.chkNhapTayMoTa.ToolTip = "Checked = nhập tay; Unchecked = tự động tạo câu mô tả block";
             this.chkNhapTayMoTa.CheckedChanged += new System.EventHandler(this.chkNhapTayMoTa_CheckedChanged);
-            // 
-            // radTrangThaiSoTieuBan
-            // 
-            this.radTrangThaiSoTieuBan.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.radTrangThaiSoTieuBan.Location = new System.Drawing.Point(422, 34);
-            this.radTrangThaiSoTieuBan.Name = "radTrangThaiSoTieuBan";
-            this.radTrangThaiSoTieuBan.Properties.Appearance.Font = new System.Drawing.Font("Tahoma", 10F, System.Drawing.FontStyle.Bold);
-            this.radTrangThaiSoTieuBan.Properties.Appearance.Options.UseFont = true;
-            this.radTrangThaiSoTieuBan.Properties.Items.AddRange(new DevExpress.XtraEditors.Controls.RadioGroupItem[] {
-            new DevExpress.XtraEditors.Controls.RadioGroupItem(1, "Nhập đã có STTB"),
-            new DevExpress.XtraEditors.Controls.RadioGroupItem(2, "Nhập trước ")});
-            this.radTrangThaiSoTieuBan.Size = new System.Drawing.Size(485, 107);
-            this.radTrangThaiSoTieuBan.TabIndex = 65;
             // 
             // labelKichThuocTong
             // 
@@ -1035,23 +1037,6 @@
             this.splitterControl5.TabIndex = 12;
             this.splitterControl5.TabStop = false;
             // 
-            // uct_AnomationCapture2
-            // 
-            this.uct_AnomationCapture2.Dock = System.Windows.Forms.DockStyle.Left;
-            this.uct_AnomationCapture2.Location = new System.Drawing.Point(2, 28);
-            this.uct_AnomationCapture2.Name = "uct_AnomationCapture2";
-            this.uct_AnomationCapture2.Size = new System.Drawing.Size(71, 606);
-            this.uct_AnomationCapture2.TabIndex = 0;
-            // 
-            // uct_ChupHinh
-            // 
-            this.uct_ChupHinh.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.uct_ChupHinh.Location = new System.Drawing.Point(73, 28);
-            this.uct_ChupHinh.Name = "uct_ChupHinh";
-            this.uct_ChupHinh.SelectedCameraName = "Integrated Webcam";
-            this.uct_ChupHinh.Size = new System.Drawing.Size(643, 606);
-            this.uct_ChupHinh.TabIndex = 1;
-            // 
             // frmTech_1_MoTaDaiThe
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
@@ -1101,7 +1086,6 @@
             this.panelControl1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pnlDieuKienCamera)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.chkNhapTayMoTa.Properties)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.radTrangThaiSoTieuBan.Properties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtKichThuocTong.Properties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtViTriLayMau.Properties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtKichThuoc.Properties)).EndInit();
@@ -1117,7 +1101,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.behaviorManager1)).EndInit();
             this.ResumeLayout(false);
 
-        }          #endregion         private DevExpress.XtraEditors.PanelControl ptnByTB;         private DevExpress.XtraEditors.SimpleButton btngo;         private DevExpress.XtraEditors.SimpleButton btnNext;         private DevExpress.XtraEditors.SimpleButton btnPrevious;         private DevExpress.XtraEditors.TextEdit txtSoTieuBan;         private DevExpress.XtraEditors.LabelControl labelControl23;         private DevExpress.XtraEditors.SimpleButton btnThoat;         private DevExpress.XtraEditors.SimpleButton btnDel;         private DevExpress.XtraEditors.SimpleButton btnUpd;         private DevExpress.XtraEditors.SimpleButton btnLuu;         private DevExpress.XtraEditors.SimpleButton btnInCassette;         private DevExpress.XtraEditors.SimpleButton btnInKQDaiThe;         private DevExpress.XtraEditors.PanelControl pnlTop;         private DevExpress.XtraEditors.PanelControl pnlContent;         private DevExpress.XtraEditors.PanelControl pnlButton;         private DevExpress.XtraEditors.SplitterControl splitterControl4;         private DevExpress.XtraEditors.SplitterControl splitterControl2;         private DevExpress.XtraEditors.PanelControl pnlHinhAnh;         private DevExpress.XtraEditors.PanelControl pnlNoiDung;         private DevExpress.XtraEditors.MemoEdit txtNoiDungDaiThe;         private DevExpress.XtraEditors.PanelControl panelControl5;         private DevExpress.XtraEditors.LabelControl labelControl4;         private DevExpress.XtraEditors.LabelControl lblTenCassette;         public DevExpress.XtraEditors.TextEdit txtIDCassette;         public DevExpress.XtraEditors.TextEdit txtSLgBlock;         private DevExpress.XtraEditors.LabelControl lblTenNguoiLamDaiThe;         public DevExpress.XtraEditors.TextEdit txtIDNguoiLamDaiThe;         private DevExpress.XtraEditors.LabelControl labelControl10;         private DevExpress.XtraEditors.LabelControl labelControl11;         private DevExpress.XtraEditors.LabelControl labelControl12;         private DevExpress.XtraEditors.SplitterControl splitterControl5;         private DevExpress.XtraEditors.GroupControl groupControl2;         private DevExpress.XtraEditors.GroupControl groupControl1;         private uct_AnomationCapture uct_AnomationCapture1;         private DevExpress.Utils.Behaviors.BehaviorManager behaviorManager1;         private DevExpress.XtraEditors.SplitterControl splitterControl1;         private DevExpress.XtraEditors.PanelControl panelControl6;         private DevExpress.XtraEditors.LabelControl labelControl7;         private DevExpress.XtraEditors.TextEdit txtGioiTinh;         private DevExpress.XtraEditors.LabelControl labelControl6;         private DevExpress.XtraEditors.TextEdit txtNamSinh;         private DevExpress.XtraEditors.LabelControl labelControl19;         private DevExpress.XtraEditors.TextEdit txtTenDichVu;         private DevExpress.XtraEditors.LabelControl labelControl18;         private DevExpress.XtraEditors.LabelControl labelControl3;         public DevExpress.XtraEditors.TextEdit txtHoTen;         private DevExpress.XtraEditors.MemoEdit txtChatBP;         private DevExpress.XtraEditors.ImageListBoxControl ilbListImage;         private DevExpress.XtraEditors.SplitterControl splitterControl3;         private DevExpress.XtraEditors.PanelControl panelControl1;         public DevExpress.XtraEditors.TextEdit txtSlgMau;         private DevExpress.XtraEditors.LabelControl labelControl1;         private DevExpress.XtraEditors.RadioGroup radTrangThaiSoTieuBan;         private DevExpress.XtraTreeList.TreeList listBlock;         private DevExpress.XtraEditors.LabelControl labelKichThuocTong;         private DevExpress.XtraEditors.TextEdit txtKichThuocTong;         private DevExpress.XtraEditors.LabelControl labelViTriLayMau;         private DevExpress.XtraEditors.TextEdit txtViTriLayMau;         private DevExpress.XtraEditors.LabelControl labelKichThuoc;         private DevExpress.XtraEditors.TextEdit txtKichThuoc;         private DevExpress.XtraEditors.LabelControl labelSoLuongManhMo;         private DevExpress.XtraEditors.TextEdit txtSoLuongManhMo;         private DevExpress.XtraEditors.LabelControl labelSoLuongBlock;         private DevExpress.XtraEditors.TextEdit txtSoLuongBlock;         private DevExpress.XtraEditors.LabelControl labelSoLuongLam;         private DevExpress.XtraEditors.TextEdit txtSoLuongLam;         private DevExpress.XtraEditors.SimpleButton btnTaoMoi;         private DevExpress.XtraEditors.CheckEdit chkNhapTayMoTa;         private DevExpress.XtraEditors.PanelControl pnlDieuKienCamera;
+        }          #endregion         private DevExpress.XtraEditors.PanelControl ptnByTB;         private DevExpress.XtraEditors.SimpleButton btngo;         private DevExpress.XtraEditors.SimpleButton btnNext;         private DevExpress.XtraEditors.SimpleButton btnPrevious;         private DevExpress.XtraEditors.TextEdit txtSoTieuBan;         private DevExpress.XtraEditors.LabelControl labelControl23;         private DevExpress.XtraEditors.SimpleButton btnThoat;         private DevExpress.XtraEditors.SimpleButton btnDel;         private DevExpress.XtraEditors.SimpleButton btnUpd;         private DevExpress.XtraEditors.SimpleButton btnLuu;         private DevExpress.XtraEditors.SimpleButton btnInCassette;         private DevExpress.XtraEditors.SimpleButton btnInKQDaiThe;         private DevExpress.XtraEditors.PanelControl pnlTop;         private DevExpress.XtraEditors.PanelControl pnlContent;         private DevExpress.XtraEditors.PanelControl pnlButton;         private DevExpress.XtraEditors.SplitterControl splitterControl4;         private DevExpress.XtraEditors.SplitterControl splitterControl2;         private DevExpress.XtraEditors.PanelControl pnlHinhAnh;         private DevExpress.XtraEditors.PanelControl pnlNoiDung;         private DevExpress.XtraEditors.MemoEdit txtNoiDungDaiThe;         private DevExpress.XtraEditors.PanelControl panelControl5;         private DevExpress.XtraEditors.LabelControl labelControl4;         private DevExpress.XtraEditors.LabelControl lblTenCassette;         public DevExpress.XtraEditors.TextEdit txtIDCassette;         public DevExpress.XtraEditors.TextEdit txtSLgBlock;         private DevExpress.XtraEditors.LabelControl lblTenNguoiLamDaiThe;         public DevExpress.XtraEditors.TextEdit txtIDNguoiLamDaiThe;         private DevExpress.XtraEditors.LabelControl labelControl10;         private DevExpress.XtraEditors.LabelControl labelControl11;         private DevExpress.XtraEditors.LabelControl labelControl12;         private DevExpress.XtraEditors.SplitterControl splitterControl5;         private DevExpress.XtraEditors.GroupControl groupControl2;         private DevExpress.XtraEditors.GroupControl groupControl1;         private uct_AnomationCapture uct_AnomationCapture1;         private DevExpress.Utils.Behaviors.BehaviorManager behaviorManager1;         private DevExpress.XtraEditors.SplitterControl splitterControl1;         private DevExpress.XtraEditors.PanelControl panelControl6;         private DevExpress.XtraEditors.LabelControl labelControl7;         private DevExpress.XtraEditors.TextEdit txtGioiTinh;         private DevExpress.XtraEditors.LabelControl labelControl6;         private DevExpress.XtraEditors.TextEdit txtNamSinh;         private DevExpress.XtraEditors.LabelControl labelControl19;         private DevExpress.XtraEditors.TextEdit txtTenDichVu;         private DevExpress.XtraEditors.LabelControl labelControl18;         private DevExpress.XtraEditors.LabelControl labelControl3;         public DevExpress.XtraEditors.TextEdit txtHoTen;         private DevExpress.XtraEditors.MemoEdit txtChatBP;         private DevExpress.XtraEditors.ImageListBoxControl ilbListImage;         private DevExpress.XtraEditors.SplitterControl splitterControl3;         private DevExpress.XtraEditors.PanelControl panelControl1;         public DevExpress.XtraEditors.TextEdit txtSlgMau;         private DevExpress.XtraEditors.LabelControl labelControl1;         private DevExpress.XtraTreeList.TreeList listBlock;         private DevExpress.XtraEditors.LabelControl labelKichThuocTong;         private DevExpress.XtraEditors.TextEdit txtKichThuocTong;         private DevExpress.XtraEditors.LabelControl labelViTriLayMau;         private DevExpress.XtraEditors.TextEdit txtViTriLayMau;         private DevExpress.XtraEditors.LabelControl labelKichThuoc;         private DevExpress.XtraEditors.TextEdit txtKichThuoc;         private DevExpress.XtraEditors.LabelControl labelSoLuongManhMo;         private DevExpress.XtraEditors.TextEdit txtSoLuongManhMo;         private DevExpress.XtraEditors.LabelControl labelSoLuongBlock;         private DevExpress.XtraEditors.TextEdit txtSoLuongBlock;         private DevExpress.XtraEditors.LabelControl labelSoLuongLam;         private DevExpress.XtraEditors.TextEdit txtSoLuongLam;         private DevExpress.XtraEditors.SimpleButton btnTaoMoi;         private DevExpress.XtraEditors.CheckEdit chkNhapTayMoTa;         private DevExpress.XtraEditors.PanelControl pnlDieuKienCamera;
         private uct_ChupHinhAForgePTZ uct_ChupHinh;
         private uct_AnomationCapture uct_AnomationCapture2;
     } }

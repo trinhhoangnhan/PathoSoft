@@ -734,5 +734,10 @@ namespace PathoSoft
 
 
         }
+
+        private void txtSTTCam_EditValueChanged(object sender, EventArgs e)
+        {
+
+        }
     }
 }

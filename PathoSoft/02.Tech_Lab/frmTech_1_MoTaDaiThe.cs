@@ -88,9 +88,9 @@ namespace PathoSoft
             _currentTrangThaiXuLy = 0;
             _currentIsLocked = false;
 
-            EnsureTrangThaiRadioItems();
-            radTrangThaiSoTieuBan.EditValue = _currentTrangThaiXuLy;
-            radTrangThaiSoTieuBan.Enabled = false;
+            //EnsureTrangThaiRadioItems();
+            //radTrangThaiSoTieuBan.EditValue = _currentTrangThaiXuLy;
+            //radTrangThaiSoTieuBan.Enabled = false;
 
             // Bỏ phần nhập số lượng lam. Số lam nội bộ mặc định = số lượng block đúc.
             txtSoLuongLam.Visible = false;
@@ -141,20 +141,20 @@ namespace PathoSoft
             btnInKQDaiThe.Enabled = hasSavedData;
         }
 
-        private void EnsureTrangThaiRadioItems()
-        {
-            // Từ phiên bản v4.18, RadioGroup này chỉ dùng để HIỂN THỊ
-            // trạng thái xử lý GPB_TECH_MoTaDaiThe.TrangThaiXuLy.
-            // Không còn dùng để chọn trạng thái cấp số tiêu bản.
-            radTrangThaiSoTieuBan.Properties.Items.Clear();
-            radTrangThaiSoTieuBan.Properties.Items.Add(new RadioGroupItem(0, "Mới tạo"));
-            radTrangThaiSoTieuBan.Properties.Items.Add(new RadioGroupItem(1, "Đang mô tả"));
-            radTrangThaiSoTieuBan.Properties.Items.Add(new RadioGroupItem(2, "Đã hoàn tất đại thể"));
-            radTrangThaiSoTieuBan.Properties.Items.Add(new RadioGroupItem(3, "Đã chuyển nhập KQ"));
-            radTrangThaiSoTieuBan.Properties.Items.Add(new RadioGroupItem(4, "Đã khóa/KQ GPB"));
-            radTrangThaiSoTieuBan.Properties.Items.Add(new RadioGroupItem(9, "Hủy"));
-            radTrangThaiSoTieuBan.Enabled = false;
-        }
+        //private void EnsureTrangThaiRadioItems()
+        //{
+        //    // Từ phiên bản v4.18, RadioGroup này chỉ dùng để HIỂN THỊ
+        //    // trạng thái xử lý GPB_TECH_MoTaDaiThe.TrangThaiXuLy.
+        //    // Không còn dùng để chọn trạng thái cấp số tiêu bản.
+        //    radTrangThaiSoTieuBan.Properties.Items.Clear();
+        //    radTrangThaiSoTieuBan.Properties.Items.Add(new RadioGroupItem(0, "Mới tạo"));
+        //    radTrangThaiSoTieuBan.Properties.Items.Add(new RadioGroupItem(1, "Đang mô tả"));
+        //    radTrangThaiSoTieuBan.Properties.Items.Add(new RadioGroupItem(2, "Đã hoàn tất đại thể"));
+        //    radTrangThaiSoTieuBan.Properties.Items.Add(new RadioGroupItem(3, "Đã chuyển nhập KQ"));
+        //    radTrangThaiSoTieuBan.Properties.Items.Add(new RadioGroupItem(4, "Đã khóa/KQ GPB"));
+        //    radTrangThaiSoTieuBan.Properties.Items.Add(new RadioGroupItem(9, "Hủy"));
+        //    radTrangThaiSoTieuBan.Enabled = false;
+        //}
 
         private void InitListBlock()
         {
@@ -326,7 +326,7 @@ namespace PathoSoft
                 _currentMoTaDaiTheID = 0;
                 _currentIsLocked = false;
                 _currentTrangThaiXuLy = 0;
-                radTrangThaiSoTieuBan.EditValue = _currentTrangThaiXuLy;
+                //radTrangThaiSoTieuBan.EditValue = _currentTrangThaiXuLy;
                 txtSoTieuBan.Text = soNhap;
 
                 if (dtNhanMau != null && dtNhanMau.Rows.Count > 0)
@@ -1580,7 +1580,7 @@ namespace PathoSoft
                 _isLoadingData = true;
                 txtSoTieuBan.Text = target;
                 _currentTrangThaiXuLy = 0;
-                radTrangThaiSoTieuBan.EditValue = _currentTrangThaiXuLy;
+                //radTrangThaiSoTieuBan.EditValue = _currentTrangThaiXuLy;
                 if (dtNhanMau != null && dtNhanMau.Rows.Count > 0)
                 {
                     _currentTrangThaiSoTieuBan = 1;
@@ -1915,7 +1915,7 @@ namespace PathoSoft
                 txtSoTieuBan.Properties.MaskSettings.Set("mask", string.Empty);
                 txtSoTieuBan.Properties.Mask.UseMaskAsDisplayFormat = false;
                 txtSoTieuBan.Text = !string.IsNullOrWhiteSpace(Convert.ToString(h["SoTieuBan"])) ? Convert.ToString(h["SoTieuBan"]) : Convert.ToString(h["SoTieuBanTam"]);
-                radTrangThaiSoTieuBan.EditValue = _currentTrangThaiXuLy;
+                //radTrangThaiSoTieuBan.EditValue = _currentTrangThaiXuLy;
                 txtHoTen.Text = Convert.ToString(h["HoTen"]);
                 txtNamSinh.Text = Convert.ToString(h["NamSinh"]);
                 txtGioiTinh.Text = Convert.ToString(h["GioiTinh"]);
@@ -2262,7 +2262,7 @@ namespace PathoSoft
                 txtSoTieuBan.Text = soMoi;
                 _currentTrangThaiSoTieuBan = 0;
                 _currentTrangThaiXuLy = 0;
-                radTrangThaiSoTieuBan.EditValue = _currentTrangThaiXuLy;
+                //radTrangThaiSoTieuBan.EditValue = _currentTrangThaiXuLy;
                 txtSoLuongBlock.Text = "1";
                 txtSoLuongLam.Text = "1";
                 SetThongTinHCEditable(true);

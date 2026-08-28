@@ -154,7 +154,6 @@
             this.pic2 = new DevExpress.XtraEditors.PictureEdit();
             this.pic1 = new DevExpress.XtraEditors.PictureEdit();
             this.panelControl1 = new DevExpress.XtraEditors.PanelControl();
-            this.ucl_ToupcamViewerControl1 = new PathoSoft.ucl_ToupcamViewerControl();
             this.xtraTabControl2 = new DevExpress.XtraTab.XtraTabControl();
             this.xtraTabPage3 = new DevExpress.XtraTab.XtraTabPage();
             this.xtraTabPage4 = new DevExpress.XtraTab.XtraTabPage();
@@ -182,6 +181,7 @@
             this.groupControl7 = new DevExpress.XtraEditors.GroupControl();
             this.txtKetLuan_ENG = new DevExpress.XtraEditors.MemoEdit();
             this.labelControl29 = new DevExpress.XtraEditors.LabelControl();
+            this.uct_ChupHinhDev1 = new PathoSoft.uct_ChupHinhDev();
             ((System.ComponentModel.ISupportInitialize)(this.groupControl2)).BeginInit();
             this.groupControl2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.txtSlgMauNhan.Properties)).BeginInit();
@@ -1619,7 +1619,6 @@
             this.picDT1.Properties.SizeMode = DevExpress.XtraEditors.Controls.PictureSizeMode.Stretch;
             this.picDT1.Size = new System.Drawing.Size(367, 243);
             this.picDT1.TabIndex = 77;
-            //this.picDT1.EditValueChanged += new System.EventHandler(this.picDT1_EditValueChanged);
             this.picDT1.Click += new System.EventHandler(this.picDT1_Click);
             // 
             // ptnByTB
@@ -1957,7 +1956,7 @@
             // 
             // panelControl1
             // 
-            this.panelControl1.Controls.Add(this.ucl_ToupcamViewerControl1);
+            this.panelControl1.Controls.Add(this.uct_ChupHinhDev1);
             this.panelControl1.Controls.Add(this.xtraTabControl2);
             this.panelControl1.Controls.Add(this.lblUpdateGhiChuNB);
             this.panelControl1.Controls.Add(this.ptnByTB);
@@ -1967,19 +1966,6 @@
             this.panelControl1.Name = "panelControl1";
             this.panelControl1.Size = new System.Drawing.Size(769, 1024);
             this.panelControl1.TabIndex = 2;
-            // 
-            // ucl_ToupcamViewerControl1
-            // 
-            this.ucl_ToupcamViewerControl1.Brightness = 0;
-            this.ucl_ToupcamViewerControl1.Contrast = 0;
-            this.ucl_ToupcamViewerControl1.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.ucl_ToupcamViewerControl1.Gamma = 100;
-            this.ucl_ToupcamViewerControl1.Location = new System.Drawing.Point(2, 83);
-            this.ucl_ToupcamViewerControl1.Margin = new System.Windows.Forms.Padding(4);
-            this.ucl_ToupcamViewerControl1.Name = "ucl_ToupcamViewerControl1";
-            this.ucl_ToupcamViewerControl1.Saturation = 128;
-            this.ucl_ToupcamViewerControl1.Size = new System.Drawing.Size(765, 623);
-            this.ucl_ToupcamViewerControl1.TabIndex = 94;
             // 
             // xtraTabControl2
             // 
@@ -2363,6 +2349,15 @@
             this.labelControl29.TabIndex = 1;
             this.labelControl29.Text = "Vi Thể:";
             // 
+            // uct_ChupHinhDev1
+            // 
+            this.uct_ChupHinhDev1.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.uct_ChupHinhDev1.Location = new System.Drawing.Point(2, 83);
+            this.uct_ChupHinhDev1.Name = "uct_ChupHinhDev1";
+            this.uct_ChupHinhDev1.SelectedCameraName = "Integrated Webcam";
+            this.uct_ChupHinhDev1.Size = new System.Drawing.Size(765, 623);
+            this.uct_ChupHinhDev1.TabIndex = 94;
+            // 
             // frmKetQuaGPB
             // 
             this.Appearance.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(235)))), ((int)(((byte)(236)))), ((int)(((byte)(239)))));
@@ -2640,9 +2635,9 @@
         private DevExpress.XtraTab.XtraTabControl xtraTabControl2;
         private DevExpress.XtraTab.XtraTabPage xtraTabPage3;
         private DevExpress.XtraTab.XtraTabPage xtraTabPage4;
-        private ucl_ToupcamViewerControl ucl_ToupcamViewerControl1;
         private DevExpress.XtraEditors.LabelControl lblDiengiaiPPM;
         private DevExpress.XtraEditors.LabelControl labelControl15;
         private DevExpress.XtraEditors.TextEdit txtSlgMauNhan;
+        private uct_ChupHinhDev uct_ChupHinhDev1;
     }
 }

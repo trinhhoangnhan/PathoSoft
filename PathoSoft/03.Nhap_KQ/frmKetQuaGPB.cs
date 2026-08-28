@@ -2888,13 +2888,13 @@ WHERE MoTaDaiTheID = @MoTaDaiTheID
         {
             try
             {
-                if (ucl_ToupcamViewerControl1 == null || !ucl_ToupcamViewerControl1.IsConnected)
+                if (uct_ChupHinhDev1 == null || !uct_ChupHinhDev1.IsConnected)
                 {
                     XtraMessageBox.Show("Camera chưa kết nối.");
                     return;
                 }
 
-                using (var captured = ucl_ToupcamViewerControl1.CaptureAndNotify(5000))
+                using (var captured = uct_ChupHinhDev1.CaptureImage())
                 {
                     if (captured == null)
                     {
@@ -2908,6 +2908,7 @@ WHERE MoTaDaiTheID = @MoTaDaiTheID
 
                     LuuImage("\\x100_", 1);
                 }
+
             }
             catch (Exception ex)
             {
@@ -2919,13 +2920,13 @@ WHERE MoTaDaiTheID = @MoTaDaiTheID
         {
             try
             {
-                if (ucl_ToupcamViewerControl1 == null || !ucl_ToupcamViewerControl1.IsConnected)
+                if (uct_ChupHinhDev1 == null || !uct_ChupHinhDev1.IsConnected)
                 {
                     XtraMessageBox.Show("Camera chưa kết nối.");
                     return;
                 }
 
-                using (var captured = ucl_ToupcamViewerControl1.CaptureAndNotify(5000))
+                using (var captured = uct_ChupHinhDev1.CaptureImage())
                 {
                     if (captured == null)
                     {

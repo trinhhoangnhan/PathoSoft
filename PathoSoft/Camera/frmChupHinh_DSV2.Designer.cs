@@ -16,10 +16,10 @@ namespace PathoSoft
 
         private void InitializeComponent()
         {
-            DevExpress.Utils.SuperToolTip superToolTip2 = new DevExpress.Utils.SuperToolTip();
-            DevExpress.Utils.ToolTipTitleItem toolTipTitleItem3 = new DevExpress.Utils.ToolTipTitleItem();
-            DevExpress.Utils.ToolTipItem toolTipItem2 = new DevExpress.Utils.ToolTipItem();
-            DevExpress.Utils.ToolTipTitleItem toolTipTitleItem4 = new DevExpress.Utils.ToolTipTitleItem();
+            DevExpress.Utils.SuperToolTip superToolTip1 = new DevExpress.Utils.SuperToolTip();
+            DevExpress.Utils.ToolTipTitleItem toolTipTitleItem1 = new DevExpress.Utils.ToolTipTitleItem();
+            DevExpress.Utils.ToolTipItem toolTipItem1 = new DevExpress.Utils.ToolTipItem();
+            DevExpress.Utils.ToolTipTitleItem toolTipTitleItem2 = new DevExpress.Utils.ToolTipTitleItem();
             this.btnChupHinh = new DevExpress.XtraEditors.SimpleButton();
             this.btnLuu = new DevExpress.XtraEditors.SimpleButton();
             this.lblmess = new DevExpress.XtraEditors.LabelControl();
@@ -195,6 +195,7 @@ namespace PathoSoft
             this.txtSTTCam.Size = new System.Drawing.Size(36, 28);
             this.txtSTTCam.TabIndex = 111;
             this.txtSTTCam.Tag = "text";
+            this.txtSTTCam.EditValueChanged += new System.EventHandler(this.txtSTTCam_EditValueChanged);
             // 
             // lblResolution
             // 
@@ -403,18 +404,18 @@ namespace PathoSoft
             this.txtSoTieuBan.Properties.Appearance.TextOptions.VAlignment = DevExpress.Utils.VertAlignment.Center;
             this.txtSoTieuBan.Properties.ValidateOnEnterKey = true;
             this.txtSoTieuBan.Size = new System.Drawing.Size(160, 34);
-            superToolTip2.AllowHtmlText = DevExpress.Utils.DefaultBoolean.True;
-            toolTipTitleItem3.Text = "Quy cách đánh số:";
-            toolTipItem2.LeftIndent = 6;
-            toolTipItem2.Text = "#yy-xxxxx\r\n<b>#</b>: <b>C:</b> mã dành cho FNA; <b>B:</b> mã dành cho GPB; <b>P:<" +
+            superToolTip1.AllowHtmlText = DevExpress.Utils.DefaultBoolean.True;
+            toolTipTitleItem1.Text = "Quy cách đánh số:";
+            toolTipItem1.LeftIndent = 6;
+            toolTipItem1.Text = "#yy-xxxxx\r\n<b>#</b>: <b>C:</b> mã dành cho FNA; <b>B:</b> mã dành cho GPB; <b>P:<" +
     "/b> mã dành cho PAP\r\n<b>yy:</b> 2 số cuối của năm\r\n<b>xxxxx:</b> 5 số thứ tự tăn" +
     "g dần trong năm.\r\n";
-            toolTipTitleItem4.LeftIndent = 6;
-            toolTipTitleItem4.Text = "VD: C13-12345";
-            superToolTip2.Items.Add(toolTipTitleItem3);
-            superToolTip2.Items.Add(toolTipItem2);
-            superToolTip2.Items.Add(toolTipTitleItem4);
-            this.txtSoTieuBan.SuperTip = superToolTip2;
+            toolTipTitleItem2.LeftIndent = 6;
+            toolTipTitleItem2.Text = "VD: C13-12345";
+            superToolTip1.Items.Add(toolTipTitleItem1);
+            superToolTip1.Items.Add(toolTipItem1);
+            superToolTip1.Items.Add(toolTipTitleItem2);
+            this.txtSoTieuBan.SuperTip = superToolTip1;
             this.txtSoTieuBan.TabIndex = 1;
             this.txtSoTieuBan.Tag = "text";
             this.txtSoTieuBan.Validating += new System.ComponentModel.CancelEventHandler(this.txtSoTieuBan_Validating);
