@@ -58,6 +58,7 @@
   <ItemGroup>
     <Compile Include="BienLaiDto.cs" />
     <Compile Include="GPBDSYeuCauDichVuImportDTO.cs" />
+    <Compile Include="HISIntegrationDTO.cs" />
     <Compile Include="TimKiemKQTiepNhanDTO.cs" />
     <Compile Include="MieuTaDaiTheDTO.cs" />
     <Compile Include="PathoSoftDatabase.cs" />

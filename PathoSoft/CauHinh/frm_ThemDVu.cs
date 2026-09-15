@@ -19,6 +19,49 @@ namespace PathoSoft
         public frm_ThemDVu()
         {
             InitializeComponent();
+            KhoiTaoNutDongBoHIS();
+        }
+
+        private SimpleButton btnDongBoHIS;
+
+        private void KhoiTaoNutDongBoHIS()
+        {
+            btnDongBoHIS = new SimpleButton();
+            btnDongBoHIS.Name = "btnDongBoHIS";
+            btnDongBoHIS.Text = "Đồng bộ HIS";
+            btnDongBoHIS.Location = new Point(795, 145);
+            btnDongBoHIS.Size = new Size(140, 47);
+            btnDongBoHIS.Anchor = AnchorStyles.Top;
+            btnDongBoHIS.ButtonStyle = DevExpress.XtraEditors.Controls.BorderStyles.HotFlat;
+            btnDongBoHIS.Click += btnDongBoHIS_Click;
+            panelControl1.Controls.Add(btnDongBoHIS);
+        }
+
+        private void btnDongBoHIS_Click(object sender, EventArgs e)
+        {
+            if (XtraMessageBox.Show(
+                    "Đồng bộ danh mục dịch vụ từ HIS?\r\n" +
+                    "Dịch vụ chưa có giá sẽ được tạo giá 0 cho đối tác 100.",
+                    "Xác nhận", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+                return;
+
+            try
+            {
+                Cursor.Current = Cursors.WaitCursor;
+                CnPKham();
+                HISSyncResultDTO result = HISIntegrationBUS.DongBoDichVu(conpk);
+                btnRefet_Click(sender, e);
+                XtraMessageBox.Show(result.ToString(), "Đồng bộ dịch vụ HIS");
+            }
+            catch (Exception ex)
+            {
+                XtraMessageBox.Show(ex.Message, "Lỗi đồng bộ HIS",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            finally
+            {
+                Cursor.Current = Cursors.Default;
+            }
         }
 
         public static string _strConnectPK;

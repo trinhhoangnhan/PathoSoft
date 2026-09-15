@@ -1,4 +1,9 @@
-﻿USE [GPB_PathoSoft]
+﻿/*
+  LEGACY SNAPSHOT 2023 - KHÔNG DÙNG ĐỂ TRIỂN KHAI PATHOSOFT v1.2.0.
+  Stored procedure đang sử dụng nằm trong Database/GPB_PathoSoft_structure.sql;
+  nâng cấp DB hiện hữu bằng Database/UPGRADE_v1.2.0_HIS_Integration.sql.
+*/
+USE [GPB_PathoSoft]
 GO
 /****** Object:  View [dbo].[View_1]    Script Date: 12/22/2023 2:23:22 PM ******/
 SET ANSI_NULLS ON

@@ -248,22 +248,22 @@
   <ItemGroup>
     <Compile Include="Phan_Quyen\FormActionScanner.cs" />
     <Compile Include="Phan_Quyen\FormMainScanner.cs" />
-    <Compile Include="04.BaoCao\frmBaoCaoTheoNVSaley.cs">
+    <Compile Include="BaoCao\frmBaoCaoTheoNVSaley.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="04.BaoCao\frmBaoCaoTheoNVSaley.designer.cs">
+    <Compile Include="BaoCao\frmBaoCaoTheoNVSaley.designer.cs">
       <DependentUpon>frmBaoCaoTheoNVSaley.cs</DependentUpon>
     </Compile>
-    <Compile Include="04.BaoCao\rptBCThuLao_KQ_CT_V2.cs">
+    <Compile Include="BaoCao\rptBCThuLao_KQ_CT_V2.cs">
       <SubType>Component</SubType>
     </Compile>
-    <Compile Include="04.BaoCao\rptBCThuLao_KQ_CT_V2.designer.cs">
+    <Compile Include="BaoCao\rptBCThuLao_KQ_CT_V2.designer.cs">
       <DependentUpon>rptBCThuLao_KQ_CT_V2.cs</DependentUpon>
     </Compile>
-    <Compile Include="04.BaoCao\rptBCThuLao_DoiChieu_TH.cs">
+    <Compile Include="BaoCao\rptBCThuLao_DoiChieu_TH.cs">
       <SubType>Component</SubType>
     </Compile>
-    <Compile Include="04.BaoCao\rptBCThuLao_DoiChieu_TH.designer.cs">
+    <Compile Include="BaoCao\rptBCThuLao_DoiChieu_TH.designer.cs">
       <DependentUpon>rptBCThuLao_DoiChieu_TH.cs</DependentUpon>
     </Compile>
     <Compile Include="Phan_Quyen\FrmCopyUserPermission.cs">
@@ -331,34 +331,34 @@
     <Compile Include="Camera\frmChupHinh_DSV2.Designer.cs">
       <DependentUpon>frmChupHinh_DSV2.cs</DependentUpon>
     </Compile>
-    <Compile Include="04.BaoCao\frmBaoCaoThuLaoXN.cs">
+    <Compile Include="BaoCao\frmBaoCaoThuLaoXN.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="04.BaoCao\frmBaoCaoThuLaoXN.designer.cs">
+    <Compile Include="BaoCao\frmBaoCaoThuLaoXN.designer.cs">
       <DependentUpon>frmBaoCaoThuLaoXN.cs</DependentUpon>
     </Compile>
-    <Compile Include="04.BaoCao\frmBaoCaoThuLao_GPB.cs">
+    <Compile Include="BaoCao\frmBaoCaoThuLao_GPB.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="04.BaoCao\frmBaoCaoThuLao_GPB.designer.cs">
+    <Compile Include="BaoCao\frmBaoCaoThuLao_GPB.designer.cs">
       <DependentUpon>frmBaoCaoThuLao_GPB.cs</DependentUpon>
     </Compile>
-    <Compile Include="04.BaoCao\frmBaoCaoThuLao_GPB_BSCD.cs">
+    <Compile Include="BaoCao\frmBaoCaoThuLao_GPB_BSCD.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="04.BaoCao\frmBaoCaoThuLao_GPB_BSCD.designer.cs">
+    <Compile Include="BaoCao\frmBaoCaoThuLao_GPB_BSCD.designer.cs">
       <DependentUpon>frmBaoCaoThuLao_GPB_BSCD.cs</DependentUpon>
     </Compile>
-    <Compile Include="04.BaoCao\frmBaoCaoThuLao_GPB_BSTH.cs">
+    <Compile Include="BaoCao\frmBaoCaoThuLao_GPB_BSTH.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="04.BaoCao\frmBaoCaoThuLao_GPB_BSTH.designer.cs">
+    <Compile Include="BaoCao\frmBaoCaoThuLao_GPB_BSTH.designer.cs">
       <DependentUpon>frmBaoCaoThuLao_GPB_BSTH.cs</DependentUpon>
     </Compile>
-    <Compile Include="04.BaoCao\frmBaoCaoThuLao_GPB_DVGuiMau.cs">
+    <Compile Include="BaoCao\frmBaoCaoThuLao_GPB_DVGuiMau.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="04.BaoCao\frmBaoCaoThuLao_GPB_DVGuiMau.designer.cs">
+    <Compile Include="BaoCao\frmBaoCaoThuLao_GPB_DVGuiMau.designer.cs">
       <DependentUpon>frmBaoCaoThuLao_GPB_DVGuiMau.cs</DependentUpon>
     </Compile>
     <Compile Include="Camera\frmChupHinh_DS.cs">
@@ -373,22 +373,22 @@
     <Compile Include="Camera\frmChupHinh_AF.designer.cs">
       <DependentUpon>frmChupHinh_AF.cs</DependentUpon>
     </Compile>
-    <Compile Include="04.BaoCao\frmDashboardLab.cs">
+    <Compile Include="frmDashboardLab.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="04.BaoCao\frmDashboardLab.Designer.cs">
+    <Compile Include="frmDashboardLab.Designer.cs">
       <DependentUpon>frmDashboardLab.cs</DependentUpon>
     </Compile>
-    <Compile Include="01.Tiep_Nhan\frmTimKiemKQTiepNhan.cs">
+    <Compile Include="frmTimKiemKQTiepNhan.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="01.Tiep_Nhan\frmTimKiemKQTiepNhan.Designer.cs">
+    <Compile Include="frmTimKiemKQTiepNhan.Designer.cs">
       <DependentUpon>frmTimKiemKQTiepNhan.cs</DependentUpon>
     </Compile>
-    <Compile Include="01.Tiep_Nhan\frmDaTiepNhan.cs">
+    <Compile Include="frmDaTiepNhan.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="01.Tiep_Nhan\frmDaTiepNhan.designer.cs">
+    <Compile Include="frmDaTiepNhan.designer.cs">
       <DependentUpon>frmDaTiepNhan.cs</DependentUpon>
     </Compile>
     <Compile Include="CauHinh\frmDoiMatKhau.cs">
@@ -410,46 +410,46 @@
       <DependentUpon>frmSettingCamera.cs</DependentUpon>
     </Compile>
     <Compile Include="Phan_Quyen\MainFormPermissionService.cs" />
-    <Compile Include="02.Tech_Lab\rptPhieuKQDT.cs">
+    <Compile Include="Tech_Lab\rptPhieuKQDT.cs">
       <SubType>Component</SubType>
     </Compile>
-    <Compile Include="02.Tech_Lab\rptPhieuKQDT.designer.cs">
+    <Compile Include="Tech_Lab\rptPhieuKQDT.designer.cs">
       <DependentUpon>rptPhieuKQDT.cs</DependentUpon>
     </Compile>
-    <Compile Include="02.Tech_Lab\frmTech_BC_CheckPoint.cs">
+    <Compile Include="Tech_Lab\frmTech_BC_CheckPoint.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="02.Tech_Lab\frmTech_BC_CheckPoint.Designer.cs">
+    <Compile Include="Tech_Lab\frmTech_BC_CheckPoint.Designer.cs">
       <DependentUpon>frmTech_BC_CheckPoint.cs</DependentUpon>
     </Compile>
-    <Compile Include="02.Tech_Lab\frmTech_1_MoTaDaiThe.cs">
+    <Compile Include="Tech_Lab\frmTech_1_MoTaDaiThe.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="02.Tech_Lab\frmTech_1_MoTaDaiThe.Designer.cs">
+    <Compile Include="Tech_Lab\frmTech_1_MoTaDaiThe.Designer.cs">
       <DependentUpon>frmTech_1_MoTaDaiThe.cs</DependentUpon>
     </Compile>
-    <Compile Include="02.Tech_Lab\frmTech_2_XuLyMo.cs">
+    <Compile Include="Tech_Lab\frmTech_2_XuLyMo.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="02.Tech_Lab\frmTech_2_XuLyMo.Designer.cs">
+    <Compile Include="Tech_Lab\frmTech_2_XuLyMo.Designer.cs">
       <DependentUpon>frmTech_2_XuLyMo.cs</DependentUpon>
     </Compile>
-    <Compile Include="02.Tech_Lab\frmTech_3_DucMau.cs">
+    <Compile Include="Tech_Lab\frmTech_3_DucMau.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="02.Tech_Lab\frmTech_3_DucMau.Designer.cs">
+    <Compile Include="Tech_Lab\frmTech_3_DucMau.Designer.cs">
       <DependentUpon>frmTech_3_DucMau.cs</DependentUpon>
     </Compile>
-    <Compile Include="02.Tech_Lab\frmTech_4_CatLoc.cs">
+    <Compile Include="Tech_Lab\frmTech_4_CatLoc.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="02.Tech_Lab\frmTech_4_CatLoc.Designer.cs">
+    <Compile Include="Tech_Lab\frmTech_4_CatLoc.Designer.cs">
       <DependentUpon>frmTech_4_CatLoc.cs</DependentUpon>
     </Compile>
-    <Compile Include="02.Tech_Lab\frmTech_5_Nhuom.cs">
+    <Compile Include="Tech_Lab\frmTech_5_Nhuom.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="02.Tech_Lab\frmTech_5_Nhuom.Designer.cs">
+    <Compile Include="Tech_Lab\frmTech_5_Nhuom.Designer.cs">
       <DependentUpon>frmTech_5_Nhuom.cs</DependentUpon>
     </Compile>
     <Compile Include="HC_VT\frm_HC_XuatKho.cs">
@@ -458,16 +458,16 @@
     <Compile Include="HC_VT\frm_HC_XuatKho.Designer.cs">
       <DependentUpon>frm_HC_XuatKho.cs</DependentUpon>
     </Compile>
-    <Compile Include="01.Tiep_Nhan\frmScanfileKQ.cs">
+    <Compile Include="frmScanfileKQ.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="01.Tiep_Nhan\frmScanfileKQ.Designer.cs">
+    <Compile Include="frmScanfileKQ.Designer.cs">
       <DependentUpon>frmScanfileKQ.cs</DependentUpon>
     </Compile>
-    <Compile Include="01.Tiep_Nhan\frmTheoDoiLame.cs">
+    <Compile Include="frmTheoDoiLame.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="01.Tiep_Nhan\frmTheoDoiLame.designer.cs">
+    <Compile Include="frmTheoDoiLame.designer.cs">
       <DependentUpon>frmTheoDoiLame.cs</DependentUpon>
     </Compile>
     <Compile Include="CauHinh\frm_Setting_ThoiGianTraKQ.cs">
@@ -512,28 +512,28 @@
     <Compile Include="HC_VT\frm_HC_DanhMucDonViTinh.Designer.cs">
       <DependentUpon>frm_HC_DanhMucDonViTinh.cs</DependentUpon>
     </Compile>
-    <Compile Include="03.Nhap_KQ\frmKetQuaFNA.cs">
+    <Compile Include="frmKetQuaFNA.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="03.Nhap_KQ\frmKetQuaFNA.designer.cs">
+    <Compile Include="frmKetQuaFNA.designer.cs">
       <DependentUpon>frmKetQuaFNA.cs</DependentUpon>
     </Compile>
-    <Compile Include="03.Nhap_KQ\frmKetQuaGPB.cs">
+    <Compile Include="frmKetQuaGPB.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="03.Nhap_KQ\frmKetQuaGPB.designer.cs">
+    <Compile Include="frmKetQuaGPB.designer.cs">
       <DependentUpon>frmKetQuaGPB.cs</DependentUpon>
     </Compile>
-    <Compile Include="03.Nhap_KQ\frmKQTeBaoPAP.cs">
+    <Compile Include="frmKQTeBaoPAP.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="03.Nhap_KQ\frmKQTeBaoPAP.designer.cs">
+    <Compile Include="frmKQTeBaoPAP.designer.cs">
       <DependentUpon>frmKQTeBaoPAP.cs</DependentUpon>
     </Compile>
-    <Compile Include="01.Tiep_Nhan\frmTiepNhan.cs">
+    <Compile Include="frmTiepNhan.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="01.Tiep_Nhan\frmTiepNhan.designer.cs">
+    <Compile Include="frmTiepNhan.designer.cs">
       <DependentUpon>frmTiepNhan.cs</DependentUpon>
     </Compile>
     <Compile Include="CauHinh\frmUser.cs">
@@ -614,66 +614,66 @@
     <Compile Include="KQService\Interfaces\IResultService.cs" />
     <Compile Include="Helpers\SequenceManager.cs" />
     <Compile Include="Helpers\SqlCommandDebug.cs" />
-    <Compile Include="UserControl\uct_AnomationCapture.cs">
+    <Compile Include="07.UserControl\uct_AnomationCapture.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="UserControl\uct_AnomationCapture.Designer.cs">
+    <Compile Include="07.UserControl\uct_AnomationCapture.Designer.cs">
       <DependentUpon>uct_AnomationCapture.cs</DependentUpon>
     </Compile>
-    <Compile Include="UserControl\uct_ChupHinhAForgePTZ.cs">
+    <Compile Include="07.UserControl\uct_ChupHinhAForgePTZ.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="UserControl\uct_ChupHinhAForgePTZ.Designer.cs">
+    <Compile Include="07.UserControl\uct_ChupHinhAForgePTZ.Designer.cs">
       <DependentUpon>uct_ChupHinhAForgePTZ.cs</DependentUpon>
     </Compile>
-    <Compile Include="UserControl\uct_ChupHinhAForgePTZ.PTZ.cs">
+    <Compile Include="07.UserControl\uct_ChupHinhAForgePTZ.PTZ.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="UserControl\uct_ChupHinhAForgePTZ.PTZ.Designer.cs">
+    <Compile Include="07.UserControl\uct_ChupHinhAForgePTZ.PTZ.Designer.cs">
       <DependentUpon>uct_ChupHinhAForgePTZ.PTZ.cs</DependentUpon>
     </Compile>
-    <Compile Include="UserControl\uct_ChupHinhAForgePTZ.PTZHost.cs">
+    <Compile Include="07.UserControl\uct_ChupHinhAForgePTZ.PTZHost.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="UserControl\uct_ChupHinhDev.cs">
+    <Compile Include="07.UserControl\uct_ChupHinhDev.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="UserControl\uct_ChupHinhDev.Designer.cs">
+    <Compile Include="07.UserControl\uct_ChupHinhDev.Designer.cs">
       <DependentUpon>uct_ChupHinhDev.cs</DependentUpon>
     </Compile>
-    <Compile Include="UserControl\uct_ChupHinhDS.cs">
+    <Compile Include="07.UserControl\uct_ChupHinhDS.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="UserControl\uct_ChupHinhDS.Designer.cs">
+    <Compile Include="07.UserControl\uct_ChupHinhDS.Designer.cs">
       <DependentUpon>uct_ChupHinhDS.cs</DependentUpon>
     </Compile>
-    <Compile Include="UserControl\ucl_ToupcamViewerControl.cs">
+    <Compile Include="07.UserControl\ucl_ToupcamViewerControl.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="UserControl\ucl_ToupcamViewerControl.Designer.cs">
+    <Compile Include="07.UserControl\ucl_ToupcamViewerControl.Designer.cs">
       <DependentUpon>ucl_ToupcamViewerControl.cs</DependentUpon>
     </Compile>
-    <Compile Include="UserControl\uclInputText.cs">
+    <Compile Include="07.UserControl\uclInputText.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="UserControl\uclInputText.Designer.cs">
+    <Compile Include="07.UserControl\uclInputText.Designer.cs">
       <DependentUpon>uclInputText.cs</DependentUpon>
     </Compile>
-    <Compile Include="01.Tiep_Nhan\frmImportDSNhanMau.cs">
+    <Compile Include="frmImportDSNhanMau.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="01.Tiep_Nhan\frmImportDSNhanMau.Designer.cs">
+    <Compile Include="frmImportDSNhanMau.Designer.cs">
       <DependentUpon>frmImportDSNhanMau.cs</DependentUpon>
     </Compile>
-    <EmbeddedResource Include="04.BaoCao\frmBaoCaoTheoNVSaley.resx">
+    <EmbeddedResource Include="BaoCao\frmBaoCaoTheoNVSaley.resx">
       <DependentUpon>frmBaoCaoTheoNVSaley.cs</DependentUpon>
       <SubType>Designer</SubType>
     </EmbeddedResource>
-    <EmbeddedResource Include="04.BaoCao\rptBCThuLao_KQ_CT_V2.resx">
+    <EmbeddedResource Include="BaoCao\rptBCThuLao_KQ_CT_V2.resx">
       <DependentUpon>rptBCThuLao_KQ_CT_V2.cs</DependentUpon>
       <SubType>Designer</SubType>
     </EmbeddedResource>
-    <EmbeddedResource Include="04.BaoCao\rptBCThuLao_DoiChieu_TH.resx">
+    <EmbeddedResource Include="BaoCao\rptBCThuLao_DoiChieu_TH.resx">
       <DependentUpon>rptBCThuLao_DoiChieu_TH.cs</DependentUpon>
       <SubType>Designer</SubType>
     </EmbeddedResource>
@@ -687,23 +687,23 @@
     <EmbeddedResource Include="Camera\frmChupHinh_DSV2.resx">
       <DependentUpon>frmChupHinh_DSV2.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="04.BaoCao\frmBaoCaoThuLaoXN.resx">
+    <EmbeddedResource Include="BaoCao\frmBaoCaoThuLaoXN.resx">
       <DependentUpon>frmBaoCaoThuLaoXN.cs</DependentUpon>
       <SubType>Designer</SubType>
     </EmbeddedResource>
-    <EmbeddedResource Include="04.BaoCao\frmBaoCaoThuLao_GPB.resx">
+    <EmbeddedResource Include="BaoCao\frmBaoCaoThuLao_GPB.resx">
       <DependentUpon>frmBaoCaoThuLao_GPB.cs</DependentUpon>
       <SubType>Designer</SubType>
     </EmbeddedResource>
-    <EmbeddedResource Include="04.BaoCao\frmBaoCaoThuLao_GPB_BSCD.resx">
+    <EmbeddedResource Include="BaoCao\frmBaoCaoThuLao_GPB_BSCD.resx">
       <DependentUpon>frmBaoCaoThuLao_GPB_BSCD.cs</DependentUpon>
       <SubType>Designer</SubType>
     </EmbeddedResource>
-    <EmbeddedResource Include="04.BaoCao\frmBaoCaoThuLao_GPB_BSTH.resx">
+    <EmbeddedResource Include="BaoCao\frmBaoCaoThuLao_GPB_BSTH.resx">
       <DependentUpon>frmBaoCaoThuLao_GPB_BSTH.cs</DependentUpon>
       <SubType>Designer</SubType>
     </EmbeddedResource>
-    <EmbeddedResource Include="04.BaoCao\frmBaoCaoThuLao_GPB_DVGuiMau.resx">
+    <EmbeddedResource Include="BaoCao\frmBaoCaoThuLao_GPB_DVGuiMau.resx">
       <DependentUpon>frmBaoCaoThuLao_GPB_DVGuiMau.cs</DependentUpon>
       <SubType>Designer</SubType>
     </EmbeddedResource>
@@ -717,13 +717,13 @@
     <EmbeddedResource Include="frmFormMain.resx">
       <DependentUpon>frmFormMain.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="01.Tiep_Nhan\frmTimKiemKQTiepNhan.resx">
+    <EmbeddedResource Include="frmTimKiemKQTiepNhan.resx">
       <DependentUpon>frmTimKiemKQTiepNhan.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Phan_Quyen\FrmCopyUserPermission.resx">
       <DependentUpon>FrmCopyUserPermission.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="01.Tiep_Nhan\frmDaTiepNhan.resx">
+    <EmbeddedResource Include="frmDaTiepNhan.resx">
       <DependentUpon>frmDaTiepNhan.cs</DependentUpon>
       <SubType>Designer</SubType>
     </EmbeddedResource>
@@ -743,34 +743,34 @@
     <EmbeddedResource Include="HC_VT\frm_HC_XemTonKho.resx">
       <DependentUpon>frm_HC_XemTonKho.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="02.Tech_Lab\rptPhieuKQDT.resx">
+    <EmbeddedResource Include="Tech_Lab\rptPhieuKQDT.resx">
       <DependentUpon>rptPhieuKQDT.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="02.Tech_Lab\frmTech_1_MoTaDaiThe.resx">
+    <EmbeddedResource Include="Tech_Lab\frmTech_1_MoTaDaiThe.resx">
       <DependentUpon>frmTech_1_MoTaDaiThe.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="02.Tech_Lab\frmTech_2_XuLyMo.resx">
+    <EmbeddedResource Include="Tech_Lab\frmTech_2_XuLyMo.resx">
       <DependentUpon>frmTech_2_XuLyMo.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="02.Tech_Lab\frmTech_3_DucMau.resx">
+    <EmbeddedResource Include="Tech_Lab\frmTech_3_DucMau.resx">
       <DependentUpon>frmTech_3_DucMau.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="02.Tech_Lab\frmTech_4_CatLoc.resx">
+    <EmbeddedResource Include="Tech_Lab\frmTech_4_CatLoc.resx">
       <DependentUpon>frmTech_4_CatLoc.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="02.Tech_Lab\frmTech_5_Nhuom.resx">
+    <EmbeddedResource Include="Tech_Lab\frmTech_5_Nhuom.resx">
       <DependentUpon>frmTech_5_Nhuom.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="02.Tech_Lab\frmTech_BC_CheckPoint.resx">
+    <EmbeddedResource Include="Tech_Lab\frmTech_BC_CheckPoint.resx">
       <DependentUpon>frmTech_BC_CheckPoint.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="HC_VT\frm_HC_XuatKho.resx">
       <DependentUpon>frm_HC_XuatKho.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="01.Tiep_Nhan\frmScanfileKQ.resx">
+    <EmbeddedResource Include="frmScanfileKQ.resx">
       <DependentUpon>frmScanfileKQ.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="01.Tiep_Nhan\frmTheoDoiLame.resx">
+    <EmbeddedResource Include="frmTheoDoiLame.resx">
       <DependentUpon>frmTheoDoiLame.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="CauHinh\frm_Setting_ThoiGianTraKQ.resx">
@@ -800,19 +800,19 @@
       <DependentUpon>frm_HC_DanhMucDonViTinh.cs</DependentUpon>
       <SubType>Designer</SubType>
     </EmbeddedResource>
-    <EmbeddedResource Include="03.Nhap_KQ\frmKetQuaFNA.resx">
+    <EmbeddedResource Include="frmKetQuaFNA.resx">
       <DependentUpon>frmKetQuaFNA.cs</DependentUpon>
       <SubType>Designer</SubType>
     </EmbeddedResource>
-    <EmbeddedResource Include="03.Nhap_KQ\frmKetQuaGPB.resx">
+    <EmbeddedResource Include="frmKetQuaGPB.resx">
       <DependentUpon>frmKetQuaGPB.cs</DependentUpon>
       <SubType>Designer</SubType>
     </EmbeddedResource>
-    <EmbeddedResource Include="03.Nhap_KQ\frmKQTeBaoPAP.resx">
+    <EmbeddedResource Include="frmKQTeBaoPAP.resx">
       <DependentUpon>frmKQTeBaoPAP.cs</DependentUpon>
       <SubType>Designer</SubType>
     </EmbeddedResource>
-    <EmbeddedResource Include="01.Tiep_Nhan\frmTiepNhan.resx">
+    <EmbeddedResource Include="frmTiepNhan.resx">
       <DependentUpon>frmTiepNhan.cs</DependentUpon>
       <SubType>Designer</SubType>
     </EmbeddedResource>
@@ -865,39 +865,39 @@
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
       <SubType>Designer</SubType>
     </EmbeddedResource>
-    <EmbeddedResource Include="04.BaoCao\rptBCThuLao_DVGuiMau_TH.resx">
+    <EmbeddedResource Include="BaoCao\rptBCThuLao_DVGuiMau_TH.resx">
       <DependentUpon>rptBCThuLao_DVGuiMau_TH.cs</DependentUpon>
       <SubType>Designer</SubType>
     </EmbeddedResource>
-    <EmbeddedResource Include="04.BaoCao\rptBCThuLao_KQ_CT.resx">
+    <EmbeddedResource Include="BaoCao\rptBCThuLao_KQ_CT.resx">
       <DependentUpon>rptBCThuLao_KQ_CT.cs</DependentUpon>
       <SubType>Designer</SubType>
     </EmbeddedResource>
-    <EmbeddedResource Include="04.BaoCao\rptBCThuLao_TH.resx">
+    <EmbeddedResource Include="BaoCao\rptBCThuLao_TH.resx">
       <DependentUpon>rptBCThuLao_TH.cs</DependentUpon>
       <SubType>Designer</SubType>
     </EmbeddedResource>
-    <EmbeddedResource Include="04.BaoCao\rptBCThuLao_XN_CT.resx">
+    <EmbeddedResource Include="BaoCao\rptBCThuLao_XN_CT.resx">
       <DependentUpon>rptBCThuLao_XN_CT.cs</DependentUpon>
       <SubType>Designer</SubType>
     </EmbeddedResource>
-    <EmbeddedResource Include="04.BaoCao\rptBCTT_XN_CT.resx">
+    <EmbeddedResource Include="BaoCao\rptBCTT_XN_CT.resx">
       <DependentUpon>rptBCTT_XN_CT.cs</DependentUpon>
       <SubType>Designer</SubType>
     </EmbeddedResource>
-    <EmbeddedResource Include="03.Nhap_KQ\rptKQFNA.resx">
+    <EmbeddedResource Include="rptKQFNA.resx">
       <DependentUpon>rptKQFNA.cs</DependentUpon>
       <SubType>Designer</SubType>
     </EmbeddedResource>
-    <EmbeddedResource Include="03.Nhap_KQ\rptKQFNA_PKYD1.resx">
+    <EmbeddedResource Include="rptKQFNA_PKYD1.resx">
       <DependentUpon>rptKQFNA_PKYD1.cs</DependentUpon>
       <SubType>Designer</SubType>
     </EmbeddedResource>
-    <EmbeddedResource Include="03.Nhap_KQ\rptKQPAP.resx">
+    <EmbeddedResource Include="rptKQPAP.resx">
       <DependentUpon>rptKQPAP.cs</DependentUpon>
       <SubType>Designer</SubType>
     </EmbeddedResource>
-    <EmbeddedResource Include="03.Nhap_KQ\rptPhieuKQ.resx">
+    <EmbeddedResource Include="rptPhieuKQ.resx">
       <DependentUpon>rptPhieuKQ.cs</DependentUpon>
       <SubType>Designer</SubType>
     </EmbeddedResource>
@@ -906,25 +906,25 @@
       <DependentUpon>Resources.resx</DependentUpon>
       <DesignTime>True</DesignTime>
     </Compile>
-    <EmbeddedResource Include="UserControl\uct_AnomationCapture.resx">
+    <EmbeddedResource Include="07.UserControl\uct_AnomationCapture.resx">
       <DependentUpon>uct_AnomationCapture.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="UserControl\uct_ChupHinhAForgePTZ.PTZ.resx">
+    <EmbeddedResource Include="07.UserControl\uct_ChupHinhAForgePTZ.PTZ.resx">
       <DependentUpon>uct_ChupHinhAForgePTZ.PTZ.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="UserControl\uct_ChupHinhDev.resx">
+    <EmbeddedResource Include="07.UserControl\uct_ChupHinhDev.resx">
       <DependentUpon>uct_ChupHinhDev.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="UserControl\uct_ChupHinhDS.resx">
+    <EmbeddedResource Include="07.UserControl\uct_ChupHinhDS.resx">
       <DependentUpon>uct_ChupHinhDS.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="UserControl\ucl_ToupcamViewerControl.resx">
+    <EmbeddedResource Include="07.UserControl\ucl_ToupcamViewerControl.resx">
       <DependentUpon>ucl_ToupcamViewerControl.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="UserControl\uclInputText.resx">
+    <EmbeddedResource Include="07.UserControl\uclInputText.resx">
       <DependentUpon>uclInputText.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="01.Tiep_Nhan\frmImportDSNhanMau.resx">
+    <EmbeddedResource Include="frmImportDSNhanMau.resx">
       <DependentUpon>frmImportDSNhanMau.cs</DependentUpon>
     </EmbeddedResource>
     <Content Include="..\lib\toupcam.dll">
@@ -954,58 +954,58 @@
       <DependentUpon>Settings.settings</DependentUpon>
       <DesignTimeSharedInput>True</DesignTimeSharedInput>
     </Compile>
-    <Compile Include="04.BaoCao\rptBCThuLao_DVGuiMau_TH.cs">
+    <Compile Include="BaoCao\rptBCThuLao_DVGuiMau_TH.cs">
       <SubType>Component</SubType>
     </Compile>
-    <Compile Include="04.BaoCao\rptBCThuLao_DVGuiMau_TH.designer.cs">
+    <Compile Include="BaoCao\rptBCThuLao_DVGuiMau_TH.designer.cs">
       <DependentUpon>rptBCThuLao_DVGuiMau_TH.cs</DependentUpon>
     </Compile>
-    <Compile Include="04.BaoCao\rptBCThuLao_KQ_CT.cs">
+    <Compile Include="BaoCao\rptBCThuLao_KQ_CT.cs">
       <SubType>Component</SubType>
     </Compile>
-    <Compile Include="04.BaoCao\rptBCThuLao_KQ_CT.designer.cs">
+    <Compile Include="BaoCao\rptBCThuLao_KQ_CT.designer.cs">
       <DependentUpon>rptBCThuLao_KQ_CT.cs</DependentUpon>
     </Compile>
-    <Compile Include="04.BaoCao\rptBCThuLao_TH.cs">
+    <Compile Include="BaoCao\rptBCThuLao_TH.cs">
       <SubType>Component</SubType>
     </Compile>
-    <Compile Include="04.BaoCao\rptBCThuLao_TH.designer.cs">
+    <Compile Include="BaoCao\rptBCThuLao_TH.designer.cs">
       <DependentUpon>rptBCThuLao_TH.cs</DependentUpon>
     </Compile>
-    <Compile Include="04.BaoCao\rptBCThuLao_XN_CT.cs">
+    <Compile Include="BaoCao\rptBCThuLao_XN_CT.cs">
       <SubType>Component</SubType>
     </Compile>
-    <Compile Include="04.BaoCao\rptBCThuLao_XN_CT.designer.cs">
+    <Compile Include="BaoCao\rptBCThuLao_XN_CT.designer.cs">
       <DependentUpon>rptBCThuLao_XN_CT.cs</DependentUpon>
     </Compile>
-    <Compile Include="04.BaoCao\rptBCTT_XN_CT.cs">
+    <Compile Include="BaoCao\rptBCTT_XN_CT.cs">
       <SubType>Component</SubType>
     </Compile>
-    <Compile Include="04.BaoCao\rptBCTT_XN_CT.designer.cs">
+    <Compile Include="BaoCao\rptBCTT_XN_CT.designer.cs">
       <DependentUpon>rptBCTT_XN_CT.cs</DependentUpon>
     </Compile>
-    <Compile Include="03.Nhap_KQ\rptKQFNA.cs">
+    <Compile Include="rptKQFNA.cs">
       <SubType>Component</SubType>
     </Compile>
-    <Compile Include="03.Nhap_KQ\rptKQFNA.designer.cs">
+    <Compile Include="rptKQFNA.designer.cs">
       <DependentUpon>rptKQFNA.cs</DependentUpon>
     </Compile>
-    <Compile Include="03.Nhap_KQ\rptKQFNA_PKYD1.cs">
+    <Compile Include="rptKQFNA_PKYD1.cs">
       <SubType>Component</SubType>
     </Compile>
-    <Compile Include="03.Nhap_KQ\rptKQFNA_PKYD1.designer.cs">
+    <Compile Include="rptKQFNA_PKYD1.designer.cs">
       <DependentUpon>rptKQFNA_PKYD1.cs</DependentUpon>
     </Compile>
-    <Compile Include="03.Nhap_KQ\rptKQPAP.cs">
+    <Compile Include="rptKQPAP.cs">
       <SubType>Component</SubType>
     </Compile>
-    <Compile Include="03.Nhap_KQ\rptKQPAP.designer.cs">
+    <Compile Include="rptKQPAP.designer.cs">
       <DependentUpon>rptKQPAP.cs</DependentUpon>
     </Compile>
-    <Compile Include="03.Nhap_KQ\rptPhieuKQ.cs">
+    <Compile Include="rptPhieuKQ.cs">
       <SubType>Component</SubType>
     </Compile>
-    <Compile Include="03.Nhap_KQ\rptPhieuKQ.designer.cs">
+    <Compile Include="rptPhieuKQ.designer.cs">
       <DependentUpon>rptPhieuKQ.cs</DependentUpon>
     </Compile>
     <Compile Include="toupcam.cs" />
@@ -1063,7 +1063,6 @@
     <None Include="Resources\cells.png" />
     <None Include="Resources\biological.png" />
     <Content Include="Phan_Quyen\01_GPB_PQ_CreateTables.sql" />
-    <None Include="Resources\log0_175.png" />
     <Content Include="RSR\cau-tru-db-vat-tu.sql" />
     <Content Include="RSR\CreateTables.sql" />
     <Content Include="RSR\SP_ALL.sql" />

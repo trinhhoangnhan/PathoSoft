@@ -40,6 +40,11 @@ namespace DAO
             {
                 cmd.CommandType = CommandType.StoredProcedure;
 
+                cmd.Parameters.Add("@IDChiTietChiDinh", SqlDbType.BigInt).Value =
+                    dto.IDChiTietChiDinh.HasValue && dto.IDChiTietChiDinh.Value > 0
+                        ? (object)dto.IDChiTietChiDinh.Value
+                        : DBNull.Value;
+
                 // ====== STRING ======
                 cmd.Parameters.Add("@SoHS", SqlDbType.VarChar).Value = dto.SoHS ?? "";
                 cmd.Parameters.Add("@SoBN", SqlDbType.VarChar).Value = dto.SoBN ?? "";

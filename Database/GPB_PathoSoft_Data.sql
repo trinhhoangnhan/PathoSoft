@@ -88,6 +88,12 @@ CREATE TABLE [dbo].[GPB_DICHVU](
 	[IDLoaiDVu] [int] NULL,
 	[CDate] [datetime] NULL,
 	[TenDV_Short] [nvarchar](1000) NULL,
+	[MaNhomDichVu] [varchar](100) NULL,
+	[TenNhomDichVu] [nvarchar](500) NULL,
+	[DonViTinh] [nvarchar](100) NULL,
+	[TrangThaiHIS] [int] NULL,
+	[NgayCapNhatHIS] [datetime] NULL,
+	[NgayDongBoHIS] [datetime] NULL,
  CONSTRAINT [PK_GPB_DICHVU] PRIMARY KEY CLUSTERED 
 (
 	[DVuCode] ASC
@@ -245,6 +251,11 @@ CREATE TABLE [dbo].[GPB_DVGUIMAU](
 	[LoaiDV] [int] NULL,
 	[NgungSD] [bit] NULL,
 	[IDDoiTac] [int] NULL,
+	[MaKhoaCha] [varchar](100) NULL,
+	[LoaiHIS] [nvarchar](100) NULL,
+	[TrangThaiHIS] [int] NULL,
+	[NgayCapNhatHIS] [datetime] NULL,
+	[NgayDongBoHIS] [datetime] NULL,
  CONSTRAINT [PK_GPB_DVGUIMAU] PRIMARY KEY CLUSTERED 
 (
 	[MaDonVi] ASC
@@ -638,8 +649,13 @@ SET QUOTED_IDENTIFIER ON
 GO
 CREATE TABLE [dbo].[utb_DM_BacSi_BV](
 	[MaBSi] [varchar](100) NOT NULL,
-	[TenBacSi] [nvarchar](100) NULL,
+	[TenBacSi] [nvarchar](500) NULL,
 	[TinhTrang] [smallint] NULL,
+	[MaKhoa] [varchar](100) NULL,
+	[TenKhoa] [nvarchar](500) NULL,
+	[MaNhanVien] [varchar](100) NULL,
+	[TrangThaiHIS] [int] NULL,
+	[NgayDongBoHIS] [datetime] NULL,
  CONSTRAINT [PK_utb_DM_BacSi_BV] PRIMARY KEY CLUSTERED 
 (
 	[MaBSi] ASC

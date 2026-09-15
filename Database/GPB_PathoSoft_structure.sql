@@ -273,6 +273,12 @@ CREATE TABLE [dbo].[GPB_DICHVU](
 	[IDLoaiDVu] [int] NULL,
 	[CDate] [datetime] NULL,
 	[TenDV_Short] [nvarchar](1000) NULL,
+	[MaNhomDichVu] [varchar](100) NULL,
+	[TenNhomDichVu] [nvarchar](500) NULL,
+	[DonViTinh] [nvarchar](100) NULL,
+	[TrangThaiHIS] [int] NULL,
+	[NgayCapNhatHIS] [datetime] NULL,
+	[NgayDongBoHIS] [datetime] NULL,
  CONSTRAINT [PK_GPB_DICHVU] PRIMARY KEY CLUSTERED 
 (
 	[DVuCode] ASC
@@ -430,6 +436,11 @@ CREATE TABLE [dbo].[GPB_DVGUIMAU](
 	[LoaiDV] [int] NULL,
 	[NgungSD] [bit] NULL,
 	[IDDoiTac] [int] NULL,
+	[MaKhoaCha] [varchar](100) NULL,
+	[LoaiHIS] [nvarchar](100) NULL,
+	[TrangThaiHIS] [int] NULL,
+	[NgayCapNhatHIS] [datetime] NULL,
+	[NgayDongBoHIS] [datetime] NULL,
  CONSTRAINT [PK_GPB_DVGUIMAU] PRIMARY KEY CLUSTERED 
 (
 	[MaDonVi] ASC
@@ -1012,6 +1023,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 CREATE TABLE [dbo].[GPB_NHANMAU](
 	[SoTieuBan] [varchar](20) NOT NULL,
+	[IDChiTietChiDinh] [bigint] NULL,
 	[SoHS] [varchar](20) NOT NULL,
 	[SoBN] [varchar](20) NOT NULL,
 	[DVuCode] [varchar](20) NOT NULL,
@@ -1073,6 +1085,10 @@ CREATE TABLE [dbo].[GPB_NHANMAU](
 	[SoTieuBan] ASC
 )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
 ) ON [PRIMARY]
+GO
+CREATE UNIQUE NONCLUSTERED INDEX [UX_GPB_NHANMAU_IDChiTietChiDinh]
+ON [dbo].[GPB_NHANMAU] ([IDChiTietChiDinh])
+WHERE [IDChiTietChiDinh] IS NOT NULL
 GO
 /****** Object:  Table [dbo].[GPB_NHANMAU_LOG]    Script Date: 08/25/2026 08:01:10 AM ******/
 SET ANSI_NULLS ON
@@ -1527,8 +1543,13 @@ SET QUOTED_IDENTIFIER ON
 GO
 CREATE TABLE [dbo].[utb_DM_BacSi_BV](
 	[MaBSi] [varchar](100) NOT NULL,
-	[TenBacSi] [nvarchar](100) NULL,
+	[TenBacSi] [nvarchar](500) NULL,
 	[TinhTrang] [smallint] NULL,
+	[MaKhoa] [varchar](100) NULL,
+	[TenKhoa] [nvarchar](500) NULL,
+	[MaNhanVien] [varchar](100) NULL,
+	[TrangThaiHIS] [int] NULL,
+	[NgayDongBoHIS] [datetime] NULL,
  CONSTRAINT [PK_utb_DM_BacSi_BV] PRIMARY KEY CLUSTERED 
 (
 	[MaBSi] ASC
@@ -3082,6 +3103,7 @@ BEGIN
         BEGIN
             UPDATE NM
             SET
+                NM.IDChiTietChiDinh = J.IDChiTietChiDinh,
                 NM.SoHS           = J.SoHS,
                 NM.SoBN           = J.SoBN,
                 NM.DVuCode        = J.DVuCode,
@@ -3133,6 +3155,7 @@ BEGIN
             CROSS APPLY OPENJSON(L.DataOld)
             WITH (
                 SoTieuBan       NVARCHAR(50),
+                IDChiTietChiDinh BIGINT,
                 SoHS            NVARCHAR(50),
                 SoBN            NVARCHAR(50),
                 DVuCode         NVARCHAR(50),
@@ -3185,7 +3208,7 @@ BEGIN
         ELSE IF @ActionType = 'DELETE'
         BEGIN
             INSERT INTO GPB_NHANMAU (
-                SoTieuBan, SoHS, SoBN, DVuCode, SoNhapVien, LoaiBN, HoTen,
+                SoTieuBan, IDChiTietChiDinh, SoHS, SoBN, DVuCode, SoNhapVien, LoaiBN, HoTen,
                 NamSinh, GioiTinh, DiaChi, Nghe, NgayLayMau, NgayNhan,
                 ChuanDoan, PPMo, DViChiDinh, PTVien, bKetQua1, bKetQua2,
                 DViThucHien, BSiChiDinh, SoXanh, IDDViGuiMau, SoTien,
@@ -3195,7 +3218,7 @@ BEGIN
                 IDNhanVienSale, TyleCK, DienGiaiPPMo, IDMarker, isScanedFile
             )
             SELECT
-                J.SoTieuBan, J.SoHS, J.SoBN, J.DVuCode, J.SoNhapVien, J.LoaiBN, J.HoTen,
+                J.SoTieuBan, J.IDChiTietChiDinh, J.SoHS, J.SoBN, J.DVuCode, J.SoNhapVien, J.LoaiBN, J.HoTen,
                 J.NamSinh, J.GioiTinh, J.DiaChi, J.Nghe, J.NgayLayMau, J.NgayNhan,
                 J.ChuanDoan, J.PPMo, J.DViChiDinh, J.PTVien, J.bKetQua1, J.bKetQua2,
                 J.DViThucHien, J.BSiChiDinh, J.SoXanh, J.IDDViGuiMau, J.SoTien,
@@ -3207,6 +3230,7 @@ BEGIN
             CROSS APPLY OPENJSON(L.DataOld)
             WITH (
                 SoTieuBan       NVARCHAR(50),
+                IDChiTietChiDinh BIGINT,
                 SoHS            NVARCHAR(50),
                 SoBN            NVARCHAR(50),
                 DVuCode         NVARCHAR(50),
@@ -6011,6 +6035,11 @@ BEGIN
 	  ,dvi.LoaiDV
 	  ,dvi.IDDoiTac
 	  ,dvi.NgungSD 
+	  ,dvi.MaKhoaCha
+	  ,dvi.LoaiHIS
+	  ,dvi.TrangThaiHIS
+	  ,dvi.NgayCapNhatHIS
+	  ,dvi.NgayDongBoHIS
 	  ,CASE LoaiDV
         WHEN 100 THEN N'Đơn vị gửi mẫu'
         WHEN 101 THEN N'Đơn vị chỉ định'
@@ -6332,6 +6361,11 @@ BEGIN
 		bs.MaBSi		AS ptvid
 		,bs.MaBSi		
 		,bs.TenBacSi	AS HoTen
+		,bs.MaKhoa
+		,bs.TenKhoa
+		,bs.MaNhanVien
+		,bs.TrangThaiHIS
+		,bs.NgayDongBoHIS
 		,ROW_NUMBER() OVER(ORDER BY MaBSi ASC) AS  STT
 	FROM 
 		utb_DM_BacSi_BV bs --HIS.dbo.utb_DM_BacSi bs 
@@ -6470,6 +6504,11 @@ BEGIN
 		bs.MaBSi		AS ptvid
 		,bs.MaBSi		
 		,bs.TenBacSi	AS HoTen
+		,bs.MaKhoa
+		,bs.TenKhoa
+		,bs.MaNhanVien
+		,bs.TrangThaiHIS
+		,bs.NgayDongBoHIS
 		,ROW_NUMBER() OVER(ORDER BY MaBSi ASC) AS  STT
 	FROM 
 		utb_DM_BacSi_BV bs --HIS.dbo.utb_DM_BacSi bs 
@@ -6532,7 +6571,8 @@ BEGIN
     SET @DenNgayDate = CAST(STUFF(STUFF(@denngay, 5, 0, '-'), 8, 0, '-') AS DATE);
 
     SELECT
-          yc.ID AS IDYeuCau
+          CAST(NULL AS BIGINT) AS IDChiTietChiDinh
+        , yc.ID AS IDYeuCau
         , yc.HoTenBenhNhan AS hoten
         , yc.GioiTinh AS gioi
         , '' AS gioitinh
@@ -6630,7 +6670,8 @@ BEGIN
     SET @DenNgayDate = CAST(STUFF(STUFF(@denngay, 5, 0, '-'), 8, 0, '-') AS DATE);
 
     SELECT
-          xn.HoTen AS hoten
+          xn.IDChiTietChiDinh
+        , xn.HoTen AS hoten
         , xn.GioiTinh AS gioi
         , '' AS gioitinh
         , xn.NamSinh AS namsinh
@@ -6717,7 +6758,8 @@ BEGIN
  -- interfering with SELECT statements.  
  SET NOCOUNT ON;  
  SELECT TOP 1  
-    xn.SoHS  
+    xn.IDChiTietChiDinh
+  , xn.SoHS  
   , xn.SoBN  
   , xn.HoTen  
   , xn.GioiTinh  
@@ -7618,7 +7660,8 @@ GO
 -- Description: <Description,,>    
 -- =============================================    
 CREATE PROCEDURE [dbo].[usp_GPB_InsertDaXacNhan]    
- @SoHS			VARCHAR(20)    
+ @IDChiTietChiDinh BIGINT = NULL
+,@SoHS			VARCHAR(20)    
 ,@SoBN			VARCHAR(20)    
 ,@SoNhapVien	VARCHAR(20)    
 ,@LoaiBN		INT    
@@ -7663,7 +7706,8 @@ AS
 BEGIN    
 	set @Tuoi = (YEAR(GETDATE() ) - @NamSinh)
  INSERT INTO [dbo].GPB_NHANMAU
-           ([SoHS]    
+           ([IDChiTietChiDinh]
+           ,[SoHS]    
            ,[SoBN]    
            ,[SoNhapVien]    
            ,[LoaiBN]    
@@ -7706,7 +7750,8 @@ BEGIN
 		   ,SlgLo
            )    
      VALUES    
-           (@SoHS    
+           (@IDChiTietChiDinh
+           ,@SoHS    
            ,@SoBN    
            ,@SoNhapVien    
            ,@LoaiBN    
@@ -13992,6 +14037,7 @@ BEGIN
         -- Restore = UPDATE
         UPDATE T
         SET 
+            T.IDChiTietChiDinh = j.IDChiTietChiDinh,
             T.HoTen         = j.HoTen,
             T.NamSinh       = j.NamSinh,
             T.GioiTinh      = j.GioiTinh,
@@ -14025,6 +14071,7 @@ BEGIN
         JOIN OPENJSON(@json)
         WITH (
             SoTieuBan     VARCHAR(20),
+            IDChiTietChiDinh BIGINT,
             HoTen         NVARCHAR(50),
             NamSinh       SMALLINT,
             GioiTinh      BIT,
@@ -14057,19 +14104,20 @@ BEGIN
     BEGIN
         -- Restore = INSERT
         INSERT INTO dbo.GPB_NHANMAU (
-            SoTieuBan, HoTen, NamSinh, GioiTinh, DiaChi, Nghe, NgayLayMau, NgayNhan,
+            SoTieuBan, IDChiTietChiDinh, HoTen, NamSinh, GioiTinh, DiaChi, Nghe, NgayLayMau, NgayNhan,
             ChuanDoan, PPMo, DViChiDinh, PTVien, BSiChiDinh, SoTien, Tuoi, ChatBP, DienThoai,
             NgayGioCDMau, SlgMau, DDCoDinhMau, SoBN, SoHS, SoNhapVien, Para, DoiTuong,
             DonGia, IDDoiTac, CDate, CHost, CVer, UpdDate, UpdHost, UpdVer
         )
         SELECT 
-            j.SoTieuBan, j.HoTen, j.NamSinh, j.GioiTinh, j.DiaChi, j.Nghe, j.NgayLayMau, j.NgayNhan,
+            j.SoTieuBan, j.IDChiTietChiDinh, j.HoTen, j.NamSinh, j.GioiTinh, j.DiaChi, j.Nghe, j.NgayLayMau, j.NgayNhan,
             j.ChuanDoan, j.PPMo, j.DViChiDinh, j.PTVien, j.BSiChiDinh, j.SoTien, j.Tuoi, j.ChatBP, j.DienThoai,
             j.NgayGioCDMau, j.SlgMau, j.DDCoDinhMau, j.SoBN, j.SoHS, j.SoNhapVien, j.Para, j.DoiTuong,
             j.DonGia, j.IDDoiTac, GETDATE(), HOST_NAME(), APP_NAME(), GETDATE(), HOST_NAME(), 'Restored from LogID ' + CAST(@LogID AS VARCHAR)
         FROM OPENJSON(@json)
         WITH (
             SoTieuBan     VARCHAR(20),
+            IDChiTietChiDinh BIGINT,
             HoTen         NVARCHAR(50),
             NamSinh       SMALLINT,
             GioiTinh      BIT,
@@ -14744,4 +14792,160 @@ End
 ' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'VIEW',@level1name=N'View_1'
 GO
 EXEC sys.sp_addextendedproperty @name=N'MS_DiagramPaneCount', @value=1 , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'VIEW',@level1name=N'View_1'
+GO
+
+/****** PathoSoft v1.2.0 - HIS master-data synchronization ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE PROCEDURE [dbo].[usp_GPB_HIS_UpsertBacSi]
+    @MaBacSi VARCHAR(100),
+    @HoTen NVARCHAR(500) = NULL,
+    @MaKhoa VARCHAR(100) = NULL,
+    @TenKhoa NVARCHAR(500) = NULL,
+    @MaNhanVien VARCHAR(100) = NULL,
+    @TrangThai INT = NULL,
+    @WasInserted BIT OUTPUT
+AS
+BEGIN
+    SET NOCOUNT ON;
+    SET @WasInserted = 0;
+
+    IF EXISTS (SELECT 1 FROM dbo.utb_DM_BacSi_BV WHERE MaBSi = @MaBacSi)
+    BEGIN
+        UPDATE dbo.utb_DM_BacSi_BV
+        SET TenBacSi = COALESCE(NULLIF(@HoTen, N''), TenBacSi),
+            MaKhoa = @MaKhoa,
+            TenKhoa = @TenKhoa,
+            MaNhanVien = @MaNhanVien,
+            TrangThaiHIS = @TrangThai,
+            NgayDongBoHIS = GETDATE()
+        WHERE MaBSi = @MaBacSi;
+    END
+    ELSE
+    BEGIN
+        INSERT dbo.utb_DM_BacSi_BV
+            (MaBSi, TenBacSi, TinhTrang, MaKhoa, TenKhoa,
+             MaNhanVien, TrangThaiHIS, NgayDongBoHIS)
+        VALUES
+            (@MaBacSi, ISNULL(@HoTen, N''), 0, @MaKhoa, @TenKhoa,
+             @MaNhanVien, @TrangThai, GETDATE());
+        SET @WasInserted = 1;
+    END
+END
+GO
+
+CREATE PROCEDURE [dbo].[usp_GPB_HIS_UpsertKhoaPhong]
+    @MaKhoaPhong VARCHAR(100),
+    @TenKhoaPhong NVARCHAR(500) = NULL,
+    @MaKhoaCha VARCHAR(100) = NULL,
+    @Loai NVARCHAR(100) = NULL,
+    @TrangThai INT = NULL,
+    @NgayCapNhat DATETIME = NULL,
+    @WasInserted BIT OUTPUT
+AS
+BEGIN
+    SET NOCOUNT ON;
+    SET @WasInserted = 0;
+
+    IF EXISTS (SELECT 1 FROM dbo.GPB_DVGUIMAU WHERE MaDonVi = @MaKhoaPhong)
+    BEGIN
+        UPDATE dbo.GPB_DVGUIMAU
+        SET TenDonVi = COALESCE(NULLIF(@TenKhoaPhong, N''), TenDonVi),
+            LoaiDV = 102,
+            IDDoiTac = 100,
+            MaKhoaCha = @MaKhoaCha,
+            LoaiHIS = @Loai,
+            TrangThaiHIS = @TrangThai,
+            NgayCapNhatHIS = @NgayCapNhat,
+            NgayDongBoHIS = GETDATE()
+        WHERE MaDonVi = @MaKhoaPhong;
+    END
+    ELSE
+    BEGIN
+        INSERT dbo.GPB_DVGUIMAU
+            (MaDonVi, TenDonVi, LoaiDV, NgungSD, IDDoiTac,
+             MaKhoaCha, LoaiHIS, TrangThaiHIS, NgayCapNhatHIS, NgayDongBoHIS)
+        VALUES
+            (@MaKhoaPhong, ISNULL(@TenKhoaPhong, N''), 102, 0, 100,
+             @MaKhoaCha, @Loai, @TrangThai, @NgayCapNhat, GETDATE());
+        SET @WasInserted = 1;
+    END
+END
+GO
+
+CREATE PROCEDURE [dbo].[usp_GPB_HIS_UpsertDichVu]
+    @MaDichVu VARCHAR(100),
+    @TenDichVu NVARCHAR(1000) = NULL,
+    @MaNhomDichVu VARCHAR(100) = NULL,
+    @TenNhomDichVu NVARCHAR(500) = NULL,
+    @DonViTinh NVARCHAR(100) = NULL,
+    @TrangThai INT = NULL,
+    @NgayCapNhat DATETIME = NULL,
+    @WasInserted BIT OUTPUT
+AS
+BEGIN
+    SET NOCOUNT ON;
+    SET @WasInserted = 0;
+
+    DECLARE @IDLoaiDVu INT = TRY_CONVERT(INT, @MaNhomDichVu);
+    IF @IDLoaiDVu IS NOT NULL
+       AND NOT EXISTS (SELECT 1 FROM dbo.GPB_LOAI WHERE IDLoai = @IDLoaiDVu)
+        SET @IDLoaiDVu = NULL;
+
+    IF EXISTS (SELECT 1 FROM dbo.GPB_DICHVU WHERE DVuCode = @MaDichVu)
+    BEGIN
+        UPDATE dbo.GPB_DICHVU
+        SET TenDVu = COALESCE(NULLIF(@TenDichVu, N''), TenDVu),
+            IDLoaiDVu = COALESCE(IDLoaiDVu, @IDLoaiDVu),
+            MaNhomDichVu = @MaNhomDichVu,
+            TenNhomDichVu = @TenNhomDichVu,
+            DonViTinh = @DonViTinh,
+            TrangThaiHIS = @TrangThai,
+            NgayCapNhatHIS = @NgayCapNhat,
+            NgayDongBoHIS = GETDATE()
+        WHERE DVuCode = @MaDichVu;
+    END
+    ELSE
+    BEGIN
+        INSERT dbo.GPB_DICHVU
+            (DVuCode, TenDVu, DonGia, Xoa, IDDDCoDinh, IDLoaiDVu,
+             CDate, TenDV_Short, MaNhomDichVu, TenNhomDichVu,
+             DonViTinh, TrangThaiHIS, NgayCapNhatHIS, NgayDongBoHIS)
+        VALUES
+            (@MaDichVu, ISNULL(@TenDichVu, N''), 0, 0, NULL, @IDLoaiDVu,
+             GETDATE(), @TenDichVu, @MaNhomDichVu, @TenNhomDichVu,
+             @DonViTinh, @TrangThai, @NgayCapNhat, GETDATE());
+        SET @WasInserted = 1;
+    END
+
+    SELECT @IDLoaiDVu = IDLoaiDVu
+    FROM dbo.GPB_DICHVU
+    WHERE DVuCode = @MaDichVu;
+
+    IF @IDLoaiDVu IS NOT NULL
+    BEGIN
+        IF EXISTS (SELECT 1 FROM dbo.GPB_PHANLOAIDVU WHERE dvucode = @MaDichVu)
+            UPDATE dbo.GPB_PHANLOAIDVU
+            SET IDLoai = @IDLoaiDVu
+            WHERE dvucode = @MaDichVu;
+        ELSE
+            INSERT dbo.GPB_PHANLOAIDVU (dvucode, IDLoai, TrangThai)
+            VALUES (@MaDichVu, @IDLoaiDVu, 0);
+    END
+
+    IF NOT EXISTS
+    (
+        SELECT 1 FROM dbo.GPB_BangGiaDVu
+        WHERE DVuCode = @MaDichVu AND IDDoiTac = 100
+    )
+    BEGIN
+        INSERT dbo.GPB_BangGiaDVu
+            (DVuCode, IDDoiTac, GiaDVu, BatDau, KetThuc, ApDung, GhiChu)
+        VALUES
+            (@MaDichVu, 100, 0, GETDATE(), NULL, 1,
+             N'Tự động tạo khi đồng bộ danh mục HIS');
+    END
+END
 GO

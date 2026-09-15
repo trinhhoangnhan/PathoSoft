@@ -265,7 +265,7 @@
             this.btnInKQDaiThe.Appearance.TextOptions.WordWrap = DevExpress.Utils.WordWrap.Wrap;
             this.btnInKQDaiThe.Location = new System.Drawing.Point(577, 4);
             this.btnInKQDaiThe.Name = "btnInKQDaiThe";
-            this.btnInKQDaiThe.Size = new System.Drawing.Size(94, 54);
+            this.btnInKQDaiThe.Size = new System.Drawing.Size(93, 54);
             this.btnInKQDaiThe.TabIndex = 8;
             this.btnInKQDaiThe.Text = "In KQ đại thể";
             this.btnInKQDaiThe.Click += new System.EventHandler(this.btnInKQDaiThe_Click);
@@ -576,10 +576,10 @@
             this.uct_ChupHinh.Dock = System.Windows.Forms.DockStyle.Fill;
             this.uct_ChupHinh.FlipVerticalImage = false;
             this.uct_ChupHinh.ImageBrightness = 0;
-            this.uct_ChupHinh.Location = new System.Drawing.Point(73, 28);
+            this.uct_ChupHinh.Location = new System.Drawing.Point(66, 28);
             this.uct_ChupHinh.Name = "uct_ChupHinh";
             this.uct_ChupHinh.SelectedCameraName = "Integrated Webcam";
-            this.uct_ChupHinh.Size = new System.Drawing.Size(643, 606);
+            this.uct_ChupHinh.Size = new System.Drawing.Size(650, 606);
             this.uct_ChupHinh.TabIndex = 1;
             // 
             // uct_AnomationCapture2
@@ -587,7 +587,7 @@
             this.uct_AnomationCapture2.Dock = System.Windows.Forms.DockStyle.Left;
             this.uct_AnomationCapture2.Location = new System.Drawing.Point(2, 28);
             this.uct_AnomationCapture2.Name = "uct_AnomationCapture2";
-            this.uct_AnomationCapture2.Size = new System.Drawing.Size(71, 606);
+            this.uct_AnomationCapture2.Size = new System.Drawing.Size(64, 606);
             this.uct_AnomationCapture2.TabIndex = 0;
             // 
             // groupControl1
@@ -693,9 +693,9 @@
             // 
             // pnlDieuKienCamera
             // 
-            this.pnlDieuKienCamera.Location = new System.Drawing.Point(612, 147);
+            this.pnlDieuKienCamera.Location = new System.Drawing.Point(539, 6);
             this.pnlDieuKienCamera.Name = "pnlDieuKienCamera";
-            this.pnlDieuKienCamera.Size = new System.Drawing.Size(295, 111);
+            this.pnlDieuKienCamera.Size = new System.Drawing.Size(379, 135);
             this.pnlDieuKienCamera.TabIndex = 207;
             // 
             // chkNhapTayMoTa
@@ -737,7 +737,7 @@
             // 
             this.labelViTriLayMau.Appearance.Font = new System.Drawing.Font("Tahoma", 9F);
             this.labelViTriLayMau.Appearance.Options.UseFont = true;
-            this.labelViTriLayMau.Location = new System.Drawing.Point(13, 204);
+            this.labelViTriLayMau.Location = new System.Drawing.Point(13, 194);
             this.labelViTriLayMau.Name = "labelViTriLayMau";
             this.labelViTriLayMau.Size = new System.Drawing.Size(90, 18);
             this.labelViTriLayMau.TabIndex = 202;
@@ -745,7 +745,7 @@
             // 
             // txtViTriLayMau
             // 
-            this.txtViTriLayMau.Location = new System.Drawing.Point(159, 200);
+            this.txtViTriLayMau.Location = new System.Drawing.Point(159, 190);
             this.txtViTriLayMau.Name = "txtViTriLayMau";
             this.txtViTriLayMau.Properties.Appearance.Font = new System.Drawing.Font("Tahoma", 9.5F);
             this.txtViTriLayMau.Properties.Appearance.Options.UseFont = true;
@@ -757,7 +757,7 @@
             // 
             this.labelKichThuoc.Appearance.Font = new System.Drawing.Font("Tahoma", 9F);
             this.labelKichThuoc.Appearance.Options.UseFont = true;
-            this.labelKichThuoc.Location = new System.Drawing.Point(13, 235);
+            this.labelKichThuoc.Location = new System.Drawing.Point(13, 225);
             this.labelKichThuoc.Name = "labelKichThuoc";
             this.labelKichThuoc.Size = new System.Drawing.Size(73, 18);
             this.labelKichThuoc.TabIndex = 203;
@@ -765,7 +765,7 @@
             // 
             // txtKichThuoc
             // 
-            this.txtKichThuoc.Location = new System.Drawing.Point(159, 231);
+            this.txtKichThuoc.Location = new System.Drawing.Point(159, 221);
             this.txtKichThuoc.Name = "txtKichThuoc";
             this.txtKichThuoc.Properties.Appearance.Font = new System.Drawing.Font("Tahoma", 9.5F);
             this.txtKichThuoc.Properties.Appearance.Options.UseFont = true;
@@ -777,7 +777,7 @@
             // 
             this.labelSoLuongManhMo.Appearance.Font = new System.Drawing.Font("Tahoma", 9F);
             this.labelSoLuongManhMo.Appearance.Options.UseFont = true;
-            this.labelSoLuongManhMo.Location = new System.Drawing.Point(422, 176);
+            this.labelSoLuongManhMo.Location = new System.Drawing.Point(422, 166);
             this.labelSoLuongManhMo.Name = "labelSoLuongManhMo";
             this.labelSoLuongManhMo.Size = new System.Drawing.Size(41, 18);
             this.labelSoLuongManhMo.TabIndex = 204;
@@ -785,7 +785,7 @@
             // 
             // txtSoLuongManhMo
             // 
-            this.txtSoLuongManhMo.Location = new System.Drawing.Point(520, 172);
+            this.txtSoLuongManhMo.Location = new System.Drawing.Point(520, 162);
             this.txtSoLuongManhMo.Name = "txtSoLuongManhMo";
             this.txtSoLuongManhMo.Properties.Appearance.Font = new System.Drawing.Font("Tahoma", 9.5F);
             this.txtSoLuongManhMo.Properties.Appearance.Options.UseFont = true;
@@ -797,7 +797,7 @@
             // 
             this.labelSoLuongBlock.Appearance.Font = new System.Drawing.Font("Tahoma", 9F);
             this.labelSoLuongBlock.Appearance.Options.UseFont = true;
-            this.labelSoLuongBlock.Location = new System.Drawing.Point(422, 207);
+            this.labelSoLuongBlock.Location = new System.Drawing.Point(422, 197);
             this.labelSoLuongBlock.Name = "labelSoLuongBlock";
             this.labelSoLuongBlock.Size = new System.Drawing.Size(86, 18);
             this.labelSoLuongBlock.TabIndex = 205;
@@ -806,7 +806,7 @@
             // txtSoLuongBlock
             // 
             this.txtSoLuongBlock.EditValue = "1";
-            this.txtSoLuongBlock.Location = new System.Drawing.Point(520, 203);
+            this.txtSoLuongBlock.Location = new System.Drawing.Point(520, 193);
             this.txtSoLuongBlock.Name = "txtSoLuongBlock";
             this.txtSoLuongBlock.Properties.Appearance.Font = new System.Drawing.Font("Tahoma", 9.5F);
             this.txtSoLuongBlock.Properties.Appearance.Options.UseFont = true;
@@ -818,7 +818,7 @@
             // 
             this.labelSoLuongLam.Appearance.Font = new System.Drawing.Font("Tahoma", 9F);
             this.labelSoLuongLam.Appearance.Options.UseFont = true;
-            this.labelSoLuongLam.Location = new System.Drawing.Point(422, 236);
+            this.labelSoLuongLam.Location = new System.Drawing.Point(422, 226);
             this.labelSoLuongLam.Name = "labelSoLuongLam";
             this.labelSoLuongLam.Size = new System.Drawing.Size(48, 18);
             this.labelSoLuongLam.TabIndex = 206;
@@ -827,7 +827,7 @@
             // 
             // txtSoLuongLam
             // 
-            this.txtSoLuongLam.Location = new System.Drawing.Point(520, 232);
+            this.txtSoLuongLam.Location = new System.Drawing.Point(520, 222);
             this.txtSoLuongLam.Name = "txtSoLuongLam";
             this.txtSoLuongLam.Properties.Appearance.Font = new System.Drawing.Font("Tahoma", 9.5F);
             this.txtSoLuongLam.Properties.Appearance.Options.UseFont = true;
@@ -1025,6 +1025,7 @@
             superToolTip4.Items.Add(toolTipItem4);
             this.btnTaoMoi.SuperTip = superToolTip4;
             this.btnTaoMoi.TabIndex = 207;
+            this.btnTaoMoi.Text = "Tạo mới";
             this.btnTaoMoi.ToolTip = "F12";
             this.btnTaoMoi.Click += new System.EventHandler(this.btnTaoMoi_Click);
             // 

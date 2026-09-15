@@ -6,6 +6,13 @@ namespace DTO
 {
     public class TTXacNhanDTO
     {
+        long? _IDChiTietChiDinh;
+        public long? IDChiTietChiDinh
+        {
+            get { return _IDChiTietChiDinh; }
+            set { _IDChiTietChiDinh = value; }
+        }
+
         string _SoHS;
         public string SoHS
         {

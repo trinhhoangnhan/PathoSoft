@@ -513,7 +513,7 @@ namespace PathoSoft
                 viTri = txtChatBP.Text.Trim();
 
             return string.Format(
-                "Block {0}: Cắt từ {1} của mẫu gửi có kích thước {2} với {3} mô, được đúc thành {4} block.",
+                "STB {0}: Cắt từ {1} của mẫu gửi có kích thước {2} với {3} mô, được đúc thành {4} block.",
                 SafeText(maBlock),
                 SafeText(viTri),
                 SafeText(kichThuoc),

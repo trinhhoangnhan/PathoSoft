@@ -18,6 +18,48 @@ namespace PathoSoft
         public frm_ThemBsCD()
         {
             InitializeComponent();
+            KhoiTaoNutDongBoHIS();
+        }
+
+        private SimpleButton btnDongBoHIS;
+
+        private void KhoiTaoNutDongBoHIS()
+        {
+            btnDongBoHIS = new SimpleButton();
+            btnDongBoHIS.Name = "btnDongBoHIS";
+            btnDongBoHIS.Text = "Đồng bộ HIS";
+            btnDongBoHIS.Location = new Point(800, 97);
+            btnDongBoHIS.Size = new Size(140, 37);
+            btnDongBoHIS.Anchor = AnchorStyles.Top;
+            btnDongBoHIS.ButtonStyle = DevExpress.XtraEditors.Controls.BorderStyles.HotFlat;
+            btnDongBoHIS.Click += btnDongBoHIS_Click;
+            panelControl1.Controls.Add(btnDongBoHIS);
+        }
+
+        private void btnDongBoHIS_Click(object sender, EventArgs e)
+        {
+            if (XtraMessageBox.Show(
+                    "Đồng bộ danh mục bác sĩ từ HIS vào PathoSoft?",
+                    "Xác nhận", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+                return;
+
+            try
+            {
+                Cursor.Current = Cursors.WaitCursor;
+                CnPKham();
+                DTO.HISSyncResultDTO result = HISIntegrationBUS.DongBoBacSi(conpk);
+                btnRefet_Click(sender, e);
+                XtraMessageBox.Show(result.ToString(), "Đồng bộ bác sĩ HIS");
+            }
+            catch (Exception ex)
+            {
+                XtraMessageBox.Show(ex.Message, "Lỗi đồng bộ HIS",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            finally
+            {
+                Cursor.Current = Cursors.Default;
+            }
         }
 
         public static string _strConnectPK;

@@ -1,4 +1,9 @@
-﻿USE [GPB_PathoSoft]
+﻿/*
+  LEGACY SNAPSHOT 2023 - KHÔNG DÙNG ĐỂ TRIỂN KHAI PATHOSOFT v1.2.0.
+  Cài mới: Database/00_Create_GPB_PathoSoft.sql + Database/GPB_PathoSoft_structure.sql
+  Nâng cấp DB hiện hữu: Database/UPGRADE_v1.2.0_HIS_Integration.sql
+*/
+USE [GPB_PathoSoft]
 GO
 /****** Object:  Table [dbo].[GPB_BENHPAP]    Script Date: 12/22/2023 2:19:12 PM ******/
 SET ANSI_NULLS ON
