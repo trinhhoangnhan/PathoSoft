@@ -16,15 +16,11 @@ namespace PathoSoft
     {
         public static string _strConnectPK;
         private SqlConnection conpk;
-        private readonly Timer _refreshTimer = new Timer();
         private DataSet _dashboardData;
 
         public frmDashboardLab()
         {
             InitializeComponent();
-
-            _refreshTimer.Interval = 60000;
-            _refreshTimer.Tick += refreshTimer_Tick;
         }
 
         private void frmDashboardLab_Load(object sender, EventArgs e)
@@ -50,7 +46,6 @@ namespace PathoSoft
         private void frmDashboardLab_FormClosed(object sender, FormClosedEventArgs e)
         {
             _refreshTimer.Stop();
-            _refreshTimer.Dispose();
             if (conpk != null)
             {
                 try { conpk.Close(); } catch { }

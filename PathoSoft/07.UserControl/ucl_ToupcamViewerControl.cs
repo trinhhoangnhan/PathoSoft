@@ -616,104 +616,26 @@ namespace PathoSoft
 
         private void ShowImageSettingsDialog()
         {
-            using (var f = new Form())
-            using (var lblSat = new Label())
-            using (var tbSat = new TrackBar())
-            using (var lblBri = new Label())
-            using (var tbBri = new TrackBar())
-            using (var lblCon = new Label())
-            using (var tbCon = new TrackBar())
-            using (var lblGam = new Label())
-            using (var tbGam = new TrackBar())
-            using (var btnOk = new Button())
-            using (var btnCancel = new Button())
+            using (frmToupCamBasicImageSettings dialog = new frmToupCamBasicImageSettings(
+                imgAdj_.Saturation, imgAdj_.Brightness, imgAdj_.Contrast, imgAdj_.Gamma))
             {
-                // Ensure Unicode-safe rendering with a font that supports Vietnamese
-                f.AutoScaleMode = AutoScaleMode.Font;
-                f.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point);
-                f.Text = "Cài đặt hình ảnh";
-                f.FormBorderStyle = FormBorderStyle.FixedDialog;
-                f.StartPosition = FormStartPosition.CenterParent;
-                f.MinimizeBox = false;
-                f.MaximizeBox = false;
-                f.ShowInTaskbar = false;
-                f.ClientSize = new Size(420, 300);
-
-                // Labels use GDI+ text rendering to avoid legacy GDI issues with Unicode on some systems
-                lblSat.UseCompatibleTextRendering = true;
-                lblBri.UseCompatibleTextRendering = true;
-                lblCon.UseCompatibleTextRendering = true;
-                lblGam.UseCompatibleTextRendering = true;
-
-                int xLabel = 10;
-                int xBar = 120;
-                int y = 15;
-                int dy = 55;
-                int wBar = 260;
-                lblSat.Text = "Saturation";
-                lblSat.SetBounds(xLabel, y, 100, 22);
-                tbSat.SetBounds(xBar, y - 5, wBar, 40);
-                tbSat.TickFrequency = 16;
-                y += dy;
-                lblBri.Text = "Brightness";
-                lblBri.SetBounds(xLabel, y, 100, 22);
-                tbBri.SetBounds(xBar, y - 5, wBar, 40);
-                tbBri.TickFrequency = 16;
-                y += dy;
-                lblCon.Text = "Contrast";
-                lblCon.SetBounds(xLabel, y, 100, 22);
-                tbCon.SetBounds(xBar, y - 5, wBar, 40);
-                tbCon.TickFrequency = 16;
-                y += dy;
-                lblGam.Text = "Gamma";
-                lblGam.SetBounds(xLabel, y, 100, 22);
-                tbGam.SetBounds(xBar, y - 5, wBar, 40);
-                tbGam.TickFrequency = 10;
-                y += dy;
-                btnOk.Text = "OK";
-                btnOk.SetBounds(220, y, 80, 28);
-                btnCancel.Text = "Hủy"; // Vietnamese text
-                btnCancel.SetBounds(310, y, 80, 28);
-                f.Controls.AddRange(new Control[] { lblSat, tbSat, lblBri, tbBri, lblCon, tbCon, lblGam, tbGam, btnOk, btnCancel });
-
-                try { tbSat.Minimum = Toupcam.SATURATION_MIN; tbSat.Maximum = Toupcam.SATURATION_MAX; }
-                catch { tbSat.Minimum = 0; tbSat.Maximum = 255; }
-                try { tbBri.Minimum = Toupcam.BRIGHTNESS_MIN; tbBri.Maximum = Toupcam.BRIGHTNESS_MAX; }
-                catch { tbBri.Minimum = -64; tbBri.Maximum = 64; }
-                try { tbCon.Minimum = Toupcam.CONTRAST_MIN; tbCon.Maximum = Toupcam.CONTRAST_MAX; }
-                catch { tbCon.Minimum = -100; tbCon.Maximum = 100; }
-                try { tbGam.Minimum = Toupcam.GAMMA_MIN; tbGam.Maximum = Toupcam.GAMMA_MAX; }
-                catch { tbGam.Minimum = 20; tbGam.Maximum = 180; }
-
-                tbSat.Value = Clamp(imgAdj_.Saturation, tbSat.Minimum, tbSat.Maximum);
-                tbBri.Value = Clamp(imgAdj_.Brightness, tbBri.Minimum, tbBri.Maximum);
-                tbCon.Value = Clamp(imgAdj_.Contrast, tbCon.Minimum, tbCon.Maximum);
-                tbGam.Value = Clamp(imgAdj_.Gamma, tbGam.Minimum, tbGam.Maximum);
-
-                btnOk.DialogResult = DialogResult.OK;
-                btnCancel.DialogResult = DialogResult.Cancel;
-                f.AcceptButton = btnOk;
-                f.CancelButton = btnCancel;
-
-                EventHandler applyLive = (s, e) =>
+                Action readDialogValues = () =>
                 {
-                    imgAdj_.Saturation = tbSat.Value;
-                    imgAdj_.Brightness = tbBri.Value;
-                    imgAdj_.Contrast = tbCon.Value;
-                    imgAdj_.Gamma = tbGam.Value;
+                    imgAdj_.Saturation = dialog.Saturation;
+                    imgAdj_.Brightness = dialog.Brightness;
+                    imgAdj_.Contrast = dialog.Contrast;
+                    imgAdj_.Gamma = dialog.Gamma;
+                };
+
+                dialog.ValuesChanged += (sender, args) =>
+                {
+                    readDialogValues();
                     ApplyImageAdjustmentsToCamera();
                 };
-                tbSat.Scroll += applyLive;
-                tbBri.Scroll += applyLive;
-                tbCon.Scroll += applyLive;
-                tbGam.Scroll += applyLive;
 
-                if (f.ShowDialog(FindForm()) == DialogResult.OK)
+                if (dialog.ShowDialog(FindForm()) == DialogResult.OK)
                 {
-                    imgAdj_.Saturation = tbSat.Value;
-                    imgAdj_.Brightness = tbBri.Value;
-                    imgAdj_.Contrast = tbCon.Value;
-                    imgAdj_.Gamma = tbGam.Value;
+                    readDialogValues();
                     ApplyImageAdjustmentsToCamera();
                 }
             }

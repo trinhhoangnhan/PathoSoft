@@ -69,8 +69,11 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="BienLaiDao.cs" />
+    <Compile Include="DigitalSignatureDAO.cs" />
     <Compile Include="GPBDSYeuCauDichVuImportDAO.cs" />
     <Compile Include="HISIntegrationDAO.cs" />
+    <Compile Include="DanhMucTiepNhanDAO.cs" />
+    <Compile Include="DanhMucSoTieuBanDAO.cs" />
     <Compile Include="TimKiemKQTiepNhanDAO.cs" />
     <Compile Include="KetQuaDaiTheDAO.cs" />
     <Compile Include="LabDashboardDAO.cs" />

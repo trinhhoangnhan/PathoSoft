@@ -27,6 +27,7 @@ namespace PathoSoft
             this.txtTenDonViTinh = new DevExpress.XtraEditors.TextEdit();
             this.gridLookUpEditCapDonViTinh = new DevExpress.XtraEditors.GridLookUpEdit();
             this.gridLookUpEditCapDonViTinhView = new DevExpress.XtraGrid.Views.Grid.GridView();
+            this.colCapDonViTinhLookup = new DevExpress.XtraGrid.Columns.GridColumn();
             this.chkTrangThai = new DevExpress.XtraEditors.CheckEdit();
             this.txtMoTa = new DevExpress.XtraEditors.TextEdit();
             this.btnThem = new DevExpress.XtraEditors.SimpleButton();
@@ -138,11 +139,21 @@ namespace PathoSoft
             // 
             // gridLookUpEditCapDonViTinhView
             // 
+            this.gridLookUpEditCapDonViTinhView.Columns.AddRange(new DevExpress.XtraGrid.Columns.GridColumn[] {
+            this.colCapDonViTinhLookup});
             this.gridLookUpEditCapDonViTinhView.FocusRectStyle = DevExpress.XtraGrid.Views.Grid.DrawFocusRectStyle.RowFocus;
             this.gridLookUpEditCapDonViTinhView.Name = "gridLookUpEditCapDonViTinhView";
             this.gridLookUpEditCapDonViTinhView.OptionsBehavior.Editable = false;
             this.gridLookUpEditCapDonViTinhView.OptionsSelection.EnableAppearanceFocusedCell = false;
             this.gridLookUpEditCapDonViTinhView.OptionsView.ShowGroupPanel = false;
+            // 
+            // colCapDonViTinhLookup
+            // 
+            this.colCapDonViTinhLookup.Caption = "Cấp đơn vị tính";
+            this.colCapDonViTinhLookup.FieldName = "Name";
+            this.colCapDonViTinhLookup.Name = "colCapDonViTinhLookup";
+            this.colCapDonViTinhLookup.Visible = true;
+            this.colCapDonViTinhLookup.VisibleIndex = 0;
             // 
             // chkTrangThai
             // 
@@ -293,6 +304,7 @@ namespace PathoSoft
         private DevExpress.XtraEditors.TextEdit txtTenDonViTinh;
         private DevExpress.XtraEditors.GridLookUpEdit gridLookUpEditCapDonViTinh;
         private DevExpress.XtraGrid.Views.Grid.GridView gridLookUpEditCapDonViTinhView;
+        private DevExpress.XtraGrid.Columns.GridColumn colCapDonViTinhLookup;
         private DevExpress.XtraEditors.CheckEdit chkTrangThai;
         private DevExpress.XtraEditors.TextEdit txtMoTa;
         private DevExpress.XtraEditors.SimpleButton btnThem;

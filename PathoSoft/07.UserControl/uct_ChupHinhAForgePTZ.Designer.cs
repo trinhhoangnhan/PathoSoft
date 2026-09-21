@@ -37,6 +37,7 @@ namespace PathoSoft
             this.lblStatus = new DevExpress.XtraEditors.LabelControl();
             this.picPreview = new DevExpress.XtraEditors.PictureEdit();
             this.pnlPtzInternal = new DevExpress.XtraEditors.PanelControl();
+            this._ptzPanel = new PathoSoft.uct_ChupHinhAForgePTZ_PTZ();
             this.layoutMain.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pnlTop)).BeginInit();
             this.pnlTop.SuspendLayout();
@@ -143,11 +144,35 @@ namespace PathoSoft
             // 
             // pnlPtzInternal
             // 
+            this.pnlPtzInternal.Controls.Add(this._ptzPanel);
             this.pnlPtzInternal.Dock = System.Windows.Forms.DockStyle.Fill;
             this.pnlPtzInternal.Location = new System.Drawing.Point(3, 595);
             this.pnlPtzInternal.Name = "pnlPtzInternal";
             this.pnlPtzInternal.Size = new System.Drawing.Size(915, 106);
             this.pnlPtzInternal.TabIndex = 2;
+            // 
+            // _ptzPanel
+            // 
+            this._ptzPanel.Dock = System.Windows.Forms.DockStyle.Fill;
+            this._ptzPanel.Location = new System.Drawing.Point(2, 2);
+            this._ptzPanel.Name = "_ptzPanel";
+            this._ptzPanel.Size = new System.Drawing.Size(911, 102);
+            this._ptzPanel.TabIndex = 0;
+            this._ptzPanel.PtzUpClick += new System.EventHandler(this.BtnPtzUp_Click);
+            this._ptzPanel.PtzDownClick += new System.EventHandler(this.BtnPtzDown_Click);
+            this._ptzPanel.PtzLeftClick += new System.EventHandler(this.BtnPtzLeft_Click);
+            this._ptzPanel.PtzRightClick += new System.EventHandler(this.BtnPtzRight_Click);
+            this._ptzPanel.PtzHomeClick += new System.EventHandler(this.BtnPtzHome_Click);
+            this._ptzPanel.ZoomOutClick += new System.EventHandler(this.BtnZoomOut_Click);
+            this._ptzPanel.ZoomInClick += new System.EventHandler(this.BtnZoomIn_Click);
+            this._ptzPanel.FocusOutClick += new System.EventHandler(this.BtnFocusOut_Click);
+            this._ptzPanel.FocusInClick += new System.EventHandler(this.BtnFocusIn_Click);
+            this._ptzPanel.PtzRefreshClick += new System.EventHandler(this.BtnPtzRefresh_Click);
+            this._ptzPanel.ZoomValueChanged += new System.EventHandler<int>(this.TrZoom_ValueChanged);
+            this._ptzPanel.FocusValueChanged += new System.EventHandler<int>(this.TrFocus_ValueChanged);
+            this._ptzPanel.BrightnessValueChanged += new System.EventHandler<int>(this.TrBrightness_ValueChanged);
+            this._ptzPanel.AutoFocusChanged += new System.EventHandler<bool>(this.TrAutoFocus_CheckedChanged);
+            this._ptzPanel.FlipVerticalChanged += new System.EventHandler<bool>(this.TrFlipVertical_CheckedChanged);
             // 
             // uct_ChupHinhAForgePTZ
             // 
@@ -180,5 +205,6 @@ namespace PathoSoft
         private DevExpress.XtraEditors.LabelControl lblStatus;
         private DevExpress.XtraEditors.PictureEdit picPreview;
         private DevExpress.XtraEditors.PanelControl pnlPtzInternal;
+        private PathoSoft.uct_ChupHinhAForgePTZ_PTZ _ptzPanel;
     }
 }

@@ -87,7 +87,6 @@ namespace PathoSoft
 
         private DateTime cDate = DateTime.Today;//ngay xac nha cua ket qua
 
-        public MemoEdit edit = new MemoEdit();
         private DataView dvVietTat = null;
 
         //dataTran[0]: lan ; dataTran[1]: 1=reload 0=No reload
@@ -899,11 +898,56 @@ namespace PathoSoft
             }
         }
 
+        private async void btnKyVaPhatHanh_Click(object sender, EventArgs e)
+        {
+            if (flagKQ == 0)
+            {
+                XtraMessageBox.Show("Chưa có kết quả!", "Thông báo");
+                return;
+            }
+            if (flagLuu != 1)
+            {
+                XtraMessageBox.Show("Chưa lưu kết quả!", "Thông báo");
+                return;
+            }
+
+            btnKyVaPhatHanh.Enabled = false;
+            try
+            {
+                string pdfPath = Infrastructure.DigitalSignatureWorkflow.GetUnsignedPdfPath(txtSoTieuBan.Text);
+                using (rptKQPAP report = new rptKQPAP())
+                {
+                    if (SerDataToReport(report) != 0)
+                        throw new InvalidOperationException("Bạn chưa nhập kết luận.");
+                    report.ExportToPdf(pdfPath);
+                }
+                DigitalSignaturePublishResultDTO result =
+                    await Infrastructure.DigitalSignatureWorkflow.SignAndPublishAsync(
+                        txtSoTieuBan.Text, "PAP", pdfPath);
+                processPhatHanh(false);
+                XtraMessageBox.Show("Ký và phát hành thành công.\r\nPDF đã ký: " +
+                    result.SignedFilePath + (result.HasHisOrder
+                        ? "\r\nĐã cập nhật trạng thái hoàn thành sang HIS."
+                        : "\r\nHồ sơ nội bộ không có chỉ định HIS."),
+                    "Ký số", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            catch (Exception ex)
+            {
+                btnKyVaPhatHanh.Enabled = true;
+                XtraMessageBox.Show(ex.Message, "Ký và phát hành thất bại",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
         private void CapNhatHoanThanhKetQuaHIS()
         {
             try
             {
-                HISIntegrationBUS.HoanThanhKetQuaTheoSoTieuBan(txtSoTieuBan.Text, conpk);
+                using (SqlConnection conHis = HISDatabase.OpenConnection())
+                {
+                    HISIntegrationBUS.HoanThanhKetQuaTheoSoTieuBan(
+                        txtSoTieuBan.Text, conHis, conpk);
+                }
             }
             catch (Exception ex)
             {
@@ -1459,9 +1503,10 @@ namespace PathoSoft
 
         private void btngo_Click(object sender, EventArgs e)
         {
-            string SoTieuBan = txtSoTieuBan.Text;
-            if (SoTieuBan.Equals(""))
+            string SoTieuBan = (txtSoTieuBan.Text ?? string.Empty).Trim().ToUpperInvariant();
+            if (string.IsNullOrWhiteSpace(SoTieuBan))
                 return;
+            txtSoTieuBan.Text = SoTieuBan;
             Xn = new TTXacNhanDTO();
             DataTable dt = GetThongTinSearchBUS.SearchDaXacNhanBySoTB(SoTieuBan, conpk);
             if (dt != null)
@@ -1697,7 +1742,7 @@ namespace PathoSoft
                     resultText = originalText.Substring(0, head) + replaceText + originalText.Substring(tail + 1);
                     textBox.Text = resultText;
                     textBox.SelectionStart = tail + 2 + replaceText.Length - tempText.Length;
-                    edit.ScrollToCaret();
+                    textBox.ScrollToCaret();
                 }
             }
         }

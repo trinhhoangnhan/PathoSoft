@@ -85,7 +85,9 @@
             this.simpleButton3 = new DevExpress.XtraEditors.SimpleButton();
             this.simpleButton4 = new DevExpress.XtraEditors.SimpleButton();
             this.panelControl3 = new DevExpress.XtraEditors.PanelControl();
-            this.listView1 = new System.Windows.Forms.ListView();
+            this.gridDanhSach = new DevExpress.XtraGrid.GridControl();
+            this.viewDanhSach = new DevExpress.XtraGrid.Views.Grid.GridView();
+            this.colThongTin = new DevExpress.XtraGrid.Columns.GridColumn();
             this.panelControl5 = new DevExpress.XtraEditors.PanelControl();
             this.labelControl5 = new DevExpress.XtraEditors.LabelControl();
             this.labelControl14 = new DevExpress.XtraEditors.LabelControl();
@@ -127,6 +129,8 @@
             this.panelControl4.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.panelControl3)).BeginInit();
             this.panelControl3.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.gridDanhSach)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.viewDanhSach)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.panelControl5)).BeginInit();
             this.panelControl5.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.datDenNgay.Properties)).BeginInit();
@@ -713,7 +717,7 @@
             // 
             // panelControl3
             // 
-            this.panelControl3.Controls.Add(this.listView1);
+            this.panelControl3.Controls.Add(this.gridDanhSach);
             this.panelControl3.Controls.Add(this.panelControl5);
             this.panelControl3.Dock = System.Windows.Forms.DockStyle.Left;
             this.panelControl3.Location = new System.Drawing.Point(0, 115);
@@ -721,15 +725,38 @@
             this.panelControl3.Size = new System.Drawing.Size(376, 534);
             this.panelControl3.TabIndex = 102;
             // 
-            // listView1
+            // gridDanhSach
             // 
-            this.listView1.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.listView1.HideSelection = false;
-            this.listView1.Location = new System.Drawing.Point(2, 120);
-            this.listView1.Name = "listView1";
-            this.listView1.Size = new System.Drawing.Size(372, 412);
-            this.listView1.TabIndex = 0;
-            this.listView1.UseCompatibleStateImageBehavior = false;
+            this.gridDanhSach.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.gridDanhSach.Location = new System.Drawing.Point(2, 120);
+            this.gridDanhSach.MainView = this.viewDanhSach;
+            this.gridDanhSach.Name = "gridDanhSach";
+            this.gridDanhSach.Size = new System.Drawing.Size(372, 412);
+            this.gridDanhSach.TabIndex = 0;
+            this.gridDanhSach.ViewCollection.AddRange(new DevExpress.XtraGrid.Views.Base.BaseView[] {
+            this.viewDanhSach});
+            // 
+            // viewDanhSach
+            // 
+            this.viewDanhSach.Columns.AddRange(new DevExpress.XtraGrid.Columns.GridColumn[] {
+            this.colThongTin});
+            this.viewDanhSach.GridControl = this.gridDanhSach;
+            this.viewDanhSach.Name = "viewDanhSach";
+            this.viewDanhSach.OptionsBehavior.AutoPopulateColumns = false;
+            this.viewDanhSach.OptionsBehavior.Editable = false;
+            this.viewDanhSach.OptionsFind.AlwaysVisible = true;
+            this.viewDanhSach.OptionsFind.Condition = DevExpress.Data.Filtering.FilterCondition.Contains;
+            this.viewDanhSach.OptionsFind.FindFilterColumns = "*";
+            this.viewDanhSach.OptionsSelection.EnableAppearanceFocusedCell = false;
+            this.viewDanhSach.OptionsView.ShowGroupPanel = false;
+            // 
+            // colThongTin
+            // 
+            this.colThongTin.Caption = "Thông tin";
+            this.colThongTin.FieldName = "ThongTin";
+            this.colThongTin.Name = "colThongTin";
+            this.colThongTin.Visible = true;
+            this.colThongTin.VisibleIndex = 0;
             // 
             // panelControl5
             // 
@@ -1002,6 +1029,8 @@
             this.panelControl4.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.panelControl3)).EndInit();
             this.panelControl3.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.gridDanhSach)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.viewDanhSach)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.panelControl5)).EndInit();
             this.panelControl5.ResumeLayout(false);
             this.panelControl5.PerformLayout();
@@ -1056,7 +1085,9 @@
         private DevExpress.XtraEditors.SimpleButton simpleButton4;
         private DevExpress.XtraEditors.PanelControl panelControl3;
         private DevExpress.XtraEditors.PanelControl panelControl5;
-        private System.Windows.Forms.ListView listView1;
+        private DevExpress.XtraGrid.GridControl gridDanhSach;
+        private DevExpress.XtraGrid.Views.Grid.GridView viewDanhSach;
+        private DevExpress.XtraGrid.Columns.GridColumn colThongTin;
         private DevExpress.XtraEditors.PanelControl panelControl7;
         private DevExpress.XtraEditors.LabelControl labelControl5;
         private DevExpress.XtraEditors.LabelControl labelControl14;

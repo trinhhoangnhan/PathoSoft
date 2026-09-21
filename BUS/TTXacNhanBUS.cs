@@ -15,6 +15,46 @@ namespace BUS
             return TTXacNhanDAO.InsertDaXacNhan(tt,  conpk);           
         }
 
+        /// <summary>
+        /// Xác nhận nhận mẫu và chỉ cập nhật số tiêu bản khi INSERT thành công.
+        /// Hai thao tác được DAO thực hiện trong cùng một transaction.
+        /// </summary>
+        public static Boolean XacNhanMau(TTXacNhanDTO tt, int loai,
+            int nam, int thang, long max, bool capNhatSoMax, SqlConnection conpk)
+        {
+            tt.ThanhTien = tt.DonGia;// *tt.SlgMau;
+            return TTXacNhanDAO.XacNhanMau(
+                tt, loai, nam, thang, max, capNhatSoMax, conpk);
+        }
+
+        /// <summary>
+        /// Xác nhận theo ma trận cấu hình số tiêu bản mới.
+        /// </summary>
+        public static Boolean XacNhanMau(TTXacNhanDTO tt, int loai,
+            int idCauHinhSTB, string formatSTB, int lengSTB,
+            int nam, int thang, long max, bool capNhatSoMax, SqlConnection conpk)
+        {
+            tt.ThanhTien = tt.DonGia;// *tt.SlgMau;
+
+            if (capNhatSoMax)
+            {
+                if (loai <= 0 || idCauHinhSTB <= 0)
+                    throw new InvalidOperationException(
+                        "Chưa xác định được cấu hình số tiêu bản.");
+
+                string soTieuBan = DanhMucSoTieuBanBUS.TaoSoTieuBan(
+                    formatSTB, lengSTB, max, DateTime.Today);
+                if (!string.Equals(soTieuBan, tt.SoTieuBan,
+                    StringComparison.OrdinalIgnoreCase))
+                    throw new InvalidOperationException(
+                        "Số tiêu bản không còn phù hợp với cấu hình đang chọn. Hãy tạo lại số tiêu bản.");
+            }
+
+            return TTXacNhanDAO.XacNhanMau(
+                tt, loai, idCauHinhSTB, formatSTB, lengSTB,
+                nam, thang, max, capNhatSoMax, conpk);
+        }
+
         public static Boolean UpdateTrangThaiYeuCau(int idYeuCau, int trangThai, SqlConnection conpk)
         {
             return TTXacNhanDAO.UpdateTrangThaiYeuCau(idYeuCau, trangThai, conpk);
@@ -37,7 +77,7 @@ namespace BUS
         {
             return TTXacNhanDAO.GetDanhSachSoTiepTheo(conpk);
         }
-        public static Boolean UpdateMax(int Loai, int Nam, int Thang, int Max, SqlConnection conpk)
+        public static Boolean UpdateMax(int Loai, int Nam, int Thang, long Max, SqlConnection conpk)
         {
             return TTXacNhanDAO.UpdateMax(Loai, Nam, Thang, Max, conpk);
         }

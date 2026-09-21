@@ -1,18 +1,54 @@
-﻿namespace PathoSoft {     partial class frmTech_1_MoTaDaiThe     {         /// <summary>         /// Required designer variable.         /// </summary>         private System.ComponentModel.IContainer components = null;          /// <summary>         /// Clean up any resources being used.         /// </summary>         /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>         protected override void Dispose(bool disposing)         {             if (disposing && (components != null))             {                 components.Dispose();             }             base.Dispose(disposing);         }          #region Windows Form Designer generated code          /// <summary>         /// Required method for Designer support - do not modify         /// the contents of this method with the code editor.         /// </summary>         private void InitializeComponent()         {             this.components = new System.ComponentModel.Container();
+﻿namespace PathoSoft
+{
+    partial class frmTech_1_MoTaDaiThe
+    {
+        private DevExpress.XtraTreeList.Columns.TreeListColumn colBlockMa;
+        private DevExpress.XtraTreeList.Columns.TreeListColumn colBlockViTriLayMau;
+        private DevExpress.XtraTreeList.Columns.TreeListColumn colBlockKichThuoc;
+        private DevExpress.XtraTreeList.Columns.TreeListColumn colBlockSoLuongManhMo;
+        private DevExpress.XtraTreeList.Columns.TreeListColumn colBlockSoLuongBlock;
+        private DevExpress.XtraTreeList.Columns.TreeListColumn colBlockMoTa;
+        /// <summary>
+        /// Required designer variable.
+        /// </summary>
+        private System.ComponentModel.IContainer components = null;
+
+        /// <summary>
+        /// Clean up any resources being used.
+        /// </summary>
+        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing && (components != null))
+            {
+                components.Dispose();
+            }
+            base.Dispose(disposing);
+        }
+
+        #region Windows Form Designer generated code
+
+        /// <summary>
+        /// Required method for Designer support - do not modify
+        /// the contents of this method with the code editor.
+        /// </summary>
+        private void InitializeComponent()
+        {
+            this.components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmTech_1_MoTaDaiThe));
-            DevExpress.Utils.SuperToolTip superToolTip5 = new DevExpress.Utils.SuperToolTip();
-            DevExpress.Utils.ToolTipTitleItem toolTipTitleItem6 = new DevExpress.Utils.ToolTipTitleItem();
-            DevExpress.Utils.ToolTipItem toolTipItem5 = new DevExpress.Utils.ToolTipItem();
-            DevExpress.Utils.SuperToolTip superToolTip6 = new DevExpress.Utils.SuperToolTip();
-            DevExpress.Utils.ToolTipTitleItem toolTipTitleItem7 = new DevExpress.Utils.ToolTipTitleItem();
-            DevExpress.Utils.ToolTipItem toolTipItem6 = new DevExpress.Utils.ToolTipItem();
-            DevExpress.Utils.SuperToolTip superToolTip7 = new DevExpress.Utils.SuperToolTip();
-            DevExpress.Utils.ToolTipTitleItem toolTipTitleItem8 = new DevExpress.Utils.ToolTipTitleItem();
-            DevExpress.Utils.ToolTipItem toolTipItem7 = new DevExpress.Utils.ToolTipItem();
-            DevExpress.Utils.ToolTipTitleItem toolTipTitleItem9 = new DevExpress.Utils.ToolTipTitleItem();
+            DevExpress.Utils.SuperToolTip superToolTip1 = new DevExpress.Utils.SuperToolTip();
+            DevExpress.Utils.ToolTipTitleItem toolTipTitleItem1 = new DevExpress.Utils.ToolTipTitleItem();
+            DevExpress.Utils.ToolTipItem toolTipItem1 = new DevExpress.Utils.ToolTipItem();
+            DevExpress.Utils.SuperToolTip superToolTip2 = new DevExpress.Utils.SuperToolTip();
+            DevExpress.Utils.ToolTipTitleItem toolTipTitleItem2 = new DevExpress.Utils.ToolTipTitleItem();
+            DevExpress.Utils.ToolTipItem toolTipItem2 = new DevExpress.Utils.ToolTipItem();
             DevExpress.Utils.SuperToolTip superToolTip3 = new DevExpress.Utils.SuperToolTip();
             DevExpress.Utils.ToolTipTitleItem toolTipTitleItem3 = new DevExpress.Utils.ToolTipTitleItem();
             DevExpress.Utils.ToolTipItem toolTipItem3 = new DevExpress.Utils.ToolTipItem();
+            DevExpress.Utils.ToolTipTitleItem toolTipTitleItem4 = new DevExpress.Utils.ToolTipTitleItem();
+            DevExpress.Utils.SuperToolTip superToolTip4 = new DevExpress.Utils.SuperToolTip();
+            DevExpress.Utils.ToolTipTitleItem toolTipTitleItem5 = new DevExpress.Utils.ToolTipTitleItem();
+            DevExpress.Utils.ToolTipItem toolTipItem4 = new DevExpress.Utils.ToolTipItem();
             this.ptnByTB = new DevExpress.XtraEditors.PanelControl();
             this.btngo = new DevExpress.XtraEditors.SimpleButton();
             this.btnNext = new DevExpress.XtraEditors.SimpleButton();
@@ -52,10 +88,15 @@
             this.splitterControl3 = new DevExpress.XtraEditors.SplitterControl();
             this.panelControl5 = new DevExpress.XtraEditors.PanelControl();
             this.listBlock = new DevExpress.XtraTreeList.TreeList();
+            this.colBlockMa = new DevExpress.XtraTreeList.Columns.TreeListColumn();
+            this.colBlockViTriLayMau = new DevExpress.XtraTreeList.Columns.TreeListColumn();
+            this.colBlockKichThuoc = new DevExpress.XtraTreeList.Columns.TreeListColumn();
+            this.colBlockSoLuongManhMo = new DevExpress.XtraTreeList.Columns.TreeListColumn();
+            this.colBlockSoLuongBlock = new DevExpress.XtraTreeList.Columns.TreeListColumn();
+            this.colBlockMoTa = new DevExpress.XtraTreeList.Columns.TreeListColumn();
             this.panelControl1 = new DevExpress.XtraEditors.PanelControl();
             this.pnlDieuKienCamera = new DevExpress.XtraEditors.PanelControl();
             this.chkNhapTayMoTa = new DevExpress.XtraEditors.CheckEdit();
-            this.radTrangThaiSoTieuBan = new DevExpress.XtraEditors.RadioGroup();
             this.labelKichThuocTong = new DevExpress.XtraEditors.LabelControl();
             this.txtKichThuocTong = new DevExpress.XtraEditors.TextEdit();
             this.labelViTriLayMau = new DevExpress.XtraEditors.LabelControl();
@@ -114,7 +155,6 @@
             this.panelControl1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pnlDieuKienCamera)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.chkNhapTayMoTa.Properties)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.radTrangThaiSoTieuBan.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtKichThuocTong.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtViTriLayMau.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtKichThuoc.Properties)).BeginInit();
@@ -174,12 +214,12 @@
             this.btnNext.Margin = new System.Windows.Forms.Padding(4);
             this.btnNext.Name = "btnNext";
             this.btnNext.Size = new System.Drawing.Size(68, 66);
-            toolTipTitleItem6.Text = "Phím tắt";
-            toolTipItem5.LeftIndent = 6;
-            toolTipItem5.Text = "F12\r\n";
-            superToolTip5.Items.Add(toolTipTitleItem6);
-            superToolTip5.Items.Add(toolTipItem5);
-            this.btnNext.SuperTip = superToolTip5;
+            toolTipTitleItem1.Text = "Phím tắt";
+            toolTipItem1.LeftIndent = 6;
+            toolTipItem1.Text = "F12\r\n";
+            superToolTip1.Items.Add(toolTipTitleItem1);
+            superToolTip1.Items.Add(toolTipItem1);
+            this.btnNext.SuperTip = superToolTip1;
             this.btnNext.TabIndex = 5;
             this.btnNext.ToolTip = "F12";
             this.btnNext.Click += new System.EventHandler(this.btnNext_Click);
@@ -196,12 +236,12 @@
             this.btnPrevious.Margin = new System.Windows.Forms.Padding(4);
             this.btnPrevious.Name = "btnPrevious";
             this.btnPrevious.Size = new System.Drawing.Size(68, 66);
-            toolTipTitleItem7.Text = "Phím tắt";
-            toolTipItem6.LeftIndent = 6;
-            toolTipItem6.Text = "F11\r\n";
-            superToolTip6.Items.Add(toolTipTitleItem7);
-            superToolTip6.Items.Add(toolTipItem6);
-            this.btnPrevious.SuperTip = superToolTip6;
+            toolTipTitleItem2.Text = "Phím tắt";
+            toolTipItem2.LeftIndent = 6;
+            toolTipItem2.Text = "F11\r\n";
+            superToolTip2.Items.Add(toolTipTitleItem2);
+            superToolTip2.Items.Add(toolTipItem2);
+            this.btnPrevious.SuperTip = superToolTip2;
             this.btnPrevious.TabIndex = 3;
             this.btnPrevious.ToolTip = "F11";
             this.btnPrevious.Click += new System.EventHandler(this.btnPrevious_Click);
@@ -227,17 +267,17 @@
             this.txtSoTieuBan.Properties.MaskSettings.Set("ignoreMaskBlank", false);
             this.txtSoTieuBan.Properties.MaxLength = 9;
             this.txtSoTieuBan.Size = new System.Drawing.Size(183, 40);
-            superToolTip7.AllowHtmlText = DevExpress.Utils.DefaultBoolean.True;
-            toolTipTitleItem8.Text = "Số tiêu bản theo chuẩn sau:";
-            toolTipItem7.LeftIndent = 6;
-            toolTipItem7.Text = "Pyy-xxxxx\r\n<b>B:</b> mã dành cho GPB\r\n<b>yy:</b> 2 số cuối của năm\r\n<b>xxxxx:</b>" +
+            superToolTip3.AllowHtmlText = DevExpress.Utils.DefaultBoolean.True;
+            toolTipTitleItem3.Text = "Số tiêu bản theo chuẩn sau:";
+            toolTipItem3.LeftIndent = 6;
+            toolTipItem3.Text = "Pyy-xxxxx\r\n<b>B:</b> mã dành cho GPB\r\n<b>yy:</b> 2 số cuối của năm\r\n<b>xxxxx:</b>" +
     " 5 số thứ tự tăng dần trong năm.\r\n\r\n";
-            toolTipTitleItem9.LeftIndent = 6;
-            toolTipTitleItem9.Text = "VD: B13-12345";
-            superToolTip7.Items.Add(toolTipTitleItem8);
-            superToolTip7.Items.Add(toolTipItem7);
-            superToolTip7.Items.Add(toolTipTitleItem9);
-            this.txtSoTieuBan.SuperTip = superToolTip7;
+            toolTipTitleItem4.LeftIndent = 6;
+            toolTipTitleItem4.Text = "VD: B13-12345";
+            superToolTip3.Items.Add(toolTipTitleItem3);
+            superToolTip3.Items.Add(toolTipItem3);
+            superToolTip3.Items.Add(toolTipTitleItem4);
+            this.txtSoTieuBan.SuperTip = superToolTip3;
             this.txtSoTieuBan.TabIndex = 0;
             this.txtSoTieuBan.Tag = "";
             this.txtSoTieuBan.ToolTipIconType = DevExpress.Utils.ToolTipIconType.Information;
@@ -267,7 +307,7 @@
             this.btnInKQDaiThe.Appearance.TextOptions.WordWrap = DevExpress.Utils.WordWrap.Wrap;
             this.btnInKQDaiThe.Location = new System.Drawing.Point(577, 4);
             this.btnInKQDaiThe.Name = "btnInKQDaiThe";
-            this.btnInKQDaiThe.Size = new System.Drawing.Size(94, 54);
+            this.btnInKQDaiThe.Size = new System.Drawing.Size(93, 54);
             this.btnInKQDaiThe.TabIndex = 8;
             this.btnInKQDaiThe.Text = "In KQ đại thể";
             this.btnInKQDaiThe.Click += new System.EventHandler(this.btnInKQDaiThe_Click);
@@ -578,10 +618,10 @@
             this.uct_ChupHinh.Dock = System.Windows.Forms.DockStyle.Fill;
             this.uct_ChupHinh.FlipVerticalImage = false;
             this.uct_ChupHinh.ImageBrightness = 0;
-            this.uct_ChupHinh.Location = new System.Drawing.Point(59, 28);
+            this.uct_ChupHinh.Location = new System.Drawing.Point(66, 28);
             this.uct_ChupHinh.Name = "uct_ChupHinh";
             this.uct_ChupHinh.SelectedCameraName = "Integrated Webcam";
-            this.uct_ChupHinh.Size = new System.Drawing.Size(657, 606);
+            this.uct_ChupHinh.Size = new System.Drawing.Size(650, 606);
             this.uct_ChupHinh.TabIndex = 1;
             // 
             // uct_AnomationCapture2
@@ -589,7 +629,7 @@
             this.uct_AnomationCapture2.Dock = System.Windows.Forms.DockStyle.Left;
             this.uct_AnomationCapture2.Location = new System.Drawing.Point(2, 28);
             this.uct_AnomationCapture2.Name = "uct_AnomationCapture2";
-            this.uct_AnomationCapture2.Size = new System.Drawing.Size(57, 606);
+            this.uct_AnomationCapture2.Size = new System.Drawing.Size(64, 606);
             this.uct_AnomationCapture2.TabIndex = 0;
             // 
             // groupControl1
@@ -652,6 +692,13 @@
             // 
             // listBlock
             // 
+            this.listBlock.Columns.AddRange(new DevExpress.XtraTreeList.Columns.TreeListColumn[] {
+            this.colBlockMa,
+            this.colBlockViTriLayMau,
+            this.colBlockKichThuoc,
+            this.colBlockSoLuongManhMo,
+            this.colBlockSoLuongBlock,
+            this.colBlockMoTa});
             this.listBlock.Dock = System.Windows.Forms.DockStyle.Fill;
             this.listBlock.Location = new System.Drawing.Point(2, 265);
             this.listBlock.Name = "listBlock";
@@ -660,11 +707,76 @@
             this.listBlock.FocusedNodeChanged += new DevExpress.XtraTreeList.FocusedNodeChangedEventHandler(this.listBlock_FocusedNodeChanged);
             this.listBlock.CellValueChanged += new DevExpress.XtraTreeList.CellValueChangedEventHandler(this.listBlock_CellValueChanged);
             // 
+            // colBlockMa
+            // 
+            this.colBlockMa.Caption = "Block";
+            this.colBlockMa.FieldName = "MaBlock";
+            this.colBlockMa.Name = "colBlockMa";
+            this.colBlockMa.OptionsColumn.AllowEdit = false;
+            this.colBlockMa.OptionsColumn.ReadOnly = true;
+            this.colBlockMa.Visible = true;
+            this.colBlockMa.VisibleIndex = 0;
+            this.colBlockMa.Width = 130;
+            // 
+            // colBlockViTriLayMau
+            // 
+            this.colBlockViTriLayMau.Caption = "Vị trí";
+            this.colBlockViTriLayMau.FieldName = "ViTriLayMau";
+            this.colBlockViTriLayMau.Name = "colBlockViTriLayMau";
+            this.colBlockViTriLayMau.OptionsColumn.AllowEdit = false;
+            this.colBlockViTriLayMau.OptionsColumn.ReadOnly = true;
+            this.colBlockViTriLayMau.Visible = true;
+            this.colBlockViTriLayMau.VisibleIndex = 1;
+            this.colBlockViTriLayMau.Width = 160;
+            // 
+            // colBlockKichThuoc
+            // 
+            this.colBlockKichThuoc.Caption = "Kích thước";
+            this.colBlockKichThuoc.FieldName = "KichThuoc";
+            this.colBlockKichThuoc.Name = "colBlockKichThuoc";
+            this.colBlockKichThuoc.OptionsColumn.AllowEdit = false;
+            this.colBlockKichThuoc.OptionsColumn.ReadOnly = true;
+            this.colBlockKichThuoc.Visible = true;
+            this.colBlockKichThuoc.VisibleIndex = 2;
+            this.colBlockKichThuoc.Width = 110;
+            // 
+            // colBlockSoLuongManhMo
+            // 
+            this.colBlockSoLuongManhMo.Caption = "Mảnh";
+            this.colBlockSoLuongManhMo.FieldName = "SoLuongManhMo";
+            this.colBlockSoLuongManhMo.Name = "colBlockSoLuongManhMo";
+            this.colBlockSoLuongManhMo.OptionsColumn.AllowEdit = false;
+            this.colBlockSoLuongManhMo.OptionsColumn.ReadOnly = true;
+            this.colBlockSoLuongManhMo.Visible = true;
+            this.colBlockSoLuongManhMo.VisibleIndex = 3;
+            this.colBlockSoLuongManhMo.Width = 60;
+            // 
+            // colBlockSoLuongBlock
+            // 
+            this.colBlockSoLuongBlock.Caption = "Block";
+            this.colBlockSoLuongBlock.FieldName = "SoLuongBlock";
+            this.colBlockSoLuongBlock.Name = "colBlockSoLuongBlock";
+            this.colBlockSoLuongBlock.OptionsColumn.AllowEdit = false;
+            this.colBlockSoLuongBlock.OptionsColumn.ReadOnly = true;
+            this.colBlockSoLuongBlock.Visible = true;
+            this.colBlockSoLuongBlock.VisibleIndex = 4;
+            this.colBlockSoLuongBlock.Width = 60;
+            // 
+            // colBlockMoTa
+            // 
+            this.colBlockMoTa.Caption = "Mô tả";
+            this.colBlockMoTa.FieldName = "MoTaBlock";
+            this.colBlockMoTa.Name = "colBlockMoTa";
+            this.colBlockMoTa.OptionsColumn.AllowEdit = false;
+            this.colBlockMoTa.OptionsColumn.ReadOnly = true;
+            this.colBlockMoTa.Visible = true;
+            this.colBlockMoTa.VisibleIndex = 5;
+            this.colBlockMoTa.Width = 320;
+            // 
             // panelControl1
             // 
             this.panelControl1.Controls.Add(this.pnlDieuKienCamera);
             this.panelControl1.Controls.Add(this.chkNhapTayMoTa);
-            this.panelControl1.Controls.Add(this.radTrangThaiSoTieuBan);
             this.panelControl1.Controls.Add(this.labelKichThuocTong);
             this.panelControl1.Controls.Add(this.txtKichThuocTong);
             this.panelControl1.Controls.Add(this.labelViTriLayMau);
@@ -696,9 +808,9 @@
             // 
             // pnlDieuKienCamera
             // 
-            this.pnlDieuKienCamera.Location = new System.Drawing.Point(612, 147);
+            this.pnlDieuKienCamera.Location = new System.Drawing.Point(539, 6);
             this.pnlDieuKienCamera.Name = "pnlDieuKienCamera";
-            this.pnlDieuKienCamera.Size = new System.Drawing.Size(295, 111);
+            this.pnlDieuKienCamera.Size = new System.Drawing.Size(379, 135);
             this.pnlDieuKienCamera.TabIndex = 207;
             // 
             // chkNhapTayMoTa
@@ -715,20 +827,6 @@
             this.chkNhapTayMoTa.TabIndex = 72;
             this.chkNhapTayMoTa.ToolTip = "Checked = nhập tay; Unchecked = tự động tạo câu mô tả block";
             this.chkNhapTayMoTa.CheckedChanged += new System.EventHandler(this.chkNhapTayMoTa_CheckedChanged);
-            // 
-            // radTrangThaiSoTieuBan
-            // 
-            this.radTrangThaiSoTieuBan.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.radTrangThaiSoTieuBan.Location = new System.Drawing.Point(422, 34);
-            this.radTrangThaiSoTieuBan.Name = "radTrangThaiSoTieuBan";
-            this.radTrangThaiSoTieuBan.Properties.Appearance.Font = new System.Drawing.Font("Tahoma", 10F, System.Drawing.FontStyle.Bold);
-            this.radTrangThaiSoTieuBan.Properties.Appearance.Options.UseFont = true;
-            this.radTrangThaiSoTieuBan.Properties.Items.AddRange(new DevExpress.XtraEditors.Controls.RadioGroupItem[] {
-            new DevExpress.XtraEditors.Controls.RadioGroupItem(1, "Nhập đã có STTB"),
-            new DevExpress.XtraEditors.Controls.RadioGroupItem(2, "Nhập trước ")});
-            this.radTrangThaiSoTieuBan.Size = new System.Drawing.Size(485, 107);
-            this.radTrangThaiSoTieuBan.TabIndex = 65;
             // 
             // labelKichThuocTong
             // 
@@ -754,7 +852,7 @@
             // 
             this.labelViTriLayMau.Appearance.Font = new System.Drawing.Font("Tahoma", 9F);
             this.labelViTriLayMau.Appearance.Options.UseFont = true;
-            this.labelViTriLayMau.Location = new System.Drawing.Point(13, 204);
+            this.labelViTriLayMau.Location = new System.Drawing.Point(13, 194);
             this.labelViTriLayMau.Name = "labelViTriLayMau";
             this.labelViTriLayMau.Size = new System.Drawing.Size(90, 18);
             this.labelViTriLayMau.TabIndex = 202;
@@ -762,7 +860,7 @@
             // 
             // txtViTriLayMau
             // 
-            this.txtViTriLayMau.Location = new System.Drawing.Point(159, 200);
+            this.txtViTriLayMau.Location = new System.Drawing.Point(159, 190);
             this.txtViTriLayMau.Name = "txtViTriLayMau";
             this.txtViTriLayMau.Properties.Appearance.Font = new System.Drawing.Font("Tahoma", 9.5F);
             this.txtViTriLayMau.Properties.Appearance.Options.UseFont = true;
@@ -774,7 +872,7 @@
             // 
             this.labelKichThuoc.Appearance.Font = new System.Drawing.Font("Tahoma", 9F);
             this.labelKichThuoc.Appearance.Options.UseFont = true;
-            this.labelKichThuoc.Location = new System.Drawing.Point(13, 235);
+            this.labelKichThuoc.Location = new System.Drawing.Point(13, 225);
             this.labelKichThuoc.Name = "labelKichThuoc";
             this.labelKichThuoc.Size = new System.Drawing.Size(73, 18);
             this.labelKichThuoc.TabIndex = 203;
@@ -782,7 +880,7 @@
             // 
             // txtKichThuoc
             // 
-            this.txtKichThuoc.Location = new System.Drawing.Point(159, 231);
+            this.txtKichThuoc.Location = new System.Drawing.Point(159, 221);
             this.txtKichThuoc.Name = "txtKichThuoc";
             this.txtKichThuoc.Properties.Appearance.Font = new System.Drawing.Font("Tahoma", 9.5F);
             this.txtKichThuoc.Properties.Appearance.Options.UseFont = true;
@@ -794,7 +892,7 @@
             // 
             this.labelSoLuongManhMo.Appearance.Font = new System.Drawing.Font("Tahoma", 9F);
             this.labelSoLuongManhMo.Appearance.Options.UseFont = true;
-            this.labelSoLuongManhMo.Location = new System.Drawing.Point(422, 176);
+            this.labelSoLuongManhMo.Location = new System.Drawing.Point(422, 166);
             this.labelSoLuongManhMo.Name = "labelSoLuongManhMo";
             this.labelSoLuongManhMo.Size = new System.Drawing.Size(41, 18);
             this.labelSoLuongManhMo.TabIndex = 204;
@@ -802,7 +900,7 @@
             // 
             // txtSoLuongManhMo
             // 
-            this.txtSoLuongManhMo.Location = new System.Drawing.Point(520, 172);
+            this.txtSoLuongManhMo.Location = new System.Drawing.Point(520, 162);
             this.txtSoLuongManhMo.Name = "txtSoLuongManhMo";
             this.txtSoLuongManhMo.Properties.Appearance.Font = new System.Drawing.Font("Tahoma", 9.5F);
             this.txtSoLuongManhMo.Properties.Appearance.Options.UseFont = true;
@@ -814,7 +912,7 @@
             // 
             this.labelSoLuongBlock.Appearance.Font = new System.Drawing.Font("Tahoma", 9F);
             this.labelSoLuongBlock.Appearance.Options.UseFont = true;
-            this.labelSoLuongBlock.Location = new System.Drawing.Point(422, 207);
+            this.labelSoLuongBlock.Location = new System.Drawing.Point(422, 197);
             this.labelSoLuongBlock.Name = "labelSoLuongBlock";
             this.labelSoLuongBlock.Size = new System.Drawing.Size(86, 18);
             this.labelSoLuongBlock.TabIndex = 205;
@@ -823,7 +921,7 @@
             // txtSoLuongBlock
             // 
             this.txtSoLuongBlock.EditValue = "1";
-            this.txtSoLuongBlock.Location = new System.Drawing.Point(520, 203);
+            this.txtSoLuongBlock.Location = new System.Drawing.Point(520, 193);
             this.txtSoLuongBlock.Name = "txtSoLuongBlock";
             this.txtSoLuongBlock.Properties.Appearance.Font = new System.Drawing.Font("Tahoma", 9.5F);
             this.txtSoLuongBlock.Properties.Appearance.Options.UseFont = true;
@@ -835,7 +933,7 @@
             // 
             this.labelSoLuongLam.Appearance.Font = new System.Drawing.Font("Tahoma", 9F);
             this.labelSoLuongLam.Appearance.Options.UseFont = true;
-            this.labelSoLuongLam.Location = new System.Drawing.Point(422, 236);
+            this.labelSoLuongLam.Location = new System.Drawing.Point(422, 226);
             this.labelSoLuongLam.Name = "labelSoLuongLam";
             this.labelSoLuongLam.Size = new System.Drawing.Size(48, 18);
             this.labelSoLuongLam.TabIndex = 206;
@@ -844,7 +942,7 @@
             // 
             // txtSoLuongLam
             // 
-            this.txtSoLuongLam.Location = new System.Drawing.Point(520, 232);
+            this.txtSoLuongLam.Location = new System.Drawing.Point(520, 222);
             this.txtSoLuongLam.Name = "txtSoLuongLam";
             this.txtSoLuongLam.Properties.Appearance.Font = new System.Drawing.Font("Tahoma", 9.5F);
             this.txtSoLuongLam.Properties.Appearance.Options.UseFont = true;
@@ -1035,13 +1133,14 @@
             this.btnTaoMoi.Margin = new System.Windows.Forms.Padding(4);
             this.btnTaoMoi.Name = "btnTaoMoi";
             this.btnTaoMoi.Size = new System.Drawing.Size(94, 54);
-            toolTipTitleItem3.Text = "Phím tắt";
-            toolTipItem3.LeftIndent = 6;
-            toolTipItem3.Text = "F12\r\n";
-            superToolTip3.Items.Add(toolTipTitleItem3);
-            superToolTip3.Items.Add(toolTipItem3);
-            this.btnTaoMoi.SuperTip = superToolTip3;
+            toolTipTitleItem5.Text = "Phím tắt";
+            toolTipItem4.LeftIndent = 6;
+            toolTipItem4.Text = "F12\r\n";
+            superToolTip4.Items.Add(toolTipTitleItem5);
+            superToolTip4.Items.Add(toolTipItem4);
+            this.btnTaoMoi.SuperTip = superToolTip4;
             this.btnTaoMoi.TabIndex = 207;
+            this.btnTaoMoi.Text = "Tạo mới";
             this.btnTaoMoi.ToolTip = "F12";
             this.btnTaoMoi.Click += new System.EventHandler(this.btnTaoMoi_Click);
             // 
@@ -1103,7 +1202,6 @@
             this.panelControl1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pnlDieuKienCamera)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.chkNhapTayMoTa.Properties)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.radTrangThaiSoTieuBan.Properties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtKichThuocTong.Properties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtViTriLayMau.Properties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtKichThuoc.Properties)).EndInit();
@@ -1119,7 +1217,78 @@
             ((System.ComponentModel.ISupportInitialize)(this.behaviorManager1)).EndInit();
             this.ResumeLayout(false);
 
-        }          #endregion         private DevExpress.XtraEditors.PanelControl ptnByTB;         private DevExpress.XtraEditors.SimpleButton btngo;         private DevExpress.XtraEditors.SimpleButton btnNext;         private DevExpress.XtraEditors.SimpleButton btnPrevious;         private DevExpress.XtraEditors.TextEdit txtSoTieuBan;         private DevExpress.XtraEditors.LabelControl labelControl23;         private DevExpress.XtraEditors.SimpleButton btnThoat;         private DevExpress.XtraEditors.SimpleButton btnDel;         private DevExpress.XtraEditors.SimpleButton btnUpd;         private DevExpress.XtraEditors.SimpleButton btnLuu;         private DevExpress.XtraEditors.SimpleButton btnInCassette;         private DevExpress.XtraEditors.SimpleButton btnInKQDaiThe;         private DevExpress.XtraEditors.PanelControl pnlTop;         private DevExpress.XtraEditors.PanelControl pnlContent;         private DevExpress.XtraEditors.PanelControl pnlButton;         private DevExpress.XtraEditors.SplitterControl splitterControl4;         private DevExpress.XtraEditors.SplitterControl splitterControl2;         private DevExpress.XtraEditors.PanelControl pnlHinhAnh;         private DevExpress.XtraEditors.PanelControl pnlNoiDung;         private DevExpress.XtraEditors.MemoEdit txtNoiDungDaiThe;         private DevExpress.XtraEditors.PanelControl panelControl5;         private DevExpress.XtraEditors.LabelControl labelControl4;         private DevExpress.XtraEditors.LabelControl lblTenCassette;         public DevExpress.XtraEditors.TextEdit txtIDCassette;         public DevExpress.XtraEditors.TextEdit txtSLgBlock;         private DevExpress.XtraEditors.LabelControl lblTenNguoiLamDaiThe;         public DevExpress.XtraEditors.TextEdit txtIDNguoiLamDaiThe;         private DevExpress.XtraEditors.LabelControl labelControl10;         private DevExpress.XtraEditors.LabelControl labelControl11;         private DevExpress.XtraEditors.LabelControl labelControl12;         private DevExpress.XtraEditors.SplitterControl splitterControl5;         private DevExpress.XtraEditors.GroupControl groupControl2;         private DevExpress.XtraEditors.GroupControl groupControl1;         private uct_AnomationCapture uct_AnomationCapture1;         private DevExpress.Utils.Behaviors.BehaviorManager behaviorManager1;         private DevExpress.XtraEditors.SplitterControl splitterControl1;         private DevExpress.XtraEditors.PanelControl panelControl6;         private DevExpress.XtraEditors.LabelControl labelControl7;         private DevExpress.XtraEditors.TextEdit txtGioiTinh;         private DevExpress.XtraEditors.LabelControl labelControl6;         private DevExpress.XtraEditors.TextEdit txtNamSinh;         private DevExpress.XtraEditors.LabelControl labelControl19;         private DevExpress.XtraEditors.TextEdit txtTenDichVu;         private DevExpress.XtraEditors.LabelControl labelControl18;         private DevExpress.XtraEditors.LabelControl labelControl3;         public DevExpress.XtraEditors.TextEdit txtHoTen;         private DevExpress.XtraEditors.MemoEdit txtChatBP;         private DevExpress.XtraEditors.ImageListBoxControl ilbListImage;         private DevExpress.XtraEditors.SplitterControl splitterControl3;         private DevExpress.XtraEditors.PanelControl panelControl1;         public DevExpress.XtraEditors.TextEdit txtSlgMau;         private DevExpress.XtraEditors.LabelControl labelControl1;         private DevExpress.XtraEditors.RadioGroup radTrangThaiSoTieuBan;         private DevExpress.XtraTreeList.TreeList listBlock;         private DevExpress.XtraEditors.LabelControl labelKichThuocTong;         private DevExpress.XtraEditors.TextEdit txtKichThuocTong;         private DevExpress.XtraEditors.LabelControl labelViTriLayMau;         private DevExpress.XtraEditors.TextEdit txtViTriLayMau;         private DevExpress.XtraEditors.LabelControl labelKichThuoc;         private DevExpress.XtraEditors.TextEdit txtKichThuoc;         private DevExpress.XtraEditors.LabelControl labelSoLuongManhMo;         private DevExpress.XtraEditors.TextEdit txtSoLuongManhMo;         private DevExpress.XtraEditors.LabelControl labelSoLuongBlock;         private DevExpress.XtraEditors.TextEdit txtSoLuongBlock;         private DevExpress.XtraEditors.LabelControl labelSoLuongLam;         private DevExpress.XtraEditors.TextEdit txtSoLuongLam;         private DevExpress.XtraEditors.SimpleButton btnTaoMoi;         private DevExpress.XtraEditors.CheckEdit chkNhapTayMoTa;         private DevExpress.XtraEditors.PanelControl pnlDieuKienCamera;
+        }
+
+        #endregion
+        private DevExpress.XtraEditors.PanelControl ptnByTB;
+        private DevExpress.XtraEditors.SimpleButton btngo;
+        private DevExpress.XtraEditors.SimpleButton btnNext;
+        private DevExpress.XtraEditors.SimpleButton btnPrevious;
+        private DevExpress.XtraEditors.TextEdit txtSoTieuBan;
+        private DevExpress.XtraEditors.LabelControl labelControl23;
+        private DevExpress.XtraEditors.SimpleButton btnThoat;
+        private DevExpress.XtraEditors.SimpleButton btnDel;
+        private DevExpress.XtraEditors.SimpleButton btnUpd;
+        private DevExpress.XtraEditors.SimpleButton btnLuu;
+        private DevExpress.XtraEditors.SimpleButton btnInCassette;
+        private DevExpress.XtraEditors.SimpleButton btnInKQDaiThe;
+        private DevExpress.XtraEditors.PanelControl pnlTop;
+        private DevExpress.XtraEditors.PanelControl pnlContent;
+        private DevExpress.XtraEditors.PanelControl pnlButton;
+        private DevExpress.XtraEditors.SplitterControl splitterControl4;
+        private DevExpress.XtraEditors.SplitterControl splitterControl2;
+        private DevExpress.XtraEditors.PanelControl pnlHinhAnh;
+        private DevExpress.XtraEditors.PanelControl pnlNoiDung;
+        private DevExpress.XtraEditors.MemoEdit txtNoiDungDaiThe;
+        private DevExpress.XtraEditors.PanelControl panelControl5;
+        private DevExpress.XtraEditors.LabelControl labelControl4;
+        private DevExpress.XtraEditors.LabelControl lblTenCassette;
+        public DevExpress.XtraEditors.TextEdit txtIDCassette;
+        public DevExpress.XtraEditors.TextEdit txtSLgBlock;
+        private DevExpress.XtraEditors.LabelControl lblTenNguoiLamDaiThe;
+        public DevExpress.XtraEditors.TextEdit txtIDNguoiLamDaiThe;
+        private DevExpress.XtraEditors.LabelControl labelControl10;
+        private DevExpress.XtraEditors.LabelControl labelControl11;
+        private DevExpress.XtraEditors.LabelControl labelControl12;
+        private DevExpress.XtraEditors.SplitterControl splitterControl5;
+        private DevExpress.XtraEditors.GroupControl groupControl2;
+        private DevExpress.XtraEditors.GroupControl groupControl1;
+        private uct_AnomationCapture uct_AnomationCapture1;
+        private DevExpress.Utils.Behaviors.BehaviorManager behaviorManager1;
+        private DevExpress.XtraEditors.SplitterControl splitterControl1;
+        private DevExpress.XtraEditors.PanelControl panelControl6;
+        private DevExpress.XtraEditors.LabelControl labelControl7;
+        private DevExpress.XtraEditors.TextEdit txtGioiTinh;
+        private DevExpress.XtraEditors.LabelControl labelControl6;
+        private DevExpress.XtraEditors.TextEdit txtNamSinh;
+        private DevExpress.XtraEditors.LabelControl labelControl19;
+        private DevExpress.XtraEditors.TextEdit txtTenDichVu;
+        private DevExpress.XtraEditors.LabelControl labelControl18;
+        private DevExpress.XtraEditors.LabelControl labelControl3;
+        public DevExpress.XtraEditors.TextEdit txtHoTen;
+        private DevExpress.XtraEditors.MemoEdit txtChatBP;
+        private DevExpress.XtraEditors.ImageListBoxControl ilbListImage;
+        private DevExpress.XtraEditors.SplitterControl splitterControl3;
+        private DevExpress.XtraEditors.PanelControl panelControl1;
+        public DevExpress.XtraEditors.TextEdit txtSlgMau;
+        private DevExpress.XtraEditors.LabelControl labelControl1;
+        private DevExpress.XtraTreeList.TreeList listBlock;
+        private DevExpress.XtraEditors.LabelControl labelKichThuocTong;
+        private DevExpress.XtraEditors.TextEdit txtKichThuocTong;
+        private DevExpress.XtraEditors.LabelControl labelViTriLayMau;
+        private DevExpress.XtraEditors.TextEdit txtViTriLayMau;
+        private DevExpress.XtraEditors.LabelControl labelKichThuoc;
+        private DevExpress.XtraEditors.TextEdit txtKichThuoc;
+        private DevExpress.XtraEditors.LabelControl labelSoLuongManhMo;
+        private DevExpress.XtraEditors.TextEdit txtSoLuongManhMo;
+        private DevExpress.XtraEditors.LabelControl labelSoLuongBlock;
+        private DevExpress.XtraEditors.TextEdit txtSoLuongBlock;
+        private DevExpress.XtraEditors.LabelControl labelSoLuongLam;
+        private DevExpress.XtraEditors.TextEdit txtSoLuongLam;
+        private DevExpress.XtraEditors.SimpleButton btnTaoMoi;
+        private DevExpress.XtraEditors.CheckEdit chkNhapTayMoTa;
+        private DevExpress.XtraEditors.PanelControl pnlDieuKienCamera;
         private uct_ChupHinhAForgePTZ uct_ChupHinh;
         private uct_AnomationCapture uct_AnomationCapture2;
-    } }
+    }
+}

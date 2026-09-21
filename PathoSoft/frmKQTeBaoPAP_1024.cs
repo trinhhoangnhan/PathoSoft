@@ -73,7 +73,7 @@ namespace PathoSoft
 
         private DateTime cDate = DateTime.Today;//ngay xac nha cua ket qua
 
-        public MemoEdit edit = new MemoEdit();
+        private MemoEdit edit;
         private DataView dvVietTat = null;
 
         //dataTran[0]: lan ; dataTran[1]: 1=reload 0=No reload
@@ -1196,7 +1196,7 @@ namespace PathoSoft
                     resultText = originalText.Substring(0, head) + replaceText + originalText.Substring(tail + 1);
                     textBox.Text = resultText;
                     textBox.SelectionStart = tail + 2 + replaceText.Length - tempText.Length;
-                    edit.ScrollToCaret();
+                    textBox.ScrollToCaret();
                 }
             }
         }

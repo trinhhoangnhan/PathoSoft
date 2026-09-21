@@ -39,7 +39,9 @@
             DevExpress.Utils.ToolTipTitleItem toolTipTitleItem3 = new DevExpress.Utils.ToolTipTitleItem();
             DevExpress.Utils.ToolTipItem toolTipItem3 = new DevExpress.Utils.ToolTipItem();
             DevExpress.Utils.ToolTipTitleItem toolTipTitleItem4 = new DevExpress.Utils.ToolTipTitleItem();
-            this.listView1 = new System.Windows.Forms.ListView();
+            this.gridDanhSach = new DevExpress.XtraGrid.GridControl();
+            this.viewDanhSach = new DevExpress.XtraGrid.Views.Grid.GridView();
+            this.colThongTin = new DevExpress.XtraGrid.Columns.GridColumn();
             this.labelControl23 = new DevExpress.XtraEditors.LabelControl();
             this.panelControl6 = new DevExpress.XtraEditors.PanelControl();
             this.labelControl1 = new DevExpress.XtraEditors.LabelControl();
@@ -137,19 +139,44 @@
             ((System.ComponentModel.ISupportInitialize)(this.textEdit1.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.panelControl3)).BeginInit();
             this.panelControl3.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.gridDanhSach)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.viewDanhSach)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.panelControl4)).BeginInit();
             this.panelControl4.SuspendLayout();
             this.SuspendLayout();
             // 
-            // listView1
+            // gridDanhSach
             // 
-            this.listView1.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.listView1.HideSelection = false;
-            this.listView1.Location = new System.Drawing.Point(2, 90);
-            this.listView1.Name = "listView1";
-            this.listView1.Size = new System.Drawing.Size(351, 434);
-            this.listView1.TabIndex = 0;
-            this.listView1.UseCompatibleStateImageBehavior = false;
+            this.gridDanhSach.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.gridDanhSach.Location = new System.Drawing.Point(2, 90);
+            this.gridDanhSach.MainView = this.viewDanhSach;
+            this.gridDanhSach.Name = "gridDanhSach";
+            this.gridDanhSach.Size = new System.Drawing.Size(351, 434);
+            this.gridDanhSach.TabIndex = 0;
+            this.gridDanhSach.ViewCollection.AddRange(new DevExpress.XtraGrid.Views.Base.BaseView[] {
+            this.viewDanhSach});
+            // 
+            // viewDanhSach
+            // 
+            this.viewDanhSach.Columns.AddRange(new DevExpress.XtraGrid.Columns.GridColumn[] {
+            this.colThongTin});
+            this.viewDanhSach.GridControl = this.gridDanhSach;
+            this.viewDanhSach.Name = "viewDanhSach";
+            this.viewDanhSach.OptionsBehavior.AutoPopulateColumns = false;
+            this.viewDanhSach.OptionsBehavior.Editable = false;
+            this.viewDanhSach.OptionsFind.AlwaysVisible = true;
+            this.viewDanhSach.OptionsFind.Condition = DevExpress.Data.Filtering.FilterCondition.Contains;
+            this.viewDanhSach.OptionsFind.FindFilterColumns = "*";
+            this.viewDanhSach.OptionsSelection.EnableAppearanceFocusedCell = false;
+            this.viewDanhSach.OptionsView.ShowGroupPanel = false;
+            // 
+            // colThongTin
+            // 
+            this.colThongTin.Caption = "Thông tin";
+            this.colThongTin.FieldName = "ThongTin";
+            this.colThongTin.Name = "colThongTin";
+            this.colThongTin.Visible = true;
+            this.colThongTin.VisibleIndex = 0;
             // 
             // labelControl23
             // 
@@ -895,7 +922,7 @@
             // 
             // panelControl3
             // 
-            this.panelControl3.Controls.Add(this.listView1);
+            this.panelControl3.Controls.Add(this.gridDanhSach);
             this.panelControl3.Controls.Add(this.panelControl5);
             this.panelControl3.Dock = System.Windows.Forms.DockStyle.Left;
             this.panelControl3.Location = new System.Drawing.Point(2, 2);
@@ -1029,6 +1056,8 @@
             ((System.ComponentModel.ISupportInitialize)(this.textEdit1.Properties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.panelControl3)).EndInit();
             this.panelControl3.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.gridDanhSach)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.viewDanhSach)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.panelControl4)).EndInit();
             this.panelControl4.ResumeLayout(false);
             this.ResumeLayout(false);
@@ -1037,7 +1066,9 @@
 
         #endregion
 
-        private System.Windows.Forms.ListView listView1;
+        private DevExpress.XtraGrid.GridControl gridDanhSach;
+        private DevExpress.XtraGrid.Views.Grid.GridView viewDanhSach;
+        private DevExpress.XtraGrid.Columns.GridColumn colThongTin;
         private DevExpress.XtraEditors.LabelControl labelControl23;
         private DevExpress.XtraEditors.PanelControl panelControl6;
         private DevExpress.XtraEditors.LabelControl labelControl1;

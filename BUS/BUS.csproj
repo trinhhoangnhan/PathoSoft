@@ -73,8 +73,11 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="BienLaiBus.cs" />
+    <Compile Include="DigitalSignatureBUS.cs" />
     <Compile Include="GPBDSYeuCauDichVuImportBUS.cs" />
     <Compile Include="HISIntegrationBUS.cs" />
+    <Compile Include="DanhMucTiepNhanBUS.cs" />
+    <Compile Include="DanhMucSoTieuBanBUS.cs" />
     <Compile Include="TimKiemKQTiepNhanBUS.cs" />
     <Compile Include="KetQuaDaiTheBUS.cs" />
     <Compile Include="LabDashboardBUS.cs" />

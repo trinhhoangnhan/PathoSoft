@@ -2,6 +2,7 @@
 {
     partial class frm_ThemDVu
     {
+        private System.Windows.Forms.SaveFileDialog saveFileDialog1;
         /// <summary>
         /// Required designer variable.
         /// </summary>
@@ -28,8 +29,10 @@
         /// </summary>
         private void InitializeComponent()
         {
+            this.saveFileDialog1 = new System.Windows.Forms.SaveFileDialog();
+            this.saveFileDialog1.Filter = "Excel Workbook (*.xlsx)|*.xlsx";
             this.grdDSDV = new DevExpress.XtraGrid.GridControl();
-            this.gvDSDV = new DevExpress.XtraGrid.Views.Grid.GridView();
+            this.gvDSDV = new PathoSoft.Controls.ExtraGridView();
             this.gridColumn1 = new DevExpress.XtraGrid.Columns.GridColumn();
             this.gridColumn2 = new DevExpress.XtraGrid.Columns.GridColumn();
             this.gridColumn3 = new DevExpress.XtraGrid.Columns.GridColumn();
@@ -46,13 +49,13 @@
             this.panelControl1 = new DevExpress.XtraEditors.PanelControl();
             this.txtTenDvuShort = new DevExpress.XtraEditors.TextEdit();
             this.comLoaiDvu = new DevExpress.XtraEditors.SearchLookUpEdit();
-            this.gridView1 = new DevExpress.XtraGrid.Views.Grid.GridView();
+            this.gridView1 = new PathoSoft.Controls.ExtraGridView();
             this.gridColumn4 = new DevExpress.XtraGrid.Columns.GridColumn();
             this.gridColumn5 = new DevExpress.XtraGrid.Columns.GridColumn();
             this.gridColumn6 = new DevExpress.XtraGrid.Columns.GridColumn();
             this.labelControl2 = new DevExpress.XtraEditors.LabelControl();
             this.comDDCoDinh = new DevExpress.XtraEditors.SearchLookUpEdit();
-            this.gridView3 = new DevExpress.XtraGrid.Views.Grid.GridView();
+            this.gridView3 = new PathoSoft.Controls.ExtraGridView();
             this.gridColumn16 = new DevExpress.XtraGrid.Columns.GridColumn();
             this.gridColumn17 = new DevExpress.XtraGrid.Columns.GridColumn();
             this.labelControl21 = new DevExpress.XtraEditors.LabelControl();
@@ -60,6 +63,7 @@
             this.txtTenDVu = new DevExpress.XtraEditors.TextEdit();
             this.labelControl1 = new DevExpress.XtraEditors.LabelControl();
             this.btnRefet = new DevExpress.XtraEditors.SimpleButton();
+            this.btnDongBoHIS = new DevExpress.XtraEditors.SimpleButton();
             ((System.ComponentModel.ISupportInitialize)(this.grdDSDV)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.gvDSDV)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.repositoryItemMemoEdit1)).BeginInit();
@@ -296,6 +300,7 @@
             this.panelControl1.Controls.Add(this.lblFlatDaCo);
             this.panelControl1.Controls.Add(this.txtTenDVu);
             this.panelControl1.Controls.Add(this.labelControl1);
+            this.panelControl1.Controls.Add(this.btnDongBoHIS);
             this.panelControl1.Controls.Add(this.btnRefet);
             this.panelControl1.Controls.Add(this.btnThoat);
             this.panelControl1.Controls.Add(this.txtMaDV);
@@ -536,6 +541,17 @@
             this.btnRefet.Text = "Tạo mới";
             this.btnRefet.Click += new System.EventHandler(this.btnRefet_Click);
             // 
+            // btnDongBoHIS
+            // 
+            this.btnDongBoHIS.Anchor = System.Windows.Forms.AnchorStyles.Top;
+            this.btnDongBoHIS.ButtonStyle = DevExpress.XtraEditors.Controls.BorderStyles.HotFlat;
+            this.btnDongBoHIS.Location = new System.Drawing.Point(795, 145);
+            this.btnDongBoHIS.Name = "btnDongBoHIS";
+            this.btnDongBoHIS.Size = new System.Drawing.Size(140, 47);
+            this.btnDongBoHIS.TabIndex = 21;
+            this.btnDongBoHIS.Text = "Đồng bộ HIS";
+            this.btnDongBoHIS.Click += new System.EventHandler(this.btnDongBoHIS_Click);
+            // 
             // frm_ThemDVu
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 16F);
@@ -571,7 +587,7 @@
         #endregion
 
         private DevExpress.XtraGrid.GridControl grdDSDV;
-        private DevExpress.XtraGrid.Views.Grid.GridView gvDSDV;
+        private PathoSoft.Controls.ExtraGridView gvDSDV;
         private DevExpress.XtraEditors.SimpleButton btnThem;
         private DevExpress.XtraEditors.SimpleButton btnUpd;
         private DevExpress.XtraEditors.TextEdit txtMaDV;
@@ -587,16 +603,17 @@
         private DevExpress.XtraEditors.PanelControl panelControl2;
         private DevExpress.XtraEditors.PanelControl panelControl1;
         private DevExpress.XtraEditors.SimpleButton btnRefet;
+        private DevExpress.XtraEditors.SimpleButton btnDongBoHIS;
         private DevExpress.XtraEditors.TextEdit txtTenDVu;
         private DevExpress.XtraEditors.LabelControl labelControl1;
         private DevExpress.XtraEditors.LabelControl lblFlatDaCo;
         private DevExpress.XtraEditors.SearchLookUpEdit comDDCoDinh;
-        private DevExpress.XtraGrid.Views.Grid.GridView gridView3;
+        private PathoSoft.Controls.ExtraGridView gridView3;
         private DevExpress.XtraGrid.Columns.GridColumn gridColumn16;
         private DevExpress.XtraGrid.Columns.GridColumn gridColumn17;
         private DevExpress.XtraEditors.LabelControl labelControl21;
         private DevExpress.XtraEditors.SearchLookUpEdit comLoaiDvu;
-        private DevExpress.XtraGrid.Views.Grid.GridView gridView1;
+        private PathoSoft.Controls.ExtraGridView gridView1;
         private DevExpress.XtraGrid.Columns.GridColumn gridColumn4;
         private DevExpress.XtraGrid.Columns.GridColumn gridColumn5;
         private DevExpress.XtraEditors.LabelControl labelControl2;

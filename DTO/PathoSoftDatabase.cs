@@ -1,4 +1,5 @@
 using System;
+using System.Configuration;
 using System.Data.SqlClient;
 
 namespace DTO
@@ -35,18 +36,67 @@ namespace DTO
         /// </summary>
         public static string GetHisConnectionString()
         {
-            string connectionString = Uit.it_Conn.getConnectString("ConnectHIS");
-
-            if (string.IsNullOrWhiteSpace(connectionString))
+            // Cau hinh duoc luu tu man hinh HIS la chuoi ket noi SQL chuan.
+            // Uu tien doc truc tiep de thay doi co hieu luc ngay sau khi Save/RefreshSection.
+            ConnectionStringSettings settings =
+                ConfigurationManager.ConnectionStrings["ConnectHIS"];
+            string normalizedConnectionString;
+            if (settings != null &&
+                TryNormalizeSqlConnectionString(settings.ConnectionString,
+                    out normalizedConnectionString))
             {
-                throw new InvalidOperationException(
-                    "Khong doc duoc chuoi ket noi ConnectHIS trong cau hinh ung dung.");
+                return normalizedConnectionString;
             }
 
-            // Parse de phat hien som chuoi ket noi khong hop le sau khi giai ma.
-            SqlConnectionStringBuilder builder =
-                new SqlConnectionStringBuilder(connectionString);
-            return builder.ConnectionString;
+            // Tuong thich voi ConnectHIS cu dang duoc Uit ma hoa.
+            string legacyConnectionString = null;
+            try
+            {
+                legacyConnectionString = Uit.it_Conn.getConnectString("ConnectHIS");
+            }
+            catch
+            {
+                // Bao loi thong nhat ben duoi neu ca hai dinh dang deu khong hop le.
+            }
+
+            if (TryNormalizeSqlConnectionString(legacyConnectionString,
+                    out normalizedConnectionString))
+            {
+                return normalizedConnectionString;
+            }
+
+            throw new InvalidOperationException(
+                "Khong doc duoc chuoi ket noi ConnectHIS trong PathoSoft.exe.config. " +
+                "Vui long mo man hinh Cau hinh ket noi HIS de khai bao lai.");
+        }
+
+        private static bool TryNormalizeSqlConnectionString(
+            string connectionString,
+            out string normalizedConnectionString)
+        {
+            normalizedConnectionString = null;
+            if (string.IsNullOrWhiteSpace(connectionString))
+            {
+                return false;
+            }
+
+            try
+            {
+                SqlConnectionStringBuilder builder =
+                    new SqlConnectionStringBuilder(connectionString);
+                if (string.IsNullOrWhiteSpace(builder.DataSource) ||
+                    string.IsNullOrWhiteSpace(builder.InitialCatalog))
+                {
+                    return false;
+                }
+
+                normalizedConnectionString = builder.ConnectionString;
+                return true;
+            }
+            catch (ArgumentException)
+            {
+                return false;
+            }
         }
     }
 }

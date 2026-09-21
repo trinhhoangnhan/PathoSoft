@@ -70,6 +70,7 @@
             this.gridColumn3 = new DevExpress.XtraGrid.Columns.GridColumn();
             this.gridColumn25 = new DevExpress.XtraGrid.Columns.GridColumn();
             this.gridColumn16 = new DevExpress.XtraGrid.Columns.GridColumn();
+            this.textItemDonGia = new DevExpress.XtraEditors.Repository.RepositoryItemTextEdit();
             this.gridColumn7 = new DevExpress.XtraGrid.Columns.GridColumn();
             this.gridColumn23 = new DevExpress.XtraGrid.Columns.GridColumn();
             this.gridColumn34 = new DevExpress.XtraGrid.Columns.GridColumn();
@@ -167,6 +168,7 @@
             this.groupControl3.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.gridDSHangHoa)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.viewDSHangHoa)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.textItemDonGia)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.itemComDMHangHoa)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.tabPane1)).BeginInit();
             this.tabPane1.SuspendLayout();
@@ -793,7 +795,8 @@
             this.gridDSHangHoa.Margin = new System.Windows.Forms.Padding(4);
             this.gridDSHangHoa.Name = "gridDSHangHoa";
             this.gridDSHangHoa.RepositoryItems.AddRange(new DevExpress.XtraEditors.Repository.RepositoryItem[] {
-            this.itemComDMHangHoa});
+            this.itemComDMHangHoa,
+            this.textItemDonGia});
             this.gridDSHangHoa.Size = new System.Drawing.Size(1120, 450);
             this.gridDSHangHoa.TabIndex = 50;
             this.gridDSHangHoa.ViewCollection.AddRange(new DevExpress.XtraGrid.Views.Base.BaseView[] {
@@ -990,12 +993,26 @@
             // gridColumn16
             // 
             this.gridColumn16.Caption = "Đơn giá";
+            this.gridColumn16.AppearanceCell.ForeColor = System.Drawing.Color.Purple;
+            this.gridColumn16.AppearanceCell.Options.UseForeColor = true;
+            this.gridColumn16.ColumnEdit = this.textItemDonGia;
+            this.gridColumn16.DisplayFormat.FormatString = "#,##0.##";
+            this.gridColumn16.DisplayFormat.FormatType = DevExpress.Utils.FormatType.Numeric;
             this.gridColumn16.FieldName = "DonGia";
             this.gridColumn16.MinWidth = 25;
             this.gridColumn16.Name = "gridColumn16";
             this.gridColumn16.Visible = true;
             this.gridColumn16.VisibleIndex = 4;
             this.gridColumn16.Width = 76;
+            // 
+            // textItemDonGia
+            // 
+            this.textItemDonGia.AutoHeight = false;
+            this.textItemDonGia.Mask.EditMask = "n2";
+            this.textItemDonGia.Mask.MaskType = DevExpress.XtraEditors.Mask.MaskType.Numeric;
+            this.textItemDonGia.Mask.UseMaskAsDisplayFormat = true;
+            this.textItemDonGia.Name = "textItemDonGia";
+            this.textItemDonGia.Validating += new System.ComponentModel.CancelEventHandler(this.textItemDonGia_Validating);
             // 
             // gridColumn7
             // 
@@ -2267,6 +2284,7 @@
             this.groupControl3.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.gridDSHangHoa)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.viewDSHangHoa)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.textItemDonGia)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.itemComDMHangHoa)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.tabPane1)).EndInit();
             this.tabPane1.ResumeLayout(false);
@@ -2411,6 +2429,7 @@
         private DevExpress.XtraGrid.Columns.GridColumn gridColumn8;
         private DevExpress.XtraGrid.Columns.GridColumn gridColumn9;
         private DevExpress.XtraGrid.Columns.GridColumn gridColumn16;
+        private DevExpress.XtraEditors.Repository.RepositoryItemTextEdit textItemDonGia;
         private DevExpress.XtraGrid.Columns.GridColumn gridColumn17;
         private DevExpress.XtraGrid.Columns.GridColumn gridColumn33;
         private DevExpress.XtraGrid.Columns.GridColumn gridColumn34;

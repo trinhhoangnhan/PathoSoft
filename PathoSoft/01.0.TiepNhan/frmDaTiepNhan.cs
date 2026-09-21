@@ -791,24 +791,14 @@ namespace PathoSoft
                 string MaDonVi = DTO.UserDTO.MaDonVi;
                 int LoaiBN = 1;// int.Parse(graLoaiBenhNhan.EditValue.ToString());
                 
-                if (TTXacNhanBUS.InsertDaXacNhan(xn, conpk))
+                if (LuuXacNhanMau(xn))
                 {                 
-                    //update max so tieu ban
-                    int loaiSTB = 0;
-                    loaiSTB = int.Parse(txtLoaiBenhPham.Text);
-                    int maxTB = 0;
-                    if (loaiSTB == 3)
-                    {
-                        maxTB = int.Parse(Right(txtSoTieuBan.Text, hensu.LengSoCatLanh));
-                    }
-                    else
-                    {
-                        maxTB = int.Parse(Right(txtSoTieuBan.Text, hensu.LengTeBao));
-                    }
-                    //update so tieu ban
-                      int nam = int.Parse(Right(DateTime.Today.Year.ToString(), 2));
-                    int thang = DateTime.Today.Month;
-                    TTXacNhanBUS.UpdateMax(loaiSTB, nam, thang, maxTB, conpk);
+                    // INSERT nhận mẫu và cập nhật số đã hoàn tất trong cùng transaction.
+                }
+                else
+                {
+                    throw new InvalidOperationException(
+                        "Không ghi được dữ liệu tiếp nhận. Số tiêu bản chưa được cập nhật.");
                 }
                 txtSoTieuBan.Enabled = false;
                 btnTim_Click(sender, e);
@@ -817,6 +807,18 @@ namespace PathoSoft
             {
                 MessageBox.Show(ex.Message.ToString(), "Thông Báo");
             }
+        }
+
+        private bool LuuXacNhanMau(TTXacNhanDTO xn)
+        {
+            int loaiSTB = int.Parse(txtLoaiBenhPham.Text);
+            int doDaiSo = loaiSTB == 3 ? hensu.LengSoCatLanh : hensu.LengTeBao;
+            int maxTB = int.Parse(Right(txtSoTieuBan.Text, doDaiSo));
+            int nam = int.Parse(Right(DateTime.Today.Year.ToString(), 2));
+            int thang = DateTime.Today.Month;
+
+            return TTXacNhanBUS.XacNhanMau(
+                xn, loaiSTB, nam, thang, maxTB, true, conpk);
         }
 
         private void btnBoXacNhan_Click(object sender, EventArgs e)
@@ -990,28 +992,19 @@ namespace PathoSoft
                     return;
                 TTXacNhanDTO xn = new TTXacNhanDTO();
                 xn = setDataXacNhan();
-                if (TTXacNhanBUS.InsertDaXacNhan(xn, conpk))
+                if (LuuXacNhanMau(xn))
                 {
                     ////update process
                     //int nLoaiBN = int.Parse(graLoaiBenhNhan.EditValue.ToString());
                     //TTXacNhanBUS.UpdateProcess(xn.SoBN, xn.SoHS, xn.SoNV
                     //                           , xn.DVuCode, true, nLoaiBN, conpk, UserDTO.MaDonVi);
                  
-                    //update max so tieu ban
-                    int loaiSTB = 0;
-                    loaiSTB = int.Parse(txtLoaiBenhPham.Text);
-                    int maxTB = 0;
-                    if (loaiSTB == 3)
-                    {
-                        maxTB = int.Parse(Right(txtSoTieuBan.Text, hensu.LengSoCatLanh));
-                    }
-                    else
-                    {
-                        maxTB = int.Parse(Right(txtSoTieuBan.Text, hensu.LengTeBao));
-                    }
-                    int nam = int.Parse(Right(DateTime.Today.Year.ToString(), 2));
-                    int thang = DateTime.Today.Month;
-                    TTXacNhanBUS.UpdateMax(loaiSTB, nam, thang, maxTB, conpk);
+                    // INSERT nhận mẫu và cập nhật số đã hoàn tất trong cùng transaction.
+                }
+                else
+                {
+                    throw new InvalidOperationException(
+                        "Không ghi được dữ liệu tiếp nhận. Số tiêu bản chưa được cập nhật.");
                 }
                 txtSoTieuBan.Enabled = false;
                 btnTim_Click(sender, e);
@@ -1442,23 +1435,11 @@ namespace PathoSoft
                 if (idLoaiObj != null && idLoaiObj != DBNull.Value)
                     int.TryParse(idLoaiObj.ToString(), out idLoai);
 
-                // Mặc định nếu không lấy được IDLoai thì mở GPB
-                Form frmKQ = null; // Khởi tạo null để tránh lỗi CS0165
-                if (idLoai == hensu.PAP)
-                {
-                    frmKQ = new frmKQTeBaoPAP(soTieuBan);
-
-                }
-                else if (idLoai == hensu.FNA)
-                {
-                    frmKQ = new frmKetQuaFNA(soTieuBan);
-
-                }
-                else
-                {
-                    frmKQ = new frmKetQuaGPB(soTieuBan);
-                    //((frmKetQuaGPB)frmKQ).LoadSoTieuBanAndGo(soTieuBan);
-                }
+                CnPKham();
+                string manHinhNhapKQ = DanhMucSoTieuBanBUS.GetManHinhNhapKetQua(
+                    idLoai, conpk);
+                Form frmKQ = KetQuaFormFactory.Create(
+                    manHinhNhapKQ, idLoai, soTieuBan);
                 if (frmKQ != null)
                     frmKQ.Show();
             }

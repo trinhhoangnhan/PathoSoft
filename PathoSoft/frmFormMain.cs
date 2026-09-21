@@ -92,118 +92,18 @@ namespace PathoSoft
             try
             {
                 CnPKham();
-
                 DataTable dt = TTXacNhanBUS.GetDanhSachSoTiepTheo(conpk);
-
-                tblSoMax.SuspendLayout();
-                try
-                {
-                    tblSoMax.Controls.Clear();
-                    tblSoMax.RowStyles.Clear();
-                    tblSoMax.RowCount = 0;
-
-                    if (dt == null || dt.Rows.Count == 0)
-                    {
-                        tblSoMax.RowCount = 1;
-                        tblSoMax.RowStyles.Add(
-                            new RowStyle(SizeType.Absolute, 28F));
-
-                        LabelControl lblEmpty = new LabelControl();
-                        lblEmpty.AutoSizeMode = LabelAutoSizeMode.None;
-                        lblEmpty.Dock = DockStyle.Fill;
-                        lblEmpty.Margin = new Padding(0);
-                        lblEmpty.Text = "Không có dữ liệu GPB_SOMAX";
-                        lblEmpty.Appearance.Font =
-                            new Font("Tahoma", 10F, FontStyle.Italic);
-                        lblEmpty.Appearance.Options.UseFont = true;
-                        lblEmpty.Appearance.ForeColor = Color.DimGray;
-                        lblEmpty.Appearance.Options.UseForeColor = true;
-
-                        tblSoMax.Controls.Add(lblEmpty, 0, 0);
-                        tblSoMax.SetColumnSpan(lblEmpty, 3);
-                        return;
-                    }
-
-                    foreach (DataRow row in dt.Rows)
-                    {
-                        int rowIndex = tblSoMax.RowCount;
-                        tblSoMax.RowCount++;
-                        tblSoMax.RowStyles.Add(
-                            new RowStyle(SizeType.Absolute, 20F));
-
-                        string tenLoaiSo = Convert.ToString(row["TenLoaiSo"]);
-                        int soTiepTheo =
-                            Uit.it_Parse.ToInteger(row["SoTiepTheo"]);
-                        int soMax =
-                            Uit.it_Parse.ToInteger(row["SoMax"]);
-
-                        LabelControl lblTenLoai = new LabelControl();
-                        lblTenLoai.AutoSizeMode = LabelAutoSizeMode.None;
-                        lblTenLoai.Dock = DockStyle.Fill;
-                        lblTenLoai.Margin = new Padding(0);
-                        lblTenLoai.Text = tenLoaiSo;
-                        lblTenLoai.Appearance.Font =
-                            new Font("Tahoma", 10F, FontStyle.Regular);
-                        lblTenLoai.Appearance.Options.UseFont = true;
-                        lblTenLoai.Appearance.TextOptions.VAlignment =
-                            DevExpress.Utils.VertAlignment.Center;
-
-                        LabelControl lblSoTiepTheo = new LabelControl();
-                        lblSoTiepTheo.AutoSizeMode = LabelAutoSizeMode.None;
-                        lblSoTiepTheo.Dock = DockStyle.Fill;
-                        lblSoTiepTheo.Margin = new Padding(0);
-                        lblSoTiepTheo.Text = soTiepTheo.ToString();
-                        lblSoTiepTheo.Appearance.Font =
-                            new Font("Tahoma", 12F, FontStyle.Bold);
-                        lblSoTiepTheo.Appearance.Options.UseFont = true;
-                        lblSoTiepTheo.Appearance.TextOptions.VAlignment =
-                            DevExpress.Utils.VertAlignment.Center;
-
-                        LabelControl lblSoMax = new LabelControl();
-                        lblSoMax.AutoSizeMode = LabelAutoSizeMode.None;
-                        lblSoMax.Dock = DockStyle.Fill;
-                        lblSoMax.Margin = new Padding(0);
-                        lblSoMax.Text = "Max: " + soMax;
-                        lblSoMax.Appearance.Font =
-                            new Font("Tahoma", 9F, FontStyle.Regular);
-                        lblSoMax.Appearance.Options.UseFont = true;
-                        lblSoMax.Appearance.ForeColor = Color.DimGray;
-                        lblSoMax.Appearance.Options.UseForeColor = true;
-                        lblSoMax.Appearance.TextOptions.VAlignment =
-                            DevExpress.Utils.VertAlignment.Center;
-
-                        tblSoMax.Controls.Add(lblTenLoai, 0, rowIndex);
-                        tblSoMax.Controls.Add(lblSoTiepTheo, 1, rowIndex);
-                        tblSoMax.Controls.Add(lblSoMax, 2, rowIndex);
-                    }
-                }
-                finally
-                {
-                    tblSoMax.ResumeLayout(true);
-                }
+                grdSoMaxSummary.DataSource = dt;
+                grbSoMax.Text = dt == null || dt.Rows.Count == 0
+                    ? "SỐ TIÊU BẢN TIẾP THEO - CHƯA CÓ DỮ LIỆU"
+                    : "SỐ TIÊU BẢN TIẾP THEO";
             }
             catch (Exception ex)
             {
                 Debug.WriteLine(
                     "Không tải được danh sách GPB_SOMAX: " + ex.Message);
-
-                tblSoMax.Controls.Clear();
-                tblSoMax.RowStyles.Clear();
-                tblSoMax.RowCount = 1;
-
-                LabelControl lblError = new LabelControl();
-                lblError.AutoSizeMode = LabelAutoSizeMode.None;
-                lblError.Dock = DockStyle.Fill;
-                lblError.Margin = new Padding(0);
-                lblError.Text = "Không tải được số tiêu bản tiếp theo.";
-                lblError.Appearance.ForeColor = Color.Firebrick;
-                lblError.Appearance.Options.UseForeColor = true;
-                lblError.Appearance.Font =
-                    new Font("Tahoma", 10F, FontStyle.Bold);
-                lblError.Appearance.Options.UseFont = true;
-
-                tblSoMax.Controls.Add(lblError, 0, 0);
-                tblSoMax.SetColumnSpan(lblError, 3);
+                grdSoMaxSummary.DataSource = null;
+                grbSoMax.Text = "SỐ TIÊU BẢN TIẾP THEO - KHÔNG TẢI ĐƯỢC DỮ LIỆU";
             }
         }
 
@@ -297,6 +197,22 @@ namespace PathoSoft
         {
             frm_MayIn frm = new frm_MayIn();
             frm.Show();
+        }
+
+        private void barCauHinhKetNoiHIS_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+        {
+            using (frmCauHinhKetNoiHIS frm = new frmCauHinhKetNoiHIS())
+            {
+                frm.ShowDialog(this);
+            }
+        }
+
+        private void barCauHinhKySo_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+        {
+            using (frmCauHinhKySo frm = new frmCauHinhKySo())
+            {
+                frm.ShowDialog(this);
+            }
         }
 
         private void btnVietTat_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
@@ -420,6 +336,41 @@ namespace PathoSoft
             frm_GiaDVu frm  = new frm_GiaDVu();
 
             frm.Show(); 
+        }
+
+        private void barLoaiDichVu_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+        {
+            new frmLoaiDichVu().ShowDialog(this);
+            LoadDanhSachSoMax();
+        }
+
+        private void barPhanLoaiDichVu_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+        {
+            new frmPhanLoaiDichVu().ShowDialog(this);
+        }
+
+        private void barSoMax_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+        {
+            new frmSoMax().ShowDialog(this);
+            LoadDanhSachSoMax();
+        }
+
+        private void barNoiThucHien_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+        {
+            using (frmDanhMucTiepNhan frm = new frmDanhMucTiepNhan(
+                LoaiDanhMucTiepNhan.NoiThucHien))
+            {
+                frm.ShowDialog(this);
+            }
+        }
+
+        private void barKichThuocMau_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+        {
+            using (frmDanhMucTiepNhan frm = new frmDanhMucTiepNhan(
+                LoaiDanhMucTiepNhan.KichThuocMau))
+            {
+                frm.ShowDialog(this);
+            }
         }
 
         private void barThemPPMo_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)

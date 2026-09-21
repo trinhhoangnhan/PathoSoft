@@ -290,13 +290,11 @@ namespace PathoSoft
                 int idLoai;
                 int.TryParse(Convert.ToString(view.GetFocusedRowCellValue("IDLoai")), out idLoai);
 
-                Form form;
-                if (idLoai == hensu.PAP)
-                    form = new frmKQTeBaoPAP(soTieuBan);
-                else if (idLoai == hensu.FNA)
-                    form = new frmKetQuaFNA(soTieuBan);
-                else
-                    form = new frmKetQuaGPB(soTieuBan);
+                OpenConnection();
+                string manHinhNhapKQ = DanhMucSoTieuBanBUS.GetManHinhNhapKetQua(
+                    idLoai, _conpk);
+                Form form = KetQuaFormFactory.Create(
+                    manHinhNhapKQ, idLoai, soTieuBan);
 
                 form.Show();
             }

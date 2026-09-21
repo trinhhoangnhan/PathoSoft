@@ -74,6 +74,8 @@
             this.barNguoiDung = new DevExpress.XtraBars.BarButtonItem();
             this.btnMatKhau1 = new DevExpress.XtraBars.BarButtonItem();
             this.barMayIn = new DevExpress.XtraBars.BarButtonItem();
+            this.barCauHinhKetNoiHIS = new DevExpress.XtraBars.BarButtonItem();
+            this.barCauHinhKySo = new DevExpress.XtraBars.BarButtonItem();
             this.barButtonItem23 = new DevExpress.XtraBars.BarButtonItem();
             this.barXemLog2 = new DevExpress.XtraBars.BarButtonItem();
             this.bbiBCTTSuDung = new DevExpress.XtraBars.BarButtonItem();
@@ -117,6 +119,11 @@
             this.barLyLichMay = new DevExpress.XtraBars.BarButtonItem();
             this.barKiemTraMay = new DevExpress.XtraBars.BarButtonItem();
             this.barButtonItem28 = new DevExpress.XtraBars.BarButtonItem();
+            this.barLoaiDichVu = new DevExpress.XtraBars.BarButtonItem();
+            this.barPhanLoaiDichVu = new DevExpress.XtraBars.BarButtonItem();
+            this.barSoMax = new DevExpress.XtraBars.BarButtonItem();
+            this.barNoiThucHien = new DevExpress.XtraBars.BarButtonItem();
+            this.barKichThuocMau = new DevExpress.XtraBars.BarButtonItem();
             this.bbiBCNVSale = new DevExpress.XtraBars.BarButtonItem();
             this.bar_HC_DM_NSX = new DevExpress.XtraBars.BarButtonItem();
             this.btnPhanQuyen = new DevExpress.XtraBars.BarButtonItem();
@@ -163,10 +170,11 @@
             this.ribbonPageGroup12 = new DevExpress.XtraBars.Ribbon.RibbonPageGroup();
             this.ribbonPage1 = new DevExpress.XtraBars.Ribbon.RibbonPage();
             this.grbSoMax = new DevExpress.XtraEditors.GroupControl();
-            this.tblSoMax = new System.Windows.Forms.TableLayoutPanel();
+            this.grdSoMaxSummary = new System.Windows.Forms.DataGridView();
             ((System.ComponentModel.ISupportInitialize)(this.ribbonControl1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.grbSoMax)).BeginInit();
             this.grbSoMax.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.grdSoMaxSummary)).BeginInit();
             this.SuspendLayout();
             // 
             // ribbonControl1
@@ -220,6 +228,8 @@
             this.barNguoiDung,
             this.btnMatKhau1,
             this.barMayIn,
+            this.barCauHinhKetNoiHIS,
+            this.barCauHinhKySo,
             this.barButtonItem23,
             this.barXemLog2,
             this.bbiBCTTSuDung,
@@ -263,6 +273,11 @@
             this.barLyLichMay,
             this.barKiemTraMay,
             this.barButtonItem28,
+            this.barLoaiDichVu,
+            this.barPhanLoaiDichVu,
+            this.barSoMax,
+            this.barNoiThucHien,
+            this.barKichThuocMau,
             this.bbiBCNVSale,
             this.bar_HC_DM_NSX,
             this.btnPhanQuyen,
@@ -273,7 +288,7 @@
             this.barTimKiemKetQua});
             this.ribbonControl1.Location = new System.Drawing.Point(0, 0);
             this.ribbonControl1.Margin = new System.Windows.Forms.Padding(4);
-            this.ribbonControl1.MaxItemId = 118;
+            this.ribbonControl1.MaxItemId = 126;
             this.ribbonControl1.Name = "ribbonControl1";
             this.ribbonControl1.OptionsMenuMinWidth = 385;
             this.ribbonControl1.PageCategories.AddRange(new DevExpress.XtraBars.Ribbon.RibbonPageCategory[] {
@@ -281,7 +296,7 @@
             this.catHoaChatVatTu,
             this.CatQLMo,
             this.catQuanTri});
-            this.ribbonControl1.Size = new System.Drawing.Size(1347, 183);
+            this.ribbonControl1.Size = new System.Drawing.Size(1496, 183);
             this.ribbonControl1.ToolbarLocation = DevExpress.XtraBars.Ribbon.RibbonQuickAccessToolbarLocation.Above;
             // 
             // btnChupHinh
@@ -626,6 +641,20 @@
             this.barMayIn.Name = "barMayIn";
             this.barMayIn.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.frmMayIn_ItemClick);
             // 
+            // barCauHinhKetNoiHIS
+            // 
+            this.barCauHinhKetNoiHIS.Caption = "Kết nối HIS";
+            this.barCauHinhKetNoiHIS.Id = 118;
+            this.barCauHinhKetNoiHIS.Name = "barCauHinhKetNoiHIS";
+            this.barCauHinhKetNoiHIS.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.barCauHinhKetNoiHIS_ItemClick);
+            // 
+            // barCauHinhKySo
+            // 
+            this.barCauHinhKySo.Caption = "Cấu hình ký số";
+            this.barCauHinhKySo.Id = 123;
+            this.barCauHinhKySo.Name = "barCauHinhKySo";
+            this.barCauHinhKySo.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.barCauHinhKySo_ItemClick);
+            // 
             // barButtonItem23
             // 
             this.barButtonItem23.Caption = "Vai trò";
@@ -930,6 +959,41 @@
             this.barButtonItem28.Id = 94;
             this.barButtonItem28.Name = "barButtonItem28";
             // 
+            // barLoaiDichVu
+            // 
+            this.barLoaiDichVu.Caption = "Loại dịch vụ / Format STB";
+            this.barLoaiDichVu.Id = 120;
+            this.barLoaiDichVu.Name = "barLoaiDichVu";
+            this.barLoaiDichVu.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.barLoaiDichVu_ItemClick);
+            // 
+            // barPhanLoaiDichVu
+            // 
+            this.barPhanLoaiDichVu.Caption = "Phân loại dịch vụ";
+            this.barPhanLoaiDichVu.Id = 121;
+            this.barPhanLoaiDichVu.Name = "barPhanLoaiDichVu";
+            this.barPhanLoaiDichVu.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.barPhanLoaiDichVu_ItemClick);
+            // 
+            // barSoMax
+            // 
+            this.barSoMax.Caption = "Số tiêu bản tối đa";
+            this.barSoMax.Id = 122;
+            this.barSoMax.Name = "barSoMax";
+            this.barSoMax.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.barSoMax_ItemClick);
+            // 
+            // barNoiThucHien
+            // 
+            this.barNoiThucHien.Caption = "Nơi thực hiện";
+            this.barNoiThucHien.Id = 124;
+            this.barNoiThucHien.Name = "barNoiThucHien";
+            this.barNoiThucHien.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.barNoiThucHien_ItemClick);
+            // 
+            // barKichThuocMau
+            // 
+            this.barKichThuocMau.Caption = "Kích thước mẫu";
+            this.barKichThuocMau.Id = 125;
+            this.barKichThuocMau.Name = "barKichThuocMau";
+            this.barKichThuocMau.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.barKichThuocMau_ItemClick);
+            // 
             // bbiBCNVSale
             // 
             this.bbiBCNVSale.Caption = "Báo cáo theo NV Sale";
@@ -1052,6 +1116,11 @@
             this.groupTienIch.ItemLinks.Add(this.barThemPPMo);
             this.groupTienIch.ItemLinks.Add(this.barSettingTGTKQ);
             this.groupTienIch.ItemLinks.Add(this.barThemSaler);
+            this.groupTienIch.ItemLinks.Add(this.barLoaiDichVu, true);
+            this.groupTienIch.ItemLinks.Add(this.barPhanLoaiDichVu);
+            this.groupTienIch.ItemLinks.Add(this.barSoMax);
+            this.groupTienIch.ItemLinks.Add(this.barNoiThucHien, true);
+            this.groupTienIch.ItemLinks.Add(this.barKichThuocMau);
             this.groupTienIch.Name = "groupTienIch";
             this.groupTienIch.Text = "Tiện ích";
             // 
@@ -1283,6 +1352,8 @@
             // groupThietBi
             // 
             this.groupThietBi.ItemLinks.Add(this.barMayIn);
+            this.groupThietBi.ItemLinks.Add(this.barCauHinhKetNoiHIS);
+            this.groupThietBi.ItemLinks.Add(this.barCauHinhKySo);
             this.groupThietBi.Name = "groupThietBi";
             this.groupThietBi.Text = "Thiết bị";
             // 
@@ -1334,32 +1405,38 @@
             // 
             this.grbSoMax.AppearanceCaption.Font = new System.Drawing.Font("Tahoma", 11F, System.Drawing.FontStyle.Bold);
             this.grbSoMax.AppearanceCaption.Options.UseFont = true;
-            this.grbSoMax.Controls.Add(this.tblSoMax);
+            this.grbSoMax.Controls.Add(this.grdSoMaxSummary);
             this.grbSoMax.Location = new System.Drawing.Point(12, 199);
             this.grbSoMax.Name = "grbSoMax";
             this.grbSoMax.Size = new System.Drawing.Size(643, 362);
             this.grbSoMax.TabIndex = 2;
             this.grbSoMax.Text = "SỐ TIÊU BẢN TIẾP THEO";
             // 
-            // tblSoMax
+            // grdSoMaxSummary
             // 
-            this.tblSoMax.AutoScroll = true;
-            this.tblSoMax.ColumnCount = 3;
-            this.tblSoMax.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 58F));
-            this.tblSoMax.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 18F));
-            this.tblSoMax.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 24F));
-            this.tblSoMax.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.tblSoMax.Location = new System.Drawing.Point(2, 28);
-            this.tblSoMax.Name = "tblSoMax";
-            this.tblSoMax.Padding = new System.Windows.Forms.Padding(8, 4, 8, 4);
-            this.tblSoMax.Size = new System.Drawing.Size(639, 332);
-            this.tblSoMax.TabIndex = 0;
+            this.grdSoMaxSummary.AllowUserToAddRows = false;
+            this.grdSoMaxSummary.AllowUserToDeleteRows = false;
+            this.grdSoMaxSummary.AllowUserToResizeRows = false;
+            this.grdSoMaxSummary.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
+            this.grdSoMaxSummary.BackgroundColor = System.Drawing.Color.White;
+            this.grdSoMaxSummary.ColumnHeadersHeight = 29;
+            this.grdSoMaxSummary.ColumnHeadersVisible = false;
+            this.grdSoMaxSummary.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.grdSoMaxSummary.Location = new System.Drawing.Point(2, 28);
+            this.grdSoMaxSummary.Name = "grdSoMaxSummary";
+            this.grdSoMaxSummary.ReadOnly = true;
+            this.grdSoMaxSummary.RowHeadersVisible = false;
+            this.grdSoMaxSummary.RowHeadersWidth = 51;
+            this.grdSoMaxSummary.RowTemplate.Height = 25;
+            this.grdSoMaxSummary.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
+            this.grdSoMaxSummary.Size = new System.Drawing.Size(639, 332);
+            this.grdSoMaxSummary.TabIndex = 0;
             // 
             // frmFromMain
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1347, 838);
+            this.ClientSize = new System.Drawing.Size(1496, 838);
             this.Controls.Add(this.grbSoMax);
             this.Controls.Add(this.ribbonControl1);
             this.IsMdiContainer = true;
@@ -1372,6 +1449,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.ribbonControl1)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.grbSoMax)).EndInit();
             this.grbSoMax.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.grdSoMaxSummary)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -1446,6 +1524,8 @@
         private DevExpress.XtraBars.Ribbon.RibbonPageGroup groupNguoiDung;
         private DevExpress.XtraBars.Ribbon.RibbonPageGroup groupThietBi;
         private DevExpress.XtraBars.BarButtonItem barMayIn;
+        private DevExpress.XtraBars.BarButtonItem barCauHinhKetNoiHIS;
+        private DevExpress.XtraBars.BarButtonItem barCauHinhKySo;
         private DevExpress.XtraBars.BarButtonItem barButtonItem23;
         private DevExpress.XtraBars.Ribbon.RibbonPageGroup groupDuLieu;
         private DevExpress.XtraBars.BarButtonItem barXemLog2;
@@ -1504,6 +1584,11 @@
         private DevExpress.XtraBars.Ribbon.RibbonPage PageQLMay;
         private DevExpress.XtraBars.Ribbon.RibbonPageGroup groupQLMay;
         private DevExpress.XtraBars.BarButtonItem barButtonItem28;
+        private DevExpress.XtraBars.BarButtonItem barLoaiDichVu;
+        private DevExpress.XtraBars.BarButtonItem barPhanLoaiDichVu;
+        private DevExpress.XtraBars.BarButtonItem barSoMax;
+        private DevExpress.XtraBars.BarButtonItem barNoiThucHien;
+        private DevExpress.XtraBars.BarButtonItem barKichThuocMau;
         private DevExpress.XtraBars.BarButtonItem bbiBCNVSale;
         private DevExpress.XtraBars.BarButtonItem bar_HC_DM_NSX;
         private DevExpress.XtraBars.Ribbon.RibbonPageGroup groupPhanQuyen;
@@ -1516,6 +1601,9 @@
         private DevExpress.XtraBars.BarButtonItem barDashboardLab;
         private DevExpress.XtraBars.BarButtonItem barTimKiemKetQua;
         private DevExpress.XtraEditors.GroupControl grbSoMax;
-        private System.Windows.Forms.TableLayoutPanel tblSoMax;
+        private System.Windows.Forms.DataGridView grdSoMaxSummary;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colSummaryTenLoai;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colSummarySoTiepTheo;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colSummarySoMax;
     }
 }

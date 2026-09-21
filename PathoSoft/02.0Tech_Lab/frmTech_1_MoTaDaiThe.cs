@@ -88,9 +88,9 @@ namespace PathoSoft
             _currentTrangThaiXuLy = 0;
             _currentIsLocked = false;
 
-            EnsureTrangThaiRadioItems();
-            radTrangThaiSoTieuBan.EditValue = _currentTrangThaiXuLy;
-            radTrangThaiSoTieuBan.Enabled = false;
+            //EnsureTrangThaiRadioItems();
+            //radTrangThaiSoTieuBan.EditValue = _currentTrangThaiXuLy;
+            //radTrangThaiSoTieuBan.Enabled = false;
 
             // Bỏ phần nhập số lượng lam. Số lam nội bộ mặc định = số lượng block đúc.
             txtSoLuongLam.Visible = false;
@@ -141,20 +141,20 @@ namespace PathoSoft
             btnInKQDaiThe.Enabled = hasSavedData;
         }
 
-        private void EnsureTrangThaiRadioItems()
-        {
-            // Từ phiên bản v4.18, RadioGroup này chỉ dùng để HIỂN THỊ
-            // trạng thái xử lý GPB_TECH_MoTaDaiThe.TrangThaiXuLy.
-            // Không còn dùng để chọn trạng thái cấp số tiêu bản.
-            radTrangThaiSoTieuBan.Properties.Items.Clear();
-            radTrangThaiSoTieuBan.Properties.Items.Add(new RadioGroupItem(0, "Mới tạo"));
-            radTrangThaiSoTieuBan.Properties.Items.Add(new RadioGroupItem(1, "Đang mô tả"));
-            radTrangThaiSoTieuBan.Properties.Items.Add(new RadioGroupItem(2, "Đã hoàn tất đại thể"));
-            radTrangThaiSoTieuBan.Properties.Items.Add(new RadioGroupItem(3, "Đã chuyển nhập KQ"));
-            radTrangThaiSoTieuBan.Properties.Items.Add(new RadioGroupItem(4, "Đã khóa/KQ GPB"));
-            radTrangThaiSoTieuBan.Properties.Items.Add(new RadioGroupItem(9, "Hủy"));
-            radTrangThaiSoTieuBan.Enabled = false;
-        }
+        //private void EnsureTrangThaiRadioItems()
+        //{
+        //    // Từ phiên bản v4.18, RadioGroup này chỉ dùng để HIỂN THỊ
+        //    // trạng thái xử lý GPB_TECH_MoTaDaiThe.TrangThaiXuLy.
+        //    // Không còn dùng để chọn trạng thái cấp số tiêu bản.
+        //    radTrangThaiSoTieuBan.Properties.Items.Clear();
+        //    radTrangThaiSoTieuBan.Properties.Items.Add(new RadioGroupItem(0, "Mới tạo"));
+        //    radTrangThaiSoTieuBan.Properties.Items.Add(new RadioGroupItem(1, "Đang mô tả"));
+        //    radTrangThaiSoTieuBan.Properties.Items.Add(new RadioGroupItem(2, "Đã hoàn tất đại thể"));
+        //    radTrangThaiSoTieuBan.Properties.Items.Add(new RadioGroupItem(3, "Đã chuyển nhập KQ"));
+        //    radTrangThaiSoTieuBan.Properties.Items.Add(new RadioGroupItem(4, "Đã khóa/KQ GPB"));
+        //    radTrangThaiSoTieuBan.Properties.Items.Add(new RadioGroupItem(9, "Hủy"));
+        //    radTrangThaiSoTieuBan.Enabled = false;
+        //}
 
         private void InitListBlock()
         {
@@ -174,7 +174,6 @@ namespace PathoSoft
             try
             {
                 listBlock.DataSource = null;
-                listBlock.Columns.Clear();
                 listBlock.KeyFieldName = "MaBlock";
                 listBlock.ParentFieldName = "ParentID";
                 listBlock.OptionsBehavior.Editable = false; // v4.11: listBlock chỉ hiển thị, dữ liệu đồng bộ một chiều từ phần thông tin đại thể
@@ -183,13 +182,6 @@ namespace PathoSoft
                 listBlock.OptionsView.ShowHorzLines = true;
                 listBlock.OptionsView.ShowVertLines = true;
                 listBlock.OptionsBehavior.AutoPopulateColumns = false;
-
-                AddTreeColumn("MaBlock", "Block", 130, 0);
-                AddTreeColumn("ViTriLayMau", "Vị trí", 160, 1);
-                AddTreeColumn("KichThuoc", "Kích thước", 110, 2);
-                AddTreeColumn("SoLuongManhMo", "Mảnh", 60, 3);
-                AddTreeColumn("SoLuongBlock", "Block", 60, 4);
-                AddTreeColumn("MoTaBlock", "Mô tả", 320, 5);
 
                 listBlock.DataSource = _dtBlock;
             }
@@ -256,18 +248,6 @@ namespace PathoSoft
             ilbListImage.Items.Clear();
         }
 
-        private void AddTreeColumn(string fieldName, string caption, int width, int visibleIndex)
-        {
-            var col = listBlock.Columns.Add();
-            col.FieldName = fieldName;
-            col.Caption = caption;
-            col.Visible = true;
-            col.VisibleIndex = visibleIndex;
-            col.Width = width;
-            col.OptionsColumn.AllowEdit = fieldName != "MaBlock" && fieldName != "TenBlock";
-            col.OptionsColumn.ReadOnly = fieldName == "MaBlock" || fieldName == "TenBlock";
-        }
-
         public void getConnectStringPK()
         {
             string _sConnection = DTO.PathoSoftDatabase.GetConnectionString();
@@ -326,7 +306,7 @@ namespace PathoSoft
                 _currentMoTaDaiTheID = 0;
                 _currentIsLocked = false;
                 _currentTrangThaiXuLy = 0;
-                radTrangThaiSoTieuBan.EditValue = _currentTrangThaiXuLy;
+                //radTrangThaiSoTieuBan.EditValue = _currentTrangThaiXuLy;
                 txtSoTieuBan.Text = soNhap;
 
                 if (dtNhanMau != null && dtNhanMau.Rows.Count > 0)
@@ -513,7 +493,7 @@ namespace PathoSoft
                 viTri = txtChatBP.Text.Trim();
 
             return string.Format(
-                "Block {0}: Cắt từ {1} của mẫu gửi có kích thước {2} với {3} mô, được đúc thành {4} block.",
+                "STB {0}: Cắt từ {1} của mẫu gửi có kích thước {2} với {3} mô, được đúc thành {4} block.",
                 SafeText(maBlock),
                 SafeText(viTri),
                 SafeText(kichThuoc),
@@ -1255,43 +1235,10 @@ namespace PathoSoft
                     return;
                 }
 
-                XtraForm frm = new XtraForm();
-                frm.Text = Convert.ToString(row["TenFile"]);
-                frm.StartPosition = FormStartPosition.CenterParent;
-                frm.WindowState = FormWindowState.Maximized;
-                frm.KeyPreview = true;
-                frm.KeyDown += (s, e) =>
+                using (frmXemHinhDaiThe frm = new frmXemHinhDaiThe(filePath, Convert.ToString(row["TenFile"])))
                 {
-                    if (e.KeyCode == Keys.Escape)
-                    {
-                        e.Handled = true;
-                        frm.Close();
-                    }
-                };
-
-                PictureEdit pic = new PictureEdit();
-                pic.Dock = DockStyle.Fill;
-                pic.Properties.ShowMenu = true;
-                pic.Properties.SizeMode = DevExpress.XtraEditors.Controls.PictureSizeMode.Zoom;
-
-                using (FileStream fs = new FileStream(filePath, FileMode.Open, FileAccess.Read, FileShare.ReadWrite))
-                using (Image img = Image.FromStream(fs))
-                {
-                    pic.Image = new Bitmap(img);
+                    frm.ShowDialog(this);
                 }
-
-                frm.Controls.Add(pic);
-                frm.FormClosed += (s, args) =>
-                {
-                    if (pic.Image != null)
-                    {
-                        pic.Image.Dispose();
-                        pic.Image = null;
-                    }
-                    pic.Dispose();
-                    frm.Dispose();
-                };
-                frm.ShowDialog(this);
             }
             catch (Exception ex)
             {
@@ -1580,7 +1527,7 @@ namespace PathoSoft
                 _isLoadingData = true;
                 txtSoTieuBan.Text = target;
                 _currentTrangThaiXuLy = 0;
-                radTrangThaiSoTieuBan.EditValue = _currentTrangThaiXuLy;
+                //radTrangThaiSoTieuBan.EditValue = _currentTrangThaiXuLy;
                 if (dtNhanMau != null && dtNhanMau.Rows.Count > 0)
                 {
                     _currentTrangThaiSoTieuBan = 1;
@@ -1915,7 +1862,7 @@ namespace PathoSoft
                 txtSoTieuBan.Properties.MaskSettings.Set("mask", string.Empty);
                 txtSoTieuBan.Properties.Mask.UseMaskAsDisplayFormat = false;
                 txtSoTieuBan.Text = !string.IsNullOrWhiteSpace(Convert.ToString(h["SoTieuBan"])) ? Convert.ToString(h["SoTieuBan"]) : Convert.ToString(h["SoTieuBanTam"]);
-                radTrangThaiSoTieuBan.EditValue = _currentTrangThaiXuLy;
+                //radTrangThaiSoTieuBan.EditValue = _currentTrangThaiXuLy;
                 txtHoTen.Text = Convert.ToString(h["HoTen"]);
                 txtNamSinh.Text = Convert.ToString(h["NamSinh"]);
                 txtGioiTinh.Text = Convert.ToString(h["GioiTinh"]);
@@ -2262,7 +2209,7 @@ namespace PathoSoft
                 txtSoTieuBan.Text = soMoi;
                 _currentTrangThaiSoTieuBan = 0;
                 _currentTrangThaiXuLy = 0;
-                radTrangThaiSoTieuBan.EditValue = _currentTrangThaiXuLy;
+                //radTrangThaiSoTieuBan.EditValue = _currentTrangThaiXuLy;
                 txtSoLuongBlock.Text = "1";
                 txtSoLuongLam.Text = "1";
                 SetThongTinHCEditable(true);
@@ -2281,7 +2228,7 @@ namespace PathoSoft
             }
         }
 
-        public MemoEdit edit = new MemoEdit();
+        private MemoEdit edit;
         private void txtNoiDungDaiThe_KeyUp(object sender, KeyEventArgs e)
         {
             edit = sender as MemoEdit;

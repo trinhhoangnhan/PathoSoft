@@ -2,6 +2,7 @@
 {
     partial class frm_ThemPPMo
     {
+        private System.Windows.Forms.SaveFileDialog saveFileDialog1;
         /// <summary>
         /// Required designer variable.
         /// </summary>
@@ -28,6 +29,8 @@
         /// </summary>
         private void InitializeComponent()
         {
+            this.saveFileDialog1 = new System.Windows.Forms.SaveFileDialog();
+            this.saveFileDialog1.Filter = "Excel Workbook (*.xlsx)|*.xlsx";
             this.grdDSDV = new DevExpress.XtraGrid.GridControl();
             this.gvDSDV = new DevExpress.XtraGrid.Views.Grid.GridView();
             this.gridColumn1 = new DevExpress.XtraGrid.Columns.GridColumn();

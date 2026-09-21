@@ -342,8 +342,8 @@ namespace PathoSoft
 
         private void lblFlatDaCo_TextChanged(object sender, EventArgs e)
         {
-            LabelControl lbl = new LabelControl();
-            lbl = (LabelControl)sender;
+            LabelControl lbl = sender as LabelControl;
+            if (lbl == null) return;
             if (lbl.Text == "0")
             {                
                 btnThem.Enabled = true;

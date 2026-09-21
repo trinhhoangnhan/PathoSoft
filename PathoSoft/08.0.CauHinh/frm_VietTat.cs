@@ -216,18 +216,17 @@ namespace PathoSoft
 
         private void btnExcel_Click(object sender, EventArgs e)
         {
-            System.Windows.Forms.SaveFileDialog saveFileDialog1;
             DataTable dt = (DataTable)grdVietTat.DataSource;
-
-            saveFileDialog1 = new System.Windows.Forms.SaveFileDialog();
             DialogResult dr = saveFileDialog1.ShowDialog();
+            string path = "";
             if (dr == DialogResult.OK)
-            
-                saveFileDialog1.Filter = "All files (*.*) | *.xlsx";
-                string path = saveFileDialog1.FileName;
-               
+            {
+
+                path = saveFileDialog1.FileName;
+
                 grdVietTat.ExportToXlsx(path);
                 Process.Start(path);
+            }
         }
 
         private void frm_VietTat_FormClosed(object sender, FormClosedEventArgs e)

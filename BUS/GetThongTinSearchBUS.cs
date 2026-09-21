@@ -366,6 +366,13 @@ namespace BUS
         {
             return DAO.GetThongTinSearchDAO.SearchPhanLoaiDV( DVuCode,conpk);
         }
+
+        public static DataTable SearchPhanLoaiDV(string DVuCode,
+            int? idNoiThucHien, int? idKichThuocMau, SqlConnection conpk)
+        {
+            return DAO.GetThongTinSearchDAO.SearchPhanLoaiDV(
+                DVuCode, idNoiThucHien, idKichThuocMau, conpk);
+        }
         
         public static DataTable SearchDSBacSi(SqlConnection conpk)
         {

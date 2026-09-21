@@ -272,18 +272,16 @@ namespace PathoSoft
 
         private void btnExcel_Click(object sender, EventArgs e)
         {
-            System.Windows.Forms.SaveFileDialog saveFileDialog1;
             DataTable dt = (DataTable)grdDSDV.DataSource;
-
-            saveFileDialog1 = new System.Windows.Forms.SaveFileDialog();
             DialogResult dr = saveFileDialog1.ShowDialog();
+            string path = "";
             if (dr == DialogResult.OK)
-            
-                saveFileDialog1.Filter = "All files (*.*) | *.xlsx";
-                string path = saveFileDialog1.FileName;
-               
+            {
+                path = saveFileDialog1.FileName;
+
                 grdDSDV.ExportToXlsx(path);
                 Process.Start(path);
+            }
         }
 
         private void frm_ThemBsCD_FormClosing(object sender, FormClosingEventArgs e)
@@ -293,8 +291,8 @@ namespace PathoSoft
 
         private void lblFlatDaCo_TextChanged(object sender, EventArgs e)
         {
-            LabelControl lbl = new LabelControl();
-            lbl = (LabelControl)sender;
+            LabelControl lbl = sender as LabelControl;
+            if (lbl == null) return;
             if (lbl.Text == "0")
             {
                 txtMa.Enabled = true;

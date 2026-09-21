@@ -38,6 +38,8 @@
             this.trackBar2 = new System.Windows.Forms.TrackBar();
             this.trackBar3 = new System.Windows.Forms.TrackBar();
             this.timer1 = new System.Windows.Forms.Timer(this.components);
+            this.autoSaveTimer_ = new System.Windows.Forms.Timer(this.components);
+            this.buttonStatusResetTimer = new System.Windows.Forms.Timer(this.components);
             this.label4 = new System.Windows.Forms.Label();
             this.comboBox2 = new System.Windows.Forms.ComboBox();
             this.button4 = new System.Windows.Forms.Button();
@@ -55,6 +57,13 @@
             this.label10 = new System.Windows.Forms.Label();
             this.button5 = new System.Windows.Forms.Button();
             this.button6 = new System.Windows.Forms.Button();
+            this.resetContextMenu = new System.Windows.Forms.ContextMenuStrip(this.components);
+            this.resetColorItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.resetWhiteBalanceItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.resetExposureItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.resetAdvancedItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.resetSeparator = new System.Windows.Forms.ToolStripSeparator();
+            this.resetAllItem = new System.Windows.Forms.ToolStripMenuItem();
             this.button7 = new System.Windows.Forms.Button();
             this.button8 = new System.Windows.Forms.Button();
             this.button9 = new System.Windows.Forms.Button();
@@ -246,6 +255,16 @@
             this.timer1.Interval = 1000;
             this.timer1.Tick += new System.EventHandler(this.OnTimer1);
             // 
+            // autoSaveTimer_
+            // 
+            this.autoSaveTimer_.Interval = 2000;
+            this.autoSaveTimer_.Tick += new System.EventHandler(this.autoSaveTimer_Tick);
+            // 
+            // buttonStatusResetTimer
+            // 
+            this.buttonStatusResetTimer.Interval = 2000;
+            this.buttonStatusResetTimer.Tick += new System.EventHandler(this.buttonStatusResetTimer_Tick);
+            // 
             // label4
             // 
             this.label4.Location = new System.Drawing.Point(367, 1024);
@@ -408,6 +427,49 @@
             this.button6.Text = "Reset All Settings";
             this.button6.UseVisualStyleBackColor = true;
             this.button6.MouseDown += new System.Windows.Forms.MouseEventHandler(this.OnResetAllButtonMouseDown);
+            // 
+            // resetContextMenu
+            // 
+            this.resetContextMenu.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.resetColorItem,
+            this.resetWhiteBalanceItem,
+            this.resetExposureItem,
+            this.resetAdvancedItem,
+            this.resetSeparator,
+            this.resetAllItem});
+            this.resetContextMenu.Name = "resetContextMenu";
+            this.resetContextMenu.Size = new System.Drawing.Size(218, 120);
+            // 
+            // resetColorItem
+            // 
+            this.resetColorItem.Name = "resetColorItem";
+            this.resetColorItem.Text = "Reset Color Settings";
+            this.resetColorItem.Click += new System.EventHandler(this.OnResetColorSettings);
+            // 
+            // resetWhiteBalanceItem
+            // 
+            this.resetWhiteBalanceItem.Name = "resetWhiteBalanceItem";
+            this.resetWhiteBalanceItem.Text = "Reset White Balance";
+            this.resetWhiteBalanceItem.Click += new System.EventHandler(this.OnResetWhiteBalance);
+            // 
+            // resetExposureItem
+            // 
+            this.resetExposureItem.Name = "resetExposureItem";
+            this.resetExposureItem.Text = "Reset Exposure Settings";
+            this.resetExposureItem.Click += new System.EventHandler(this.OnResetExposureSettings);
+            // 
+            // resetAdvancedItem
+            // 
+            this.resetAdvancedItem.Name = "resetAdvancedItem";
+            this.resetAdvancedItem.Text = "Reset Advanced Options";
+            this.resetAdvancedItem.Click += new System.EventHandler(this.OnResetAdvancedOptions);
+            // 
+            // resetAllItem
+            // 
+            this.resetAllItem.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.resetAllItem.Name = "resetAllItem";
+            this.resetAllItem.Text = "Reset ALL Settings";
+            this.resetAllItem.Click += new System.EventHandler(this.resetAllItem_Click);
             // 
             // button7
             // 
@@ -870,6 +932,8 @@
         private System.Windows.Forms.TrackBar trackBar2;
         private System.Windows.Forms.TrackBar trackBar3;
         private System.Windows.Forms.Timer timer1;
+        private System.Windows.Forms.Timer autoSaveTimer_;
+        private System.Windows.Forms.Timer buttonStatusResetTimer;
         private System.Windows.Forms.Label label4;
         private System.Windows.Forms.ComboBox comboBox2;
         private System.Windows.Forms.Button button4;
@@ -887,6 +951,13 @@
         private System.Windows.Forms.Label label10;
         private System.Windows.Forms.Button button5;
         private System.Windows.Forms.Button button6;
+        private System.Windows.Forms.ContextMenuStrip resetContextMenu;
+        private System.Windows.Forms.ToolStripMenuItem resetColorItem;
+        private System.Windows.Forms.ToolStripMenuItem resetWhiteBalanceItem;
+        private System.Windows.Forms.ToolStripMenuItem resetExposureItem;
+        private System.Windows.Forms.ToolStripMenuItem resetAdvancedItem;
+        private System.Windows.Forms.ToolStripSeparator resetSeparator;
+        private System.Windows.Forms.ToolStripMenuItem resetAllItem;
         private System.Windows.Forms.Button button7;
         private System.Windows.Forms.Button button8;
         private System.Windows.Forms.Button button9;

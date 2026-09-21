@@ -108,14 +108,19 @@ namespace DAO
             return dtKQ;
         }
 
-        public static DataTable SearchDaXacNhanBySoTB(string SoTieuBan,SqlConnection conpk)
+        public static DataTable SearchDaXacNhanBySoTB(string SoTieuBan, SqlConnection conpk)
         {
-            DataTable dtKQ = new DataTable();
-            string sp = "usp_GPB_GetDsDaNhanBySoTB ";
-            sp += String.Format(" '{0}'", SoTieuBan);
-            dtKQ = Uit.it_SQL.getDataTable(sp, conpk);
+            using (SqlCommand command = new SqlCommand("dbo.usp_GPB_GetDsDaNhanBySoTB", conpk))
+            using (SqlDataAdapter adapter = new SqlDataAdapter(command))
+            {
+                command.CommandType = CommandType.StoredProcedure;
+                command.Parameters.Add("@SoTieuBan", SqlDbType.VarChar, -1).Value =
+                    (object)(SoTieuBan ?? string.Empty);
 
-            return dtKQ;
+                DataTable result = new DataTable();
+                adapter.Fill(result);
+                return result;
+            }
         }
         public static DataTable GetDSPPNhuom(SqlConnection conpk)
         {
@@ -133,12 +138,40 @@ namespace DAO
 
         public static DataTable SearchPhanLoaiDV(string DVuCode, SqlConnection conpk)
         {
-            DataTable dtKQ = new DataTable();
-            string sp = "usp_GPB_GetDV ";
-            sp += String.Format(" '{0}'", DVuCode);
-            dtKQ = Uit.it_SQL.getDataTable(sp, conpk);
+            using (SqlCommand command = new SqlCommand(
+                "dbo.usp_GPB_LOAI_GetByDichVu", conpk))
+            using (SqlDataAdapter adapter = new SqlDataAdapter(command))
+            {
+                command.CommandType = CommandType.StoredProcedure;
+                command.Parameters.Add("@DVuCode", SqlDbType.VarChar, 100).Value =
+                    DVuCode ?? string.Empty;
+                DataTable table = new DataTable();
+                adapter.Fill(table);
+                return table;
+            }
+        }
 
-            return dtKQ;
+        public static DataTable SearchPhanLoaiDV(string DVuCode,
+            int? idNoiThucHien, int? idKichThuocMau, SqlConnection conpk)
+        {
+            using (SqlCommand command = new SqlCommand(
+                "dbo.usp_GPB_LOAI_Resolve", conpk))
+            using (SqlDataAdapter adapter = new SqlDataAdapter(command))
+            {
+                command.CommandType = CommandType.StoredProcedure;
+                command.Parameters.Add("@DVuCode", SqlDbType.VarChar, 100).Value = DVuCode ?? string.Empty;
+                command.Parameters.Add("@IDNoiThucHien", SqlDbType.Int).Value =
+                    idNoiThucHien.HasValue && idNoiThucHien.Value > 0
+                        ? (object)idNoiThucHien.Value
+                        : DBNull.Value;
+                command.Parameters.Add("@IDKichThuocMau", SqlDbType.Int).Value =
+                    idKichThuocMau.HasValue && idKichThuocMau.Value > 0
+                        ? (object)idKichThuocMau.Value
+                        : DBNull.Value;
+                DataTable table = new DataTable();
+                adapter.Fill(table);
+                return table;
+            }
         }
 
         public static DataTable SearchDSBacSi(SqlConnection conpk)
@@ -282,8 +315,6 @@ namespace DAO
                         + "	dv.NgayCapNhatHIS, dv.NgayDongBoHIS\n"
                         + "FROM 								\n"
                         + "	dbo.GPB_DICHVU dv			        \n"
-                        + "	left JOIN dbo.GPB_PHANLOAIDVU pl	\n"
-                        + "		ON dv.DVuCode = pl.dvucode		\n"
                         + "WHERE 								\n"
                         //+ "	pl.IDLoai IN (7,8)					\n"
                         + "	 dv.Xoa =0						    \n";
@@ -331,8 +362,6 @@ namespace DAO
                         + "	dv.DonGia							\n"
                         + "FROM 								\n"
                         + "	dbo.GPB_DICHVU dv			        \n"
-                        + "	INNER JOIN dbo.GPB_PHANLOAIDVU pl	\n"
-                        + "		ON dv.DVuCode = pl.dvucode		\n"
                         + "WHERE 								\n"
                         + "	 dv.Xoa =0						    \n"
                         + "	 AND dv.DVuCode = '"+ DVuCode + "'    \n";
@@ -342,7 +371,7 @@ namespace DAO
 
         public static DataTable GetAllLoai(SqlConnection conpk)
         {
-            string query = "SELECT IDLoai, TenLoai, GhiChu, MaSo FROM dbo.GPB_LOAI where TrangThai =0";
+            string query = "SELECT IDLoai, TenLoai, GhiChu, MaSo, LengSTB, FormatSTB, TableKetQua FROM dbo.GPB_LOAI where TrangThai =0";
 
            
             using (SqlDataAdapter adapter = new SqlDataAdapter(query, conpk))
@@ -356,7 +385,7 @@ namespace DAO
 
         public static bool InsertPhanLoaiDVU(PhanLoaiDVUDTO dto, SqlConnection conpk)
         {
-            string query = "INSERT INTO dbo.GPB_PHANLOAIDVU (dvucode, IDLoai) VALUES (@dvucode, @IDLoai)";
+            string query = "UPDATE dbo.GPB_DICHVU SET IDLoaiDVu = @IDLoai WHERE DVuCode = @dvucode";
 
             using (SqlCommand cmd = new SqlCommand(query, conpk))
             {
@@ -369,12 +398,7 @@ namespace DAO
 
         public static bool UpdatePhanLoaiDVU(PhanLoaiDVUDTO dto, SqlConnection conpk)
         {
-            string query = @"
-                            IF EXISTS (SELECT 1 FROM dbo.GPB_PHANLOAIDVU WHERE dvucode = @dvucode)
-                                UPDATE dbo.GPB_PHANLOAIDVU SET IDLoai = @IDLoai WHERE dvucode = @dvucode;
-                            ELSE
-                                INSERT INTO dbo.GPB_PHANLOAIDVU (dvucode, IDLoai) VALUES (@dvucode, @IDLoai);
-                            ";
+            string query = "UPDATE dbo.GPB_DICHVU SET IDLoaiDVu = @IDLoai WHERE DVuCode = @dvucode";
 
 
             using (SqlCommand cmd = new SqlCommand(query, conpk))
@@ -388,7 +412,7 @@ namespace DAO
 
         public static bool DeletePhanLoaiDVU(string dvucode, SqlConnection conpk)
         {
-            string query = "update dbo.GPB_PHANLOAIDVU set TrangThai=1 WHERE dvucode = @dvucode";
+            string query = "UPDATE dbo.GPB_DICHVU SET IDLoaiDVu = NULL WHERE DVuCode = @dvucode";
             
             using (SqlCommand cmd = new SqlCommand(query, conpk))
             {

@@ -2,6 +2,7 @@
 {
     partial class frm_ThemBsCD
     {
+        private System.Windows.Forms.SaveFileDialog saveFileDialog1;
         /// <summary>
         /// Required designer variable.
         /// </summary>
@@ -28,8 +29,10 @@
         /// </summary>
         private void InitializeComponent()
         {
+            this.saveFileDialog1 = new System.Windows.Forms.SaveFileDialog();
+            this.saveFileDialog1.Filter = "Excel Workbook (*.xlsx)|*.xlsx";
             this.grdDSBS = new DevExpress.XtraGrid.GridControl();
-            this.gvDSBS = new DevExpress.XtraGrid.Views.Grid.GridView();
+            this.gvDSBS = new PathoSoft.Controls.ExtraGridView();
             this.gridColumn1 = new DevExpress.XtraGrid.Columns.GridColumn();
             this.gridColumn2 = new DevExpress.XtraGrid.Columns.GridColumn();
             this.gridColumn3 = new DevExpress.XtraGrid.Columns.GridColumn();
@@ -48,6 +51,8 @@
             this.txtHoTenBS = new DevExpress.XtraEditors.TextEdit();
             this.labelControl1 = new DevExpress.XtraEditors.LabelControl();
             this.btnRefet = new DevExpress.XtraEditors.SimpleButton();
+            this.btnDongBoHIS = new DevExpress.XtraEditors.SimpleButton();
+            this.btnThemNhanVienHIS = new DevExpress.XtraEditors.SimpleButton();
             ((System.ComponentModel.ISupportInitialize)(this.grdDSBS)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.gvDSBS)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.repositoryItemMemoEdit1)).BeginInit();
@@ -273,6 +278,8 @@
             this.panelControl1.Controls.Add(this.lblFlatDaCo);
             this.panelControl1.Controls.Add(this.txtHoTenBS);
             this.panelControl1.Controls.Add(this.labelControl1);
+            this.panelControl1.Controls.Add(this.btnDongBoHIS);
+            this.panelControl1.Controls.Add(this.btnThemNhanVienHIS);
             this.panelControl1.Controls.Add(this.btnRefet);
             this.panelControl1.Controls.Add(this.btnThoat);
             this.panelControl1.Controls.Add(this.txtMaBS);
@@ -351,6 +358,28 @@
             this.btnRefet.Text = "Làm mới";
             this.btnRefet.Click += new System.EventHandler(this.btnRefet_Click);
             // 
+            // btnDongBoHIS
+            // 
+            this.btnDongBoHIS.Anchor = System.Windows.Forms.AnchorStyles.Top;
+            this.btnDongBoHIS.ButtonStyle = DevExpress.XtraEditors.Controls.BorderStyles.HotFlat;
+            this.btnDongBoHIS.Location = new System.Drawing.Point(800, 97);
+            this.btnDongBoHIS.Name = "btnDongBoHIS";
+            this.btnDongBoHIS.Size = new System.Drawing.Size(140, 37);
+            this.btnDongBoHIS.TabIndex = 21;
+            this.btnDongBoHIS.Text = "Đồng bộ HIS";
+            this.btnDongBoHIS.Click += new System.EventHandler(this.btnDongBoHIS_Click);
+            // 
+            // btnThemNhanVienHIS
+            // 
+            this.btnThemNhanVienHIS.Anchor = System.Windows.Forms.AnchorStyles.Top;
+            this.btnThemNhanVienHIS.ButtonStyle = DevExpress.XtraEditors.Controls.BorderStyles.HotFlat;
+            this.btnThemNhanVienHIS.Location = new System.Drawing.Point(947, 97);
+            this.btnThemNhanVienHIS.Name = "btnThemNhanVienHIS";
+            this.btnThemNhanVienHIS.Size = new System.Drawing.Size(184, 37);
+            this.btnThemNhanVienHIS.TabIndex = 22;
+            this.btnThemNhanVienHIS.Text = "Thêm NV nhận mẫu";
+            this.btnThemNhanVienHIS.Click += new System.EventHandler(this.btnThemNhanVienHIS_Click);
+            // 
             // frm_ThemBsCD
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 16F);
@@ -381,7 +410,7 @@
         #endregion
 
         private DevExpress.XtraGrid.GridControl grdDSBS;
-        private DevExpress.XtraGrid.Views.Grid.GridView gvDSBS;
+        private PathoSoft.Controls.ExtraGridView gvDSBS;
         private DevExpress.XtraEditors.SimpleButton btnThem;
         private DevExpress.XtraEditors.SimpleButton btnUpd;
         private DevExpress.XtraEditors.TextEdit txtMaBS;
@@ -397,6 +426,8 @@
         private DevExpress.XtraEditors.PanelControl panelControl2;
         private DevExpress.XtraEditors.PanelControl panelControl1;
         private DevExpress.XtraEditors.SimpleButton btnRefet;
+        private DevExpress.XtraEditors.SimpleButton btnDongBoHIS;
+        private DevExpress.XtraEditors.SimpleButton btnThemNhanVienHIS;
         private DevExpress.XtraEditors.TextEdit txtHoTenBS;
         private DevExpress.XtraEditors.LabelControl labelControl1;
         private DevExpress.XtraEditors.LabelControl lblFlatDaCo;

@@ -63,7 +63,6 @@ namespace PathoSoft
         private Rectangle lastDisplayRect_ = Rectangle.Empty;
         private Color currentStrokeColor = Color.Red;
         private int currentStrokeWidth = 2;
-        private ContextMenuStrip annotationMenu;
         private const string ImageSettingsDirectoryName = "PathoSoft";
         private const string ImageSettingsFileName = "FrmChupHinhToupCam.ImageSettings.ini";
 
@@ -513,327 +512,135 @@ namespace PathoSoft
             pictureBox1.Image = null;
             lastDisplayRect_ = Rectangle.Empty;
             BuildAnnotationContextMenu();
-            pictureBox1.ContextMenuStrip = annotationMenu;
         }
 
         private void BuildAnnotationContextMenu()
         {
-            annotationMenu?.Dispose();
-            annotationMenu = new ContextMenuStrip();
-            var miColor = new ToolStripMenuItem("Chọn màu...");
-            miColor.Click += (s, e) =>
+            foreach (ToolStripMenuItem item in miAnnotationWidth.DropDownItems)
             {
-                using (var dlg = new ColorDialog())
-                {
-                    dlg.Color = currentStrokeColor;
-                    if (dlg.ShowDialog(this) == DialogResult.OK)
-                    {
-                        currentStrokeColor = dlg.Color;
-                        if (selectedShape != null)
-                        {
-                            selectedShape.Color = currentStrokeColor;
-                            pictureBox1.Invalidate();
-                        }
-                    }
-                }
-            };
-            var miWidth = new ToolStripMenuItem("Độ rộng");
-            int[] widths = new[] { 1, 2, 3, 4, 5, 6, 8, 10 };
-            foreach (var w in widths)
-            {
-                var item = new ToolStripMenuItem(w.ToString()) { Tag = w, Checked = (w == currentStrokeWidth) };
-                item.Click += (s, e) =>
-                {
-                    foreach (ToolStripMenuItem x in miWidth.DropDownItems)
-                    {
-                        x.Checked = false;
-                    }
-                    var it = (ToolStripMenuItem)s;
-                    it.Checked = true;
-                    currentStrokeWidth = (int)it.Tag;
-                    if (selectedShape != null)
-                    {
-                        selectedShape.LineWidth = currentStrokeWidth;
-                        pictureBox1.Invalidate();
-                    }
-                };
-                miWidth.DropDownItems.Add(item);
+                item.Checked = Convert.ToInt32(item.Tag) == currentStrokeWidth;
             }
-            var miApplySelected = new ToolStripMenuItem("Áp dụng cho hình đang chọn");
-            miApplySelected.Click += (s, e) =>
+        }
+
+        private void miAnnotationColor_Click(object sender, EventArgs e)
+        {
+            using (ColorDialog dialog = new ColorDialog())
             {
-                if (selectedShape != null)
+                dialog.Color = currentStrokeColor;
+                if (dialog.ShowDialog(this) == DialogResult.OK)
                 {
-                    selectedShape.Color = currentStrokeColor;
-                    selectedShape.LineWidth = currentStrokeWidth;
+                    currentStrokeColor = dialog.Color;
+                    if (selectedShape != null) selectedShape.Color = currentStrokeColor;
                     pictureBox1.Invalidate();
                 }
-            };
-            var miImageSettings = new ToolStripMenuItem("Cài đặt hình ảnh...");
-            miImageSettings.Click += (s, e) => ShowImageSettingsDialog();
-            annotationMenu.Items.Add(miColor);
-            annotationMenu.Items.Add(miWidth);
-            annotationMenu.Items.Add(new ToolStripSeparator());
-            annotationMenu.Items.Add(miApplySelected);
-            annotationMenu.Items.Add(new ToolStripSeparator());
-            annotationMenu.Items.Add(miImageSettings);
+            }
+        }
+
+        private void miAnnotationWidth_Click(object sender, EventArgs e)
+        {
+            ToolStripMenuItem selectedItem = sender as ToolStripMenuItem;
+            if (selectedItem == null) return;
+            currentStrokeWidth = Convert.ToInt32(selectedItem.Tag);
+            BuildAnnotationContextMenu();
+            if (selectedShape != null) selectedShape.LineWidth = currentStrokeWidth;
+            pictureBox1.Invalidate();
+        }
+
+        private void miAnnotationApplySelected_Click(object sender, EventArgs e)
+        {
+            if (selectedShape == null) return;
+            selectedShape.Color = currentStrokeColor;
+            selectedShape.LineWidth = currentStrokeWidth;
+            pictureBox1.Invalidate();
+        }
+
+        private void miAnnotationImageSettings_Click(object sender, EventArgs e)
+        {
+            ShowImageSettingsDialog();
         }
 
         private void ShowImageSettingsDialog()
         {
             SyncImageAdjustmentsFromCamera();
-
-            using (var f = new Form())
-            using (var applyTimer = new System.Windows.Forms.Timer())
+            using (frmToupCamImageSettings dialog = new frmToupCamImageSettings(
+                imgAdj_.Saturation, imgAdj_.Brightness, imgAdj_.Contrast, imgAdj_.Gamma,
+                imgAdj_.Temp, imgAdj_.Tint, imgAdj_.UseWbGain,
+                imgAdj_.WbGainR, imgAdj_.WbGainG, imgAdj_.WbGainB, imgAdj_.AwbContinuousMs))
             {
-                f.Text = "Cài đặt hình ảnh";
-                f.FormBorderStyle = FormBorderStyle.FixedDialog;
-                f.StartPosition = FormStartPosition.CenterParent;
-                f.MinimizeBox = false;
-                f.MaximizeBox = false;
-                f.ClientSize = new Size(560, 565);
-
-                var grpImage = new GroupBox { Text = "Thông số hình ảnh", Left = 10, Top = 10, Width = 540, Height = 220 };
-                var grpWb = new GroupBox { Text = "White balance", Left = 10, Top = 238, Width = 540, Height = 245 };
-
-                var lblSat = new Label { Text = "Saturation", Left = 15, Top = 30, Width = 95, Height = 22 };
-                var tbSat = CreateTrackBar(Toupcam.SATURATION_MIN, Toupcam.SATURATION_MAX, imgAdj_.Saturation, 16, 115, 22, 330);
-                var lblSatValue = new Label { Left = 455, Top = 30, Width = 65, Height = 22, TextAlign = ContentAlignment.MiddleRight };
-
-                var lblBri = new Label { Text = "Brightness", Left = 15, Top = 75, Width = 95, Height = 22 };
-                var tbBri = CreateTrackBar(Toupcam.BRIGHTNESS_MIN, Toupcam.BRIGHTNESS_MAX, imgAdj_.Brightness, 32, 115, 67, 330);
-                var lblBriValue = new Label { Left = 455, Top = 75, Width = 65, Height = 22, TextAlign = ContentAlignment.MiddleRight };
-
-                var lblCon = new Label { Text = "Contrast", Left = 15, Top = 120, Width = 95, Height = 22 };
-                var tbCon = CreateTrackBar(Toupcam.CONTRAST_MIN, Toupcam.CONTRAST_MAX, imgAdj_.Contrast, 32, 115, 112, 330);
-                var lblConValue = new Label { Left = 455, Top = 120, Width = 65, Height = 22, TextAlign = ContentAlignment.MiddleRight };
-
-                var lblGam = new Label { Text = "Gamma", Left = 15, Top = 165, Width = 95, Height = 22 };
-                var tbGam = CreateTrackBar(Toupcam.GAMMA_MIN, Toupcam.GAMMA_MAX, imgAdj_.Gamma, 10, 115, 157, 330);
-                var lblGamValue = new Label { Left = 455, Top = 165, Width = 65, Height = 22, TextAlign = ContentAlignment.MiddleRight };
-
-                grpImage.Controls.AddRange(new Control[]
+                Action readDialogValues = () =>
                 {
-                    lblSat, tbSat, lblSatValue,
-                    lblBri, tbBri, lblBriValue,
-                    lblCon, tbCon, lblConValue,
-                    lblGam, tbGam, lblGamValue
-                });
-
-                var rbTempTint = new RadioButton { Text = "Temp/Tint", Left = 15, Top = 28, Width = 100, Height = 24, Checked = !imgAdj_.UseWbGain };
-                var rbGain = new RadioButton { Text = "RGB Gain", Left = 130, Top = 28, Width = 100, Height = 24, Checked = imgAdj_.UseWbGain };
-                var chkAwbContinuous = new CheckBox { Text = "Auto white balance liên tục", Left = 260, Top = 29, Width = 220, Height = 24, Checked = imgAdj_.AwbContinuousMs > 0 };
-
-                var lblTemp = new Label { Text = "Temp", Left = 15, Top = 65, Width = 95, Height = 22 };
-                var tbTemp = CreateTrackBar(Toupcam.TEMP_MIN, Toupcam.TEMP_MAX, imgAdj_.Temp, 1000, 115, 57, 330);
-                var lblTempValue = new Label { Left = 455, Top = 65, Width = 65, Height = 22, TextAlign = ContentAlignment.MiddleRight };
-
-                var lblTint = new Label { Text = "Tint", Left = 15, Top = 105, Width = 95, Height = 22 };
-                var tbTint = CreateTrackBar(Toupcam.TINT_MIN, Toupcam.TINT_MAX, imgAdj_.Tint, 100, 115, 97, 330);
-                var lblTintValue = new Label { Left = 455, Top = 105, Width = 65, Height = 22, TextAlign = ContentAlignment.MiddleRight };
-
-                var lblGainR = new Label { Text = "R Gain", Left = 15, Top = 145, Width = 95, Height = 22 };
-                var tbGainR = CreateTrackBar(Toupcam.WBGAIN_MIN, Toupcam.WBGAIN_MAX, imgAdj_.WbGainR, 16, 115, 137, 330);
-                var lblGainRValue = new Label { Left = 455, Top = 145, Width = 65, Height = 22, TextAlign = ContentAlignment.MiddleRight };
-
-                var lblGainG = new Label { Text = "G Gain", Left = 15, Top = 180, Width = 95, Height = 22 };
-                var tbGainG = CreateTrackBar(Toupcam.WBGAIN_MIN, Toupcam.WBGAIN_MAX, imgAdj_.WbGainG, 16, 115, 172, 330);
-                var lblGainGValue = new Label { Left = 455, Top = 180, Width = 65, Height = 22, TextAlign = ContentAlignment.MiddleRight };
-
-                var lblGainB = new Label { Text = "B Gain", Left = 15, Top = 215, Width = 95, Height = 22 };
-                var tbGainB = CreateTrackBar(Toupcam.WBGAIN_MIN, Toupcam.WBGAIN_MAX, imgAdj_.WbGainB, 16, 115, 207, 330);
-                var lblGainBValue = new Label { Left = 455, Top = 215, Width = 65, Height = 22, TextAlign = ContentAlignment.MiddleRight };
-
-                grpWb.Controls.AddRange(new Control[]
-                {
-                    rbTempTint, rbGain, chkAwbContinuous,
-                    lblTemp, tbTemp, lblTempValue,
-                    lblTint, tbTint, lblTintValue,
-                    lblGainR, tbGainR, lblGainRValue,
-                    lblGainG, tbGainG, lblGainGValue,
-                    lblGainB, tbGainB, lblGainBValue
-                });
-
-                var btnAwbOnce = new Button { Text = "Auto WB 1 lần", Left = 10, Top = 500, Width = 115, Height = 30 };
-                var btnReload = new Button { Text = "Nạp từ camera", Left = 135, Top = 500, Width = 115, Height = 30 };
-                var btnOk = new Button { Text = "OK", Left = 375, Top = 500, Width = 80, Height = 30, DialogResult = DialogResult.OK };
-                var btnCancel = new Button { Text = "Hủy", Left = 465, Top = 500, Width = 80, Height = 30, DialogResult = DialogResult.Cancel };
-                var lblStatus = new Label { Left = 10, Top = 535, Width = 535, Height = 22, ForeColor = Color.DimGray };
-
-                f.Controls.AddRange(new Control[] { grpImage, grpWb, btnAwbOnce, btnReload, btnOk, btnCancel, lblStatus });
-                f.AcceptButton = btnOk;
-                f.CancelButton = btnCancel;
-
-                applyTimer.Interval = 120;
-                bool suppressApply = false;
-
-                Action updateValueLabels = () =>
-                {
-                    lblSatValue.Text = tbSat.Value.ToString();
-                    lblBriValue.Text = tbBri.Value.ToString();
-                    lblConValue.Text = tbCon.Value.ToString();
-                    lblGamValue.Text = tbGam.Value.ToString();
-                    lblTempValue.Text = tbTemp.Value.ToString();
-                    lblTintValue.Text = tbTint.Value.ToString();
-                    lblGainRValue.Text = tbGainR.Value.ToString();
-                    lblGainGValue.Text = tbGainG.Value.ToString();
-                    lblGainBValue.Text = tbGainB.Value.ToString();
+                    imgAdj_.Saturation = dialog.Saturation;
+                    imgAdj_.Brightness = dialog.Brightness;
+                    imgAdj_.Contrast = dialog.Contrast;
+                    imgAdj_.Gamma = dialog.Gamma;
+                    imgAdj_.Temp = dialog.Temperature;
+                    imgAdj_.Tint = dialog.Tint;
+                    imgAdj_.UseWbGain = dialog.UseWbGain;
+                    imgAdj_.WbGainR = dialog.GainR;
+                    imgAdj_.WbGainG = dialog.GainG;
+                    imgAdj_.WbGainB = dialog.GainB;
+                    imgAdj_.AwbContinuousMs = dialog.AwbContinuousMs;
                 };
 
-                Action readControls = () =>
-                {
-                    imgAdj_.Saturation = tbSat.Value;
-                    imgAdj_.Brightness = tbBri.Value;
-                    imgAdj_.Contrast = tbCon.Value;
-                    imgAdj_.Gamma = tbGam.Value;
-                    imgAdj_.Temp = tbTemp.Value;
-                    imgAdj_.Tint = tbTint.Value;
-                    imgAdj_.UseWbGain = rbGain.Checked;
-                    imgAdj_.WbGainR = tbGainR.Value;
-                    imgAdj_.WbGainG = tbGainG.Value;
-                    imgAdj_.WbGainB = tbGainB.Value;
-                    imgAdj_.AwbContinuousMs = chkAwbContinuous.Checked ? 1000 : 0;
-                };
+                Action loadDialogValues = () => dialog.SetValues(
+                    imgAdj_.Saturation, imgAdj_.Brightness, imgAdj_.Contrast, imgAdj_.Gamma,
+                    imgAdj_.Temp, imgAdj_.Tint, imgAdj_.UseWbGain,
+                    imgAdj_.WbGainR, imgAdj_.WbGainG, imgAdj_.WbGainB, imgAdj_.AwbContinuousMs);
 
-                Action updateWbControlsEnabled = () =>
+                dialog.ValuesChanged += (sender, args) =>
                 {
-                    bool manual = !chkAwbContinuous.Checked;
-                    rbTempTint.Enabled = manual;
-                    rbGain.Enabled = manual;
-                    bool useTempTint = manual && rbTempTint.Checked;
-                    bool useGain = manual && rbGain.Checked;
-                    tbTemp.Enabled = useTempTint;
-                    tbTint.Enabled = useTempTint;
-                    tbGainR.Enabled = useGain;
-                    tbGainG.Enabled = useGain;
-                    tbGainB.Enabled = useGain;
-                };
-
-                Action setControlsFromState = () =>
-                {
-                    suppressApply = true;
-                    try
-                    {
-                        SetTrackBarValue(tbSat, imgAdj_.Saturation);
-                        SetTrackBarValue(tbBri, imgAdj_.Brightness);
-                        SetTrackBarValue(tbCon, imgAdj_.Contrast);
-                        SetTrackBarValue(tbGam, imgAdj_.Gamma);
-                        SetTrackBarValue(tbTemp, imgAdj_.Temp);
-                        SetTrackBarValue(tbTint, imgAdj_.Tint);
-                        SetTrackBarValue(tbGainR, imgAdj_.WbGainR);
-                        SetTrackBarValue(tbGainG, imgAdj_.WbGainG);
-                        SetTrackBarValue(tbGainB, imgAdj_.WbGainB);
-                        rbTempTint.Checked = !imgAdj_.UseWbGain;
-                        rbGain.Checked = imgAdj_.UseWbGain;
-                        chkAwbContinuous.Checked = imgAdj_.AwbContinuousMs > 0;
-                    }
-                    finally
-                    {
-                        suppressApply = false;
-                    }
-                    updateValueLabels();
-                    updateWbControlsEnabled();
-                };
-
-                EventHandler scheduleApply = (s, e) =>
-                {
-                    if (suppressApply)
-                    {
-                        return;
-                    }
-                    readControls();
-                    updateValueLabels();
-                    updateWbControlsEnabled();
-                    lblStatus.Text = "Đang áp dụng vào camera...";
-                    applyTimer.Stop();
-                    applyTimer.Start();
-                };
-
-                applyTimer.Tick += (s, e) =>
-                {
-                    applyTimer.Stop();
+                    readDialogValues();
                     ApplyImageAdjustmentsToCamera();
-                    lblStatus.Text = "Đã áp dụng cài đặt vào camera.";
                 };
-
-                tbSat.ValueChanged += scheduleApply;
-                tbBri.ValueChanged += scheduleApply;
-                tbCon.ValueChanged += scheduleApply;
-                tbGam.ValueChanged += scheduleApply;
-                tbTemp.ValueChanged += scheduleApply;
-                tbTint.ValueChanged += scheduleApply;
-                tbGainR.ValueChanged += scheduleApply;
-                tbGainG.ValueChanged += scheduleApply;
-                tbGainB.ValueChanged += scheduleApply;
-                rbTempTint.CheckedChanged += scheduleApply;
-                rbGain.CheckedChanged += scheduleApply;
-                chkAwbContinuous.CheckedChanged += scheduleApply;
-
-                btnReload.Click += (s, e) =>
+                dialog.ReloadRequested += (sender, args) =>
                 {
                     SyncImageAdjustmentsFromCamera();
-                    setControlsFromState();
-                    lblStatus.Text = "Đã nạp lại thông số hiện tại từ camera.";
+                    loadDialogValues();
+                    dialog.SetStatus("Đã nạp lại thông số hiện tại từ camera.");
                 };
-
-                btnAwbOnce.Click += (s, e) =>
+                dialog.AutoWhiteBalanceRequested += (sender, args) =>
                 {
                     if (camera == null || !isConnected)
                     {
-                        XtraMessageBox.Show("Camera chưa kết nối.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        XtraMessageBox.Show("Camera chưa kết nối.", "Thông báo",
+                            MessageBoxButtons.OK, MessageBoxIcon.Information);
                         return;
                     }
 
                     try
                     {
-                        applyTimer.Stop();
-                        readControls();
+                        dialog.StopApplyTimer();
+                        readDialogValues();
                         imgAdj_.AwbContinuousMs = 0;
-                        suppressApply = true;
-                        chkAwbContinuous.Checked = false;
-                        suppressApply = false;
                         ApplyImageAdjustmentsToCamera();
-
                         bool ok = imgAdj_.UseWbGain ? camera.AwbInit() : camera.AwbOnce();
                         if (!ok)
                         {
-                            XtraMessageBox.Show("Camera không hỗ trợ hoặc không thực hiện được Auto White Balance.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                            XtraMessageBox.Show(
+                                "Camera không hỗ trợ hoặc không thực hiện được Auto White Balance.",
+                                "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                             return;
                         }
 
                         SyncImageAdjustmentsFromCamera();
-                        setControlsFromState();
-                        lblStatus.Text = "Đã thực hiện Auto White Balance 1 lần.";
+                        loadDialogValues();
+                        dialog.SetStatus("Đã thực hiện Auto White Balance 1 lần.");
                     }
                     catch (Exception ex)
                     {
-                        XtraMessageBox.Show($"Lỗi Auto White Balance: {ex.Message}", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                        XtraMessageBox.Show("Lỗi Auto White Balance: " + ex.Message,
+                            "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     }
                 };
 
-                setControlsFromState();
-
-                if (f.ShowDialog(this) == DialogResult.OK)
+                if (dialog.ShowDialog(this) == DialogResult.OK)
                 {
-                    applyTimer.Stop();
-                    readControls();
+                    dialog.StopApplyTimer();
+                    readDialogValues();
                     ApplyImageAdjustmentsToCamera();
                     SaveImageSettingsToDisk();
                 }
             }
-        }
-
-        private static TrackBar CreateTrackBar(int min, int max, int value, int tickFrequency, int x, int y, int width)
-        {
-            var tb = new TrackBar();
-            tb.Minimum = min;
-            tb.Maximum = max;
-            tb.Value = Clamp(value, min, max);
-            tb.TickFrequency = Math.Max(1, tickFrequency);
-            tb.SmallChange = 1;
-            tb.LargeChange = Math.Max(1, (max - min) / 20);
-            tb.SetBounds(x, y, width, 40);
-            return tb;
         }
 
         private static void SetTrackBarValue(TrackBar tb, int value)

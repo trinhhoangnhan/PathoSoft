@@ -68,9 +68,6 @@ namespace PathoSoft
         // Device start-up flag
         private bool isDeviceStarting_ = false;
 
-        // Auto-save timer
-        private System.Windows.Forms.Timer autoSaveTimer_;
-
         // Auto-save status tracking
         private DateTime lastAutoSaveTime_ = DateTime.MinValue;
         private int autoSaveCount_ = 0;
@@ -674,26 +671,6 @@ namespace PathoSoft
             {
                 try
                 {
-                    // Use a timer to throttle auto-save (avoid too frequent saves)
-                    if (autoSaveTimer_ == null)
-                    {
-                        autoSaveTimer_ = new System.Windows.Forms.Timer();
-                        autoSaveTimer_.Interval = 2000; // 2 seconds delay
-                        autoSaveTimer_.Tick += (s, e) =>
-                        {
-                            if (SaveCameraSettings())
-                            {
-                                lastAutoSaveTime_ = DateTime.Now;
-                                autoSaveCount_++;
-                                System.Diagnostics.Debug.WriteLine($"🔄 Auto-save #{autoSaveCount_} completed at {lastAutoSaveTime_:HH:mm:ss}");
-                                
-                                // Update Save button text temporarily to show auto-save status
-                                UpdateSaveButtonStatus("Auto-saved ✅");
-                            }
-                            autoSaveTimer_.Stop();
-                        };
-                    }
-
                     autoSaveTimer_.Stop();
                     autoSaveTimer_.Start();
                 }
@@ -712,20 +689,9 @@ namespace PathoSoft
                 {
                     buttonSaveSettings.Invoke((Action)(() =>
                     {
-                        string originalText = buttonSaveSettings.Text;
                         buttonSaveSettings.Text = statusText;
-                        
-                        // Reset to original text after 2 seconds
-                        System.Windows.Forms.Timer resetTimer = new System.Windows.Forms.Timer();
-                        resetTimer.Interval = 2000;
-                        resetTimer.Tick += (s, e) =>
-                        {
-                            if (buttonSaveSettings != null && !buttonSaveSettings.IsDisposed)
-                                buttonSaveSettings.Text = "💾 Save Settings";
-                            resetTimer.Stop();
-                            resetTimer.Dispose();
-                        };
-                        resetTimer.Start();
+                        buttonStatusResetTimer.Stop();
+                        buttonStatusResetTimer.Start();
                     }));
                 }
                 catch (Exception ex)
@@ -2011,58 +1977,8 @@ namespace PathoSoft
             {
                 try
                 {
-                    // Create context menu with reset options
-                    ContextMenuStrip contextMenu = new ContextMenuStrip();
-                    
-                    // Add menu items for different reset options
-                    ToolStripMenuItem resetColorItem = new ToolStripMenuItem("Reset Color Settings");
-                    resetColorItem.Click += OnResetColorSettings;
-                    
-                    ToolStripMenuItem resetWhiteBalanceItem = new ToolStripMenuItem("Reset White Balance");
-                    resetWhiteBalanceItem.Click += OnResetWhiteBalance;
-                    resetWhiteBalanceItem.Enabled = !cam_.MonoMode; // Disable for mono cameras
-                    
-                    ToolStripMenuItem resetExposureItem = new ToolStripMenuItem("Reset Exposure Settings");
-                    resetExposureItem.Click += OnResetExposureSettings;
-                    
-                    ToolStripMenuItem resetAdvancedItem = new ToolStripMenuItem("Reset Advanced Options");
-                    resetAdvancedItem.Click += OnResetAdvancedOptions;
-                    
-                    ToolStripSeparator separator = new ToolStripSeparator();
-                    
-                    ToolStripMenuItem resetAllItem = new ToolStripMenuItem("Reset ALL Settings");
-                    resetAllItem.Font = new Font(resetAllItem.Font, FontStyle.Bold);
-                    resetAllItem.Click += (s, args) => 
-                    {
-                        if (MessageBox.Show(
-                            "🔄 Reset TẤT CẢ các thông số về giá trị mặc định?\n\n" +
-                            "⚠️ Các thay đổi của bạn sẽ bị mất và camera sẽ khởi động lại.\n\n" +
-                            "❓ Bạn có muốn tiếp tục?",
-                            "Reset ALL Settings",
-                            MessageBoxButtons.YesNo,
-                            MessageBoxIcon.Warning) == DialogResult.Yes)
-                        {
-                            // Call all reset functions in sequence
-                            OnResetExposureSettings(s, args);
-                            if (!cam_.MonoMode) OnResetWhiteBalance(s, args);
-                            OnResetColorSettings(s, args);
-                            OnResetAdvancedOptions(s, args);
-                            
-                            MessageBox.Show("✅ Tất cả thông số đã được reset về mặc định.", 
-                                "Reset Completed", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                        }
-                    };
-                    
-                    // Add all items to context menu
-                    contextMenu.Items.Add(resetColorItem);
-                    contextMenu.Items.Add(resetWhiteBalanceItem);
-                    contextMenu.Items.Add(resetExposureItem);
-                    contextMenu.Items.Add(resetAdvancedItem);
-                    contextMenu.Items.Add(separator);
-                    contextMenu.Items.Add(resetAllItem);
-                    
-                    // Show the context menu
-                    contextMenu.Show(button6, new Point(0, button6.Height));
+                    resetWhiteBalanceItem.Enabled = !cam_.MonoMode;
+                    resetContextMenu.Show(button6, new Point(0, button6.Height));
                 }
                 catch (Exception ex)
                 {
@@ -2100,6 +2016,41 @@ namespace PathoSoft
                         "Lỗi Reset All", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             }
+        }
+
+        private void buttonStatusResetTimer_Tick(object sender, EventArgs e)
+        {
+            buttonStatusResetTimer.Stop();
+            if (buttonSaveSettings != null && !buttonSaveSettings.IsDisposed)
+                buttonSaveSettings.Text = "💾 Save Settings";
+        }
+
+        private void autoSaveTimer_Tick(object sender, EventArgs e)
+        {
+            autoSaveTimer_.Stop();
+            if (!SaveCameraSettings()) return;
+
+            lastAutoSaveTime_ = DateTime.Now;
+            autoSaveCount_++;
+            System.Diagnostics.Debug.WriteLine($"🔄 Auto-save #{autoSaveCount_} completed at {lastAutoSaveTime_:HH:mm:ss}");
+            UpdateSaveButtonStatus("Auto-saved ✅");
+        }
+
+        private void resetAllItem_Click(object sender, EventArgs e)
+        {
+            if (cam_ == null || MessageBox.Show(
+                "🔄 Reset TẤT CẢ các thông số về giá trị mặc định?\n\n" +
+                "⚠️ Các thay đổi của bạn sẽ bị mất và camera sẽ khởi động lại.\n\n" +
+                "❓ Bạn có muốn tiếp tục?",
+                "Reset ALL Settings", MessageBoxButtons.YesNo, MessageBoxIcon.Warning) != DialogResult.Yes)
+                return;
+
+            OnResetExposureSettings(sender, e);
+            if (!cam_.MonoMode) OnResetWhiteBalance(sender, e);
+            OnResetColorSettings(sender, e);
+            OnResetAdvancedOptions(sender, e);
+            MessageBox.Show("✅ Tất cả thông số đã được reset về mặc định.",
+                "Reset Completed", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
         private void startDevice(string camId)

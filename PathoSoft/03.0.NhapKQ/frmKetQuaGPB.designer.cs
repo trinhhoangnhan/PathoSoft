@@ -167,6 +167,7 @@
             this.btnXoatKQ = new DevExpress.XtraEditors.SimpleButton();
             this.btnPrintRevew = new DevExpress.XtraEditors.SimpleButton();
             this.btnInKQ = new DevExpress.XtraEditors.SimpleButton();
+            this.btnKyVaPhatHanh = new DevExpress.XtraEditors.SimpleButton();
             this.btnThoat = new DevExpress.XtraEditors.SimpleButton();
             this.xtraTabControl1 = new DevExpress.XtraTab.XtraTabControl();
             this.xtraTabPage1 = new DevExpress.XtraTab.XtraTabPage();
@@ -1538,18 +1539,13 @@
             this.txtSoTieuBan.Properties.Appearance.Options.UseTextOptions = true;
             this.txtSoTieuBan.Properties.Appearance.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
             this.txtSoTieuBan.Properties.Appearance.TextOptions.VAlignment = DevExpress.Utils.VertAlignment.Center;
-            this.txtSoTieuBan.Properties.Mask.UseMaskAsDisplayFormat = true;
-            this.txtSoTieuBan.Properties.MaskSettings.Set("mask", "B00-00000");
-            this.txtSoTieuBan.Properties.MaskSettings.Set("ignoreMaskBlank", false);
-            this.txtSoTieuBan.Properties.MaxLength = 9;
             this.txtSoTieuBan.Size = new System.Drawing.Size(183, 40);
             superToolTip1.AllowHtmlText = DevExpress.Utils.DefaultBoolean.True;
-            toolTipTitleItem1.Text = "Số tiêu bản theo chuẩn sau:";
+            toolTipTitleItem1.Text = "Số tiêu bản";
             toolTipItem1.LeftIndent = 6;
-            toolTipItem1.Text = "Pyy-xxxxx\r\n<b>B:</b> mã dành cho GPB\r\n<b>yy:</b> 2 số cuối của năm\r\n<b>xxxxx:</b>" +
-    " 5 số thứ tự tăng dần trong năm.\r\n\r\n";
+            toolTipItem1.Text = "Có thể nhập số tiêu bản với độ dài và định dạng bất kỳ.";
             toolTipTitleItem2.LeftIndent = 6;
-            toolTipTitleItem2.Text = "VD: B13-12345";
+            toolTipTitleItem2.Text = "Rời ô nhập để tải kết quả.";
             superToolTip1.Items.Add(toolTipTitleItem1);
             superToolTip1.Items.Add(toolTipItem1);
             superToolTip1.Items.Add(toolTipTitleItem2);
@@ -1557,7 +1553,6 @@
             this.txtSoTieuBan.TabIndex = 0;
             this.txtSoTieuBan.Tag = "";
             this.txtSoTieuBan.ToolTipIconType = DevExpress.Utils.ToolTipIconType.Information;
-            this.txtSoTieuBan.Leave += new System.EventHandler(this.txtsotieuban_Leave);
             this.txtSoTieuBan.Validated += new System.EventHandler(this.txtsotieuban_Validated);
             // 
             // labelControl23
@@ -2059,6 +2054,7 @@
             this.panelControl2.Controls.Add(this.btnXoatKQ);
             this.panelControl2.Controls.Add(this.btnPrintRevew);
             this.panelControl2.Controls.Add(this.btnInKQ);
+            this.panelControl2.Controls.Add(this.btnKyVaPhatHanh);
             this.panelControl2.Controls.Add(this.btnThoat);
             this.panelControl2.Controls.Add(this.ptnButtonLXS);
             this.panelControl2.Dock = System.Windows.Forms.DockStyle.Bottom;
@@ -2073,7 +2069,7 @@
             this.chkBSEng.AutoSize = true;
             this.chkBSEng.Font = new System.Drawing.Font("Tahoma", 8.25F, System.Drawing.FontStyle.Bold);
             this.chkBSEng.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(0)))), ((int)(((byte)(192)))));
-            this.chkBSEng.Location = new System.Drawing.Point(764, 36);
+            this.chkBSEng.Location = new System.Drawing.Point(790, 36);
             this.chkBSEng.Margin = new System.Windows.Forms.Padding(4);
             this.chkBSEng.Name = "chkBSEng";
             this.chkBSEng.Size = new System.Drawing.Size(100, 21);
@@ -2086,7 +2082,7 @@
             this.chkKoHeader.AutoSize = true;
             this.chkKoHeader.Font = new System.Drawing.Font("Tahoma", 8.25F, System.Drawing.FontStyle.Bold);
             this.chkKoHeader.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.chkKoHeader.Location = new System.Drawing.Point(764, 9);
+            this.chkKoHeader.Location = new System.Drawing.Point(790, 9);
             this.chkKoHeader.Margin = new System.Windows.Forms.Padding(4);
             this.chkKoHeader.Name = "chkKoHeader";
             this.chkKoHeader.Size = new System.Drawing.Size(150, 21);
@@ -2146,6 +2142,22 @@
             this.btnInKQ.Text = "In Kết Quả (F9)";
             this.btnInKQ.Click += new System.EventHandler(this.btnInKQ_Click);
             // 
+            // btnKyVaPhatHanh
+            // 
+            this.btnKyVaPhatHanh.Appearance.Font = new System.Drawing.Font("Tahoma", 9F, System.Drawing.FontStyle.Bold);
+            this.btnKyVaPhatHanh.Appearance.ForeColor = System.Drawing.Color.Blue;
+            this.btnKyVaPhatHanh.Appearance.Options.UseFont = true;
+            this.btnKyVaPhatHanh.Appearance.Options.UseForeColor = true;
+            this.btnKyVaPhatHanh.Appearance.Options.UseTextOptions = true;
+            this.btnKyVaPhatHanh.Appearance.TextOptions.WordWrap = DevExpress.Utils.WordWrap.Wrap;
+            this.btnKyVaPhatHanh.Location = new System.Drawing.Point(654, 9);
+            this.btnKyVaPhatHanh.Margin = new System.Windows.Forms.Padding(4);
+            this.btnKyVaPhatHanh.Name = "btnKyVaPhatHanh";
+            this.btnKyVaPhatHanh.Size = new System.Drawing.Size(128, 48);
+            this.btnKyVaPhatHanh.TabIndex = 12;
+            this.btnKyVaPhatHanh.Text = "Ký && phát hành";
+            this.btnKyVaPhatHanh.Click += new System.EventHandler(this.btnKyVaPhatHanh_Click);
+            // 
             // btnThoat
             // 
             this.btnThoat.Appearance.Font = new System.Drawing.Font("Tahoma", 9F, System.Drawing.FontStyle.Bold);
@@ -2156,7 +2168,7 @@
             this.btnThoat.Appearance.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
             this.btnThoat.Appearance.TextOptions.VAlignment = DevExpress.Utils.VertAlignment.Center;
             this.btnThoat.Appearance.TextOptions.WordWrap = DevExpress.Utils.WordWrap.Wrap;
-            this.btnThoat.Location = new System.Drawing.Point(654, 9);
+            this.btnThoat.Location = new System.Drawing.Point(947, 9);
             this.btnThoat.Margin = new System.Windows.Forms.Padding(4);
             this.btnThoat.Name = "btnThoat";
             this.btnThoat.Size = new System.Drawing.Size(103, 48);
@@ -2562,6 +2574,7 @@
         private DevExpress.XtraEditors.LabelControl lblChatBP;
         private DevExpress.XtraEditors.PanelControl panelControl1;
         private DevExpress.XtraEditors.PanelControl panelControl2;
+        private DevExpress.XtraEditors.SimpleButton btnKyVaPhatHanh;
         private DevExpress.XtraEditors.GroupControl groupControl4;
         private DevExpress.XtraEditors.GroupControl groupControl3;
         private DevExpress.XtraEditors.GroupControl groupControl1;

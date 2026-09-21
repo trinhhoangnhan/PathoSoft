@@ -109,101 +109,18 @@ namespace PathoSoft
         // Mô tả: Cấu hình gridDSHangHoa để hiển thị và cho phép chỉnh sửa cột DonGia với định dạng phân cách phần nghìn và font chữ.
         private void ConfigureGridDSHangHoa()
         {
-            try
+            viewNDPhieuDatHang.BestFitColumns();
+        }
+
+        private void textItemDonGia_Validating(object sender, System.ComponentModel.CancelEventArgs e)
+        {
+            BaseEdit editDonGia = sender as BaseEdit;
+            decimal value;
+            if (editDonGia == null || editDonGia.EditValue == null ||
+                !decimal.TryParse(editDonGia.EditValue.ToString(), out value) || value < 0)
             {
-                // Đảm bảo gridDSHangHoa có thể chỉnh sửa
-                viewNDPhieuDatHang.OptionsBehavior.Editable = true;
-
-                // Tạo RepositoryItemTextEdit cho cột DonGia để kiểm soát nhập liệu
-                RepositoryItemTextEdit textEditDonGia = new RepositoryItemTextEdit();
-                textEditDonGia.Mask.MaskType = DevExpress.XtraEditors.Mask.MaskType.Numeric;
-                textEditDonGia.Mask.EditMask = "n2"; // Định dạng số, cho phép 2 chữ số thập phân
-                textEditDonGia.Mask.UseMaskAsDisplayFormat = true;
-
-                // Sự kiện Validating để chỉ cho phép nhập số
-                textEditDonGia.Validating += (sender, e) =>
-                {
-                    var edit = sender as BaseEdit;
-                    if (edit == null || edit.EditValue == null || string.IsNullOrWhiteSpace(edit.EditValue.ToString()))
-                    {
-                        e.Cancel = true;
-                        XtraMessageBox.Show("Đơn giá không được để trống.", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                        return;
-                    }
-                    if (!decimal.TryParse(edit.EditValue.ToString(), out decimal value) || value < 0)
-                    {
-                        e.Cancel = true;
-                        XtraMessageBox.Show("Vui lòng nhập đơn giá là số không âm.", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                    }
-                };
-
-                // Thêm cột DonGia nếu chưa có
-                GridColumn colDonGia = viewNDPhieuDatHang.Columns["DonGia"];
-                if (colDonGia == null)
-                {
-                    colDonGia = new GridColumn
-                    {
-                        FieldName = "DonGia",
-                        Caption = "Đơn Giá",
-                        Visible = true,
-                        VisibleIndex = viewNDPhieuDatHang.Columns.Count
-                    };
-                    viewNDPhieuDatHang.Columns.Add(colDonGia);
-                }
-
-                // Định dạng cột DonGia
-                colDonGia.DisplayFormat.FormatType = DevExpress.Utils.FormatType.Numeric;
-                colDonGia.DisplayFormat.FormatString = "#,##0.##"; // Phân cách phần nghìn
-                colDonGia.AppearanceCell.Font = new Font(viewNDPhieuDatHang.Appearance.Row.Font.FontFamily, viewNDPhieuDatHang.Appearance.Row.Font.Size + 2, FontStyle.Regular); // Tăng font size +2
-                colDonGia.AppearanceCell.ForeColor = Color.Purple; // Màu tím
-                colDonGia.ColumnEdit = textEditDonGia; // Gắn RepositoryItemTextEdit để kiểm soát nhập liệu
-
-                // Định dạng cột thành tiền
-                viewNDPhieuNhap.Columns["ThanhTien"].DisplayFormat.FormatType =
-                                                    DevExpress.Utils.FormatType.Numeric;
-                viewNDPhieuNhap.Columns["ThanhTien"].DisplayFormat.FormatString = "#,##0.##";
-
-                // Đảm bảo các cột khác cần thiết
-                if (!viewNDPhieuDatHang.Columns.Any(c => c.FieldName == "MaDonDatHang"))
-                {
-                    GridColumn colMaPhieuDeXuat = new GridColumn
-                    {
-                        FieldName = "MaDonDatHang",
-                        Caption = "Mã phiếu đặt hàng",
-                        Visible = true,
-                        VisibleIndex = 0
-                    };
-                    viewNDPhieuDatHang.Columns.Add(colMaPhieuDeXuat);
-                }
-                if (!viewNDPhieuDatHang.Columns.Any(c => c.FieldName == "MaHangHoa"))
-                {
-                    GridColumn colMaHangHoa = new GridColumn
-                    {
-                        FieldName = "MaHangHoa",
-                        Caption = "Mã Hàng Hóa",
-                        Visible = true,
-                        VisibleIndex = 1
-                    };
-                    viewNDPhieuDatHang.Columns.Add(colMaHangHoa);
-                }
-                if (!viewNDPhieuDatHang.Columns.Any(c => c.FieldName == "SoLuong"))
-                {
-                    GridColumn colSoLuong = new GridColumn
-                    {
-                        FieldName = "SoLuong",
-                        Caption = "Số Lượng",
-                        Visible = true,
-                        VisibleIndex = 2
-                    };
-                    viewNDPhieuDatHang.Columns.Add(colSoLuong);
-                }
-
-                viewNDPhieuDatHang.OptionsView.ColumnAutoWidth = false;
-                viewNDPhieuDatHang.BestFitColumns();
-            }
-            catch (Exception ex)
-            {
-                XtraMessageBox.Show($"Lỗi khi cấu hình gridDSHangHoa: {ex.Message}", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                e.Cancel = true;
+                XtraMessageBox.Show("Vui lòng nhập đơn giá là số không âm.", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
               

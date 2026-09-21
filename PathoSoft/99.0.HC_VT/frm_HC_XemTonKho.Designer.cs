@@ -391,7 +391,11 @@
             // gridColumn16
             // 
             this.gridColumn16.Caption = "Đơn giá";
+            this.gridColumn16.AppearanceCell.ForeColor = System.Drawing.Color.Purple;
+            this.gridColumn16.AppearanceCell.Options.UseForeColor = true;
             this.gridColumn16.ColumnEdit = this.textItemDonGia;
+            this.gridColumn16.DisplayFormat.FormatString = "#,##0.##";
+            this.gridColumn16.DisplayFormat.FormatType = DevExpress.Utils.FormatType.Numeric;
             this.gridColumn16.FieldName = "DonGia";
             this.gridColumn16.MinWidth = 25;
             this.gridColumn16.Name = "gridColumn16";
@@ -402,7 +406,11 @@
             // textItemDonGia
             // 
             this.textItemDonGia.AutoHeight = false;
+            this.textItemDonGia.Mask.EditMask = "n2";
+            this.textItemDonGia.Mask.MaskType = DevExpress.XtraEditors.Mask.MaskType.Numeric;
+            this.textItemDonGia.Mask.UseMaskAsDisplayFormat = true;
             this.textItemDonGia.Name = "textItemDonGia";
+            this.textItemDonGia.Validating += new System.ComponentModel.CancelEventHandler(this.textItemDonGia_Validating);
             // 
             // gridColumn7
             // 

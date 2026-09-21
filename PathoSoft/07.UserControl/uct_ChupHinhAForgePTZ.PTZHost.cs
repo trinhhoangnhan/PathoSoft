@@ -11,8 +11,6 @@ namespace PathoSoft
     /// </summary>
     public partial class uct_ChupHinhAForgePTZ
     {
-        private uct_ChupHinhAForgePTZ_PTZ _ptzPanel;
-
         private class PtzPropertyState
         {
             public PtzPropertyState(CameraControlProperty property)
@@ -54,38 +52,12 @@ namespace PathoSoft
             {
                 host.Controls.Clear();
 
-                _ptzPanel = new uct_ChupHinhAForgePTZ_PTZ();
-                _ptzPanel.Dock = DockStyle.Fill;
-
-                WirePtzPanelEvents(_ptzPanel);
-
                 host.Controls.Add(_ptzPanel);
             }
             finally
             {
                 host.ResumeLayout(false);
             }
-        }
-
-        private void WirePtzPanelEvents(uct_ChupHinhAForgePTZ_PTZ panel)
-        {
-            if (panel == null) return;
-
-            panel.PtzUpClick += BtnPtzUp_Click;
-            panel.PtzDownClick += BtnPtzDown_Click;
-            panel.PtzLeftClick += BtnPtzLeft_Click;
-            panel.PtzRightClick += BtnPtzRight_Click;
-            panel.PtzHomeClick += BtnPtzHome_Click;
-            panel.ZoomOutClick += BtnZoomOut_Click;
-            panel.ZoomInClick += BtnZoomIn_Click;
-            panel.FocusOutClick += BtnFocusOut_Click;
-            panel.FocusInClick += BtnFocusIn_Click;
-            panel.PtzRefreshClick += BtnPtzRefresh_Click;
-            panel.ZoomValueChanged += TrZoom_ValueChanged;
-            panel.FocusValueChanged += TrFocus_ValueChanged;
-            panel.BrightnessValueChanged += TrBrightness_ValueChanged;
-            panel.AutoFocusChanged += TrAutoFocus_CheckedChanged;
-            panel.FlipVerticalChanged += TrFlipVertical_CheckedChanged;
         }
 
         private void InitPtzRanges()

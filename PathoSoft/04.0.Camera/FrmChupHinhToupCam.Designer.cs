@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            this.components = new System.ComponentModel.Container();
             DevExpress.Utils.SuperToolTip superToolTip1 = new DevExpress.Utils.SuperToolTip();
             DevExpress.Utils.ToolTipTitleItem toolTipTitleItem1 = new DevExpress.Utils.ToolTipTitleItem();
             DevExpress.Utils.ToolTipItem toolTipItem1 = new DevExpress.Utils.ToolTipItem();
@@ -60,6 +61,21 @@
             this.btnChupHinhX400 = new DevExpress.XtraEditors.SimpleButton();
             this.txttendv = new DevExpress.XtraEditors.TextEdit();
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
+            this.annotationMenu = new System.Windows.Forms.ContextMenuStrip(this.components);
+            this.miAnnotationColor = new System.Windows.Forms.ToolStripMenuItem();
+            this.miAnnotationWidth = new System.Windows.Forms.ToolStripMenuItem();
+            this.miAnnotationWidth1 = new System.Windows.Forms.ToolStripMenuItem();
+            this.miAnnotationWidth2 = new System.Windows.Forms.ToolStripMenuItem();
+            this.miAnnotationWidth3 = new System.Windows.Forms.ToolStripMenuItem();
+            this.miAnnotationWidth4 = new System.Windows.Forms.ToolStripMenuItem();
+            this.miAnnotationWidth5 = new System.Windows.Forms.ToolStripMenuItem();
+            this.miAnnotationWidth6 = new System.Windows.Forms.ToolStripMenuItem();
+            this.miAnnotationWidth8 = new System.Windows.Forms.ToolStripMenuItem();
+            this.miAnnotationWidth10 = new System.Windows.Forms.ToolStripMenuItem();
+            this.annotationSeparator1 = new System.Windows.Forms.ToolStripSeparator();
+            this.miAnnotationApplySelected = new System.Windows.Forms.ToolStripMenuItem();
+            this.annotationSeparator2 = new System.Windows.Forms.ToolStripSeparator();
+            this.miAnnotationImageSettings = new System.Windows.Forms.ToolStripMenuItem();
             this.panelLeft = new DevExpress.XtraEditors.PanelControl();
             this.pnlImgEditor = new DevExpress.XtraEditors.PanelControl();
             this.btnDeleteAll = new DevExpress.XtraEditors.SimpleButton();
@@ -526,6 +542,7 @@
             // 
             // pictureBox1
             // 
+            this.pictureBox1.ContextMenuStrip = this.annotationMenu;
             this.pictureBox1.Dock = System.Windows.Forms.DockStyle.Fill;
             this.pictureBox1.Location = new System.Drawing.Point(321, 207);
             this.pictureBox1.Margin = new System.Windows.Forms.Padding(4);
@@ -534,6 +551,55 @@
             this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
             this.pictureBox1.TabIndex = 12;
             this.pictureBox1.TabStop = false;
+            // 
+            // annotationMenu
+            // 
+            this.annotationMenu.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.miAnnotationColor,
+            this.miAnnotationWidth,
+            this.annotationSeparator1,
+            this.miAnnotationApplySelected,
+            this.annotationSeparator2,
+            this.miAnnotationImageSettings});
+            this.annotationMenu.Name = "annotationMenu";
+            // 
+            // miAnnotationColor
+            // 
+            this.miAnnotationColor.Text = "Chọn màu...";
+            this.miAnnotationColor.Click += new System.EventHandler(this.miAnnotationColor_Click);
+            // 
+            // miAnnotationWidth
+            // 
+            this.miAnnotationWidth.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.miAnnotationWidth1, this.miAnnotationWidth2, this.miAnnotationWidth3, this.miAnnotationWidth4,
+            this.miAnnotationWidth5, this.miAnnotationWidth6, this.miAnnotationWidth8, this.miAnnotationWidth10});
+            this.miAnnotationWidth.Text = "Độ rộng";
+            this.miAnnotationWidth1.Tag = 1; this.miAnnotationWidth1.Text = "1";
+            this.miAnnotationWidth2.Tag = 2; this.miAnnotationWidth2.Text = "2";
+            this.miAnnotationWidth3.Tag = 3; this.miAnnotationWidth3.Text = "3";
+            this.miAnnotationWidth4.Tag = 4; this.miAnnotationWidth4.Text = "4";
+            this.miAnnotationWidth5.Tag = 5; this.miAnnotationWidth5.Text = "5";
+            this.miAnnotationWidth6.Tag = 6; this.miAnnotationWidth6.Text = "6";
+            this.miAnnotationWidth8.Tag = 8; this.miAnnotationWidth8.Text = "8";
+            this.miAnnotationWidth10.Tag = 10; this.miAnnotationWidth10.Text = "10";
+            this.miAnnotationWidth1.Click += new System.EventHandler(this.miAnnotationWidth_Click);
+            this.miAnnotationWidth2.Click += new System.EventHandler(this.miAnnotationWidth_Click);
+            this.miAnnotationWidth3.Click += new System.EventHandler(this.miAnnotationWidth_Click);
+            this.miAnnotationWidth4.Click += new System.EventHandler(this.miAnnotationWidth_Click);
+            this.miAnnotationWidth5.Click += new System.EventHandler(this.miAnnotationWidth_Click);
+            this.miAnnotationWidth6.Click += new System.EventHandler(this.miAnnotationWidth_Click);
+            this.miAnnotationWidth8.Click += new System.EventHandler(this.miAnnotationWidth_Click);
+            this.miAnnotationWidth10.Click += new System.EventHandler(this.miAnnotationWidth_Click);
+            // 
+            // miAnnotationApplySelected
+            // 
+            this.miAnnotationApplySelected.Text = "Áp dụng cho hình đang chọn";
+            this.miAnnotationApplySelected.Click += new System.EventHandler(this.miAnnotationApplySelected_Click);
+            // 
+            // miAnnotationImageSettings
+            // 
+            this.miAnnotationImageSettings.Text = "Cài đặt hình ảnh...";
+            this.miAnnotationImageSettings.Click += new System.EventHandler(this.miAnnotationImageSettings_Click);
             // 
             // panelLeft
             // 
@@ -813,6 +879,21 @@
         private DevExpress.XtraEditors.SimpleButton btnChupHinhX400;
         private DevExpress.XtraEditors.TextEdit txttendv;
         private System.Windows.Forms.PictureBox pictureBox1;
+        private System.Windows.Forms.ContextMenuStrip annotationMenu;
+        private System.Windows.Forms.ToolStripMenuItem miAnnotationColor;
+        private System.Windows.Forms.ToolStripMenuItem miAnnotationWidth;
+        private System.Windows.Forms.ToolStripMenuItem miAnnotationWidth1;
+        private System.Windows.Forms.ToolStripMenuItem miAnnotationWidth2;
+        private System.Windows.Forms.ToolStripMenuItem miAnnotationWidth3;
+        private System.Windows.Forms.ToolStripMenuItem miAnnotationWidth4;
+        private System.Windows.Forms.ToolStripMenuItem miAnnotationWidth5;
+        private System.Windows.Forms.ToolStripMenuItem miAnnotationWidth6;
+        private System.Windows.Forms.ToolStripMenuItem miAnnotationWidth8;
+        private System.Windows.Forms.ToolStripMenuItem miAnnotationWidth10;
+        private System.Windows.Forms.ToolStripSeparator annotationSeparator1;
+        private System.Windows.Forms.ToolStripMenuItem miAnnotationApplySelected;
+        private System.Windows.Forms.ToolStripSeparator annotationSeparator2;
+        private System.Windows.Forms.ToolStripMenuItem miAnnotationImageSettings;
         private DevExpress.XtraEditors.PanelControl panelLeft;
         private DevExpress.XtraEditors.PanelControl pnlImgEditor;
         private DevExpress.XtraBars.Ribbon.GalleryControl galleryControl1;

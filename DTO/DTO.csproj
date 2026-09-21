@@ -49,6 +49,7 @@
       <RequiredTargetFramework>3.5</RequiredTargetFramework>
     </Reference>
     <Reference Include="System.Data" />
+    <Reference Include="System.Configuration" />
     <Reference Include="System.Xml" />
     <Reference Include="Uit, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\lib\Uit.dll</HintPath>
@@ -57,8 +58,12 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="BienLaiDto.cs" />
+    <Compile Include="DigitalSignatureDTO.cs" />
     <Compile Include="GPBDSYeuCauDichVuImportDTO.cs" />
+    <Compile Include="HISDatabase.cs" />
     <Compile Include="HISIntegrationDTO.cs" />
+    <Compile Include="DanhMucTiepNhanDTO.cs" />
+    <Compile Include="DanhMucSoTieuBanDTO.cs" />
     <Compile Include="TimKiemKQTiepNhanDTO.cs" />
     <Compile Include="MieuTaDaiTheDTO.cs" />
     <Compile Include="PathoSoftDatabase.cs" />

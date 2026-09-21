@@ -19,28 +19,13 @@ namespace PathoSoft
         public frm_ThemDVu()
         {
             InitializeComponent();
-            KhoiTaoNutDongBoHIS();
-        }
-
-        private SimpleButton btnDongBoHIS;
-
-        private void KhoiTaoNutDongBoHIS()
-        {
-            btnDongBoHIS = new SimpleButton();
-            btnDongBoHIS.Name = "btnDongBoHIS";
-            btnDongBoHIS.Text = "Đồng bộ HIS";
-            btnDongBoHIS.Location = new Point(795, 145);
-            btnDongBoHIS.Size = new Size(140, 47);
-            btnDongBoHIS.Anchor = AnchorStyles.Top;
-            btnDongBoHIS.ButtonStyle = DevExpress.XtraEditors.Controls.BorderStyles.HotFlat;
-            btnDongBoHIS.Click += btnDongBoHIS_Click;
-            panelControl1.Controls.Add(btnDongBoHIS);
         }
 
         private void btnDongBoHIS_Click(object sender, EventArgs e)
         {
             if (XtraMessageBox.Show(
                     "Đồng bộ danh mục dịch vụ từ HIS?\r\n" +
+                    "Chỉ dữ liệu có trạng thái \"Đang sử dụng\" được đồng bộ.\r\n" +
                     "Dịch vụ chưa có giá sẽ được tạo giá 0 cho đối tác 100.",
                     "Xác nhận", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
                 return;
@@ -49,7 +34,11 @@ namespace PathoSoft
             {
                 Cursor.Current = Cursors.WaitCursor;
                 CnPKham();
-                HISSyncResultDTO result = HISIntegrationBUS.DongBoDichVu(conpk);
+                HISSyncResultDTO result;
+                using (SqlConnection conHis = HISDatabase.OpenConnection())
+                {
+                    result = HISIntegrationBUS.DongBoDichVu(conHis, conpk);
+                }
                 btnRefet_Click(sender, e);
                 XtraMessageBox.Show(result.ToString(), "Đồng bộ dịch vụ HIS");
             }
@@ -401,18 +390,15 @@ namespace PathoSoft
 
         private void btnExcel_Click(object sender, EventArgs e)
         {
-            System.Windows.Forms.SaveFileDialog saveFileDialog1;
             DataTable dt = (DataTable)grdDSDV.DataSource;
-
-            saveFileDialog1 = new System.Windows.Forms.SaveFileDialog();
             DialogResult dr = saveFileDialog1.ShowDialog();
+            string path = "";
             if (dr == DialogResult.OK)
-            
-                saveFileDialog1.Filter = "All files (*.*) | *.xlsx";
-                string path = saveFileDialog1.FileName;
-               
+            {
+                path = saveFileDialog1.FileName;
                 grdDSDV.ExportToXlsx(path);
                 Process.Start(path);
+            }
         }
 
         private void frm_ThemBsCD_FormClosing(object sender, FormClosingEventArgs e)
@@ -422,8 +408,8 @@ namespace PathoSoft
 
         private void lblFlatDaCo_TextChanged(object sender, EventArgs e)
         {
-            LabelControl lbl = new LabelControl();
-            lbl = (LabelControl)sender;
+            LabelControl lbl = sender as LabelControl;
+            if (lbl == null) return;
             if (lbl.Text == "0")
             {
                 txtMaDV.Enabled = true;
@@ -442,8 +428,8 @@ namespace PathoSoft
 
         private void txtTenDVu_EditValueChanged(object sender, EventArgs e)
         {
-            TextEdit txt = new TextEdit();
-            txt = (TextEdit)sender;
+            TextEdit txt = sender as TextEdit;
+            if (txt == null) return;
             txtTenDvuShort.Text = txt.Text;
         } 
     }

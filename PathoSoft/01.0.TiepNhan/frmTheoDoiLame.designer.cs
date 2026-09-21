@@ -50,6 +50,7 @@
             this.gridColumn30 = new DevExpress.XtraGrid.Columns.GridColumn();
             this.gridColumn5 = new DevExpress.XtraGrid.Columns.GridColumn();
             this.gridColumn6 = new DevExpress.XtraGrid.Columns.GridColumn();
+            this.gridColumnStatusTraKQ = new DevExpress.XtraGrid.Columns.GridColumn();
             this.ItemChk_Chon = new DevExpress.XtraEditors.Repository.RepositoryItemCheckEdit();
             this.bar2 = new DevExpress.XtraBars.Bar();
             this.panel3 = new System.Windows.Forms.Panel();
@@ -285,7 +286,8 @@
             this.gridColumn3,
             this.gridColumn30,
             this.gridColumn5,
-            this.gridColumn6});
+            this.gridColumn6,
+            this.gridColumnStatusTraKQ});
             this.griddsBenhNhan.GridControl = this.gridMain;
             this.griddsBenhNhan.GroupCount = 1;
             this.griddsBenhNhan.GroupSummary.AddRange(new DevExpress.XtraGrid.GridSummaryItem[] {
@@ -464,6 +466,12 @@
             this.gridColumn6.Visible = true;
             this.gridColumn6.VisibleIndex = 10;
             this.gridColumn6.Width = 189;
+            // 
+            // gridColumnStatusTraKQ
+            // 
+            this.gridColumnStatusTraKQ.FieldName = "StatusTraKQ";
+            this.gridColumnStatusTraKQ.Name = "gridColumnStatusTraKQ";
+            this.gridColumnStatusTraKQ.Visible = false;
             // 
             // ItemChk_Chon
             // 
@@ -771,6 +779,7 @@
         private DevExpress.XtraGrid.Columns.GridColumn gridColumn3;
         private DevExpress.XtraGrid.Columns.GridColumn gridColumn5;
         private DevExpress.XtraGrid.Columns.GridColumn gridColumn6;
+        private DevExpress.XtraGrid.Columns.GridColumn gridColumnStatusTraKQ;
         private DevExpress.XtraCharts.ChartControl chartBar;
         private DevExpress.XtraCharts.ChartControl chartTrangThai;
         private DevExpress.XtraEditors.LabelControl lblTraTre;

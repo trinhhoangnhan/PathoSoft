@@ -10,19 +10,29 @@ namespace BUS
     public static class HISIntegrationBUS
     {
         public static DataTable GetDanhSachChiDinh(
-            DateTime tuNgay, DateTime denNgay, SqlConnection localConnection)
+            DateTime tuNgay,
+            DateTime denNgay,
+            SqlConnection hisConnection,
+            SqlConnection localConnection)
         {
             if (tuNgay.Date > denNgay.Date)
                 throw new ArgumentException("Từ ngày không được lớn hơn đến ngày.");
 
-            DataTable raw = HISIntegrationDAO.GetDanhSachChiDinh(
-                tuNgay.Date, denNgay.Date.AddDays(1).AddTicks(-1));
+            ValidateSeparatedConnections(hisConnection, localConnection);
 
-            if (FindColumn(raw, "IDChiTietChiDinh") == null)
-            {
-                throw new InvalidOperationException(
-                    "HIS_GPB_GetDanhSachChiDinh không trả cột bắt buộc IDChiTietChiDinh.");
-            }
+            DataTable raw = HISIntegrationDAO.GetDanhSachChiDinh(
+                tuNgay.Date,
+                denNgay.Date.AddDays(1).AddTicks(-1),
+                hisConnection);
+
+            RequireColumns(raw, "HIS_GPB_GetDanhSachChiDinh",
+                "IDChiDinh", "IDChiTietChiDinh", "MaDichVu", "TenDichVu",
+                "MaBenhNhan", "Hoten", "NgaySinh", "NamSinh", "GioiTinh",
+                "DiaChi", "DienThoai", "SoHoSo", "SoNhapVien", "MaKhoa",
+                "TenKhoa", "MaPhong", "LoaiBenhNhan", "DoiTuong", "NgayChiDinh",
+                "MaBacSiChiDinh", "TenBacSiChiDinh", "ChanDoan", "MaICD",
+                "GhiChu", "BenhPham", "ViTriLayMau", "SoLuongMau",
+                "DungDichCoDinh");
 
             Dictionary<string, DataRow> dichVuLocal = LoadDichVuLocal(localConnection);
             DataTable result = CreateDanhSachChiDinhTable();
@@ -55,45 +65,55 @@ namespace BUS
 
                 DateTime? ngayLayMau = ToNullableDate(GetValue(source,
                     "NgayLayMau", "ThoiGianLayMau", "NgayGioLayMau"));
-                DateTime? ngayNhan = ToNullableDate(GetValue(source,
-                    "NgayNhanMau", "ThoiGianNhanMau", "NgayGuiMau",
+                DateTime? ngayChiDinh = ToNullableDate(GetValue(source,
                     "NgayChiDinh", "ThoiGianChiDinh"));
+                DateTime ngayNhan = DateTime.Now;
 
                 string maKhoa = ToText(GetValue(source,
                     "MaKhoaPhong", "MaKhoaChiDinh", "MaDonViChiDinh",
                     "MaKhoa", "IDDViGuiMau"));
+                string tenKhoa = ToText(GetValue(source,
+                    "TenKhoaPhong", "TenKhoaChiDinh", "TenDonViChiDinh", "TenKhoa"));
+                string tenDichVu = FirstNonEmpty(
+                    ToText(GetValue(source, "TenDichVu", "TenDVu")),
+                    GetLocalText(dichVu, "TenDVu"));
+                string gioiTinh = ToGenderText(GetValue(source, "GioiTinh", "Gioi", "Sex"));
+                string benhPham = ToText(GetValue(source,
+                    "BenhPham", "TenBenhPham", "ChatBenhPham", "ChatBP", "MoTaBenhPham"));
+                string viTriLayMau = ToText(GetValue(source, "ViTriLayMau"));
+                string dungDichCoDinh = ToText(GetValue(source, "DungDichCoDinh"));
 
                 DataRow target = result.NewRow();
+                target["IDChiDinh"] = ToLong(GetValue(source, "IDChiDinh"));
                 target["IDChiTietChiDinh"] = idChiTiet;
                 target["IDYeuCau"] = 0;
+                // Mapping sheet: MaBenhNhan -> sohs, SoHoSo -> sobn.
                 target["sohs"] = ToText(GetValue(source,
-                    "SoHS", "SoHoSo", "MaHoSo", "SoPhieu", "MaPhieu"));
+                    "MaBenhNhan", "SoHS", "MaHoSo", "SoPhieu", "MaPhieu"));
                 target["sobn"] = ToText(GetValue(source,
-                    "SoBN", "MaBenhNhan", "MaNguoiBenh", "SoBenhNhan"));
+                    "SoHoSo", "SoBN", "MaNguoiBenh", "SoBenhNhan"));
                 target["SoNhapVien"] = ToText(GetValue(source,
                     "SoNhapVien", "MaVaoVien", "MaTiepNhan"));
                 target["dvucode"] = maDichVu;
-                target["TenDVu"] = FirstNonEmpty(
-                    ToText(GetValue(source, "TenDichVu", "TenDVu")),
-                    GetLocalText(dichVu, "TenDVu"));
+                target["TenDVu"] = tenDichVu;
+                target["TenDV_Short"] = tenDichVu;
                 target["hoten"] = ToText(GetValue(source,
                     "HoTen", "HoTenBenhNhan", "TenBenhNhan", "TenNguoiBenh"));
                 target["namsinh"] = namSinh;
                 target["tuoi"] = tuoi;
-                target["SlgLo"] = PositiveOrDefault(
-                    ToInt(GetValue(source, "SoLuongLo", "SlgLo")), 1);
+                target["Nghe"] = string.Empty;
+                target["SlgLo"] = 1;
                 target["IDMoTang"] = ToInt(GetValue(source, "IDMoTang", "MaMoTang"));
                 target["gioi"] = ToGender(GetValue(source, "GioiTinh", "Gioi", "Sex"));
+                target["gioitinh"] = gioiTinh;
                 target["SoluongBP"] = PositiveOrDefault(
                     ToInt(GetValue(source, "SoLuongBenhPham", "SoluongBP", "SoLuongMau", "SoLuong")), 1);
                 target["diachi"] = ToText(GetValue(source, "DiaChi", "Address"));
-                target["chatbp"] = ToText(GetValue(source,
-                    "BenhPham", "TenBenhPham", "ChatBenhPham", "ChatBP", "MoTaBenhPham"));
-                target["para"] = ToText(GetValue(source, "Para"));
-                target["IDDoiTac"] = PositiveOrDefault(
-                    ToInt(GetValue(source, "IDDoiTac", "MaDoiTac")), 100);
-                SetNullableDate(target, "ngaylaymau", ngayLayMau);
-                SetNullableDate(target, "ngaynhan", ngayNhan);
+                target["chatbp"] = benhPham;
+                target["para"] = "0";
+                target["IDDoiTac"] = 100;
+                SetNullableDate(target, "ngaylaymau", ngayChiDinh ?? ngayLayMau);
+                target["ngaynhan"] = ngayNhan;
                 target["DienThoai"] = ToText(GetValue(source,
                     "DienThoai", "SoDienThoai", "Phone"));
                 target["IDDViGuiMau"] = maKhoa;
@@ -101,34 +121,67 @@ namespace BUS
                     "MaBacSiChiDinh", "MaBacSi", "IDBacSiChiDinh", "MaNhanVien"));
                 target["TenBacSiChiDinh"] = ToText(GetValue(source,
                     "TenBacSiChiDinh", "HoTenBacSi", "TenBacSi", "BacSiChiDinh"));
-                target["IDdungdichcd"] = ToInt(GetLocalValue(dichVu, "IDDDCoDinh"));
+                target["IDdungdichcd"] = PositiveOrDefault(
+                    ToInt(dungDichCoDinh), ToInt(GetLocalValue(dichVu, "IDDDCoDinh")));
                 target["SoTieuBan"] = string.Empty;
                 target["madonvi"] = maKhoa;
-                target["TenDonVi"] = ToText(GetValue(source,
-                    "TenKhoaPhong", "TenKhoaChiDinh", "TenDonViChiDinh", "TenKhoa"));
+                target["tendonvi"] = tenKhoa;
                 target["chandoan"] = ToText(GetValue(source,
                     "ChanDoan", "ChanDoanLamSang", "ChuanDoan"));
+                target["LoaiBN"] = ToLoaiBenhNhan(GetValue(source, "LoaiBenhNhan"));
+                target["LoaiBenhNhanHIS"] = ToText(GetValue(source, "LoaiBenhNhan"));
+                target["DoiTuongHIS"] = ToText(GetValue(source, "DoiTuong"));
+                target["MaPhongHIS"] = ToText(GetValue(source, "MaPhong"));
+                target["MaICDHIS"] = ToText(GetValue(source, "MaICD"));
+                target["GhiChuHIS"] = ToText(GetValue(source, "GhiChu"));
+                target["BenhPhamHIS"] = benhPham;
+                target["ViTriLayMauHIS"] = viTriLayMau;
+                target["DungDichCoDinhHIS"] = dungDichCoDinh;
+                SetNullableDate(target, "NgaySinhHIS", ngaySinh);
+                SetNullableDate(target, "NgayChiDinhHIS", ngayChiDinh);
                 target["ppmoid"] = PositiveOrDefault(ToInt(GetValue(source, "PPMo", "IDPPMo")), 1);
                 target["SlgMau"] = PositiveOrDefault(
                     ToInt(GetValue(source, "SoLuongMau", "SoLuong", "SoluongBP")), 1);
-                target["DonGia"] = ToInt(GetLocalValue(dichVu, "GiaDVu"));
+                target["DonGia"] = 0;
                 target["IDNhanVienSale"] = 0;
                 target["TyleCK"] = 0;
                 target["DienGiaiPPMo"] = string.Empty;
-                target["IDMarker"] = string.Empty;
+                target["IDMarker"] = dungDichCoDinh;
                 target["IDLoaiDVu"] = ToInt(GetLocalValue(dichVu, "IDLoaiDVu"));
+                target["IDLoai"] = ToInt(GetLocalValue(dichVu, "IDLoaiDVu"));
+                target["bKetQua1"] = false;
+                target["bKetQua2"] = false;
+                target["SoXanh"] = 0;
+                target["idbscd"] = ToText(GetValue(source, "MaBacSiChiDinh"));
+                target["sotien"] = 0;
+                target["KQ"] = string.Empty;
+                target["LanMo"] = 1;
+                target["ngaytao"] = string.Empty;
+                SetNullableDate(target, "NgayTraKQ", null);
+                SetNullableDate(target, "NgayChiDInh", ngayChiDinh);
+                target["DoiTuong"] = 1;
+                target["TenDoiTac"] = string.Empty;
+                target["ChonFile"] = 0;
+                target["isScanedFile"] = 0;
+                target["IDCoQuan"] = 0;
                 result.Rows.Add(target);
             }
 
             return result;
         }
 
-        public static void XacNhanDichVu(long idChiTietChiDinh, string nguoiXacNhan)
+        public static void XacNhanDichVu(
+            long idChiTietChiDinh,
+            string nguoiXacNhan,
+            SqlConnection hisConnection)
         {
             if (idChiTietChiDinh <= 0)
                 throw new ArgumentException("IDChiTietChiDinh không hợp lệ.");
             HISIntegrationDAO.XacNhanDichVu(
-                idChiTietChiDinh, DateTime.Now, nguoiXacNhan ?? string.Empty);
+                idChiTietChiDinh,
+                DateTime.Now,
+                nguoiXacNhan ?? string.Empty,
+                hisConnection);
         }
 
         public static string GetSoTieuBanDaTiepNhan(
@@ -138,27 +191,47 @@ namespace BUS
         }
 
         public static bool HoanThanhKetQuaTheoSoTieuBan(
-            string soTieuBan, SqlConnection localConnection)
+            string soTieuBan,
+            SqlConnection hisConnection,
+            SqlConnection localConnection)
         {
             if (string.IsNullOrWhiteSpace(soTieuBan))
                 return false;
+
+            ValidateSeparatedConnections(hisConnection, localConnection);
 
             long? id = HISIntegrationDAO.GetIDChiTietChiDinh(soTieuBan, localConnection);
             if (!id.HasValue || id.Value <= 0)
                 return false; // Hồ sơ tạo nội bộ, không có chỉ định HIS để cập nhật.
 
-            HISIntegrationDAO.HoanThanhKetQua(id.Value, DateTime.Now);
+            HISIntegrationDAO.HoanThanhKetQua(id.Value, DateTime.Now, hisConnection);
             return true;
         }
 
-        public static HISSyncResultDTO DongBoBacSi(SqlConnection localConnection)
+        public static long? GetIDChiTietChiDinh(
+            string soTieuBan, SqlConnection localConnection)
         {
-            DataTable table = HISIntegrationDAO.GetDanhMuc("HIS_GPB_GetDMBacSi");
+            if (string.IsNullOrWhiteSpace(soTieuBan))
+                return null;
+            return HISIntegrationDAO.GetIDChiTietChiDinh(soTieuBan, localConnection);
+        }
+
+        public static HISSyncResultDTO DongBoBacSi(
+            SqlConnection hisConnection, SqlConnection localConnection)
+        {
+            ValidateSeparatedConnections(hisConnection, localConnection);
+            DataTable table = HISIntegrationDAO.GetDanhMuc(
+                "HIS_GPB_GetDMBacSi", hisConnection);
             RequireColumn(table, "MaBacSi", "HIS_GPB_GetDMBacSi");
+            RequireColumn(table, "TrangThai", "HIS_GPB_GetDMBacSi");
             List<HISBacSiDTO> items = new List<HISBacSiDTO>();
 
             foreach (DataRow row in table.Rows)
             {
+                object trangThaiHIS = GetValue(row, "TrangThai");
+                if (!IsDangSuDung(trangThaiHIS))
+                    continue;
+
                 items.Add(new HISBacSiDTO
                 {
                     MaBacSi = ToText(GetValue(row, "MaBacSi")),
@@ -166,43 +239,98 @@ namespace BUS
                     MaKhoa = ToText(GetValue(row, "MaKhoa")),
                     TenKhoa = ToText(GetValue(row, "TenKhoa")),
                     MaNhanVien = ToText(GetValue(row, "MaNhanVien")),
-                    TrangThai = ToNullableInt(GetValue(row, "TrangThai"))
+                    TrangThai = ToText(trangThaiHIS),
+                    ChucDanh = ToText(GetValue(row, "ChucDanh")),
+                    ChucVu = ToText(GetValue(row, "ChucVu")),
+                    ChungChiHanhNghe = ToText(GetValue(row, "ChungChiHanhNghe")),
+                    TinhTrang = MapTrangThai(trangThaiHIS)
                 });
             }
 
             return HISIntegrationDAO.DongBoBacSi(items, localConnection);
         }
 
-        public static HISSyncResultDTO DongBoKhoaPhong(SqlConnection localConnection)
+        /// <summary>
+        /// Thêm/cập nhật nhân viên nhận mẫu từ danh mục bác sĩ HIS đang sử dụng.
+        /// Không xóa nhân viên đã được nhập thủ công tại PathoSoft.
+        /// </summary>
+        public static HISSyncResultDTO DongBoNhanVienTuBacSi(
+            SqlConnection hisConnection, SqlConnection localConnection)
         {
-            DataTable table = HISIntegrationDAO.GetDanhMuc("HIS_GPB_GetDMKhoaPhong");
+            ValidateSeparatedConnections(hisConnection, localConnection);
+            DataTable table = HISIntegrationDAO.GetDanhMuc(
+                "HIS_GPB_GetDMBacSi", hisConnection);
+            RequireColumn(table, "MaBacSi", "HIS_GPB_GetDMBacSi");
+            RequireColumn(table, "TrangThai", "HIS_GPB_GetDMBacSi");
+
+            List<HISBacSiDTO> items = new List<HISBacSiDTO>();
+            foreach (DataRow row in table.Rows)
+            {
+                object trangThaiHIS = GetValue(row, "TrangThai");
+                if (!IsDangSuDung(trangThaiHIS))
+                    continue;
+
+                items.Add(new HISBacSiDTO
+                {
+                    MaBacSi = ToText(GetValue(row, "MaBacSi")),
+                    MaNhanVien = FirstNonEmpty(
+                        ToText(GetValue(row, "MaNhanVien")),
+                        ToText(GetValue(row, "MaBacSi"))),
+                    HoTen = ToText(GetValue(row, "HoTen", "TenBacSi")),
+                    TrangThai = ToText(trangThaiHIS)
+                });
+            }
+
+            return HISIntegrationDAO.DongBoNhanVienTuBacSi(items, localConnection);
+        }
+
+        public static HISSyncResultDTO DongBoKhoaPhong(
+            SqlConnection hisConnection, SqlConnection localConnection)
+        {
+            ValidateSeparatedConnections(hisConnection, localConnection);
+            DataTable table = HISIntegrationDAO.GetDanhMuc(
+                "HIS_GPB_GetDMKhoaPhong", hisConnection);
             RequireColumn(table, "MaKhoaPhong", "HIS_GPB_GetDMKhoaPhong");
+            RequireColumn(table, "TrangThai", "HIS_GPB_GetDMKhoaPhong");
             List<HISKhoaPhongDTO> items = new List<HISKhoaPhongDTO>();
 
             foreach (DataRow row in table.Rows)
             {
+                object trangThaiHIS = GetValue(row, "TrangThai");
+                if (!IsDangSuDung(trangThaiHIS))
+                    continue;
+
                 items.Add(new HISKhoaPhongDTO
                 {
                     MaKhoaPhong = ToText(GetValue(row, "MaKhoaPhong")),
                     TenKhoaPhong = ToText(GetValue(row, "TenKhoaPhong")),
                     MaKhoaCha = ToText(GetValue(row, "MaKhoaCha")),
                     Loai = ToText(GetValue(row, "Loai")),
-                    TrangThai = ToNullableInt(GetValue(row, "TrangThai")),
-                    NgayCapNhat = ToNullableDate(GetValue(row, "NgayCapNhat"))
+                    TrangThai = ToText(trangThaiHIS),
+                    NgayCapNhat = ToNullableDate(GetValue(row, "NgayCapNhat")),
+                    TinhTrang = MapTrangThai(trangThaiHIS)
                 });
             }
 
             return HISIntegrationDAO.DongBoKhoaPhong(items, localConnection);
         }
 
-        public static HISSyncResultDTO DongBoDichVu(SqlConnection localConnection)
+        public static HISSyncResultDTO DongBoDichVu(
+            SqlConnection hisConnection, SqlConnection localConnection)
         {
-            DataTable table = HISIntegrationDAO.GetDanhMuc("HIS_GPB_GetDMDichVu");
+            ValidateSeparatedConnections(hisConnection, localConnection);
+            DataTable table = HISIntegrationDAO.GetDanhMuc(
+                "HIS_GPB_GetDMDichVu", hisConnection);
             RequireColumn(table, "MaDichVu", "HIS_GPB_GetDMDichVu");
+            RequireColumn(table, "TrangThai", "HIS_GPB_GetDMDichVu");
             List<HISDichVuDTO> items = new List<HISDichVuDTO>();
 
             foreach (DataRow row in table.Rows)
             {
+                object trangThaiHIS = GetValue(row, "TrangThai");
+                if (!IsDangSuDung(trangThaiHIS))
+                    continue;
+
                 items.Add(new HISDichVuDTO
                 {
                     MaDichVu = ToText(GetValue(row, "MaDichVu")),
@@ -210,17 +338,33 @@ namespace BUS
                     MaNhomDichVu = ToText(GetValue(row, "MaNhomDichVu")),
                     TenNhomDichVu = ToText(GetValue(row, "TenNhomDichVu")),
                     DonViTinh = ToText(GetValue(row, "DonViTinh")),
-                    TrangThai = ToNullableInt(GetValue(row, "TrangThai")),
-                    NgayCapNhat = ToNullableDate(GetValue(row, "NgayCapNhat"))
+                    TrangThai = ToText(trangThaiHIS),
+                    NgayCapNhat = ToNullableDate(GetValue(row, "NgayCapNhat")),
+                    TinhTrang = MapTrangThai(trangThaiHIS)
                 });
             }
 
             return HISIntegrationDAO.DongBoDichVu(items, localConnection);
         }
 
+        private static void ValidateSeparatedConnections(
+            SqlConnection hisConnection, SqlConnection localConnection)
+        {
+            if (hisConnection == null)
+                throw new ArgumentNullException("hisConnection");
+            if (localConnection == null)
+                throw new ArgumentNullException("localConnection");
+            if (ReferenceEquals(hisConnection, localConnection))
+            {
+                throw new InvalidOperationException(
+                    "Kết nối HIS và GPB phải là hai đối tượng SqlConnection độc lập.");
+            }
+        }
+
         private static DataTable CreateDanhSachChiDinhTable()
         {
             DataTable table = new DataTable("HIS_GPB_DanhSachChiDinh");
+            AddColumn<long>(table, "IDChiDinh");
             AddColumn<long>(table, "IDChiTietChiDinh");
             AddColumn<int>(table, "IDYeuCau");
             AddColumn<string>(table, "sohs");
@@ -228,12 +372,15 @@ namespace BUS
             AddColumn<string>(table, "SoNhapVien");
             AddColumn<string>(table, "dvucode");
             AddColumn<string>(table, "TenDVu");
+            AddColumn<string>(table, "TenDV_Short");
             AddColumn<string>(table, "hoten");
             AddColumn<string>(table, "namsinh");
             AddColumn<string>(table, "tuoi");
+            AddColumn<string>(table, "Nghe");
             AddColumn<int>(table, "SlgLo");
             AddColumn<int>(table, "IDMoTang");
             AddColumn<bool>(table, "gioi");
+            AddColumn<string>(table, "gioitinh");
             AddColumn<int>(table, "SoluongBP");
             AddColumn<string>(table, "diachi");
             AddColumn<string>(table, "chatbp");
@@ -248,8 +395,19 @@ namespace BUS
             AddColumn<int>(table, "IDdungdichcd");
             AddColumn<string>(table, "SoTieuBan");
             AddColumn<string>(table, "madonvi");
-            AddColumn<string>(table, "TenDonVi");
+            AddColumn<string>(table, "tendonvi");
             AddColumn<string>(table, "chandoan");
+            AddColumn<int>(table, "LoaiBN");
+            AddColumn<string>(table, "LoaiBenhNhanHIS");
+            AddColumn<string>(table, "DoiTuongHIS");
+            AddColumn<string>(table, "MaPhongHIS");
+            AddColumn<string>(table, "MaICDHIS");
+            AddColumn<string>(table, "GhiChuHIS");
+            AddColumn<string>(table, "BenhPhamHIS");
+            AddColumn<string>(table, "ViTriLayMauHIS");
+            AddColumn<string>(table, "DungDichCoDinhHIS");
+            AddColumn<DateTime>(table, "NgaySinhHIS");
+            AddColumn<DateTime>(table, "NgayChiDinhHIS");
             AddColumn<int>(table, "ppmoid");
             AddColumn<int>(table, "SlgMau");
             AddColumn<int>(table, "DonGia");
@@ -258,6 +416,23 @@ namespace BUS
             AddColumn<string>(table, "DienGiaiPPMo");
             AddColumn<string>(table, "IDMarker");
             AddColumn<int>(table, "IDLoaiDVu");
+            AddColumn<int>(table, "IDLoai");
+            AddColumn<bool>(table, "bKetQua1");
+            AddColumn<bool>(table, "bKetQua2");
+            AddColumn<int>(table, "SoXanh");
+            AddColumn<string>(table, "idbscd");
+            AddColumn<int>(table, "sotien");
+            AddColumn<string>(table, "KQ");
+            AddColumn<int>(table, "LanMo");
+            AddColumn<DateTime>(table, "NgGioCoDinh");
+            AddColumn<string>(table, "ngaytao");
+            AddColumn<DateTime>(table, "NgayTraKQ");
+            AddColumn<DateTime>(table, "NgayChiDInh");
+            AddColumn<int>(table, "DoiTuong");
+            AddColumn<string>(table, "TenDoiTac");
+            AddColumn<int>(table, "ChonFile");
+            AddColumn<int>(table, "isScanedFile");
+            AddColumn<int>(table, "IDCoQuan");
             return table;
         }
 
@@ -298,6 +473,12 @@ namespace BUS
                     action + " không trả cột bắt buộc " + columnName + ".");
         }
 
+        private static void RequireColumns(DataTable table, string action, params string[] columnNames)
+        {
+            foreach (string columnName in columnNames)
+                RequireColumn(table, columnName, action);
+        }
+
         private static object GetValue(DataRow row, params string[] names)
         {
             if (row == null) return DBNull.Value;
@@ -322,7 +503,57 @@ namespace BUS
 
         private static string ToText(object value)
         {
-            return value == null || value == DBNull.Value ? string.Empty : Convert.ToString(value).Trim();
+            if (value == null || value == DBNull.Value)
+                return string.Empty;
+
+            string text = Convert.ToString(value).Trim();
+            return string.Equals(text, "NULL", StringComparison.OrdinalIgnoreCase)
+                ? string.Empty
+                : text;
+        }
+
+        private static bool IsDangSuDung(object value)
+        {
+            return string.Equals(
+                ToText(value),
+                "Đang sử dụng",
+                StringComparison.OrdinalIgnoreCase);
+        }
+
+        private static int MapTrangThai(object value)
+        {
+            string trangThai = ToText(value);
+            int numericValue;
+            if (int.TryParse(trangThai, out numericValue))
+                return numericValue == 0 ? 0 : 1;
+
+            if (IsDangSuDung(value))
+                return 0;
+            if (string.Equals(trangThai, "Ngưng", StringComparison.OrdinalIgnoreCase) ||
+                string.Equals(trangThai, "Ngừng", StringComparison.OrdinalIgnoreCase))
+                return 1;
+
+            return 1;
+        }
+
+        private static int ToLoaiBenhNhan(object value)
+        {
+            string text = ToText(value).ToLowerInvariant();
+            if (text.Contains("nội trú")) return 2;
+            if (text.Contains("miễn")) return 3;
+            if (text.Contains("chương trình")) return 4;
+            if (text.Contains("khám sức khỏe") || text.Contains("ksk")) return 5;
+            return 1;
+        }
+
+        private static string CombineBenhPham(string benhPham, string viTriLayMau)
+        {
+            if (string.IsNullOrWhiteSpace(benhPham))
+                return viTriLayMau;
+            if (string.IsNullOrWhiteSpace(viTriLayMau) ||
+                string.Equals(benhPham, viTriLayMau, StringComparison.OrdinalIgnoreCase))
+                return benhPham;
+            return benhPham + " - Vị trí lấy mẫu: " + viTriLayMau;
         }
 
         private static int ToInt(object value)
@@ -330,21 +561,6 @@ namespace BUS
             if (value == null || value == DBNull.Value) return 0;
             int result;
             return int.TryParse(Convert.ToString(value), out result) ? result : 0;
-        }
-
-        private static int? ToNullableInt(object value)
-        {
-            if (value == null || value == DBNull.Value || string.IsNullOrWhiteSpace(Convert.ToString(value)))
-                return null;
-            if (value is bool)
-                return (bool)value ? 1 : 0;
-            int result;
-            if (int.TryParse(Convert.ToString(value), out result))
-                return result;
-            bool boolResult;
-            return bool.TryParse(Convert.ToString(value), out boolResult)
-                ? (int?)(boolResult ? 1 : 0)
-                : null;
         }
 
         private static long ToLong(object value)
@@ -366,6 +582,14 @@ namespace BUS
         {
             string text = ToText(value).ToLowerInvariant();
             return text == "1" || text == "true" || text == "nam" || text == "male" || text == "m";
+        }
+
+        private static string ToGenderText(object value)
+        {
+            string text = ToText(value);
+            if (string.IsNullOrWhiteSpace(text))
+                return string.Empty;
+            return ToGender(value) ? "Nam" : "Nữ";
         }
 
         private static int PositiveOrDefault(int value, int defaultValue)

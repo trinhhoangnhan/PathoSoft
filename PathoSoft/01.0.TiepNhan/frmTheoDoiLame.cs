@@ -99,17 +99,6 @@ namespace PathoSoft
 
             dtKQ = GetThongTinSearchBUS.getDataTheoDoiLame(tt.STuNgay, tt.SDenNgay, conpk);
 
-            // Đảm bảo cột StatusTraKQ tồn tại (ẩn nếu cần)
-            if (griddsBenhNhan.Columns["StatusTraKQ"] == null && dtKQ.Columns.Contains("StatusTraKQ"))
-            {
-                var colStatus = new DevExpress.XtraGrid.Columns.GridColumn()
-                {
-                    FieldName = "StatusTraKQ",
-                    Name = "gridColumnStatusTraKQ",
-                    Visible = false
-                };
-                griddsBenhNhan.Columns.Add(colStatus);
-            }
             return dtKQ;
         }
 
@@ -258,23 +247,11 @@ namespace PathoSoft
                 if (idLoaiObj != null && idLoaiObj != DBNull.Value)
                     int.TryParse(idLoaiObj.ToString(), out idLoai);
 
-                // Mặc định nếu không lấy được IDLoai thì mở GPB
-                Form frmKQ = null; // Khởi tạo null để tránh lỗi CS0165
-                if (idLoai == hensu.PAP)
-                {
-                    frmKQ = new frmKQTeBaoPAP(soTieuBan);
-                    
-                }
-                else if (idLoai == hensu.FNA)
-                {
-                    frmKQ = new frmKetQuaFNA(soTieuBan);
-                    
-                }
-                else
-                {
-                    frmKQ = new frmKetQuaGPB(soTieuBan);
-                    //((frmKetQuaGPB)frmKQ).LoadSoTieuBanAndGo(soTieuBan);
-                }
+                CnPKham();
+                string manHinhNhapKQ = DanhMucSoTieuBanBUS.GetManHinhNhapKetQua(
+                    idLoai, conpk);
+                Form frmKQ = KetQuaFormFactory.Create(
+                    manHinhNhapKQ, idLoai, soTieuBan);
                 if (frmKQ != null)
                     frmKQ.Show();
             }

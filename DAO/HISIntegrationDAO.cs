@@ -10,10 +10,12 @@ namespace DAO
     {
         private const int CommandTimeoutSeconds = 120;
 
-        public static DataTable GetDanhSachChiDinh(DateTime tuNgay, DateTime denNgay)
+        public static DataTable GetDanhSachChiDinh(
+            DateTime tuNgay, DateTime denNgay, SqlConnection hisConnection)
         {
-            using (SqlConnection connection = OpenHisConnection())
-            using (SqlCommand command = CreateHisCommand("HIS_GPB_GetDanhSachChiDinh", connection))
+            EnsureOpen(hisConnection);
+            using (SqlCommand command = CreateHisCommand(
+                "HIS_GPB_GetDanhSachChiDinh", hisConnection))
             {
                 command.Parameters.Add("@TuNgay", SqlDbType.DateTime).Value = tuNgay;
                 command.Parameters.Add("@DenNgay", SqlDbType.DateTime).Value = denNgay;
@@ -21,20 +23,26 @@ namespace DAO
             }
         }
 
-        public static DataTable GetDanhMuc(string action)
+        public static DataTable GetDanhMuc(string action, SqlConnection hisConnection)
         {
-            using (SqlConnection connection = OpenHisConnection())
-            using (SqlCommand command = CreateHisCommand("HIS_GPB_GetDanhMuc", connection))
+            EnsureOpen(hisConnection);
+            using (SqlCommand command = CreateHisCommand(
+                "HIS_GPB_GetDanhMuc", hisConnection))
             {
                 command.Parameters.Add("@Action", SqlDbType.VarChar, 100).Value = action;
                 return Fill(command);
             }
         }
 
-        public static void XacNhanDichVu(long idChiTietChiDinh, DateTime thoiGianXacNhan, string nguoiXacNhan)
+        public static void XacNhanDichVu(
+            long idChiTietChiDinh,
+            DateTime thoiGianXacNhan,
+            string nguoiXacNhan,
+            SqlConnection hisConnection)
         {
-            using (SqlConnection connection = OpenHisConnection())
-            using (SqlCommand command = CreateHisCommand("HIS_GPB_XacNhanDichVu", connection))
+            EnsureOpen(hisConnection);
+            using (SqlCommand command = CreateHisCommand(
+                "HIS_GPB_XacNhanDichVu", hisConnection))
             {
                 command.Parameters.Add("@IDChiTietChiDinh", SqlDbType.BigInt).Value = idChiTietChiDinh;
                 command.Parameters.Add("@ThoiGianXacNhan", SqlDbType.DateTime).Value = thoiGianXacNhan;
@@ -43,10 +51,14 @@ namespace DAO
             }
         }
 
-        public static void HoanThanhKetQua(long idChiTietChiDinh, DateTime thoiGianKetQua)
+        public static void HoanThanhKetQua(
+            long idChiTietChiDinh,
+            DateTime thoiGianKetQua,
+            SqlConnection hisConnection)
         {
-            using (SqlConnection connection = OpenHisConnection())
-            using (SqlCommand command = CreateHisCommand("HIS_GPB_HoanThanhKetQua", connection))
+            EnsureOpen(hisConnection);
+            using (SqlCommand command = CreateHisCommand(
+                "HIS_GPB_HoanThanhKetQua", hisConnection))
             {
                 command.Parameters.Add("@IDChiTietChiDinh", SqlDbType.BigInt).Value = idChiTietChiDinh;
                 command.Parameters.Add("@ThoiGianKetQua", SqlDbType.DateTime).Value = thoiGianKetQua;
@@ -112,6 +124,10 @@ WHERE SoTieuBan = @SoTieuBan AND IDChiTietChiDinh IS NOT NULL;";
             {
                 try
                 {
+                    result.DaXoa = DeleteDanhMucCu(
+                        "DELETE dbo.utb_DM_BacSi_BV WHERE NgayDongBoHIS IS NOT NULL OR TrangThaiHIS IS NOT NULL;",
+                        localConnection, transaction);
+
                     foreach (HISBacSiDTO item in items)
                     {
                         result.TongSo++;
@@ -121,8 +137,55 @@ WHERE SoTieuBan = @SoTieuBan AND IDChiTietChiDinh IS NOT NULL;";
                             continue;
                         }
 
-                        bool inserted = ExecuteBacSiUpsert(item, localConnection, transaction);
-                        if (inserted) result.ThemMoi++; else result.CapNhat++;
+                        if (ExecuteBacSiUpsert(item, localConnection, transaction)) result.ThemMoi++;
+                        else result.CapNhat++;
+                    }
+
+                    transaction.Commit();
+                }
+                catch
+                {
+                    transaction.Rollback();
+                    throw;
+                }
+            }
+
+            return result;
+        }
+
+        public static HISSyncResultDTO DongBoNhanVienTuBacSi(
+            IEnumerable<HISBacSiDTO> items, SqlConnection localConnection)
+        {
+            HISSyncResultDTO result = new HISSyncResultDTO();
+            EnsureOpen(localConnection);
+
+            using (SqlTransaction transaction = localConnection.BeginTransaction())
+            {
+                try
+                {
+                    foreach (HISBacSiDTO item in items)
+                    {
+                        result.TongSo++;
+                        string maNhanVien = (item.MaNhanVien ?? string.Empty).Trim();
+                        string hoTen = (item.HoTen ?? string.Empty).Trim();
+
+                        // GPB_DM_NHANVIEN.MaNhanVien hiện có độ dài tối đa 10 ký tự.
+                        // Không tự cắt mã để tránh tạo trùng hoặc sai định danh nhân viên.
+                        if (maNhanVien.Length == 0 || maNhanVien.Length > 10 ||
+                            hoTen.Length == 0)
+                        {
+                            result.BoQua++;
+                            continue;
+                        }
+
+                        if (hoTen.Length > 80)
+                            hoTen = hoTen.Substring(0, 80);
+
+                        if (ExecuteNhanVienUpsert(
+                                maNhanVien, hoTen, localConnection, transaction))
+                            result.ThemMoi++;
+                        else
+                            result.CapNhat++;
                     }
 
                     transaction.Commit();
@@ -146,6 +209,10 @@ WHERE SoTieuBan = @SoTieuBan AND IDChiTietChiDinh IS NOT NULL;";
             {
                 try
                 {
+                    result.DaXoa = DeleteDanhMucCu(
+                        "DELETE dbo.GPB_DVGUIMAU WHERE NgayDongBoHIS IS NOT NULL OR TrangThaiHIS IS NOT NULL;",
+                        localConnection, transaction);
+
                     foreach (HISKhoaPhongDTO item in items)
                     {
                         result.TongSo++;
@@ -155,8 +222,8 @@ WHERE SoTieuBan = @SoTieuBan AND IDChiTietChiDinh IS NOT NULL;";
                             continue;
                         }
 
-                        bool inserted = ExecuteKhoaPhongUpsert(item, localConnection, transaction);
-                        if (inserted) result.ThemMoi++; else result.CapNhat++;
+                        if (ExecuteKhoaPhongUpsert(item, localConnection, transaction)) result.ThemMoi++;
+                        else result.CapNhat++;
                     }
 
                     transaction.Commit();
@@ -180,6 +247,17 @@ WHERE SoTieuBan = @SoTieuBan AND IDChiTietChiDinh IS NOT NULL;";
             {
                 try
                 {
+                    Dictionary<string, int?> loaiDichVuCu = LoadNullableIntByCode(
+                        "SELECT DVuCode, IDLoaiDVu FROM dbo.GPB_DICHVU WHERE NgayDongBoHIS IS NOT NULL OR TrangThaiHIS IS NOT NULL;",
+                        "DVuCode", "IDLoaiDVu", localConnection, transaction);
+                    Dictionary<string, int?> dungDichCu = LoadNullableIntByCode(
+                        "SELECT DVuCode, IDDDCoDinh FROM dbo.GPB_DICHVU WHERE NgayDongBoHIS IS NOT NULL OR TrangThaiHIS IS NOT NULL;",
+                        "DVuCode", "IDDDCoDinh", localConnection, transaction);
+
+                    result.DaXoa = DeleteDanhMucCu(
+                        "DELETE dbo.GPB_DICHVU WHERE NgayDongBoHIS IS NOT NULL OR TrangThaiHIS IS NOT NULL;",
+                        localConnection, transaction);
+
                     foreach (HISDichVuDTO item in items)
                     {
                         result.TongSo++;
@@ -189,8 +267,14 @@ WHERE SoTieuBan = @SoTieuBan AND IDChiTietChiDinh IS NOT NULL;";
                             continue;
                         }
 
-                        bool inserted = ExecuteDichVuUpsert(item, localConnection, transaction);
-                        if (inserted) result.ThemMoi++; else result.CapNhat++;
+                        int? value;
+                        if (loaiDichVuCu.TryGetValue(item.MaDichVu, out value))
+                            item.IDLoaiDVuLocal = value;
+                        if (dungDichCu.TryGetValue(item.MaDichVu, out value))
+                            item.IDDDCoDinhLocal = value;
+
+                        if (ExecuteDichVuUpsert(item, localConnection, transaction)) result.ThemMoi++;
+                        else result.CapNhat++;
                     }
 
                     transaction.Commit();
@@ -214,7 +298,27 @@ WHERE SoTieuBan = @SoTieuBan AND IDChiTietChiDinh IS NOT NULL;";
                 AddString(command, "@MaKhoa", SqlDbType.VarChar, 100, item.MaKhoa);
                 AddString(command, "@TenKhoa", SqlDbType.NVarChar, 500, item.TenKhoa);
                 AddString(command, "@MaNhanVien", SqlDbType.VarChar, 100, item.MaNhanVien);
-                AddNullableInt(command, "@TrangThai", item.TrangThai);
+                AddString(command, "@TrangThai", SqlDbType.NVarChar, 100, item.TrangThai);
+                AddString(command, "@ChucDanh", SqlDbType.NVarChar, 250, item.ChucDanh);
+                AddString(command, "@ChucVu", SqlDbType.NVarChar, 250, item.ChucVu);
+                AddString(command, "@ChungChiHanhNghe", SqlDbType.NVarChar, 250, item.ChungChiHanhNghe);
+                command.Parameters.Add("@TinhTrang", SqlDbType.Int).Value = item.TinhTrang;
+                SqlParameter output = command.Parameters.Add("@WasInserted", SqlDbType.Bit);
+                output.Direction = ParameterDirection.Output;
+                command.ExecuteNonQuery();
+                return output.Value != DBNull.Value && Convert.ToBoolean(output.Value);
+            }
+        }
+
+        private static bool ExecuteNhanVienUpsert(
+            string maNhanVien, string hoTen,
+            SqlConnection connection, SqlTransaction transaction)
+        {
+            using (SqlCommand command = CreateLocalUpsertCommand(
+                "usp_GPB_DM_NHANVIEN_UpsertTuHIS", connection, transaction))
+            {
+                AddString(command, "@MaNhanVien", SqlDbType.NVarChar, 10, maNhanVien);
+                AddString(command, "@HoTen", SqlDbType.NVarChar, 80, hoTen);
                 SqlParameter output = command.Parameters.Add("@WasInserted", SqlDbType.Bit);
                 output.Direction = ParameterDirection.Output;
                 command.ExecuteNonQuery();
@@ -230,8 +334,9 @@ WHERE SoTieuBan = @SoTieuBan AND IDChiTietChiDinh IS NOT NULL;";
                 AddString(command, "@TenKhoaPhong", SqlDbType.NVarChar, 500, item.TenKhoaPhong);
                 AddString(command, "@MaKhoaCha", SqlDbType.VarChar, 100, item.MaKhoaCha);
                 AddString(command, "@Loai", SqlDbType.NVarChar, 100, item.Loai);
-                AddNullableInt(command, "@TrangThai", item.TrangThai);
+                AddString(command, "@TrangThai", SqlDbType.NVarChar, 100, item.TrangThai);
                 AddNullableDate(command, "@NgayCapNhat", item.NgayCapNhat);
+                command.Parameters.Add("@TinhTrang", SqlDbType.Int).Value = item.TinhTrang;
                 SqlParameter output = command.Parameters.Add("@WasInserted", SqlDbType.Bit);
                 output.Direction = ParameterDirection.Output;
                 command.ExecuteNonQuery();
@@ -248,20 +353,18 @@ WHERE SoTieuBan = @SoTieuBan AND IDChiTietChiDinh IS NOT NULL;";
                 AddString(command, "@MaNhomDichVu", SqlDbType.VarChar, 100, item.MaNhomDichVu);
                 AddString(command, "@TenNhomDichVu", SqlDbType.NVarChar, 500, item.TenNhomDichVu);
                 AddString(command, "@DonViTinh", SqlDbType.NVarChar, 100, item.DonViTinh);
-                AddNullableInt(command, "@TrangThai", item.TrangThai);
+                AddString(command, "@TrangThai", SqlDbType.NVarChar, 100, item.TrangThai);
                 AddNullableDate(command, "@NgayCapNhat", item.NgayCapNhat);
+                command.Parameters.Add("@TinhTrang", SqlDbType.Int).Value = item.TinhTrang;
+                command.Parameters.Add("@IDLoaiDVuLocal", SqlDbType.Int).Value =
+                    item.IDLoaiDVuLocal.HasValue ? (object)item.IDLoaiDVuLocal.Value : DBNull.Value;
+                command.Parameters.Add("@IDDDCoDinhLocal", SqlDbType.Int).Value =
+                    item.IDDDCoDinhLocal.HasValue ? (object)item.IDDDCoDinhLocal.Value : DBNull.Value;
                 SqlParameter output = command.Parameters.Add("@WasInserted", SqlDbType.Bit);
                 output.Direction = ParameterDirection.Output;
                 command.ExecuteNonQuery();
                 return output.Value != DBNull.Value && Convert.ToBoolean(output.Value);
             }
-        }
-
-        private static SqlConnection OpenHisConnection()
-        {
-            SqlConnection connection = new SqlConnection(PathoSoftDatabase.GetHisConnectionString());
-            connection.Open();
-            return connection;
         }
 
         private static SqlCommand CreateHisCommand(string name, SqlConnection connection)
@@ -308,10 +411,36 @@ WHERE SoTieuBan = @SoTieuBan AND IDChiTietChiDinh IS NOT NULL;";
                 string.IsNullOrWhiteSpace(value) ? (object)DBNull.Value : value.Trim();
         }
 
-        private static void AddNullableInt(SqlCommand command, string name, int? value)
+        private static int DeleteDanhMucCu(
+            string sql, SqlConnection connection, SqlTransaction transaction)
         {
-            command.Parameters.Add(name, SqlDbType.Int).Value =
-                value.HasValue ? (object)value.Value : DBNull.Value;
+            using (SqlCommand command = new SqlCommand(sql, connection, transaction))
+            {
+                command.CommandTimeout = CommandTimeoutSeconds;
+                return command.ExecuteNonQuery();
+            }
+        }
+
+        private static Dictionary<string, int?> LoadNullableIntByCode(
+            string sql, string codeColumn, string valueColumn,
+            SqlConnection connection, SqlTransaction transaction)
+        {
+            Dictionary<string, int?> result =
+                new Dictionary<string, int?>(StringComparer.OrdinalIgnoreCase);
+            using (SqlCommand command = new SqlCommand(sql, connection, transaction))
+            using (SqlDataReader reader = command.ExecuteReader())
+            {
+                while (reader.Read())
+                {
+                    string code = Convert.ToString(reader[codeColumn]);
+                    if (string.IsNullOrWhiteSpace(code))
+                        continue;
+                    result[code] = reader[valueColumn] == DBNull.Value
+                        ? (int?)null
+                        : Convert.ToInt32(reader[valueColumn]);
+                }
+            }
+            return result;
         }
 
         private static void AddNullableDate(SqlCommand command, string name, DateTime? value)

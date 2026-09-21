@@ -14,6 +14,8 @@
 
         private void InitializeComponent()
         {
+            this.components = new System.ComponentModel.Container();
+            this._refreshTimer = new System.Windows.Forms.Timer(this.components);
             this.layoutMain = new System.Windows.Forms.TableLayoutPanel();
             this.pnlFilter = new DevExpress.XtraEditors.PanelControl();
             this.lblTuNgay = new DevExpress.XtraEditors.LabelControl();
@@ -22,6 +24,8 @@
             this.datDenNgay = new DevExpress.XtraEditors.DateEdit();
             this.lblDoiTac = new DevExpress.XtraEditors.LabelControl();
             this.cboDoiTac = new DevExpress.XtraEditors.LookUpEdit();
+            this._refreshTimer.Interval = 60000;
+            this._refreshTimer.Tick += new System.EventHandler(this.refreshTimer_Tick);
             this.btnTaiDuLieu = new DevExpress.XtraEditors.SimpleButton();
             this.btnHomNay = new DevExpress.XtraEditors.SimpleButton();
             this.btn7Ngay = new DevExpress.XtraEditors.SimpleButton();
@@ -1444,6 +1448,7 @@
         private DevExpress.XtraEditors.SimpleButton btnXuatExcel;
         private DevExpress.XtraEditors.LabelControl lblCapNhat;
         private System.Windows.Forms.TableLayoutPanel tblKpi;
+        private System.Windows.Forms.Timer _refreshTimer;
         private DevExpress.XtraEditors.GroupControl grpKpiChuaXacNhan; private DevExpress.XtraEditors.LabelControl lblTitleChuaXacNhan; private DevExpress.XtraEditors.LabelControl lblKpiChuaXacNhan;
         private DevExpress.XtraEditors.GroupControl grpKpiNhanMau; private DevExpress.XtraEditors.LabelControl lblTitleNhanMau; private DevExpress.XtraEditors.LabelControl lblKpiNhanMau;
         private DevExpress.XtraEditors.GroupControl grpKpiDaNhapKQ; private DevExpress.XtraEditors.LabelControl lblTitleDaNhapKQ; private DevExpress.XtraEditors.LabelControl lblKpiDaNhapKQ;

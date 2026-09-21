@@ -18,28 +18,13 @@ namespace PathoSoft
         public frm_ThemBsCD()
         {
             InitializeComponent();
-            KhoiTaoNutDongBoHIS();
-        }
-
-        private SimpleButton btnDongBoHIS;
-
-        private void KhoiTaoNutDongBoHIS()
-        {
-            btnDongBoHIS = new SimpleButton();
-            btnDongBoHIS.Name = "btnDongBoHIS";
-            btnDongBoHIS.Text = "Đồng bộ HIS";
-            btnDongBoHIS.Location = new Point(800, 97);
-            btnDongBoHIS.Size = new Size(140, 37);
-            btnDongBoHIS.Anchor = AnchorStyles.Top;
-            btnDongBoHIS.ButtonStyle = DevExpress.XtraEditors.Controls.BorderStyles.HotFlat;
-            btnDongBoHIS.Click += btnDongBoHIS_Click;
-            panelControl1.Controls.Add(btnDongBoHIS);
         }
 
         private void btnDongBoHIS_Click(object sender, EventArgs e)
         {
             if (XtraMessageBox.Show(
-                    "Đồng bộ danh mục bác sĩ từ HIS vào PathoSoft?",
+                    "Đồng bộ danh mục bác sĩ từ HIS vào PathoSoft?\r\n" +
+                    "Chỉ dữ liệu có trạng thái \"Đang sử dụng\" được đồng bộ.",
                     "Xác nhận", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
                 return;
 
@@ -47,13 +32,56 @@ namespace PathoSoft
             {
                 Cursor.Current = Cursors.WaitCursor;
                 CnPKham();
-                DTO.HISSyncResultDTO result = HISIntegrationBUS.DongBoBacSi(conpk);
+                DTO.HISSyncResultDTO result;
+                using (SqlConnection conHis = DTO.HISDatabase.OpenConnection())
+                {
+                    result = HISIntegrationBUS.DongBoBacSi(conHis, conpk);
+                }
                 btnRefet_Click(sender, e);
                 XtraMessageBox.Show(result.ToString(), "Đồng bộ bác sĩ HIS");
             }
             catch (Exception ex)
             {
                 XtraMessageBox.Show(ex.Message, "Lỗi đồng bộ HIS",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            finally
+            {
+                Cursor.Current = Cursors.Default;
+            }
+        }
+
+        private void btnThemNhanVienHIS_Click(object sender, EventArgs e)
+        {
+            if (XtraMessageBox.Show(
+                    "Thêm/cập nhật GPB_DM_NHANVIEN từ danh mục bác sĩ HIS?\r\n" +
+                    "Chỉ bác sĩ có trạng thái \"Đang sử dụng\" được xử lý.",
+                    "Xác nhận", MessageBoxButtons.YesNo,
+                    MessageBoxIcon.Question) != DialogResult.Yes)
+                return;
+
+            try
+            {
+                Cursor.Current = Cursors.WaitCursor;
+                CnPKham();
+                DTO.HISSyncResultDTO result;
+                using (SqlConnection conHis = DTO.HISDatabase.OpenConnection())
+                {
+                    result = HISIntegrationBUS.DongBoNhanVienTuBacSi(
+                        conHis, conpk);
+                }
+
+                XtraMessageBox.Show(string.Format(
+                        "Đã xử lý {0} bác sĩ HIS. Thêm mới: {1}; cập nhật: {2}; " +
+                        "bỏ qua do thiếu dữ liệu hoặc mã dài quá 10 ký tự: {3}.",
+                        result.TongSo, result.ThemMoi,
+                        result.CapNhat, result.BoQua),
+                    "Thêm nhân viên nhận mẫu", MessageBoxButtons.OK,
+                    MessageBoxIcon.Information);
+            }
+            catch (Exception ex)
+            {
+                XtraMessageBox.Show(ex.Message, "Lỗi thêm nhân viên từ HIS",
                     MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
             finally
@@ -322,18 +350,18 @@ namespace PathoSoft
 
         private void btnExcel_Click(object sender, EventArgs e)
         {
-            System.Windows.Forms.SaveFileDialog saveFileDialog1;
             DataTable dt = (DataTable)grdDSBS.DataSource;
-
-            saveFileDialog1 = new System.Windows.Forms.SaveFileDialog();
             DialogResult dr = saveFileDialog1.ShowDialog();
+            string path = "";
             if (dr == DialogResult.OK)
-            
-                saveFileDialog1.Filter = "All files (*.*) | *.xlsx";
-                string path = saveFileDialog1.FileName;
-               
+            {
+                path = saveFileDialog1.FileName;
+
                 grdDSBS.ExportToXlsx(path);
                 Process.Start(path);
+            }  
+                
+                
         }
 
         private void frm_ThemBsCD_FormClosing(object sender, FormClosingEventArgs e)
@@ -343,8 +371,8 @@ namespace PathoSoft
 
         private void lblFlatDaCo_TextChanged(object sender, EventArgs e)
         {
-            LabelControl lbl = new LabelControl();
-            lbl = (LabelControl)sender;
+            LabelControl lbl = sender as LabelControl;
+            if (lbl == null) return;
             if (lbl.Text == "0")
             {
                 txtMaBS.Enabled = true;

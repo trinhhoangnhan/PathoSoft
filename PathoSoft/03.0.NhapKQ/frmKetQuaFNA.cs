@@ -92,7 +92,7 @@ namespace PathoSoft
         public event MyDelege2 thoatEven;
 
         private int[] isImg= new int[4]{0,0,0,0};
-        public MemoEdit edit = new MemoEdit();
+        private MemoEdit edit;
         private DataView dvVietTat = null;
 
         public frmKetQuaFNA(TTXacNhanDTO xnf)
@@ -726,11 +726,68 @@ namespace PathoSoft
             }
         }
 
+        private async void btnKyVaPhatHanh_Click(object sender, EventArgs e)
+        {
+            if (flagKQ == 0)
+            {
+                XtraMessageBox.Show("Chưa có kết quả!", "Thông báo");
+                return;
+            }
+            if (flagLuu != 1)
+            {
+                XtraMessageBox.Show("Chưa lưu kết quả!", "Thông báo");
+                return;
+            }
+
+            btnKyVaPhatHanh.Enabled = false;
+            try
+            {
+                string pdfPath = Infrastructure.DigitalSignatureWorkflow.GetUnsignedPdfPath(txtSoTieuBan.Text);
+                if (Uit.it_Parse.ToInteger(comDSDoiTac.EditValue) == 108)
+                {
+                    using (rptKQFNA_PKYD1 report = new rptKQFNA_PKYD1())
+                    {
+                        if (SerDataToReport(report) != 0)
+                            throw new InvalidOperationException("Bạn chưa nhập kết luận.");
+                        report.ExportToPdf(pdfPath);
+                    }
+                }
+                else
+                {
+                    using (rptKQFNA report = new rptKQFNA())
+                    {
+                        if (SerDataToReport(report) != 0)
+                            throw new InvalidOperationException("Bạn chưa nhập kết luận.");
+                        report.ExportToPdf(pdfPath);
+                    }
+                }
+                DigitalSignaturePublishResultDTO result =
+                    await Infrastructure.DigitalSignatureWorkflow.SignAndPublishAsync(
+                        txtSoTieuBan.Text, "FNA", pdfPath);
+                processPhatHanh(false);
+                XtraMessageBox.Show("Ký và phát hành thành công.\r\nPDF đã ký: " +
+                    result.SignedFilePath + (result.HasHisOrder
+                        ? "\r\nĐã cập nhật trạng thái hoàn thành sang HIS."
+                        : "\r\nHồ sơ nội bộ không có chỉ định HIS."),
+                    "Ký số", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            catch (Exception ex)
+            {
+                btnKyVaPhatHanh.Enabled = true;
+                XtraMessageBox.Show(ex.Message, "Ký và phát hành thất bại",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
         private void CapNhatHoanThanhKetQuaHIS()
         {
             try
             {
-                HISIntegrationBUS.HoanThanhKetQuaTheoSoTieuBan(txtSoTieuBan.Text, conpk);
+                using (SqlConnection conHis = HISDatabase.OpenConnection())
+                {
+                    HISIntegrationBUS.HoanThanhKetQuaTheoSoTieuBan(
+                        txtSoTieuBan.Text, conHis, conpk);
+                }
             }
             catch (Exception ex)
             {
@@ -1314,9 +1371,10 @@ namespace PathoSoft
 
         private void btngo_Click(object sender, EventArgs e)
         {
-            string SoTieuBan = txtSoTieuBan.Text;
-            if (SoTieuBan.Equals("___-_____") || SoTieuBan.Equals("C__- _____"))
+            string SoTieuBan = (txtSoTieuBan.Text ?? string.Empty).Trim().ToUpperInvariant();
+            if (string.IsNullOrWhiteSpace(SoTieuBan))
                 return;
+            txtSoTieuBan.Text = SoTieuBan;
             Xn = new TTXacNhanDTO();
             DataTable dt = GetThongTinSearchBUS.SearchDaXacNhanBySoTB(SoTieuBan,conpk);
             if (dt != null)
@@ -1429,31 +1487,6 @@ namespace PathoSoft
             btngo_Click(sender, e);
             txtSoTieuBan.Text = txtSoTieuBan.Text.ToUpper();
         }
-
-        private void txtsotieuban_EditValueChanging(object sender, DevExpress.XtraEditors.Controls.ChangingEventArgs e)
-        {
-            //string SoTB = txtsotieuban.Text;
-            //string MaHieu = Left(SoTB, 1);
-            //if (MaHieu != hensu.TienToFNA)
-            //{
-            //    MessageBox.Show("Bạn phải nhập số tiêu bản của FNA!","Thông báo");
-            //    txtsotieuban.Text = "C";
-            //    return;
-            //}
-        }
-
-        private void txtsotieuban_Leave(object sender, EventArgs e)
-        {
-            string SoTB = txtSoTieuBan.Text;
-            string MaHieu = Left(SoTB, 1);
-            if (MaHieu.ToUpper() != hensu.TienToFNA)
-            {
-                MessageBox.Show("Bạn phải nhập số tiêu bản của FNA!", "Thông báo");
-                txtSoTieuBan.Text = "C";
-                return;
-            }
-        }
-
 
         public void LookUpAndReplace(ref MemoEdit textBox)
         {

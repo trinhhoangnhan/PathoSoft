@@ -107,6 +107,7 @@
             this.btnLuuKetQua = new DevExpress.XtraEditors.SimpleButton();
             this.btnThoat = new DevExpress.XtraEditors.SimpleButton();
             this.btnInKQ = new DevExpress.XtraEditors.SimpleButton();
+            this.btnKyVaPhatHanh = new DevExpress.XtraEditors.SimpleButton();
             this.btnPrintRevew = new DevExpress.XtraEditors.SimpleButton();
             this.btnSuaKQ = new DevExpress.XtraEditors.SimpleButton();
             this.btnCapnhat = new DevExpress.XtraEditors.SimpleButton();
@@ -1022,19 +1023,13 @@
             this.txtSoTieuBan.Properties.Appearance.Options.UseTextOptions = true;
             this.txtSoTieuBan.Properties.Appearance.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
             this.txtSoTieuBan.Properties.Appearance.TextOptions.VAlignment = DevExpress.Utils.VertAlignment.Center;
-            this.txtSoTieuBan.Properties.Mask.UseMaskAsDisplayFormat = true;
-            this.txtSoTieuBan.Properties.MaskSettings.Set("MaskManagerType", typeof(DevExpress.Data.Mask.SimpleMaskManager));
-            this.txtSoTieuBan.Properties.MaskSettings.Set("mask", "C00-00000");
-            this.txtSoTieuBan.Properties.MaskSettings.Set("ignoreMaskBlank", false);
-            this.txtSoTieuBan.Properties.MaxLength = 9;
             this.txtSoTieuBan.Size = new System.Drawing.Size(161, 34);
             superToolTip1.AllowHtmlText = DevExpress.Utils.DefaultBoolean.True;
-            toolTipTitleItem1.Text = "Số tiêu bản theo chuẩn sau:";
+            toolTipTitleItem1.Text = "Số tiêu bản";
             toolTipItem1.LeftIndent = 6;
-            toolTipItem1.Text = "Cyy-xxxxx\r\n<b>C:</b> mã dành cho FNA\r\n<b>yy:</b> 2 số cuối của năm\r\n<b>xxxxx:</b>" +
-    " 5 số thứ tự tăng dần trong năm.\r\n";
+            toolTipItem1.Text = "Có thể nhập số tiêu bản với độ dài và định dạng bất kỳ.";
             toolTipTitleItem2.LeftIndent = 6;
-            toolTipTitleItem2.Text = "VD: C13-12345";
+            toolTipTitleItem2.Text = "Rời ô nhập để tải kết quả.";
             superToolTip1.Items.Add(toolTipTitleItem1);
             superToolTip1.Items.Add(toolTipItem1);
             superToolTip1.Items.Add(toolTipSeparatorItem1);
@@ -1043,8 +1038,6 @@
             this.txtSoTieuBan.TabIndex = 0;
             this.txtSoTieuBan.Tag = "";
             this.txtSoTieuBan.ToolTip = "Số tiêu bản FNA";
-            this.txtSoTieuBan.EditValueChanging += new DevExpress.XtraEditors.Controls.ChangingEventHandler(this.txtsotieuban_EditValueChanging);
-            this.txtSoTieuBan.Leave += new System.EventHandler(this.txtsotieuban_Leave);
             this.txtSoTieuBan.Validated += new System.EventHandler(this.txtsotieuban_Validated);
             // 
             // labelControl23
@@ -1160,7 +1153,7 @@
             this.btnThoat.Appearance.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
             this.btnThoat.Appearance.TextOptions.VAlignment = DevExpress.Utils.VertAlignment.Center;
             this.btnThoat.Appearance.TextOptions.WordWrap = DevExpress.Utils.WordWrap.Wrap;
-            this.btnThoat.Location = new System.Drawing.Point(615, 9);
+            this.btnThoat.Location = new System.Drawing.Point(665, 9);
             this.btnThoat.Margin = new System.Windows.Forms.Padding(4);
             this.btnThoat.Name = "btnThoat";
             this.btnThoat.Size = new System.Drawing.Size(112, 49);
@@ -1184,6 +1177,22 @@
             this.btnInKQ.TabIndex = 5;
             this.btnInKQ.Text = "In Kết Quả";
             this.btnInKQ.Click += new System.EventHandler(this.btnInKQ_Click);
+            // 
+            // btnKyVaPhatHanh
+            // 
+            this.btnKyVaPhatHanh.Appearance.Font = new System.Drawing.Font("Tahoma", 9.5F, System.Drawing.FontStyle.Bold);
+            this.btnKyVaPhatHanh.Appearance.ForeColor = System.Drawing.Color.Blue;
+            this.btnKyVaPhatHanh.Appearance.Options.UseFont = true;
+            this.btnKyVaPhatHanh.Appearance.Options.UseForeColor = true;
+            this.btnKyVaPhatHanh.Appearance.Options.UseTextOptions = true;
+            this.btnKyVaPhatHanh.Appearance.TextOptions.WordWrap = DevExpress.Utils.WordWrap.Wrap;
+            this.btnKyVaPhatHanh.Location = new System.Drawing.Point(524, 10);
+            this.btnKyVaPhatHanh.Margin = new System.Windows.Forms.Padding(4);
+            this.btnKyVaPhatHanh.Name = "btnKyVaPhatHanh";
+            this.btnKyVaPhatHanh.Size = new System.Drawing.Size(133, 49);
+            this.btnKyVaPhatHanh.TabIndex = 8;
+            this.btnKyVaPhatHanh.Text = "Ký && phát hành";
+            this.btnKyVaPhatHanh.Click += new System.EventHandler(this.btnKyVaPhatHanh_Click);
             // 
             // btnPrintRevew
             // 
@@ -1442,6 +1451,7 @@
             // panelControl2
             // 
             this.panelControl2.Controls.Add(this.btnInKQ);
+            this.panelControl2.Controls.Add(this.btnKyVaPhatHanh);
             this.panelControl2.Controls.Add(this.btnXoatKQ);
             this.panelControl2.Controls.Add(this.btnPrintRevew);
             this.panelControl2.Controls.Add(this.btnThoat);
@@ -1779,6 +1789,7 @@
         private DevExpress.XtraGrid.Columns.GridColumn gridColumn6;
         private DevExpress.XtraEditors.PanelControl panelControl1;
         private DevExpress.XtraEditors.PanelControl panelControl2;
+        private DevExpress.XtraEditors.SimpleButton btnKyVaPhatHanh;
         private DevExpress.XtraEditors.GroupControl groupControl1;
         private DevExpress.XtraEditors.GroupControl groupControl3;
         private DevExpress.XtraEditors.GroupControl groupControl4;

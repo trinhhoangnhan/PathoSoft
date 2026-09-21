@@ -9,7 +9,11 @@ namespace DTO
         public string MaKhoa { get; set; }
         public string TenKhoa { get; set; }
         public string MaNhanVien { get; set; }
-        public int? TrangThai { get; set; }
+        public string TrangThai { get; set; }
+        public string ChucDanh { get; set; }
+        public string ChucVu { get; set; }
+        public string ChungChiHanhNghe { get; set; }
+        public int TinhTrang { get; set; }
     }
 
     public class HISKhoaPhongDTO
@@ -18,8 +22,9 @@ namespace DTO
         public string TenKhoaPhong { get; set; }
         public string MaKhoaCha { get; set; }
         public string Loai { get; set; }
-        public int? TrangThai { get; set; }
+        public string TrangThai { get; set; }
         public DateTime? NgayCapNhat { get; set; }
+        public int TinhTrang { get; set; }
     }
 
     public class HISDichVuDTO
@@ -29,8 +34,11 @@ namespace DTO
         public string MaNhomDichVu { get; set; }
         public string TenNhomDichVu { get; set; }
         public string DonViTinh { get; set; }
-        public int? TrangThai { get; set; }
+        public string TrangThai { get; set; }
         public DateTime? NgayCapNhat { get; set; }
+        public int TinhTrang { get; set; }
+        public int? IDLoaiDVuLocal { get; set; }
+        public int? IDDDCoDinhLocal { get; set; }
     }
 
     public class HISSyncResultDTO
@@ -39,12 +47,13 @@ namespace DTO
         public int ThemMoi { get; set; }
         public int CapNhat { get; set; }
         public int BoQua { get; set; }
+        public int DaXoa { get; set; }
 
         public override string ToString()
         {
             return string.Format(
-                "Đồng bộ hoàn tất. Tổng: {0}; thêm mới: {1}; cập nhật: {2}; bỏ qua: {3}.",
-                TongSo, ThemMoi, CapNhat, BoQua);
+                "Đồng bộ hoàn tất. Đã xóa dữ liệu HIS cũ: {0}; tổng nhận: {1}; chèn mới: {2}; cập nhật trùng mã nội bộ: {3}; bỏ qua: {4}.",
+                DaXoa, TongSo, ThemMoi, CapNhat, BoQua);
         }
     }
 }

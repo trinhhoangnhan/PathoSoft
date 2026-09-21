@@ -91,7 +91,7 @@ namespace PathoSoft
         private static string strPathHinh = "";
         public static string _strConnectPM;
         SqlConnection conpm;
-        public MemoEdit edit = new MemoEdit();
+        private MemoEdit edit;
         private DataView dvVietTat = null;
 
         // ==================== Camera Callbacks ====================
@@ -1024,11 +1024,56 @@ ORDER BY m.MoTaDaiTheID DESC;", conpk))
             }
         }
 
+        private async void btnKyVaPhatHanh_Click(object sender, EventArgs e)
+        {
+            if (flagKQ == 0)
+            {
+                XtraMessageBox.Show("Chưa có kết quả!", "Thông báo");
+                return;
+            }
+            if (flagLuu != 1)
+            {
+                XtraMessageBox.Show("Chưa lưu kết quả!", "Thông báo");
+                return;
+            }
+
+            btnKyVaPhatHanh.Enabled = false;
+            try
+            {
+                string pdfPath = Infrastructure.DigitalSignatureWorkflow.GetUnsignedPdfPath(txtSoTieuBan.Text);
+                using (rptPhieuKQ report = new rptPhieuKQ())
+                {
+                    if (SerDataToReport(report) != 0)
+                        throw new InvalidOperationException("Bạn chưa nhập kết luận.");
+                    report.ExportToPdf(pdfPath);
+                }
+                DigitalSignaturePublishResultDTO result =
+                    await Infrastructure.DigitalSignatureWorkflow.SignAndPublishAsync(
+                        txtSoTieuBan.Text, "GPB", pdfPath);
+                processPhatHanh(false);
+                XtraMessageBox.Show("Ký và phát hành thành công.\r\nPDF đã ký: " +
+                    result.SignedFilePath + (result.HasHisOrder
+                        ? "\r\nĐã cập nhật trạng thái hoàn thành sang HIS."
+                        : "\r\nHồ sơ nội bộ không có chỉ định HIS."),
+                    "Ký số", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            catch (Exception ex)
+            {
+                btnKyVaPhatHanh.Enabled = true;
+                XtraMessageBox.Show(ex.Message, "Ký và phát hành thất bại",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
         private void CapNhatHoanThanhKetQuaHIS()
         {
             try
             {
-                HISIntegrationBUS.HoanThanhKetQuaTheoSoTieuBan(txtSoTieuBan.Text, conpk);
+                using (SqlConnection conHis = HISDatabase.OpenConnection())
+                {
+                    HISIntegrationBUS.HoanThanhKetQuaTheoSoTieuBan(
+                        txtSoTieuBan.Text, conHis, conpk);
+                }
             }
             catch (Exception ex)
             {
@@ -1653,9 +1698,10 @@ ORDER BY m.MoTaDaiTheID DESC;", conpk))
         {
             //chkNoHMMD.Checked = false;
             //chkHMMD.Checked = false;
-            string SoTieuBan = txtSoTieuBan.Text;
-            if (SoTieuBan.Equals(""))
+            string SoTieuBan = (txtSoTieuBan.Text ?? string.Empty).Trim().ToUpperInvariant();
+            if (string.IsNullOrWhiteSpace(SoTieuBan))
                 return;
+            txtSoTieuBan.Text = SoTieuBan;
             Xn = new TTXacNhanDTO();
             DataTable dt = GetThongTinSearchBUS.SearchDaXacNhanBySoTB(SoTieuBan, conpk);
             if (dt != null)
@@ -2000,43 +2046,6 @@ ORDER BY m.MoTaDaiTheID DESC;", conpk))
                 rptKQ.txtSoMau.Text = "";
         }
 
-        private void txtsotieuban_Leave(object sender, EventArgs e)
-        {
-            string SoTB = txtSoTieuBan.Text;
-            string MaHieu = Left(SoTB, 1);
-            int check = 1;
-            switch (MaHieu.ToUpper())
-            {
-                case hensu.TienToGPB:
-                    check = 1;
-                    break;
-                case "F":
-                    check = 1;
-                    break;
-                case hensu.TienToHMMD:
-                    check = 1;
-                    break;
-                case hensu.TienToNDB:
-                    check = 1;
-                    break;
-                case "T":
-                    check = 1;
-                    break;
-                case "N":
-                    check = 1;
-                    break;
-                default:
-                    check = 0;
-                    break;
-            }
-            if (check!=1)
-            {
-                MessageBox.Show("Bạn phải nhập số tiêu bản của GPB!", "Thông báo");
-                //txtsotieuban.Text = "B";
-                return;
-            }
-        }
-       
         public string TuVietTat(string text, int vt)
         {
             try

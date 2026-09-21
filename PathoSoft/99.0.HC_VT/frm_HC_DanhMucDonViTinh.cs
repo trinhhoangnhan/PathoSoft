@@ -106,9 +106,6 @@
             gridLookUpEditCapDonViTinh.Properties.DataSource = dt;
             gridLookUpEditCapDonViTinh.Properties.ValueMember = "Value";
             gridLookUpEditCapDonViTinh.Properties.DisplayMember = "Name";
-            gridLookUpEditCapDonViTinh.Properties.View.Columns.Clear();
-            gridLookUpEditCapDonViTinh.Properties.View.Columns.AddField("Name").Visible = true;
-            gridLookUpEditCapDonViTinh.Properties.View.Columns["Name"].Caption = "Cấp đơn vị tính";
             gridLookUpEditCapDonViTinh.Properties.NullText = "";
             gridLookUpEditCapDonViTinh.Properties.AutoComplete = true;
             gridLookUpEditCapDonViTinh.Properties.ImmediatePopup = true;

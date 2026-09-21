@@ -35,10 +35,99 @@ namespace DAO
         //}
         public static Boolean InsertDaXacNhan(TTXacNhanDTO dto, SqlConnection conn)
         {
-            
+            return InsertDaXacNhan(dto, conn, null);
+        }
+
+        /// <summary>
+        /// Ghi nhận mẫu và cập nhật số lớn nhất trong cùng một transaction.
+        /// Nếu INSERT nhận mẫu hoặc cập nhật số thất bại thì toàn bộ transaction bị rollback.
+        /// </summary>
+        public static Boolean XacNhanMau(TTXacNhanDTO dto, int loai,
+            int nam, int thang, long max, bool capNhatSoMax, SqlConnection conn)
+        {
+            return XacNhanMauCore(
+                dto, loai, 0, null, 0, nam, thang, max,
+                capNhatSoMax, false, conn);
+        }
+
+        public static Boolean XacNhanMau(TTXacNhanDTO dto, int loai,
+            int idCauHinhSTB, string formatSTB, int lengSTB,
+            int nam, int thang, long max, bool capNhatSoMax, SqlConnection conn)
+        {
+            return XacNhanMauCore(
+                dto, loai, idCauHinhSTB, formatSTB, lengSTB,
+                nam, thang, max, capNhatSoMax, true, conn);
+        }
+
+        private static Boolean XacNhanMauCore(TTXacNhanDTO dto, int loai,
+            int idCauHinhSTB, string formatSTB, int lengSTB,
+            int nam, int thang, long max, bool capNhatSoMax,
+            bool kiemTraCauHinh, SqlConnection conn)
+        {
+            if (conn.State != ConnectionState.Open)
+                conn.Open();
+
+            using (SqlTransaction transaction = conn.BeginTransaction())
+            {
+                try
+                {
+                    // Đọc lại cấu hình bằng đúng dịch vụ/nơi thực hiện/kích thước mẫu
+                    // trong transaction. Nếu quản trị vừa thay đổi ma trận thì không
+                    // được ghi một số tiêu bản tạo từ cấu hình cũ.
+                    if (capNhatSoMax && kiemTraCauHinh && !KiemTraCauHinhSoTieuBan(
+                        dto, loai, idCauHinhSTB, formatSTB, lengSTB,
+                        conn, transaction))
+                    {
+                        transaction.Rollback();
+                        return false;
+                    }
+
+                    if (capNhatSoMax && !KiemTraSoTiepTheo(
+                        loai, nam, max, conn, transaction))
+                    {
+                        transaction.Rollback();
+                        return false;
+                    }
+
+                    if (!InsertDaXacNhan(dto, conn, transaction))
+                    {
+                        transaction.Rollback();
+                        return false;
+                    }
+
+                    // Chỉ được cập nhật số tiêu bản sau khi INSERT nhận mẫu thành công.
+                    if (capNhatSoMax && !UpdateMax(loai, nam, thang, max, conn, transaction))
+                    {
+                        transaction.Rollback();
+                        return false;
+                    }
+
+                    transaction.Commit();
+                    return true;
+                }
+                catch
+                {
+                    try
+                    {
+                        transaction.Rollback();
+                    }
+                    catch
+                    {
+                        // Giữ nguyên kết quả thất bại ban đầu nếu kết nối đã bị ngắt.
+                    }
+
+                    return false;
+                }
+            }
+        }
+
+        private static Boolean InsertDaXacNhan(TTXacNhanDTO dto, SqlConnection conn,
+            SqlTransaction transaction)
+        {
             using (SqlCommand cmd = new SqlCommand("usp_GPB_InsertDaXacNhan", conn))
             {
                 cmd.CommandType = CommandType.StoredProcedure;
+                cmd.Transaction = transaction;
 
                 cmd.Parameters.Add("@IDChiTietChiDinh", SqlDbType.BigInt).Value =
                     dto.IDChiTietChiDinh.HasValue && dto.IDChiTietChiDinh.Value > 0
@@ -66,6 +155,7 @@ namespace DAO
                 cmd.Parameters.Add("@Ver", SqlDbType.VarChar).Value = dto.Ver ?? "";
                 cmd.Parameters.Add("@DienGiaiPPMo", SqlDbType.NVarChar).Value = dto.DienGiaiPPMo ?? "";
                 cmd.Parameters.Add("@ListMarker", SqlDbType.VarChar).Value = dto.ListMarker ?? "";
+                cmd.Parameters.Add("@NguoiNhan", SqlDbType.NVarChar, 500).Value = dto.NguoiNhan ?? "";
 
                 // ====== INT / BIT ======
                 cmd.Parameters.Add("@LoaiBN", SqlDbType.Int).Value = ToInt(dto.LoaiBN);
@@ -84,6 +174,8 @@ namespace DAO
                 cmd.Parameters.Add("@TyleCK", SqlDbType.Int).Value = dto.TyleCK;
                 cmd.Parameters.Add("@SlgLo", SqlDbType.Int).Value = dto.SlgLo;
                 cmd.Parameters.Add("@IDMoTang", SqlDbType.Int).Value = dto.IDMoTang;
+                cmd.Parameters.Add("@IDNoiThucHien", SqlDbType.Int).Value = dto.IDNoiThucHien;
+                cmd.Parameters.Add("@IDKichThuocMau", SqlDbType.Int).Value = dto.IDKichThuocMau;
 
                 // ====== DATE (VARCHAR NHƯNG PHẢI NULL ĐÚNG CÁCH) ======
                 cmd.Parameters.Add("@NgayLayMau", SqlDbType.VarChar)
@@ -196,15 +288,117 @@ namespace DAO
             return dt;
         }
 
-        public static Boolean UpdateMax(int Loai , int Nam, int Thang, int Max, SqlConnection conpk)
+        public static Boolean UpdateMax(int Loai , int Nam, int Thang, long Max, SqlConnection conpk)
         {
-            bool ok = false;
+            return UpdateMax(Loai, Nam, Thang, Max, conpk, null);
+        }
 
-            string sp = "usp_GPB_UpdateSoMax ";
-            sp += String.Format(" {0},{1},{2},{3}", Loai, Nam, Thang, Max);
-            ok = Uit.it_SQL.ExecuteNonQuery(sp, conpk);
+        private static Boolean UpdateMax(int loai, int nam, int thang, long max,
+            SqlConnection conn, SqlTransaction transaction)
+        {
+            using (SqlCommand cmd = new SqlCommand("usp_GPB_UpdateSoMax", conn))
+            {
+                cmd.CommandType = CommandType.StoredProcedure;
+                cmd.Transaction = transaction;
+                cmd.Parameters.Add("@LoaiSo", SqlDbType.Int).Value = loai;
+                cmd.Parameters.Add("@Nam", SqlDbType.Int).Value = nam;
+                cmd.Parameters.Add("@Thang", SqlDbType.Int).Value = thang;
+                cmd.Parameters.Add("@SoMax", SqlDbType.BigInt).Value = max;
 
-            return ok;
+                if (conn.State != ConnectionState.Open)
+                    conn.Open();
+
+                cmd.ExecuteNonQuery();
+                return true;
+            }
+        }
+
+        private static bool KiemTraSoTiepTheo(int loai, int nam, long soTiepTheo,
+            SqlConnection conn, SqlTransaction transaction)
+        {
+            const string sql = @"
+SELECT CASE
+           WHEN Nam = @Nam THEN SoMax + 1
+           ELSE 1
+       END
+FROM dbo.GPB_SOMAX WITH (UPDLOCK, HOLDLOCK)
+WHERE LoaiSo = @LoaiSo;";
+
+            using (SqlCommand cmd = new SqlCommand(sql, conn, transaction))
+            {
+                cmd.Parameters.Add("@LoaiSo", SqlDbType.Int).Value = loai;
+                cmd.Parameters.Add("@Nam", SqlDbType.Int).Value = nam;
+                object current = cmd.ExecuteScalar();
+                long expected = current == null || current == DBNull.Value
+                    ? 1L
+                    : Convert.ToInt64(current);
+                return soTiepTheo == expected;
+            }
+        }
+
+        /// <summary>
+        /// Khóa và resolve lại cấu hình số tiêu bản đang hiệu lực. Thứ tự ưu tiên
+        /// giống dbo.usp_GPB_LOAI_Resolve: cấu hình cụ thể được ưu tiên hơn wildcard.
+        /// </summary>
+        private static bool KiemTraCauHinhSoTieuBan(
+            TTXacNhanDTO dto, int loai, int idCauHinhSTB,
+            string formatSTB, int lengSTB,
+            SqlConnection conn, SqlTransaction transaction)
+        {
+            const string sql = @"
+SELECT TOP (1)
+       l.IDLoai,
+       c.IDCauHinhSTB,
+       c.FormatSTB,
+       c.LengSTB
+FROM dbo.GPB_DICHVU AS d WITH (UPDLOCK, HOLDLOCK)
+INNER JOIN dbo.GPB_LOAI AS l WITH (UPDLOCK, HOLDLOCK)
+    ON l.IDLoai = d.IDLoaiDVu
+INNER JOIN dbo.GPB_LOAI_CAUHINH_STB AS c WITH (UPDLOCK, HOLDLOCK)
+    ON c.IDLoai = l.IDLoai
+WHERE d.DVuCode = @DVuCode
+  AND ISNULL(d.Xoa, 0) = 0
+  AND ISNULL(l.TrangThai, 0) = 0
+  AND c.TrangThai = 0
+  AND (c.IDNoiThucHien IS NULL OR c.IDNoiThucHien = @IDNoiThucHien)
+  AND (c.IDKichThuocMau IS NULL OR c.IDKichThuocMau = @IDKichThuocMau)
+ORDER BY
+    (CASE WHEN c.IDNoiThucHien IS NULL THEN 0 ELSE 1 END
+     + CASE WHEN c.IDKichThuocMau IS NULL THEN 0 ELSE 1 END) DESC,
+    c.IDCauHinhSTB;";
+
+            using (SqlCommand cmd = new SqlCommand(sql, conn, transaction))
+            {
+                cmd.Parameters.Add("@DVuCode", SqlDbType.VarChar, 100).Value =
+                    dto.DVuCode ?? string.Empty;
+                cmd.Parameters.Add("@IDNoiThucHien", SqlDbType.Int).Value =
+                    dto.IDNoiThucHien > 0
+                        ? (object)dto.IDNoiThucHien
+                        : DBNull.Value;
+                cmd.Parameters.Add("@IDKichThuocMau", SqlDbType.Int).Value =
+                    dto.IDKichThuocMau > 0
+                        ? (object)dto.IDKichThuocMau
+                        : DBNull.Value;
+
+                using (SqlDataReader reader = cmd.ExecuteReader())
+                {
+                    if (!reader.Read())
+                        return false;
+
+                    int currentLoai = Convert.ToInt32(reader["IDLoai"]);
+                    int currentCauHinh = Convert.ToInt32(reader["IDCauHinhSTB"]);
+                    int currentLength = Convert.ToInt32(reader["LengSTB"]);
+                    string currentFormat = Convert.ToString(reader["FormatSTB"]);
+
+                    return currentLoai == loai
+                        && currentCauHinh == idCauHinhSTB
+                        && currentLength == lengSTB
+                        && string.Equals(
+                            (currentFormat ?? string.Empty).Trim(),
+                            (formatSTB ?? string.Empty).Trim(),
+                            StringComparison.OrdinalIgnoreCase);
+                }
+            }
         }
 
         //public static Boolean Upd_TT_BenhNhan(TTXacNhanDTO tt, SqlConnection conpk)
@@ -252,6 +446,7 @@ namespace DAO
                 cmd.Parameters.Add("@Para", SqlDbType.VarChar, 10).Value = tt.Para ?? "";
                 cmd.Parameters.Add("@Ver", SqlDbType.VarChar, 550).Value = tt.Ver ?? "TEST";
                 cmd.Parameters.Add("@DienGiaiPPMo", SqlDbType.NVarChar, 500).Value = tt.DienGiaiPPMo ?? "";
+                cmd.Parameters.Add("@NguoiNhan", SqlDbType.NVarChar, 500).Value = tt.NguoiNhan ?? "";
 
                 // ===== INT / BIT =====
                 cmd.Parameters.Add("@NamSinh", SqlDbType.Int).Value = ToInt(tt.NamSinh);
@@ -268,6 +463,8 @@ namespace DAO
                 cmd.Parameters.Add("@TyleCK", SqlDbType.Int).Value = tt.TyleCK;
                 cmd.Parameters.Add("@SlgLo", SqlDbType.Int).Value = tt.SlgLo;
                 cmd.Parameters.Add("@IDMoTang", SqlDbType.Int).Value = tt.IDMoTang;
+                cmd.Parameters.Add("@IDNoiThucHien", SqlDbType.Int).Value = tt.IDNoiThucHien;
+                cmd.Parameters.Add("@IDKichThuocMau", SqlDbType.Int).Value = tt.IDKichThuocMau;
 
                 // ===== KEY =====
                 cmd.Parameters.Add("@SoBN", SqlDbType.VarChar, 20).Value = tt.SoBN ?? "";
@@ -282,7 +479,8 @@ namespace DAO
                 if (conpk.State != ConnectionState.Open)
                     conpk.Open();
 
-                return cmd.ExecuteNonQuery() > 0;
+                cmd.ExecuteNonQuery();
+                return true;
             }
         }
 

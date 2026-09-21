@@ -354,5 +354,26 @@ namespace DTO
             get { return _IDMoTang; }
             set { _IDMoTang = value; }
         }
+
+        int _IDNoiThucHien;
+        public int IDNoiThucHien
+        {
+            get { return _IDNoiThucHien; }
+            set { _IDNoiThucHien = value; }
+        }
+
+        int _IDKichThuocMau;
+        public int IDKichThuocMau
+        {
+            get { return _IDKichThuocMau; }
+            set { _IDKichThuocMau = value; }
+        }
+
+        string _NguoiNhan;
+        public string NguoiNhan
+        {
+            get { return _NguoiNhan; }
+            set { _NguoiNhan = value; }
+        }
     }
 }
