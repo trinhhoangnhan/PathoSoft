@@ -55,6 +55,16 @@ namespace DTO
             set { _LoaiBenhPham = value; }
         }
 
+        int _chatLuongPhet = 1;
+        /// <summary>
+        /// Chất lượng phết: 0 = không đạt, 1 = đạt.
+        /// </summary>
+        public int ChatLuongPhet
+        {
+            get { return _chatLuongPhet; }
+            set { _chatLuongPhet = value; }
+        }
+
         string _Host;
         public string Host
         {

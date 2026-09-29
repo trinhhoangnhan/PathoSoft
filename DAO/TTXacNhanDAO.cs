@@ -195,6 +195,8 @@ namespace DAO
 
                 string sqlDebug = cmd.ToExecutableSql();
                 cmd.ExecuteNonQuery();
+                UpdateHisMetadata(conn, transaction, dto);
+                UpdateViTriLayMau(conn, transaction, dto.SoTieuBan, dto.ViTriLayMau);
                 return true;
             }
         }
@@ -220,6 +222,54 @@ namespace DAO
                 return DBNull.Value;
 
             return value;
+        }
+
+        private static void UpdateViTriLayMau(SqlConnection connection,
+            SqlTransaction transaction, string soTieuBan, string viTriLayMau)
+        {
+            using (SqlCommand checkCommand = new SqlCommand(
+                "SELECT COL_LENGTH('dbo.GPB_NHANMAU', 'ViTriLayMau')",
+                connection, transaction))
+            {
+                object columnLength = checkCommand.ExecuteScalar();
+                if (columnLength == null || columnLength == DBNull.Value)
+                    return;
+            }
+
+            using (SqlCommand updateCommand = new SqlCommand(
+                "UPDATE dbo.GPB_NHANMAU SET ViTriLayMau = @ViTriLayMau WHERE SoTieuBan = @SoTieuBan",
+                connection, transaction))
+            {
+                updateCommand.Parameters.Add("@SoTieuBan", SqlDbType.VarChar, 50).Value =
+                    (object)soTieuBan ?? string.Empty;
+                updateCommand.Parameters.Add("@ViTriLayMau", SqlDbType.NVarChar, 500).Value =
+                    string.IsNullOrWhiteSpace(viTriLayMau)
+                        ? (object)DBNull.Value
+                        : viTriLayMau.Trim();
+                updateCommand.ExecuteNonQuery();
+            }
+        }
+
+        private static void UpdateHisMetadata(SqlConnection connection,
+            SqlTransaction transaction, TTXacNhanDTO dto)
+        {
+            if ((!dto.IDChiDinh.HasValue || dto.IDChiDinh.Value <= 0) &&
+                string.IsNullOrWhiteSpace(dto.CodeBenhPham)) return;
+
+            using (SqlCommand command = new SqlCommand(@"
+UPDATE dbo.GPB_NHANMAU
+SET IDChiDinh = @IDChiDinh, CodeBenhPham = @CodeBenhPham
+WHERE SoTieuBan = @SoTieuBan;", connection, transaction))
+            {
+                command.Parameters.Add("@IDChiDinh", SqlDbType.BigInt).Value =
+                    dto.IDChiDinh.HasValue && dto.IDChiDinh.Value > 0
+                        ? (object)dto.IDChiDinh.Value : DBNull.Value;
+                command.Parameters.Add("@CodeBenhPham", SqlDbType.NVarChar, 100).Value =
+                    string.IsNullOrWhiteSpace(dto.CodeBenhPham)
+                        ? (object)DBNull.Value : dto.CodeBenhPham;
+                command.Parameters.Add("@SoTieuBan", SqlDbType.VarChar, 100).Value = dto.SoTieuBan;
+                command.ExecuteNonQuery();
+            }
         }
 
         #endregion
@@ -252,6 +302,65 @@ namespace DAO
             sp += String.Format("'{0}'", @SoTieuBan);
             ok = Uit.it_SQL.ExecuteNonQuery(sp, conpk);
             return ok;
+        }
+
+        public static TrangThaiTiepNhanDTO GetTrangThaiTiepNhan(
+            string soTieuBan, SqlConnection conpk)
+        {
+            using (SqlCommand cmd = new SqlCommand(
+                "dbo.usp_GPB_TiepNhan_GetTrangThaiHuyXacNhan", conpk))
+            {
+                cmd.CommandType = CommandType.StoredProcedure;
+                cmd.Parameters.Add("@SoTieuBan", SqlDbType.VarChar, 100).Value =
+                    (soTieuBan ?? string.Empty).Trim();
+
+                if (conpk.State != ConnectionState.Open)
+                    conpk.Open();
+
+                using (SqlDataReader reader = cmd.ExecuteReader())
+                {
+                    if (!reader.Read())
+                    {
+                        return new TrangThaiTiepNhanDTO
+                        {
+                            SoTieuBan = soTieuBan ?? string.Empty,
+                            TonTai = false
+                        };
+                    }
+
+                    return new TrangThaiTiepNhanDTO
+                    {
+                        SoTieuBan = Convert.ToString(reader["SoTieuBan"]),
+                        IDChiTietChiDinh = reader["IDChiTietChiDinh"] == DBNull.Value
+                            ? (long?)null
+                            : Convert.ToInt64(reader["IDChiTietChiDinh"]),
+                        TonTai = Convert.ToBoolean(reader["TonTai"]),
+                        CoKetQua = Convert.ToBoolean(reader["CoKetQua"]),
+                        DaPhatHanh = Convert.ToBoolean(reader["DaPhatHanh"])
+                    };
+                }
+            }
+        }
+
+        public static bool HuyXacNhanLocal(string soTieuBan,
+            long idChiTietChiDinh, SqlConnection conpk)
+        {
+            using (SqlCommand cmd = new SqlCommand(
+                "dbo.usp_GPB_TiepNhan_HuyXacNhanLocal", conpk))
+            {
+                cmd.CommandType = CommandType.StoredProcedure;
+                cmd.Parameters.Add("@SoTieuBan", SqlDbType.VarChar, 100).Value =
+                    (soTieuBan ?? string.Empty).Trim();
+                cmd.Parameters.Add("@IDChiTietChiDinh", SqlDbType.BigInt).Value =
+                    idChiTietChiDinh;
+
+                if (conpk.State != ConnectionState.Open)
+                    conpk.Open();
+
+                object result = cmd.ExecuteScalar();
+                return result != null && result != DBNull.Value &&
+                    Convert.ToInt32(result) == 1;
+            }
         }
 
         public static DataTable GetMax(int LoaiSo, int Nam, int Thang, SqlConnection conpk)
@@ -439,7 +548,7 @@ ORDER BY
                 cmd.Parameters.Add("@Nghe", SqlDbType.NVarChar, 50).Value = tt.Nghe ?? "";
                 cmd.Parameters.Add("@IDDViGuiMau", SqlDbType.NVarChar, 50).Value = tt.IDDViGuiMau ?? "";
                 cmd.Parameters.Add("@DiaChi", SqlDbType.NVarChar, 850).Value = tt.Diachi ?? "";
-                cmd.Parameters.Add("@SoTieuBan", SqlDbType.VarChar, 20).Value = tt.SoTieuBan ?? "";
+                cmd.Parameters.Add("@SoTieuBan", SqlDbType.VarChar, 100).Value = tt.SoTieuBan ?? "";
                 cmd.Parameters.Add("@ChatBP", SqlDbType.NVarChar, 1050).Value = tt.ChatBP ?? "";
                 cmd.Parameters.Add("@DienThoai", SqlDbType.VarChar, 22).Value = tt.DienThoai ?? "";
                 cmd.Parameters.Add("@PPMo", SqlDbType.VarChar, 50).Value = tt.PPMo ?? "";
@@ -447,6 +556,8 @@ ORDER BY
                 cmd.Parameters.Add("@Ver", SqlDbType.VarChar, 550).Value = tt.Ver ?? "TEST";
                 cmd.Parameters.Add("@DienGiaiPPMo", SqlDbType.NVarChar, 500).Value = tt.DienGiaiPPMo ?? "";
                 cmd.Parameters.Add("@NguoiNhan", SqlDbType.NVarChar, 500).Value = tt.NguoiNhan ?? "";
+                cmd.Parameters.Add("@ListMarker", SqlDbType.VarChar, 500).Value = tt.ListMarker ?? "";
+                cmd.Parameters.Add("@ViTriLayMau", SqlDbType.NVarChar, 500).Value = tt.ViTriLayMau ?? "";
 
                 // ===== INT / BIT =====
                 cmd.Parameters.Add("@NamSinh", SqlDbType.Int).Value = ToInt(tt.NamSinh);
@@ -474,7 +585,7 @@ ORDER BY
                 // ===== DATE (VARCHAR nhưng NULL chuẩn) =====
                 cmd.Parameters.Add("@NgayLayMau", SqlDbType.VarChar, 30).Value = ToDbNull(tt.NgayLayMau);
                 cmd.Parameters.Add("@NgayNhan", SqlDbType.VarChar, 30).Value = ToDbNull(tt.NgayNhan);
-                cmd.Parameters.Add("@NgayGioCDMau", SqlDbType.VarChar, 50).Value = DBNull.Value;
+                cmd.Parameters.Add("@NgayGioCDMau", SqlDbType.VarChar, 50).Value = ToDbNull(tt.NgayGioCDMau);
 
                 if (conpk.State != ConnectionState.Open)
                     conpk.Open();

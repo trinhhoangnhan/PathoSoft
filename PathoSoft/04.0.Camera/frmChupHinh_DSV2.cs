@@ -3,7 +3,9 @@ using BUS;
 using DevExpress.Data.Camera;
 using DevExpress.XtraEditors;
 using DevExpress.XtraEditors.Camera;
+using DTO;
 using Newtonsoft.Json;
+using PathoSoft.Infrastructure;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -76,13 +78,8 @@ namespace PathoSoft
 
         public void getPathStrHinh(System.Data.SqlClient.SqlConnection conpk)
         {
-            string strPathHinh = "";
-            System.Data.DataTable dtUrl = GetThongTinSearchBUS.GetURLHinh(hensu.URLHINH_CONF, conpk);
-            if (dtUrl != null && dtUrl.Rows.Count > 0)
-            {
-                strPathHinh = Convert.ToString(dtUrl.Rows[0]["GiaTri"]);
-            }
-            sThuGoc = strPathHinh;
+            ImageStorageSettingDTO setting = ImageStorageSettingBUS.Get(conpk);
+            sThuGoc = setting.RootPath;
         }
 
         private void frmChupHinh_DSV2_Load(object sender, EventArgs e)
@@ -581,14 +578,10 @@ namespace PathoSoft
 
         private void CreateDir(DateTime NgNhan)
         {
-            DateTime dt = NgNhan == default ? DateTime.Today : NgNhan;
-            string namthang = $"{dt.Year}{dt.Month:00}";
-            string urlNam = $"{sThuGoc}\\{namthang.Substring(0, 4)}";
-            string urlThang = $"{urlNam}\\{namthang.Substring(2, 4)}";
-
-            Directory.CreateDirectory(urlNam);
-            Directory.CreateDirectory(urlThang);
-            UrlSave = $"{urlThang}\\";
+            ImageStorageSettingDTO setting = ImageStorageSettingBUS.Get(conpk);
+            sThuGoc = setting.RootPath;
+            UrlSave = ImageStorageService.EnsureStorageFolder(setting, NgNhan)
+                + Path.DirectorySeparatorChar;
         }
 
         private string UrlSave = "";

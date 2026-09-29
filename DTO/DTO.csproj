@@ -59,6 +59,8 @@
   <ItemGroup>
     <Compile Include="BienLaiDto.cs" />
     <Compile Include="DigitalSignatureDTO.cs" />
+    <Compile Include="ImageStorageSettingDTO.cs" />
+    <Compile Include="NhanVienGPBDTO.cs" />
     <Compile Include="GPBDSYeuCauDichVuImportDTO.cs" />
     <Compile Include="HISDatabase.cs" />
     <Compile Include="HISIntegrationDTO.cs" />

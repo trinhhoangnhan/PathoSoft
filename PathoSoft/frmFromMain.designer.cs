@@ -40,8 +40,6 @@
             this.frmMayIn = new DevExpress.XtraBars.BarButtonItem();
             this.btnVietTat = new DevExpress.XtraBars.BarButtonItem();
             this.btnChupHinh2 = new DevExpress.XtraBars.BarButtonItem();
-            this.barButtonItem5 = new DevExpress.XtraBars.BarButtonItem();
-            this.btnTiepNhanAPI = new DevExpress.XtraBars.BarButtonItem();
             this.btnThuLaoKQ = new DevExpress.XtraBars.BarButtonItem();
             this.barButtonItem3 = new DevExpress.XtraBars.BarButtonItem();
             this.btnThemBSCD = new DevExpress.XtraBars.BarButtonItem();
@@ -72,10 +70,13 @@
             this.bar_HC_PPThanhToan = new DevExpress.XtraBars.BarButtonItem();
             this.barDMTyLeQuyDoi_Lot = new DevExpress.XtraBars.BarButtonItem();
             this.barNguoiDung = new DevExpress.XtraBars.BarButtonItem();
+            this.barNhanVienGPB = new DevExpress.XtraBars.BarButtonItem();
             this.btnMatKhau1 = new DevExpress.XtraBars.BarButtonItem();
+            this.barDangXuat = new DevExpress.XtraBars.BarButtonItem();
             this.barMayIn = new DevExpress.XtraBars.BarButtonItem();
             this.barCauHinhKetNoiHIS = new DevExpress.XtraBars.BarButtonItem();
             this.barCauHinhKySo = new DevExpress.XtraBars.BarButtonItem();
+            this.barCauHinhLuuTruHinh = new DevExpress.XtraBars.BarButtonItem();
             this.barButtonItem23 = new DevExpress.XtraBars.BarButtonItem();
             this.barXemLog2 = new DevExpress.XtraBars.BarButtonItem();
             this.bbiBCTTSuDung = new DevExpress.XtraBars.BarButtonItem();
@@ -171,6 +172,9 @@
             this.ribbonPage1 = new DevExpress.XtraBars.Ribbon.RibbonPage();
             this.grbSoMax = new DevExpress.XtraEditors.GroupControl();
             this.grdSoMaxSummary = new System.Windows.Forms.DataGridView();
+            this.colSummaryTenLoai = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colSummarySoTiepTheo = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colSummarySoMax = new System.Windows.Forms.DataGridViewTextBoxColumn();
             ((System.ComponentModel.ISupportInitialize)(this.ribbonControl1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.grbSoMax)).BeginInit();
             this.grbSoMax.SuspendLayout();
@@ -194,8 +198,6 @@
             this.frmMayIn,
             this.btnVietTat,
             this.btnChupHinh2,
-            this.barButtonItem5,
-            this.btnTiepNhanAPI,
             this.btnThuLaoKQ,
             this.barButtonItem3,
             this.btnThemBSCD,
@@ -226,10 +228,13 @@
             this.bar_HC_PPThanhToan,
             this.barDMTyLeQuyDoi_Lot,
             this.barNguoiDung,
+            this.barNhanVienGPB,
             this.btnMatKhau1,
+            this.barDangXuat,
             this.barMayIn,
             this.barCauHinhKetNoiHIS,
             this.barCauHinhKySo,
+            this.barCauHinhLuuTruHinh,
             this.barButtonItem23,
             this.barXemLog2,
             this.bbiBCTTSuDung,
@@ -288,7 +293,7 @@
             this.barTimKiemKetQua});
             this.ribbonControl1.Location = new System.Drawing.Point(0, 0);
             this.ribbonControl1.Margin = new System.Windows.Forms.Padding(4);
-            this.ribbonControl1.MaxItemId = 126;
+            this.ribbonControl1.MaxItemId = 130;
             this.ribbonControl1.Name = "ribbonControl1";
             this.ribbonControl1.OptionsMenuMinWidth = 385;
             this.ribbonControl1.PageCategories.AddRange(new DevExpress.XtraBars.Ribbon.RibbonPageCategory[] {
@@ -296,7 +301,7 @@
             this.catHoaChatVatTu,
             this.CatQLMo,
             this.catQuanTri});
-            this.ribbonControl1.Size = new System.Drawing.Size(1496, 183);
+            this.ribbonControl1.Size = new System.Drawing.Size(1347, 183);
             this.ribbonControl1.ToolbarLocation = DevExpress.XtraBars.Ribbon.RibbonQuickAccessToolbarLocation.Above;
             // 
             // btnChupHinh
@@ -373,24 +378,6 @@
             this.btnChupHinh2.Id = 11;
             this.btnChupHinh2.Name = "btnChupHinh2";
             this.btnChupHinh2.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.btnChupHinh2_ItemClick);
-            // 
-            // barButtonItem5
-            // 
-            this.barButtonItem5.Caption = "Danh sách đã tiếp nhận";
-            this.barButtonItem5.Id = 13;
-            this.barButtonItem5.ImageOptions.LargeImage = global::PathoSoft.Properties.Resources._3213271_business_clip_board_data_medical_report_icon;
-            this.barButtonItem5.Name = "barButtonItem5";
-            this.barButtonItem5.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.barButtonItem5_ItemClick);
-            // 
-            // btnTiepNhanAPI
-            // 
-            this.btnTiepNhanAPI.Caption = "Tiếp nhận từ HIS";
-            this.btnTiepNhanAPI.Id = 14;
-            this.btnTiepNhanAPI.ImageOptions.Image = ((System.Drawing.Image)(resources.GetObject("btnTiepNhanAPI.ImageOptions.Image")));
-            this.btnTiepNhanAPI.ImageOptions.LargeImage = ((System.Drawing.Image)(resources.GetObject("btnTiepNhanAPI.ImageOptions.LargeImage")));
-            this.btnTiepNhanAPI.Name = "btnTiepNhanAPI";
-            this.btnTiepNhanAPI.Visibility = DevExpress.XtraBars.BarItemVisibility.Never;
-            this.btnTiepNhanAPI.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.btnTiepNhanAPI_ItemClick);
             // 
             // btnThuLaoKQ
             // 
@@ -625,11 +612,26 @@
             this.barNguoiDung.Name = "barNguoiDung";
             this.barNguoiDung.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.barButtonItem1_ItemClick);
             // 
+            // barNhanVienGPB
+            // 
+            this.barNhanVienGPB.Caption = "Nhân viên GPB";
+            this.barNhanVienGPB.Id = 127;
+            this.barNhanVienGPB.ImageOptions.LargeImage = global::PathoSoft.Properties.Resources.user;
+            this.barNhanVienGPB.Name = "barNhanVienGPB";
+            this.barNhanVienGPB.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.barNhanVienGPB_ItemClick);
+            // 
             // btnMatKhau1
             // 
             this.btnMatKhau1.Caption = "Mật khẩu";
             this.btnMatKhau1.Id = 48;
             this.btnMatKhau1.ImageOptions.LargeImage = global::PathoSoft.Properties.Resources.pass;
+            // 
+            // barDangXuat
+            // 
+            this.barDangXuat.Caption = "Đăng xuất";
+            this.barDangXuat.Id = 129;
+            this.barDangXuat.Name = "barDangXuat";
+            this.barDangXuat.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.barDangXuat_ItemClick);
             this.btnMatKhau1.Name = "btnMatKhau1";
             this.btnMatKhau1.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.btnMatKhau_ItemClick);
             // 
@@ -654,6 +656,13 @@
             this.barCauHinhKySo.Id = 123;
             this.barCauHinhKySo.Name = "barCauHinhKySo";
             this.barCauHinhKySo.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.barCauHinhKySo_ItemClick);
+            // 
+            // barCauHinhLuuTruHinh
+            // 
+            this.barCauHinhLuuTruHinh.Caption = "Lưu trữ hình";
+            this.barCauHinhLuuTruHinh.Id = 128;
+            this.barCauHinhLuuTruHinh.Name = "barCauHinhLuuTruHinh";
+            this.barCauHinhLuuTruHinh.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.barCauHinhLuuTruHinh_ItemClick);
             // 
             // barButtonItem23
             // 
@@ -1086,8 +1095,6 @@
             // groupNhapKQ
             // 
             this.groupNhapKQ.ItemLinks.Add(this.btnTiepNhan, true);
-            this.groupNhapKQ.ItemLinks.Add(this.btnTiepNhanAPI);
-            this.groupNhapKQ.ItemLinks.Add(this.barButtonItem5);
             this.groupNhapKQ.ItemLinks.Add(this.btnPAP);
             this.groupNhapKQ.ItemLinks.Add(this.btnNhapKQFNA);
             this.groupNhapKQ.ItemLinks.Add(this.btnKQGPB);
@@ -1354,6 +1361,7 @@
             this.groupThietBi.ItemLinks.Add(this.barMayIn);
             this.groupThietBi.ItemLinks.Add(this.barCauHinhKetNoiHIS);
             this.groupThietBi.ItemLinks.Add(this.barCauHinhKySo);
+            this.groupThietBi.ItemLinks.Add(this.barCauHinhLuuTruHinh);
             this.groupThietBi.Name = "groupThietBi";
             this.groupThietBi.Text = "Thiết bị";
             // 
@@ -1366,7 +1374,9 @@
             // groupNguoiDung
             // 
             this.groupNguoiDung.ItemLinks.Add(this.barNguoiDung);
+            this.groupNguoiDung.ItemLinks.Add(this.barNhanVienGPB);
             this.groupNguoiDung.ItemLinks.Add(this.btnMatKhau1);
+            this.groupNguoiDung.ItemLinks.Add(this.barDangXuat);
             this.groupNguoiDung.Name = "groupNguoiDung";
             this.groupNguoiDung.Text = "Người dùng";
             // 
@@ -1417,26 +1427,41 @@
             this.grdSoMaxSummary.AllowUserToAddRows = false;
             this.grdSoMaxSummary.AllowUserToDeleteRows = false;
             this.grdSoMaxSummary.AllowUserToResizeRows = false;
+            this.grdSoMaxSummary.AutoGenerateColumns = false;
             this.grdSoMaxSummary.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.grdSoMaxSummary.BackgroundColor = System.Drawing.Color.White;
-            this.grdSoMaxSummary.ColumnHeadersHeight = 29;
             this.grdSoMaxSummary.ColumnHeadersVisible = false;
+            this.grdSoMaxSummary.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
+            this.colSummaryTenLoai,
+            this.colSummarySoTiepTheo,
+            this.colSummarySoMax});
             this.grdSoMaxSummary.Dock = System.Windows.Forms.DockStyle.Fill;
             this.grdSoMaxSummary.Location = new System.Drawing.Point(2, 28);
             this.grdSoMaxSummary.Name = "grdSoMaxSummary";
             this.grdSoMaxSummary.ReadOnly = true;
             this.grdSoMaxSummary.RowHeadersVisible = false;
-            this.grdSoMaxSummary.RowHeadersWidth = 51;
             this.grdSoMaxSummary.RowTemplate.Height = 25;
             this.grdSoMaxSummary.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.grdSoMaxSummary.Size = new System.Drawing.Size(639, 332);
             this.grdSoMaxSummary.TabIndex = 0;
+            this.colSummaryTenLoai.DataPropertyName = "TenLoaiSo";
+            this.colSummaryTenLoai.FillWeight = 58F;
+            this.colSummaryTenLoai.HeaderText = "Loại số";
+            this.colSummaryTenLoai.ReadOnly = true;
+            this.colSummarySoTiepTheo.DataPropertyName = "SoTiepTheo";
+            this.colSummarySoTiepTheo.FillWeight = 18F;
+            this.colSummarySoTiepTheo.HeaderText = "Số tiếp theo";
+            this.colSummarySoTiepTheo.ReadOnly = true;
+            this.colSummarySoMax.DataPropertyName = "SoMax";
+            this.colSummarySoMax.FillWeight = 24F;
+            this.colSummarySoMax.HeaderText = "Số max";
+            this.colSummarySoMax.ReadOnly = true;
             // 
             // frmFromMain
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1496, 838);
+            this.ClientSize = new System.Drawing.Size(1347, 838);
             this.Controls.Add(this.grbSoMax);
             this.Controls.Add(this.ribbonControl1);
             this.IsMdiContainer = true;
@@ -1473,8 +1498,6 @@
         private DevExpress.XtraBars.Ribbon.RibbonPageGroup groupTienIch;
         private DevExpress.XtraBars.BarButtonItem btnVietTat;
         private DevExpress.XtraBars.BarButtonItem btnChupHinh2;
-        private DevExpress.XtraBars.BarButtonItem barButtonItem5;
-        private DevExpress.XtraBars.BarButtonItem btnTiepNhanAPI;
         private DevExpress.XtraBars.Ribbon.RibbonPageGroup groupBCThuLao;
         private DevExpress.XtraBars.BarButtonItem btnThuLaoKQ;
         private DevExpress.XtraBars.BarButtonItem barButtonItem3;
@@ -1519,13 +1542,16 @@
         private DevExpress.XtraBars.Ribbon.RibbonPageGroup ribbonPageGroup12;
         private DevExpress.XtraBars.Ribbon.RibbonPage ribbonPage1;
         private DevExpress.XtraBars.BarButtonItem barNguoiDung;
+        private DevExpress.XtraBars.BarButtonItem barNhanVienGPB;
         private DevExpress.XtraBars.BarButtonItem btnMatKhau1;
+        private DevExpress.XtraBars.BarButtonItem barDangXuat;
         private DevExpress.XtraBars.Ribbon.RibbonPage pageHeThong;
         private DevExpress.XtraBars.Ribbon.RibbonPageGroup groupNguoiDung;
         private DevExpress.XtraBars.Ribbon.RibbonPageGroup groupThietBi;
         private DevExpress.XtraBars.BarButtonItem barMayIn;
         private DevExpress.XtraBars.BarButtonItem barCauHinhKetNoiHIS;
         private DevExpress.XtraBars.BarButtonItem barCauHinhKySo;
+        private DevExpress.XtraBars.BarButtonItem barCauHinhLuuTruHinh;
         private DevExpress.XtraBars.BarButtonItem barButtonItem23;
         private DevExpress.XtraBars.Ribbon.RibbonPageGroup groupDuLieu;
         private DevExpress.XtraBars.BarButtonItem barXemLog2;

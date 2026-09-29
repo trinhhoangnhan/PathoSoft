@@ -24,6 +24,9 @@ namespace DAO
 
                     DigitalSignatureConfigurationDTO item = new DigitalSignatureConfigurationDTO();
                     item.SsoApiUrl = GetString(reader, "SsoApiUrl");
+                    item.SystemSsoUserName = GetString(reader, "SystemSsoUserName");
+                    item.SystemSsoPassword = GetString(reader, "SystemSsoPassword");
+                    item.CancelReasonCode = GetInt32(reader, "CancelReasonCode", 1);
                     item.HsmApiUrl = GetString(reader, "HsmApiUrl");
                     item.ClientId = GetString(reader, "ClientId");
                     item.ClientSecret = GetString(reader, "ClientSecret");
@@ -39,6 +42,10 @@ namespace DAO
                     item.AllowInvalidSsl = GetBoolean(reader, "AllowInvalidSsl");
                     item.TimeoutSeconds = GetInt32(reader, "TimeoutSeconds", 120);
                     item.IsActive = GetBoolean(reader, "IsActive");
+                    item.SignedPdfRootPath = GetString(reader, "SignedPdfRootPath");
+                    item.FileShareUserName = GetString(reader, "FileShareUserName");
+                    item.FileSharePassword = GetString(reader, "FileSharePassword");
+                    item.SignedFileNamePattern = GetString(reader, "SignedFileNamePattern");
                     item.LoginName = GetString(reader, "LoginName");
                     item.SsoUserName = GetString(reader, "SsoUserName");
                     item.SsoPassword = GetString(reader, "SsoPassword");
@@ -81,6 +88,10 @@ namespace DAO
                 command.Parameters.Add("@AllowInvalidSsl", SqlDbType.Bit).Value = item.AllowInvalidSsl;
                 command.Parameters.Add("@TimeoutSeconds", SqlDbType.Int).Value = item.TimeoutSeconds;
                 command.Parameters.Add("@IsActive", SqlDbType.Bit).Value = item.IsActive;
+                AddString(command, "@SignedPdfRootPath", 1000, item.SignedPdfRootPath);
+                AddString(command, "@FileShareUserName", 200, item.FileShareUserName);
+                AddString(command, "@FileSharePassword", 500, item.FileSharePassword);
+                AddString(command, "@SignedFileNamePattern", 300, item.SignedFileNamePattern);
                 AddString(command, "@LoginName", 100, item.LoginName);
                 AddString(command, "@SsoUserName", 200, item.SsoUserName);
                 AddString(command, "@SsoPassword", 500, item.SsoPassword);
@@ -98,6 +109,95 @@ namespace DAO
             }
         }
 
+        public static void SaveGlobalConfiguration(DigitalSignatureConfigurationDTO item,
+            string updatedBy, SqlConnection connection)
+        {
+            EnsureOpen(connection);
+            using (SqlCommand command = new SqlCommand("usp_GPB_CKS_Setting_SaveGlobal", connection))
+            {
+                command.CommandType = CommandType.StoredProcedure;
+                AddString(command, "@SystemSsoUserName", 200, item.SystemSsoUserName);
+                AddString(command, "@SystemSsoPassword", 500, item.SystemSsoPassword);
+                command.Parameters.Add("@CancelReasonCode", SqlDbType.Int).Value = item.CancelReasonCode;
+                AddString(command, "@SsoApiUrl", 500, item.SsoApiUrl);
+                AddString(command, "@HsmApiUrl", 500, item.HsmApiUrl);
+                AddString(command, "@ClientId", 200, item.ClientId);
+                AddString(command, "@ClientSecret", 500, item.ClientSecret);
+                AddString(command, "@Scope", 500, item.Scope);
+                AddString(command, "@AppSignature", 200, item.AppSignature);
+                AddString(command, "@Reason", 500, item.Reason);
+                command.Parameters.Add("@PositionIsFindText", SqlDbType.Bit).Value = item.PositionIsFindText;
+                AddString(command, "@SignaturePosition", 500, item.SignaturePosition);
+                command.Parameters.Add("@IsInitialSignature", SqlDbType.Bit).Value = item.IsInitialSignature;
+                command.Parameters.Add("@SignaturePercent", SqlDbType.Int).Value = item.SignaturePercent;
+                command.Parameters.Add("@SignaturePage", SqlDbType.Int).Value = item.SignaturePage;
+                AddString(command, "@SignatureCoordinates", 100, item.SignatureCoordinates);
+                command.Parameters.Add("@AllowInvalidSsl", SqlDbType.Bit).Value = item.AllowInvalidSsl;
+                command.Parameters.Add("@TimeoutSeconds", SqlDbType.Int).Value = item.TimeoutSeconds;
+                command.Parameters.Add("@IsActive", SqlDbType.Bit).Value = item.IsActive;
+                AddString(command, "@SignedPdfRootPath", 1000, item.SignedPdfRootPath);
+                AddString(command, "@FileShareUserName", 200, item.FileShareUserName);
+                AddString(command, "@FileSharePassword", 500, item.FileSharePassword);
+                AddString(command, "@SignedFileNamePattern", 300, item.SignedFileNamePattern);
+                AddString(command, "@UpdatedBy", 100, updatedBy);
+                command.ExecuteNonQuery();
+            }
+        }
+
+        public static void SaveCurrentUserMapping(DigitalSignatureConfigurationDTO item,
+            string loginName, SqlConnection connection)
+        {
+            EnsureOpen(connection);
+            using (SqlCommand command = new SqlCommand("usp_GPB_CKS_UserMapping_Save", connection))
+            {
+                command.CommandType = CommandType.StoredProcedure;
+                AddString(command, "@LoginName", 100, loginName);
+                command.Parameters.Add("@SsoUserName", SqlDbType.NVarChar, 200).Value =
+                    item.SsoUserName ?? string.Empty;
+                command.Parameters.Add("@SsoPassword", SqlDbType.NVarChar, 500).Value =
+                    item.SsoPassword ?? string.Empty;
+                AddString(command, "@MappingType", 100, item.MappingType);
+                AddString(command, "@MappingUserId", 200, item.MappingUserId);
+                AddString(command, "@UserFullName", 300, item.UserFullName);
+                AddString(command, "@CCCD", 50, item.CCCD);
+                command.Parameters.Add("@SignatureType", SqlDbType.Int).Value =
+                    item.SignatureType.HasValue ? (object)item.SignatureType.Value : DBNull.Value;
+                AddString(command, "@SignatureUserName", 200, item.SignatureUserName);
+                AddString(command, "@SignaturePassword", 500, item.SignaturePassword);
+                command.Parameters.Add("@UserIsActive", SqlDbType.Bit).Value = item.UserIsActive;
+                command.ExecuteNonQuery();
+            }
+        }
+
+        public static DigitalSignatureConfigurationDTO GetCurrentUserMapping(
+            string loginName, SqlConnection connection)
+        {
+            EnsureOpen(connection);
+            using (SqlCommand command = new SqlCommand("usp_GPB_CKS_UserMapping_Get", connection))
+            {
+                command.CommandType = CommandType.StoredProcedure;
+                AddString(command, "@LoginName", 100, loginName);
+                using (SqlDataReader reader = command.ExecuteReader())
+                {
+                    if (!reader.Read()) return null;
+                    return new DigitalSignatureConfigurationDTO
+                    {
+                        LoginName = GetString(reader, "LoginName"),
+                        SsoUserName = GetString(reader, "SsoUserName"),
+                        SsoPassword = GetString(reader, "SsoPassword"),
+                        MappingType = GetString(reader, "MappingType"),
+                        MappingUserId = GetString(reader, "MappingUserId"),
+                        UserFullName = GetString(reader, "UserFullName"),
+                        CCCD = GetString(reader, "CCCD"),
+                        SignatureType = GetNullableInt32(reader, "SignatureType"),
+                        SignatureUserName = GetString(reader, "SignatureUserName"),
+                        SignaturePassword = GetString(reader, "SignaturePassword"),
+                        UserIsActive = GetBoolean(reader, "UserIsActive")
+                    };
+                }
+            }
+        }
+
         public static long InsertLog(DigitalSignatureLogDTO item, SqlConnection connection)
         {
             EnsureOpen(connection);
@@ -111,7 +211,9 @@ namespace DAO
                     item.IDChiTietChiDinh.HasValue ? (object)item.IDChiTietChiDinh.Value : DBNull.Value;
                 AddString(command, "@UnsignedPdfPath", 1000, item.UnsignedPdfPath);
                 AddString(command, "@SignedPdfPath", 1000, item.SignedPdfPath);
+                AddString(command, "@ArchivedPdfPath", 1000, item.ArchivedPdfPath);
                 AddString(command, "@SignedUUID", 200, item.SignedUUID);
+                AddString(command, "@SignedFileUUID", 200, item.SignedFileUUID);
                 command.Parameters.Add("@SignatureType", SqlDbType.Int).Value =
                     item.SignatureType.HasValue ? (object)item.SignatureType.Value : DBNull.Value;
                 AddString(command, "@BillCode", 200, item.BillCode);
@@ -127,6 +229,52 @@ namespace DAO
                 AddString(command, "@CreatedBy", 100, item.CreatedBy);
                 object value = command.ExecuteScalar();
                 return Convert.ToInt64(value);
+            }
+        }
+
+        public static SignedPdfOutputDTO GetSignedPdfOutput(
+            string soTieuBan, string loaiKetQua, SqlConnection connection)
+        {
+            EnsureOpen(connection);
+            using (SqlCommand command = new SqlCommand("usp_GPB_CKS_SignedPdf_Get", connection))
+            {
+                command.CommandType = CommandType.StoredProcedure;
+                command.Parameters.Add("@SoTieuBan", SqlDbType.NVarChar, 100).Value = soTieuBan;
+                command.Parameters.Add("@LoaiKetQua", SqlDbType.NVarChar, 20).Value = loaiKetQua;
+                using (SqlDataReader reader = command.ExecuteReader())
+                {
+                    if (!reader.Read())
+                        throw new InvalidOperationException("Không lấy được trạng thái ký số của kết quả.");
+                    return new SignedPdfOutputDTO
+                    {
+                        IsSigned = GetBoolean(reader, "IsSigned"),
+                        SignedPdfPath = GetString(reader, "SignedPdfPath"),
+                        ArchivedPdfPath = GetString(reader, "ArchivedPdfPath")
+                    };
+                }
+            }
+        }
+
+        public static ResultDoctorAccessDTO GetResultDoctorAccess(
+            string soTieuBan, string loaiKetQua, SqlConnection connection)
+        {
+            EnsureOpen(connection);
+            using (SqlCommand command = new SqlCommand("usp_GPB_CKS_ResultDoctorAccess_Get", connection))
+            {
+                command.CommandType = CommandType.StoredProcedure;
+                command.Parameters.Add("@SoTieuBan", SqlDbType.NVarChar, 100).Value = soTieuBan;
+                command.Parameters.Add("@LoaiKetQua", SqlDbType.NVarChar, 20).Value = loaiKetQua;
+                using (SqlDataReader reader = command.ExecuteReader())
+                {
+                    if (!reader.Read())
+                        throw new InvalidOperationException("Không đọc được quyền thao tác kết quả.");
+                    return new ResultDoctorAccessDTO
+                    {
+                        HasResult = GetBoolean(reader, "HasResult"),
+                        IsSigned = GetBoolean(reader, "IsSigned"),
+                        DoctorId = GetString(reader, "DoctorId")
+                    };
+                }
             }
         }
 
@@ -158,6 +306,57 @@ namespace DAO
                 AddString(command, "@LoaiKetQua", 20, loaiKetQua);
                 AddString(command, "@UpdatedBy", 100, updatedBy);
                 command.ExecuteNonQuery();
+            }
+        }
+
+        public static HISDigitalSignatureContextDTO GetHisContext(
+            string soTieuBan, SqlConnection connection)
+        {
+            return GetHisContext((long?)null, soTieuBan, connection);
+        }
+
+        public static HISDigitalSignatureContextDTO GetHisContext(
+            long idChiDinh, string soTieuBan, SqlConnection connection)
+        {
+            if (idChiDinh <= 0)
+                throw new ArgumentOutOfRangeException("idChiDinh", "ID chỉ định HIS phải lớn hơn 0.");
+            return GetHisContext((long?)idChiDinh, soTieuBan, connection);
+        }
+
+        private static HISDigitalSignatureContextDTO GetHisContext(
+            long? idChiDinh, string soTieuBan, SqlConnection connection)
+        {
+            EnsureOpen(connection);
+            const string sql = @"SELECT TOP (1) nm.IDChiDinh, nm.IDChiTietChiDinh,
+       nm.CodeBenhPham,
+       ISNULL((SELECT TOP (1) u.UserID FROM dbo.GPB_PQ_User u
+               WHERE u.LoginName = @LoginName), 0) AS NguoiTao
+FROM dbo.GPB_NHANMAU nm
+WHERE nm.SoTieuBan = @SoTieuBan
+  AND (@IDChiDinh IS NULL OR nm.IDChiDinh = @IDChiDinh);";
+            using (SqlCommand command = new SqlCommand(sql, connection))
+            {
+                command.Parameters.Add("@SoTieuBan", SqlDbType.VarChar, 100).Value = soTieuBan ?? string.Empty;
+                command.Parameters.Add("@IDChiDinh", SqlDbType.BigInt).Value =
+                    idChiDinh.HasValue ? (object)idChiDinh.Value : DBNull.Value;
+                command.Parameters.Add("@LoginName", SqlDbType.NVarChar, 100).Value = DTO.UserDTO.LoginName ?? string.Empty;
+                using (SqlDataReader reader = command.ExecuteReader())
+                {
+                    if (!reader.Read())
+                    {
+                        if (idChiDinh.HasValue)
+                            throw new InvalidOperationException(
+                                "Không tìm thấy chỉ định HIS khớp ID chỉ định và số tiêu bản.");
+                        return new HISDigitalSignatureContextDTO();
+                    }
+                    return new HISDigitalSignatureContextDTO
+                    {
+                        IDChiDinh = GetNullableInt64(reader, "IDChiDinh"),
+                        IDChiTietChiDinh = GetNullableInt64(reader, "IDChiTietChiDinh"),
+                        CodeBenhPham = GetString(reader, "CodeBenhPham"),
+                        NguoiTao = GetInt32(reader, "NguoiTao", 0)
+                    };
+                }
             }
         }
 
@@ -197,6 +396,12 @@ namespace DAO
         {
             int ordinal = reader.GetOrdinal(name);
             return reader.IsDBNull(ordinal) ? (int?)null : Convert.ToInt32(reader.GetValue(ordinal));
+        }
+
+        private static long? GetNullableInt64(IDataRecord reader, string name)
+        {
+            int ordinal = reader.GetOrdinal(name);
+            return reader.IsDBNull(ordinal) ? (long?)null : Convert.ToInt64(reader.GetValue(ordinal));
         }
     }
 }

@@ -1,5 +1,4 @@
 using System;
-using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Linq;
@@ -69,7 +68,7 @@ namespace PathoSoft
             }
             catch (Exception ex)
             {
-                ShowError("T?i danh sách ch?c n?ng", ex);
+                ShowError("Tải danh sách chức năng", ex);
             }
         }
 
@@ -93,7 +92,7 @@ namespace PathoSoft
                 Type formType = ResolveFormType(selected.FormName);
                 if (formType == null)
                 {
-                    ShowInfo("Không tìm th?y form ?? scan action. Vui lòng ki?m tra FormName ?ã l?u.");
+                    ShowInfo("Không tìm thấy form để quét action. Vui lòng kiểm tra FormName đã lưu.");
                     return;
                 }
 
@@ -114,6 +113,7 @@ namespace PathoSoft
                 List<FunctionActionDto> merged = _actionBus.MergeScannedActionsWithDb(selected.FunctionID, scanned);
                 _actions = new BindingList<FunctionActionDto>(merged);
                 grdActions.DataSource = _actions;
+                viewActions.BestFitColumns();
             }
             catch (Exception ex)
             {
@@ -128,36 +128,41 @@ namespace PathoSoft
                 SoftwareFunctionDto selected = GetSelectedFunction();
                 if (selected == null)
                 {
-                    ShowInfo("Ch?a ch?n ch?c n?ng.");
+                    ShowInfo("Chưa chọn chức năng.");
                     return;
                 }
 
-                grdActions.EndEdit();
+                viewActions.CloseEditor();
+                viewActions.UpdateCurrentRow();
                 List<FunctionActionDto> selectedActions = _actions.Where(x => x != null && x.IsChecked).ToList();
                 if (selectedActions.Count == 0)
                 {
-                    ShowInfo("Ch?a ch?n action ?? l?u.");
+                    ShowInfo("Chưa chọn action để lưu.");
                     return;
                 }
 
                 int saved = _actionBus.SaveSelectedActions(selected.FunctionID, selectedActions);
-                ShowInfo(string.Format("L?u thành công: {0} dòng.", saved));
+                ShowInfo(string.Format("Lưu thành công: {0} dòng.", saved));
                 ScanSelectedFormActions();
             }
             catch (Exception ex)
             {
-                ShowError("L?u action", ex);
+                ShowError("Lưu action", ex);
             }
         }
 
         private void SetAllChecked(bool isChecked)
         {
+            viewActions.CloseEditor();
+            viewActions.UpdateCurrentRow();
+
             foreach (FunctionActionDto item in _actions)
             {
                 item.IsChecked = isChecked;
             }
 
-            grdActions.Refresh();
+            grdActions.RefreshDataSource();
+            viewActions.RefreshData();
         }
 
         private Type ResolveFormType(string formName)
@@ -238,8 +243,8 @@ namespace PathoSoft
         private void ShowError(string actionName, Exception ex)
         {
             XtraMessageBox.Show(this,
-                string.Format("{0} l?i: {1}", actionName, ex.Message),
-                "L?i",
+                string.Format("{0} lỗi: {1}", actionName, ex.Message),
+                "Lỗi",
                 MessageBoxButtons.OK,
                 MessageBoxIcon.Error);
         }

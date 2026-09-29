@@ -49,8 +49,7 @@ namespace DAO
                     cmd.Parameters.Add(new SqlParameter("@KQViThe_ENG", SqlDbType.NVarChar, -1) { Value = (object)tt.KQViThe_ENG ?? DBNull.Value });
                     cmd.Parameters.Add(new SqlParameter("@KetLuan_ENG", SqlDbType.NVarChar, -1) { Value = (object)tt.KetLuan_ENG ?? DBNull.Value });
 
-                    int affected = cmd.ExecuteNonQuery();
-                    return affected > 0;
+                    return cmd.ExecuteNonQuery() > 0;
                 }
             }
             finally
@@ -92,6 +91,8 @@ namespace DAO
                     cmd.Parameters.Add(new SqlParameter("@p14", SqlDbType.NVarChar, -1) { Value = (object)tt.KetLuan_ENG ?? DBNull.Value });
                     cmd.Parameters.Add(new SqlParameter("@p15", SqlDbType.NVarChar, -1) { Value = (object)tt.KetLuan_ENGRtf ?? DBNull.Value });
                     int affected = cmd.ExecuteNonQuery();
+                    if (affected > 0)
+                        UpdateChatLuongPhet(conpk, null, tt.SoTBan, tt.ChatLuongPhet);
                     return affected > 0;
                 }
             }
@@ -253,6 +254,8 @@ namespace DAO
                     cmd.Parameters.Add(new SqlParameter("@p9", SqlDbType.Int) { Value = tt.IDDoiTac });
                     cmd.Parameters.Add(new SqlParameter("@10", SqlDbType.NVarChar, 4000) { Value = (object)tt.KetLuanRtf ?? DBNull.Value });
                     int affected = cmd.ExecuteNonQuery();
+                    if (affected > 0)
+                        UpdateChatLuongPhet(conpk, null, tt.SoTBan, tt.ChatLuongPhet);
                     return affected > 0;
                 }
             }
@@ -357,6 +360,7 @@ namespace DAO
             string sp = "usp_GPB_GetKQPAP ";
             sp += String.Format(" '{0}','{1}'", SoBN, SoHS);
             dtKQ = Uit.it_SQL.getDataTable(sp, conpk);
+            AppendChatLuongPhet(dtKQ, SoBN, conpk);
 
             return dtKQ;
         }
@@ -368,8 +372,90 @@ namespace DAO
             string sp = "usp_GPB_GetKQPAP_STB ";
             sp += String.Format(" '{0}'", SoTB);
             dtKQ = Uit.it_SQL.getDataTable(sp, conpk);
+            AppendChatLuongPhet(dtKQ, SoTB, conpk);
 
             return dtKQ;
+        }
+
+        private static void UpdateChatLuongPhet(SqlConnection connection,
+            SqlTransaction transaction, string soTieuBan, int chatLuongPhet)
+        {
+            using (SqlCommand checkCommand = new SqlCommand(
+                "SELECT COL_LENGTH('dbo.GPB_KQBENHPAP', 'ChatLuongPhet')",
+                connection, transaction))
+            {
+                object columnLength = checkCommand.ExecuteScalar();
+                if (columnLength == null || columnLength == DBNull.Value)
+                    return;
+            }
+
+            using (SqlCommand updateCommand = new SqlCommand(
+                "UPDATE dbo.GPB_KQBENHPAP SET ChatLuongPhet = @ChatLuongPhet WHERE SoTieuBan = @SoTieuBan",
+                connection, transaction))
+            {
+                updateCommand.Parameters.Add("@ChatLuongPhet", SqlDbType.TinyInt).Value =
+                    chatLuongPhet == 0 ? 0 : 1;
+                updateCommand.Parameters.Add("@SoTieuBan", SqlDbType.VarChar, 50).Value =
+                    (object)soTieuBan ?? string.Empty;
+                updateCommand.ExecuteNonQuery();
+            }
+        }
+
+        private static void AppendChatLuongPhet(DataTable table, string soTieuBan,
+            SqlConnection connection)
+        {
+            if (table == null)
+                return;
+
+            if (!table.Columns.Contains("ChatLuongPhet"))
+                table.Columns.Add("ChatLuongPhet", typeof(int));
+
+            if (table.Rows.Count == 0)
+                return;
+
+            string specimenNumber = table.Columns.Contains("SoTieuBan")
+                ? Convert.ToString(table.Rows[0]["SoTieuBan"])
+                : soTieuBan;
+
+            bool closeAfterRead = connection.State != ConnectionState.Open;
+            try
+            {
+                if (closeAfterRead)
+                    connection.Open();
+
+                using (SqlCommand checkCommand = new SqlCommand(
+                    "SELECT COL_LENGTH('dbo.GPB_KQBENHPAP', 'ChatLuongPhet')", connection))
+                {
+                    object columnLength = checkCommand.ExecuteScalar();
+                    if (columnLength == null || columnLength == DBNull.Value)
+                        return;
+                }
+
+                using (SqlCommand valueCommand = new SqlCommand(
+                    "SELECT TOP (1) ChatLuongPhet FROM dbo.GPB_KQBENHPAP WHERE SoTieuBan = @SoTieuBan",
+                    connection))
+                {
+                    valueCommand.Parameters.Add("@SoTieuBan", SqlDbType.VarChar, 50).Value =
+                        (object)specimenNumber ?? string.Empty;
+                    object value = valueCommand.ExecuteScalar();
+                    int normalizedValue = value == null || value == DBNull.Value
+                        ? 1
+                        : (Convert.ToInt32(value) == 0 ? 0 : 1);
+
+                    foreach (DataRow row in table.Rows)
+                        row["ChatLuongPhet"] = normalizedValue;
+                }
+            }
+            catch (SqlException)
+            {
+                foreach (DataRow row in table.Rows)
+                    row["ChatLuongPhet"] = 1;
+            }
+            finally
+            {
+                if (closeAfterRead && connection.State == ConnectionState.Open)
+                    connection.Close();
+            }
         }
 
         public static DataTable GetKetQuaSTB(string SoTB, SqlConnection conpk)

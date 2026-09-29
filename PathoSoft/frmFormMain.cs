@@ -2,7 +2,6 @@
 using DevExpress.XtraEditors;
 using DTO;
 using System;
-using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -22,6 +21,7 @@ namespace PathoSoft
     public partial class frmFromMain : XtraForm
     {
         private readonly MainFormPermissionService _permissionService;
+        private bool _isSigningOut;
         public frmFromMain()
         {
             InitializeComponent();
@@ -176,6 +176,9 @@ namespace PathoSoft
                 }
 
             _permissionService.ApplyUserFunctionPermissionFromDb(ribbonControl1, null);
+            barDangXuat.Visibility = DevExpress.XtraBars.BarItemVisibility.Always;
+            groupNguoiDung.Visible = true;
+            pageHeThong.Visible = true;
         }
 
         private void setAPPVer(SqlConnection conpk)
@@ -215,6 +218,23 @@ namespace PathoSoft
             }
         }
 
+        private void barCauHinhLuuTruHinh_ItemClick(object sender,
+            DevExpress.XtraBars.ItemClickEventArgs e)
+        {
+            using (frmCauHinhLuuTruHinh frm = new frmCauHinhLuuTruHinh())
+            {
+                frm.ShowDialog(this);
+            }
+        }
+
+        private void barNhanVienGPB_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+        {
+            using (frmNhanVienGPB frm = new frmNhanVienGPB())
+            {
+                frm.ShowDialog(this);
+            }
+        }
+
         private void btnVietTat_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
             frm_VietTat frm = new frm_VietTat();
@@ -228,22 +248,9 @@ namespace PathoSoft
         }
 
      
-        private void btnTiepNhanAPI_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
-        {
-            //frmTiepNhan_API frm = new frmTiepNhan_API();
-            //frm.Show();
-        }
-
         private void btnNhapKQFNA_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
             frmKetQuaFNA frm = new frmKetQuaFNA();
-            frm.Show();
-        }
-
-        private void barButtonItem5_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
-        {
-            frmDaTiepNhan frm = new frmDaTiepNhan();
-            frm.FormClosed += RefreshSoMaxAfterChildClosed;
             frm.Show();
         }
 
@@ -278,17 +285,76 @@ namespace PathoSoft
             frm.Show();
         }
 
+        private void barDangXuat_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+        {
+            if (XtraMessageBox.Show(
+                    "Bạn có chắc chắn muốn đăng xuất và quay lại màn hình đăng nhập?",
+                    "Xác nhận đăng xuất",
+                    MessageBoxButtons.YesNo,
+                    MessageBoxIcon.Question) != DialogResult.Yes)
+            {
+                return;
+            }
+
+            _isSigningOut = true;
+            Form[] openedForms = Application.OpenForms.Cast<Form>().ToArray();
+            foreach (Form openedForm in openedForms)
+            {
+                if (!ReferenceEquals(openedForm, this) && !(openedForm is frm_Login))
+                {
+                    openedForm.Close();
+                }
+            }
+
+            bool hasFormNotClosed = Application.OpenForms.Cast<Form>().Any(
+                openedForm => !ReferenceEquals(openedForm, this) &&
+                    !(openedForm is frm_Login));
+            if (hasFormNotClosed)
+            {
+                _isSigningOut = false;
+                XtraMessageBox.Show(
+                    "Còn màn hình chưa đóng nên chưa thể đăng xuất.",
+                    "Đăng xuất",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+                return;
+            }
+
+            UserDTO.Id = null;
+            UserDTO.Name = null;
+            UserDTO.LoginName = null;
+            UserDTO.MaDonVi = null;
+            UserDTO.TenDonVi = null;
+            AppRuntimeContext.CurrentLoginName = null;
+
+            DlgSingOut signOutHandler = SignOutEven;
+            if (signOutHandler != null)
+            {
+                signOutHandler(this, new[] { hensu.OUT, 0 });
+                return;
+            }
+
+            Hide();
+            new frm_Login().Show();
+            Close();
+        }
+
         private void frmFromMain_FormClosing(object sender, FormClosingEventArgs e)
         {
-            
-            this.Close();
+            if (_isSigningOut)
+            {
+                return;
+            }
+
             Environment.Exit(0);
         }
 
         private void frmFromMain_FormClosed(object sender, FormClosedEventArgs e)
         {
-
-            Environment.Exit(0);
+            if (!_isSigningOut)
+            {
+                Environment.Exit(0);
+            }
         }
 
         private void btnThemBSCD_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)

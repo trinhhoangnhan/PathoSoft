@@ -561,6 +561,12 @@
     <Compile Include="03.0.NhapKQ\frmKQTeBaoPAP.designer.cs">
       <DependentUpon>frmKQTeBaoPAP.cs</DependentUpon>
     </Compile>
+    <Compile Include="03.0.NhapKQ\frmSignedPdfPreview.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="03.0.NhapKQ\frmSignedPdfPreview.designer.cs">
+      <DependentUpon>frmSignedPdfPreview.cs</DependentUpon>
+    </Compile>
     <Compile Include="01.0.TiepNhan\frmTiepNhan.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -572,6 +578,12 @@
     </Compile>
     <Compile Include="08.0.CauHinh\frmUser.designer.cs">
       <DependentUpon>frmUser.cs</DependentUpon>
+    </Compile>
+    <Compile Include="08.0.CauHinh\frmNhanVienGPB.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="08.0.CauHinh\frmNhanVienGPB.designer.cs">
+      <DependentUpon>frmNhanVienGPB.cs</DependentUpon>
     </Compile>
     <Compile Include="08.0.CauHinh\frm_GiaDVu.cs">
       <SubType>Form</SubType>
@@ -602,6 +614,12 @@
     </Compile>
     <Compile Include="08.0.CauHinh\frmCauHinhKySo.designer.cs">
       <DependentUpon>frmCauHinhKySo.cs</DependentUpon>
+    </Compile>
+    <Compile Include="08.0.CauHinh\frmCauHinhLuuTruHinh.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="08.0.CauHinh\frmCauHinhLuuTruHinh.designer.cs">
+      <DependentUpon>frmCauHinhLuuTruHinh.cs</DependentUpon>
     </Compile>
     <Compile Include="08.0.CauHinh\frm_ThemBsCD.cs">
       <SubType>Form</SubType>
@@ -668,7 +686,13 @@
     <Compile Include="hensu.cs" />
     <Compile Include="Infrastructure\Logger.cs" />
     <Compile Include="Infrastructure\DigitalSignatureClient.cs" />
+    <Compile Include="Infrastructure\DigitalSignatureCancellation.cs" />
     <Compile Include="Infrastructure\DigitalSignatureWorkflow.cs" />
+    <Compile Include="Infrastructure\SignedPdfStorage.cs" />
+    <Compile Include="Infrastructure\SignedPdfOutput.cs" />
+    <Compile Include="Infrastructure\ResultDoctorAccessGuard.cs" />
+    <Compile Include="Infrastructure\ResultOverrideService.cs" />
+    <Compile Include="Infrastructure\ImageStorageService.cs" />
     <Compile Include="99.9.Khac\KQService\KQService.cs" />
     <Compile Include="08.0.CauHinh\LogHistoryForm.cs">
       <SubType>Form</SubType>
@@ -780,9 +804,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="04.0.Camera\frmChupHinh_AF.resx">
       <DependentUpon>frmChupHinh_AF.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="08.0.CauHinh\frmLoaiDichVu.resx">
-      <DependentUpon>frmLoaiDichVu.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmFormMain.resx">
       <DependentUpon>frmFormMain.cs</DependentUpon>

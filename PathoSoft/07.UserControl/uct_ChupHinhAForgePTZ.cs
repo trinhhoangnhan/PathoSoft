@@ -1,6 +1,8 @@
 using AForge.Video;
 using AForge.Video.DirectShow;
 using DevExpress.XtraEditors;
+using DTO;
+using PathoSoft.Infrastructure;
 using System;
 using System.Drawing;
 using System.Drawing.Imaging;
@@ -311,6 +313,27 @@ namespace PathoSoft
             {
                 if (snapshot != null)
                     snapshot.Dispose();
+            }
+        }
+
+        public bool SaveSnapshot(ImageStorageSettingDTO setting, DateTime imageDate,
+            string fileName, out string savedPath)
+        {
+            savedPath = string.Empty;
+            try
+            {
+                string filePath = ImageStorageService.EnsureStorageFilePath(
+                    setting, imageDate, fileName);
+                if (!SaveSnapshot(filePath)) return false;
+
+                savedPath = filePath;
+                return true;
+            }
+            catch (Exception ex)
+            {
+                XtraMessageBox.Show(this, "Không thể lưu hình\n" + ex.Message,
+                    "Camera Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return false;
             }
         }
 

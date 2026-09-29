@@ -35,34 +35,143 @@ namespace DAO
         }
 
         public static void XacNhanDichVu(
-            long idChiTietChiDinh,
+            int idChiTietChiDinh,
             DateTime thoiGianXacNhan,
-            string nguoiXacNhan,
+            int nguoiXacNhan,
             SqlConnection hisConnection)
         {
             EnsureOpen(hisConnection);
             using (SqlCommand command = CreateHisCommand(
-                "HIS_GPB_XacNhanDichVu", hisConnection))
+                "dbo.HIS_GPB_XacNhanDichVu", hisConnection))
             {
-                command.Parameters.Add("@IDChiTietChiDinh", SqlDbType.BigInt).Value = idChiTietChiDinh;
+                command.Parameters.Add("@IDChiTietChiDinh", SqlDbType.Int).Value = idChiTietChiDinh;
                 command.Parameters.Add("@ThoiGianXacNhan", SqlDbType.DateTime).Value = thoiGianXacNhan;
-                command.Parameters.Add("@NguoiXacNhan", SqlDbType.NVarChar, 100).Value = nguoiXacNhan ?? string.Empty;
+                command.Parameters.Add("@NguoiXacNhan", SqlDbType.Int).Value = nguoiXacNhan;
+                SqlParameter success = command.Parameters.Add("@Success", SqlDbType.Bit);
+                success.Direction = ParameterDirection.Output;
+                SqlParameter message = command.Parameters.Add("@Message", SqlDbType.NVarChar, 50);
+                message.Direction = ParameterDirection.Output;
                 command.ExecuteNonQuery();
+                EnsureHisSuccess("HIS_GPB_XacNhanDichVu", success, message, null);
             }
         }
 
-        public static void HoanThanhKetQua(
-            long idChiTietChiDinh,
-            DateTime thoiGianKetQua,
+        public static void HuyXacNhanDichVu(
+            int idChiTietChiDinh,
+            DateTime thoiGianHuyXacNhan,
+            int nguoiHuyXacNhan,
             SqlConnection hisConnection)
         {
             EnsureOpen(hisConnection);
             using (SqlCommand command = CreateHisCommand(
-                "HIS_GPB_HoanThanhKetQua", hisConnection))
+                "dbo.HIS_GPB_HuyXacNhanDichVu", hisConnection))
             {
-                command.Parameters.Add("@IDChiTietChiDinh", SqlDbType.BigInt).Value = idChiTietChiDinh;
-                command.Parameters.Add("@ThoiGianKetQua", SqlDbType.DateTime).Value = thoiGianKetQua;
+                command.Parameters.Add("@IDChiTietChiDinh", SqlDbType.Int).Value =
+                    idChiTietChiDinh;
+                command.Parameters.Add("@ThoiGianHuyXacNhan", SqlDbType.DateTime).Value =
+                    thoiGianHuyXacNhan;
+                command.Parameters.Add("@NguoiHuyXacNhan", SqlDbType.Int).Value =
+                    nguoiHuyXacNhan;
+                SqlParameter success = command.Parameters.Add("@Success", SqlDbType.Bit);
+                success.Direction = ParameterDirection.Output;
+                SqlParameter message = command.Parameters.Add("@Message", SqlDbType.NVarChar, 50);
+                message.Direction = ParameterDirection.Output;
                 command.ExecuteNonQuery();
+                EnsureHisSuccess("HIS_GPB_HuyXacNhanDichVu", success, message, null);
+            }
+        }
+
+        public static void XoaKetQua(
+            int idChiTietChiDinh,
+            DateTime thoiGianKetQua,
+            int maBacSiKetLuan,
+            SqlConnection hisConnection)
+        {
+            EnsureOpen(hisConnection);
+            using (SqlCommand command = CreateHisCommand("dbo.HIS_GPB_XoaKetQua", hisConnection))
+            {
+                command.Parameters.Add("@IDChiTietChiDinh", SqlDbType.Int).Value = idChiTietChiDinh;
+                command.Parameters.Add("@ThoiGianKetQua", SqlDbType.DateTime).Value = thoiGianKetQua;
+                command.Parameters.Add("@MaBacSiKetLuan", SqlDbType.Int).Value = maBacSiKetLuan;
+                SqlParameter success = command.Parameters.Add("@Success", SqlDbType.Bit);
+                success.Direction = ParameterDirection.Output;
+                SqlParameter message = command.Parameters.Add("@Message", SqlDbType.NVarChar, 50);
+                message.Direction = ParameterDirection.Output;
+                SqlParameter error = command.Parameters.Add("@Error", SqlDbType.NVarChar, 4000);
+                error.Direction = ParameterDirection.Output;
+                command.ExecuteNonQuery();
+                EnsureHisSuccess("HIS_GPB_XoaKetQua", success, message, error);
+            }
+        }
+
+        private static void EnsureHisSuccess(
+            string procedure, SqlParameter success, SqlParameter message, SqlParameter error)
+        {
+            if (success.Value != null && success.Value != DBNull.Value &&
+                Convert.ToBoolean(success.Value))
+                return;
+
+            string detail = error == null || error.Value == DBNull.Value
+                ? string.Empty : Convert.ToString(error.Value);
+            if (string.IsNullOrWhiteSpace(detail))
+                detail = message.Value == DBNull.Value
+                    ? string.Empty : Convert.ToString(message.Value);
+            throw new InvalidOperationException(procedure + " không thành công. " +
+                (string.IsNullOrWhiteSpace(detail) ? "HIS không trả về lý do." : detail));
+        }
+
+        public static void HoanThanhKetQua(
+            int idChiTietChiDinh,
+            DateTime thoiGianKetQua,
+            int maBacSiKetLuan,
+            SqlConnection hisConnection)
+        {
+            EnsureOpen(hisConnection);
+            using (SqlCommand command = CreateHisCommand(
+                "dbo.HIS_GPB_HoanThanhKetQua", hisConnection))
+            {
+                command.Parameters.Add("@IDChiTietChiDinh", SqlDbType.Int).Value = idChiTietChiDinh;
+                command.Parameters.Add("@ThoiGianKetQua", SqlDbType.DateTime).Value = thoiGianKetQua;
+                command.Parameters.Add("@MaBacSiKetLuan", SqlDbType.Int).Value = maBacSiKetLuan;
+                SqlParameter success = command.Parameters.Add("@Success", SqlDbType.Bit);
+                success.Direction = ParameterDirection.Output;
+                SqlParameter message = command.Parameters.Add("@Message", SqlDbType.NVarChar, 50);
+                message.Direction = ParameterDirection.Output;
+                SqlParameter error = command.Parameters.Add("@Error", SqlDbType.NVarChar, 4000);
+                error.Direction = ParameterDirection.Output;
+                command.ExecuteNonQuery();
+                EnsureHisSuccess("HIS_GPB_HoanThanhKetQua", success, message, error);
+            }
+        }
+
+        public static void CapNhatURLPdfKySo(
+            int idChiDinh,
+            int idChiTietChiDinh,
+            int nguoiTao,
+            string fileSigned,
+            string ghiChuHuy,
+            bool trangThai,
+            SqlConnection hisConnection)
+        {
+            EnsureOpen(hisConnection);
+            using (SqlCommand command = CreateHisCommand(
+                "dbo.HIS_GPB_CapNhatURL_PDFKySo", hisConnection))
+            {
+                command.Parameters.Add("@IDChiDinh", SqlDbType.Int).Value = idChiDinh;
+                command.Parameters.Add("@IDChiDinhChiTiet", SqlDbType.Int).Value = idChiTietChiDinh;
+                command.Parameters.Add("@NguoiTao", SqlDbType.Int).Value = nguoiTao;
+                command.Parameters.Add("@FileSigned", SqlDbType.NVarChar, 500).Value = fileSigned;
+                command.Parameters.Add("@GhiChuHuy", SqlDbType.NVarChar, 1000).Value =
+                    string.IsNullOrWhiteSpace(ghiChuHuy) ? (object)DBNull.Value : ghiChuHuy;
+                command.Parameters.Add("@TrangThai", SqlDbType.Bit).Value = trangThai;
+                SqlParameter success = command.Parameters.Add("@Success", SqlDbType.Bit);
+                success.Direction = ParameterDirection.Output;
+                SqlParameter message = command.Parameters.Add("@Message", SqlDbType.NVarChar, 50);
+                message.Direction = ParameterDirection.Output;
+                SqlParameter error = command.Parameters.Add("@Error", SqlDbType.NVarChar, 4000);
+                error.Direction = ParameterDirection.Output;
+                command.ExecuteNonQuery();
+                EnsureHisSuccess("HIS_GPB_CapNhatURL_PDFKySo", success, message, error);
             }
         }
 
@@ -112,6 +221,32 @@ WHERE SoTieuBan = @SoTieuBan AND IDChiTietChiDinh IS NOT NULL;";
                 EnsureOpen(localConnection);
                 object result = command.ExecuteScalar();
                 return result == null || result == DBNull.Value ? (long?)null : Convert.ToInt64(result);
+            }
+        }
+
+        public static string GetMaBacSiKetLuan(
+            string soTieuBan, int lanKetQua, SqlConnection localConnection)
+        {
+            if (lanKetQua != 0 && lanKetQua != 2 && lanKetQua != 3)
+                throw new ArgumentException("Loại kết quả không hợp lệ.");
+
+            const string papSql = @"
+SELECT TOP (1) BSTH FROM dbo.GPB_KQBENHPAP
+WHERE SoTieuBan = @SoTieuBan;";
+            const string gpbSql = @"
+SELECT TOP (1) IDBacSiTH FROM dbo.GPB_KETQUAGPB
+WHERE SoTieuBan = @SoTieuBan AND Lan = @LanKetQua;";
+
+            using (SqlCommand command = new SqlCommand(
+                lanKetQua == 0 ? papSql : gpbSql, localConnection))
+            {
+                command.Parameters.Add("@SoTieuBan", SqlDbType.VarChar, 100).Value = soTieuBan;
+                if (lanKetQua != 0)
+                    command.Parameters.Add("@LanKetQua", SqlDbType.Int).Value = lanKetQua;
+                EnsureOpen(localConnection);
+                object result = command.ExecuteScalar();
+                return result == null || result == DBNull.Value
+                    ? string.Empty : Convert.ToString(result);
             }
         }
 

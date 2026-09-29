@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 using System.Windows.Forms;
-using DevExpress.XtraBars;
 using DevExpress.XtraEditors;
 using DTO;
 
@@ -11,7 +10,8 @@ namespace PathoSoft
 {
     public class FormActionScanner
     {
-        private readonly HashSet<string> _uniqueKeys = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        private readonly HashSet<string> _uniqueKeys =
+            new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 
         public List<FunctionActionDto> ScanActions(Form formInstance)
         {
@@ -22,15 +22,8 @@ namespace PathoSoft
 
             _uniqueKeys.Clear();
             List<FunctionActionDto> result = new List<FunctionActionDto>();
-
             ScanControlsRecursive(formInstance, formInstance.GetType(), result);
-            ScanDevExpressBarItems(formInstance, formInstance.GetType(), result);
-            ScanEventHandlers(formInstance.GetType(), result);
-
-            return result
-                .OrderBy(x => x.ControlName)
-                .ThenBy(x => x.EventName)
-                .ToList();
+            return OrderActions(result);
         }
 
         public List<FunctionActionDto> ScanActions(Type formType)
@@ -42,34 +35,23 @@ namespace PathoSoft
 
             _uniqueKeys.Clear();
             List<FunctionActionDto> result = new List<FunctionActionDto>();
-            ScanEventHandlers(formType, result);
-
-            return result
-                .OrderBy(x => x.ControlName)
-                .ThenBy(x => x.EventName)
-                .ToList();
+            ScanSimpleButtonFields(formType, result);
+            return OrderActions(result);
         }
 
         public void ScanControlsRecursive(Control parent, Type formType, List<FunctionActionDto> result)
         {
-            if (parent == null)
+            if (parent == null || formType == null || result == null)
             {
                 return;
             }
 
             foreach (Control control in parent.Controls)
             {
-                if (control is SimpleButton || control is Button)
+                SimpleButton simpleButton = control as SimpleButton;
+                if (simpleButton != null)
                 {
-                    AddAction(result, formType, control.Name, "Click", control.Text);
-                }
-                else if (control is ButtonEdit)
-                {
-                    AddAction(result, formType, control.Name, "ButtonClick", control.Text);
-                }
-                else if (IsGridControl(control))
-                {
-                    AddAction(result, formType, control.Name, "DoubleClick", control.Text);
+                    AddAction(result, formType, simpleButton.Name, "Click", simpleButton.Text);
                 }
 
                 if (control.HasChildren)
@@ -79,70 +61,40 @@ namespace PathoSoft
             }
         }
 
-        public void ScanDevExpressBarItems(Form formInstance, Type formType, List<FunctionActionDto> result)
+        private void ScanSimpleButtonFields(Type formType, List<FunctionActionDto> result)
         {
-            if (formType == null)
+            for (Type currentType = formType;
+                 currentType != null && currentType != typeof(object);
+                 currentType = currentType.BaseType)
             {
-                return;
-            }
+                FieldInfo[] fields = currentType.GetFields(
+                    BindingFlags.Instance |
+                    BindingFlags.Public |
+                    BindingFlags.NonPublic |
+                    BindingFlags.DeclaredOnly);
 
-            FieldInfo[] fields = formType.GetFields(BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public);
-            foreach (FieldInfo field in fields)
-            {
-                if (!typeof(BarManager).IsAssignableFrom(field.FieldType))
+                foreach (FieldInfo field in fields)
                 {
-                    continue;
-                }
-
-                BarManager manager = field.GetValue(formInstance) as BarManager;
-                if (manager == null)
-                {
-                    continue;
-                }
-
-                foreach (BarItem item in manager.Items)
-                {
-                    if (item is BarButtonItem)
+                    if (!typeof(SimpleButton).IsAssignableFrom(field.FieldType))
                     {
-                        AddAction(result, formType, item.Name, "ItemClick", item.Caption);
+                        continue;
                     }
+
+                    AddAction(result, formType, field.Name, "Click", field.Name);
                 }
             }
         }
 
-        private void ScanEventHandlers(Type formType, List<FunctionActionDto> result)
+        private List<FunctionActionDto> OrderActions(List<FunctionActionDto> actions)
         {
-            MethodInfo[] methods = formType.GetMethods(BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public);
-            foreach (MethodInfo method in methods)
-            {
-                if (method.IsSpecialName)
-                {
-                    continue;
-                }
-
-                string name = method.Name;
-                if (!(name.EndsWith("_Click", StringComparison.OrdinalIgnoreCase)
-                      || name.EndsWith("_ItemClick", StringComparison.OrdinalIgnoreCase)
-                      || name.EndsWith("_ButtonClick", StringComparison.OrdinalIgnoreCase)
-                      || name.EndsWith("_EditValueChanged", StringComparison.OrdinalIgnoreCase)
-                      || name.EndsWith("_DoubleClick", StringComparison.OrdinalIgnoreCase)))
-                {
-                    continue;
-                }
-
-                int idx = name.LastIndexOf('_');
-                if (idx <= 0 || idx >= name.Length - 1)
-                {
-                    continue;
-                }
-
-                string controlName = name.Substring(0, idx);
-                string eventName = name.Substring(idx + 1);
-                AddAction(result, formType, controlName, eventName, controlName);
-            }
+            return actions
+                .OrderBy(x => x.ControlName)
+                .ThenBy(x => x.EventName)
+                .ToList();
         }
 
-        private void AddAction(List<FunctionActionDto> result, Type formType, string controlName, string eventName, string caption)
+        private void AddAction(List<FunctionActionDto> result, Type formType,
+            string controlName, string eventName, string caption)
         {
             if (string.IsNullOrWhiteSpace(controlName) || string.IsNullOrWhiteSpace(eventName))
             {
@@ -155,20 +107,17 @@ namespace PathoSoft
                 return;
             }
 
-            string handlerName = ResolveHandlerMethodName(formType, controlName, eventName);
-            FunctionActionDto dto = new FunctionActionDto
+            result.Add(new FunctionActionDto
             {
                 ActionCode = actionCode,
                 ActionName = ResolveActionName(caption, controlName, eventName),
                 ControlName = controlName,
                 EventName = eventName,
-                HandlerMethodName = handlerName,
+                HandlerMethodName = ResolveHandlerMethodName(formType, controlName, eventName),
                 IsChecked = false,
                 IsExistsInDB = false,
                 IsActive = true
-            };
-
-            result.Add(dto);
+            });
         }
 
         public string ResolveActionCode(Type formType, string controlName, string eventName)
@@ -206,14 +155,13 @@ namespace PathoSoft
             string[] candidates =
             {
                 string.Format("{0}_{1}", controlName, eventName),
-                string.Format("{0}{1}", controlName, eventName),
-                string.Format("{0}_{1}", controlName, "Click"),
-                string.Format("{0}_ItemClick", controlName)
+                string.Format("{0}{1}", controlName, eventName)
             };
 
             foreach (string candidate in candidates)
             {
-                MethodInfo method = formType.GetMethod(candidate, BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
+                MethodInfo method = formType.GetMethod(candidate,
+                    BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
                 if (method != null)
                 {
                     return method.Name;
@@ -221,17 +169,6 @@ namespace PathoSoft
             }
 
             return string.Empty;
-        }
-
-        private bool IsGridControl(Control control)
-        {
-            if (control == null)
-            {
-                return false;
-            }
-
-            Type type = control.GetType();
-            return type.FullName != null && type.FullName.IndexOf("DevExpress.XtraGrid.GridControl", StringComparison.OrdinalIgnoreCase) >= 0;
         }
     }
 }

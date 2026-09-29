@@ -756,7 +756,7 @@ namespace PathoSoft
                 if (dtMax.Rows.Count > 0)
                 {
                     soTB = int.Parse(dtMax.Rows[0]["SoMax"].ToString()) + 1;
-                    
+
                     if(leng==4)
                         ssoTB = soTB.ToString("0000");
                     else
@@ -823,12 +823,60 @@ namespace PathoSoft
 
         private void btnBoXacNhan_Click(object sender, EventArgs e)
         {
-            if (TTXacNhanBUS.DeleteDaXacNhan(txtSoTieuBan.Text, conpk))
+            string soTieuBan = (txtSoTieuBan.Text ?? string.Empty).Trim();
+            bool daHuyLocal = false;
+            long idChiTietChiDinh = 0;
+
+            try
             {
-                //update status to his
-                //ResInfo rsUpd = updTrangThaiBN("0");
-                MessageBox.Show("đã xóa xong!");
+                if (string.IsNullOrWhiteSpace(soTieuBan))
+                    throw new InvalidOperationException("Chưa chọn số tiêu bản cần bỏ xác nhận.");
+
+                CnPKham();
+                TrangThaiTiepNhanDTO trangThai =
+                    TTXacNhanBUS.GetTrangThaiTiepNhan(soTieuBan, conpk);
+                if (!trangThai.TonTai)
+                    throw new InvalidOperationException(
+                        "Hồ sơ tiếp nhận không còn tồn tại trong database GPB.");
+                if (trangThai.DaPhatHanh)
+                    throw new InvalidOperationException(
+                        "Kết quả đã phát hành nên không được bỏ xác nhận.");
+                if (trangThai.CoKetQua)
+                    throw new InvalidOperationException(
+                        "Số tiêu bản đã có kết quả nên không được bỏ xác nhận.");
+
+                idChiTietChiDinh = trangThai.IDChiTietChiDinh ?? 0;
+                if (idChiTietChiDinh <= 0)
+                    throw new InvalidOperationException(
+                        "Hồ sơ không có ID chi tiết chỉ định HIS hợp lệ.");
+
+                if (!TTXacNhanBUS.HuyXacNhanLocal(
+                    soTieuBan, idChiTietChiDinh, conpk))
+                    throw new InvalidOperationException(
+                        "Không xóa được dữ liệu tiếp nhận trong database GPB.");
+                daHuyLocal = true;
+
+                using (SqlConnection conHis = HISDatabase.OpenConnection())
+                {
+                    HISIntegrationBUS.HuyXacNhanDichVu(
+                        idChiTietChiDinh, DTO.UserDTO.Id, conHis);
+                }
+
+                MessageBox.Show("Bỏ xác nhận thành công!", "Thông báo",
+                    MessageBoxButtons.OK, MessageBoxIcon.Information);
                 btnTim_Click(sender, e);
+            }
+            catch (Exception ex)
+            {
+                if (daHuyLocal)
+                    btnTim_Click(sender, e);
+
+                MessageBox.Show(
+                    (daHuyLocal
+                        ? "Đã bỏ xác nhận trong GPB nhưng chưa cập nhật được HIS. " +
+                          "Cần đối soát thủ công chỉ định HIS ID " + idChiTietChiDinh + ".\r\n\r\n"
+                        : "Không thể bỏ xác nhận.\r\n\r\n") + ex.Message,
+                    "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 

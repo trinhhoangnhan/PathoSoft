@@ -17,6 +17,7 @@ BEGIN
         UserID INT IDENTITY(1,1) NOT NULL PRIMARY KEY,
         LoginName NVARCHAR(100) NOT NULL,
         UserName NVARCHAR(100) NOT NULL,
+        MaNhanVien VARCHAR(100) NULL,
         FullName NVARCHAR(255) NULL,
         IsActive BIT NOT NULL CONSTRAINT DF_GPB_PQ_User_IsActive DEFAULT(1),
         CreatedDate DATETIME NOT NULL CONSTRAINT DF_GPB_PQ_User_CreatedDate DEFAULT(GETDATE()),
@@ -25,6 +26,10 @@ BEGIN
         UpdatedBy NVARCHAR(100) NULL
     );
 END
+GO
+
+IF COL_LENGTH('dbo.GPB_PQ_User', 'MaNhanVien') IS NULL
+    ALTER TABLE dbo.GPB_PQ_User ADD MaNhanVien VARCHAR(100) NULL;
 GO
 
 IF OBJECT_ID('dbo.GPB_PQ_Category', 'U') IS NULL

@@ -3,7 +3,9 @@ using AForge.Video;
 using AForge.Video.DirectShow;
 using BUS;
 using DevExpress.XtraEditors;
+using DTO;
 using PathoSoft;
+using PathoSoft.Infrastructure;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -70,13 +72,8 @@ namespace PathoSoft
 
         public void getPathStrHinh(SqlConnection conpk)
         {
-            string strPathHinh = "";
-            DataTable dtUrl = GetThongTinSearchBUS.GetURLHinh("GPB_URLChupHinh", conpk);
-            if (dtUrl != null)
-            {
-                strPathHinh = Convert.ToString(dtUrl.Rows[0]["GiaTri"]);
-            }
-            sThuGoc = strPathHinh;
+            ImageStorageSettingDTO setting = ImageStorageSettingBUS.Get(conpk);
+            sThuGoc = setting.RootPath;
         }
 
         private SequenceManager _seq;
@@ -667,22 +664,10 @@ namespace PathoSoft
 
         private void CreateDir(DateTime NgNhan)
         {
-            string goc = sThuGoc;
-            DateTime dt;
-            if (!NgNhan.Equals(""))
-                dt = NgNhan;
-            else
-                dt = DateTime.Today;
-            string namthang = dt.Year.ToString() + Uit.it_String.Right("0" + dt.Month.ToString(), 2);
-            if (!Directory.Exists(goc + "\\" + namthang.Substring(0, 4)))
-            {
-                Directory.CreateDirectory(goc + "\\" + namthang.Substring(0, 4));
-            }
-            if (!Directory.Exists(goc + "\\" + namthang.Substring(0, 4) + "\\" + namthang.Substring(2, 4)))
-            {
-                Directory.CreateDirectory(goc + "\\" + namthang.Substring(0, 4) + "\\" + namthang.Substring(2, 4));
-            }
-            this.sThuMucLuu = goc + "\\" + namthang.Substring(0, 4) + "\\" + namthang.Substring(2, 4)+"\\";
+            ImageStorageSettingDTO setting = ImageStorageSettingBUS.Get(conpk);
+            sThuGoc = setting.RootPath;
+            sThuMucLuu = ImageStorageService.EnsureStorageFolder(setting, NgNhan)
+                + Path.DirectorySeparatorChar;
         }
 
         private void btngo_Click(object sender, EventArgs e)

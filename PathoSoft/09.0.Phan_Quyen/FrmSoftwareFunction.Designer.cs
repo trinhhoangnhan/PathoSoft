@@ -1,4 +1,4 @@
-﻿namespace PathoSoft
+namespace PathoSoft
 {
     partial class FrmSoftwareFunction
     {
@@ -17,37 +17,41 @@
 
         private void InitializeComponent()
         {
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
-            this.grdFunctions = new System.Windows.Forms.DataGridView();
-            this.colIsChecked = new System.Windows.Forms.DataGridViewCheckBoxColumn();
-            this.colFunctionType = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colCategoryName = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colPageName = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colGroupName = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colFunctionName = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colControlName = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colIsExistsInDB = new System.Windows.Forms.DataGridViewCheckBoxColumn();
+            this.grdFunctions = new DevExpress.XtraGrid.GridControl();
+            this.viewFunctions = new DevExpress.XtraGrid.Views.Grid.GridView();
+            this.colIsChecked = new DevExpress.XtraGrid.Columns.GridColumn();
+            this.colFunctionType = new DevExpress.XtraGrid.Columns.GridColumn();
+            this.colCategoryName = new DevExpress.XtraGrid.Columns.GridColumn();
+            this.colPageName = new DevExpress.XtraGrid.Columns.GridColumn();
+            this.colGroupName = new DevExpress.XtraGrid.Columns.GridColumn();
+            this.colFunctionName = new DevExpress.XtraGrid.Columns.GridColumn();
+            this.colControlName = new DevExpress.XtraGrid.Columns.GridColumn();
+            this.colIsExistsInDB = new DevExpress.XtraGrid.Columns.GridColumn();
             this.btnScan = new DevExpress.XtraEditors.SimpleButton();
             this.btnSelectAll = new DevExpress.XtraEditors.SimpleButton();
             this.btnUnselectAll = new DevExpress.XtraEditors.SimpleButton();
             this.btnSave = new DevExpress.XtraEditors.SimpleButton();
             this.btnDeleteAll = new DevExpress.XtraEditors.SimpleButton();
             ((System.ComponentModel.ISupportInitialize)(this.grdFunctions)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.viewFunctions)).BeginInit();
             this.SuspendLayout();
             // 
             // grdFunctions
             // 
-            this.grdFunctions.AllowUserToAddRows = false;
-            this.grdFunctions.AllowUserToDeleteRows = false;
             this.grdFunctions.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
             | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.grdFunctions.AutoGenerateColumns = false;
-            dataGridViewCellStyle1.Font = new System.Drawing.Font("Tahoma", 9F);
-            this.grdFunctions.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
-            this.grdFunctions.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.grdFunctions.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
+            this.grdFunctions.Location = new System.Drawing.Point(12, 48);
+            this.grdFunctions.MainView = this.viewFunctions;
+            this.grdFunctions.Name = "grdFunctions";
+            this.grdFunctions.Size = new System.Drawing.Size(960, 540);
+            this.grdFunctions.TabIndex = 5;
+            this.grdFunctions.ViewCollection.AddRange(new DevExpress.XtraGrid.Views.Base.BaseView[] {
+            this.viewFunctions});
+            // 
+            // viewFunctions
+            // 
+            this.viewFunctions.Columns.AddRange(new DevExpress.XtraGrid.Columns.GridColumn[] {
             this.colIsChecked,
             this.colFunctionType,
             this.colCategoryName,
@@ -56,69 +60,102 @@
             this.colFunctionName,
             this.colControlName,
             this.colIsExistsInDB});
-            dataGridViewCellStyle2.Font = new System.Drawing.Font("Tahoma", 9F);
-            this.grdFunctions.DefaultCellStyle = dataGridViewCellStyle2;
-            this.grdFunctions.Font = new System.Drawing.Font("Tahoma", 9F);
-            this.grdFunctions.Location = new System.Drawing.Point(12, 48);
-            this.grdFunctions.Name = "grdFunctions";
-            this.grdFunctions.Size = new System.Drawing.Size(960, 540);
-            this.grdFunctions.TabIndex = 5;
+            this.viewFunctions.GridControl = this.grdFunctions;
+            this.viewFunctions.Name = "viewFunctions";
+            this.viewFunctions.OptionsBehavior.AutoExpandAllGroups = true;
+            this.viewFunctions.OptionsBehavior.AutoPopulateColumns = false;
+            this.viewFunctions.OptionsFind.AlwaysVisible = true;
+            this.viewFunctions.OptionsFind.Condition = DevExpress.Data.Filtering.FilterCondition.Contains;
+            this.viewFunctions.OptionsFind.FindFilterColumns = "CategoryName;PageName;GroupName;FunctionName;ControlName";
+            this.viewFunctions.OptionsSelection.EnableAppearanceFocusedCell = false;
+            this.viewFunctions.OptionsView.ShowAutoFilterRow = true;
+            this.viewFunctions.OptionsView.ShowGroupPanel = false;
+            this.viewFunctions.OptionsView.ShowGroupedColumns = false;
+            this.viewFunctions.OptionsView.ShowIndicator = false;
+            this.viewFunctions.CellValueChanging += new DevExpress.XtraGrid.Views.Base.CellValueChangedEventHandler(this.viewFunctions_CellValueChanging);
             // 
             // colIsChecked
             // 
-            this.colIsChecked.DataPropertyName = "IsChecked";
-            this.colIsChecked.HeaderText = "Chọn";
+            this.colIsChecked.Caption = "Chọn";
+            this.colIsChecked.FieldName = "IsChecked";
             this.colIsChecked.Name = "colIsChecked";
+            this.colIsChecked.Visible = true;
+            this.colIsChecked.VisibleIndex = 0;
             this.colIsChecked.Width = 50;
             // 
             // colFunctionType
             // 
-            this.colFunctionType.DataPropertyName = "FunctionType";
-            this.colFunctionType.HeaderText = "Loại";
+            this.colFunctionType.Caption = "Loại";
+            this.colFunctionType.FieldName = "FunctionType";
             this.colFunctionType.Name = "colFunctionType";
-            this.colFunctionType.Width = 90;
+            this.colFunctionType.OptionsColumn.AllowEdit = false;
+            this.colFunctionType.OptionsFilter.AutoFilterCondition = DevExpress.XtraGrid.Columns.AutoFilterCondition.Contains;
+            this.colFunctionType.Width = 85;
             // 
             // colCategoryName
             // 
-            this.colCategoryName.DataPropertyName = "CategoryName";
-            this.colCategoryName.HeaderText = "Category";
+            this.colCategoryName.Caption = "Phân hệ";
+            this.colCategoryName.FieldName = "CategoryName";
+            this.colCategoryName.GroupIndex = 0;
             this.colCategoryName.Name = "colCategoryName";
-            this.colCategoryName.Width = 150;
+            this.colCategoryName.OptionsColumn.AllowEdit = false;
+            this.colCategoryName.OptionsFilter.AutoFilterCondition = DevExpress.XtraGrid.Columns.AutoFilterCondition.Contains;
+            this.colCategoryName.SortMode = DevExpress.XtraGrid.ColumnSortMode.DisplayText;
+            this.colCategoryName.Width = 135;
             // 
             // colPageName
             // 
-            this.colPageName.DataPropertyName = "PageName";
-            this.colPageName.HeaderText = "Page";
+            this.colPageName.Caption = "Trang";
+            this.colPageName.FieldName = "PageName";
+            this.colPageName.GroupIndex = 1;
             this.colPageName.Name = "colPageName";
-            this.colPageName.Width = 150;
+            this.colPageName.OptionsColumn.AllowEdit = false;
+            this.colPageName.OptionsFilter.AutoFilterCondition = DevExpress.XtraGrid.Columns.AutoFilterCondition.Contains;
+            this.colPageName.SortMode = DevExpress.XtraGrid.ColumnSortMode.DisplayText;
+            this.colPageName.Width = 135;
             // 
             // colGroupName
             // 
-            this.colGroupName.DataPropertyName = "GroupName";
-            this.colGroupName.HeaderText = "Group";
+            this.colGroupName.Caption = "Nhóm";
+            this.colGroupName.FieldName = "GroupName";
+            this.colGroupName.GroupIndex = 2;
             this.colGroupName.Name = "colGroupName";
-            this.colGroupName.Width = 150;
+            this.colGroupName.OptionsColumn.AllowEdit = false;
+            this.colGroupName.OptionsFilter.AutoFilterCondition = DevExpress.XtraGrid.Columns.AutoFilterCondition.Contains;
+            this.colGroupName.SortMode = DevExpress.XtraGrid.ColumnSortMode.DisplayText;
+            this.colGroupName.Width = 135;
             // 
             // colFunctionName
             // 
-            this.colFunctionName.DataPropertyName = "FunctionName";
-            this.colFunctionName.HeaderText = "Tên chức năng";
+            this.colFunctionName.Caption = "Tên chức năng";
+            this.colFunctionName.FieldName = "FunctionName";
             this.colFunctionName.Name = "colFunctionName";
+            this.colFunctionName.OptionsColumn.AllowEdit = false;
+            this.colFunctionName.OptionsFilter.AutoFilterCondition = DevExpress.XtraGrid.Columns.AutoFilterCondition.Contains;
+            this.colFunctionName.Visible = true;
+            this.colFunctionName.VisibleIndex = 1;
             this.colFunctionName.Width = 220;
             // 
             // colControlName
             // 
-            this.colControlName.DataPropertyName = "ControlName";
-            this.colControlName.HeaderText = "Control";
+            this.colControlName.Caption = "Control";
+            this.colControlName.FieldName = "ControlName";
             this.colControlName.Name = "colControlName";
-            this.colControlName.Width = 150;
+            this.colControlName.OptionsColumn.AllowEdit = false;
+            this.colControlName.OptionsFilter.AutoFilterCondition = DevExpress.XtraGrid.Columns.AutoFilterCondition.Contains;
+            this.colControlName.Visible = true;
+            this.colControlName.VisibleIndex = 2;
+            this.colControlName.Width = 145;
             // 
             // colIsExistsInDB
             // 
-            this.colIsExistsInDB.DataPropertyName = "IsExistsInDB";
-            this.colIsExistsInDB.HeaderText = "Đã có DB";
+            this.colIsExistsInDB.Caption = "Đã có DB";
+            this.colIsExistsInDB.FieldName = "IsExistsInDB";
             this.colIsExistsInDB.Name = "colIsExistsInDB";
-            this.colIsExistsInDB.ReadOnly = true;
+            this.colIsExistsInDB.OptionsColumn.AllowEdit = false;
+            this.colIsExistsInDB.OptionsColumn.ReadOnly = true;
+            this.colIsExistsInDB.Visible = true;
+            this.colIsExistsInDB.VisibleIndex = 3;
             this.colIsExistsInDB.Width = 70;
             // 
             // btnScan
@@ -192,25 +229,27 @@
             this.Text = "Thêm chức năng phần mềm";
             this.Load += new System.EventHandler(this.FrmSoftwareFunction_Load);
             ((System.ComponentModel.ISupportInitialize)(this.grdFunctions)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.viewFunctions)).EndInit();
             this.ResumeLayout(false);
 
         }
 
         #endregion
 
-        private System.Windows.Forms.DataGridView grdFunctions;
+        private DevExpress.XtraGrid.GridControl grdFunctions;
+        private DevExpress.XtraGrid.Views.Grid.GridView viewFunctions;
+        private DevExpress.XtraGrid.Columns.GridColumn colIsChecked;
+        private DevExpress.XtraGrid.Columns.GridColumn colFunctionType;
+        private DevExpress.XtraGrid.Columns.GridColumn colCategoryName;
+        private DevExpress.XtraGrid.Columns.GridColumn colPageName;
+        private DevExpress.XtraGrid.Columns.GridColumn colGroupName;
+        private DevExpress.XtraGrid.Columns.GridColumn colFunctionName;
+        private DevExpress.XtraGrid.Columns.GridColumn colControlName;
+        private DevExpress.XtraGrid.Columns.GridColumn colIsExistsInDB;
         private DevExpress.XtraEditors.SimpleButton btnScan;
         private DevExpress.XtraEditors.SimpleButton btnSelectAll;
         private DevExpress.XtraEditors.SimpleButton btnUnselectAll;
         private DevExpress.XtraEditors.SimpleButton btnSave;
         private DevExpress.XtraEditors.SimpleButton btnDeleteAll;
-        private System.Windows.Forms.DataGridViewCheckBoxColumn colIsChecked;
-        private System.Windows.Forms.DataGridViewTextBoxColumn colFunctionType;
-        private System.Windows.Forms.DataGridViewTextBoxColumn colCategoryName;
-        private System.Windows.Forms.DataGridViewTextBoxColumn colPageName;
-        private System.Windows.Forms.DataGridViewTextBoxColumn colGroupName;
-        private System.Windows.Forms.DataGridViewTextBoxColumn colFunctionName;
-        private System.Windows.Forms.DataGridViewTextBoxColumn colControlName;
-        private System.Windows.Forms.DataGridViewCheckBoxColumn colIsExistsInDB;
     }
 }

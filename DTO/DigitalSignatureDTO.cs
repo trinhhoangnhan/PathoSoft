@@ -2,6 +2,22 @@ using System;
 
 namespace DTO
 {
+    public static class DigitalSignatureMappingTypes
+    {
+        public static bool IsSupported(string value)
+        {
+            return value == "HISUserId" || value == "HISNhanVienId" ||
+                value == "HISLogin" || value == "HISPatientId" ||
+                value == "HINNOUserId";
+        }
+
+        public static bool RequiresNumericId(string value)
+        {
+            return value == "HISUserId" || value == "HISNhanVienId" ||
+                value == "HISPatientId";
+        }
+    }
+
     public class DigitalSignatureConfigurationDTO
     {
         public string SsoApiUrl { get; set; }
@@ -20,6 +36,13 @@ namespace DTO
         public bool AllowInvalidSsl { get; set; }
         public int TimeoutSeconds { get; set; }
         public bool IsActive { get; set; }
+        public string SignedPdfRootPath { get; set; }
+        public string FileShareUserName { get; set; }
+        public string FileSharePassword { get; set; }
+        public string SignedFileNamePattern { get; set; }
+        public string SystemSsoUserName { get; set; }
+        public string SystemSsoPassword { get; set; }
+        public int CancelReasonCode { get; set; }
 
         public string LoginName { get; set; }
         public string SsoUserName { get; set; }
@@ -49,10 +72,13 @@ namespace DTO
                 IsInitialSignature = false,
                 SignaturePercent = 100,
                 SignaturePage = 1,
+                CancelReasonCode = 1,
                 SignatureCoordinates = "200,200",
                 AllowInvalidSsl = false,
                 TimeoutSeconds = 120,
                 IsActive = true,
+                SignedPdfRootPath = @"\\192.1.1.124\Signed_PDF_GPB$",
+                SignedFileNamePattern = "{IDChiDinhChiTiet}_{CodeBenhPham}_signed_0.pdf",
                 LoginName = loginName ?? string.Empty,
                 SsoUserName = loginName ?? string.Empty,
                 MappingType = "HISLogin",
@@ -65,7 +91,10 @@ namespace DTO
     public class DigitalSignatureResultDTO
     {
         public bool IsSignedSuccess { get; set; }
+        // data.signedUUID identifies the signing session.
         public string SignedUUID { get; set; }
+        // data.signedData[i].signedUUID identifies the file for remove-signature.
+        public string SignedFileUUID { get; set; }
         public int? SignatureType { get; set; }
         public string BillCode { get; set; }
         public DateTime? BillDate { get; set; }
@@ -86,7 +115,9 @@ namespace DTO
         public long? IDChiTietChiDinh { get; set; }
         public string UnsignedPdfPath { get; set; }
         public string SignedPdfPath { get; set; }
+        public string ArchivedPdfPath { get; set; }
         public string SignedUUID { get; set; }
+        public string SignedFileUUID { get; set; }
         public int? SignatureType { get; set; }
         public string BillCode { get; set; }
         public DateTime? BillDate { get; set; }
@@ -104,5 +135,28 @@ namespace DTO
         public bool HisCompleted { get; set; }
         public bool HasHisOrder { get; set; }
         public string SignedFilePath { get; set; }
+        public string ArchivedFilePath { get; set; }
+    }
+
+    public class SignedPdfOutputDTO
+    {
+        public bool IsSigned { get; set; }
+        public string SignedPdfPath { get; set; }
+        public string ArchivedPdfPath { get; set; }
+    }
+
+    public class ResultDoctorAccessDTO
+    {
+        public bool HasResult { get; set; }
+        public bool IsSigned { get; set; }
+        public string DoctorId { get; set; }
+    }
+
+    public class HISDigitalSignatureContextDTO
+    {
+        public long? IDChiDinh { get; set; }
+        public long? IDChiTietChiDinh { get; set; }
+        public string CodeBenhPham { get; set; }
+        public int NguoiTao { get; set; }
     }
 }

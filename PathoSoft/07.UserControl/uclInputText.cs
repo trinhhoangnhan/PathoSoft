@@ -21,6 +21,18 @@ namespace PathoSoft
             LoadFontLists();
         }
 
+        [Browsable(false)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+        public bool ReadOnly
+        {
+            get => richTextBox1.ReadOnly;
+            set
+            {
+                richTextBox1.ReadOnly = value;
+                toolStrip1.Enabled = !value;
+            }
+        }
+
         private void SetDefaultFont()
         {
             try

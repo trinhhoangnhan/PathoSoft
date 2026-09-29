@@ -7,6 +7,8 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using DTO;
+using PathoSoft.Infrastructure;
 
 namespace PathoSoft
 {
@@ -15,6 +17,11 @@ namespace PathoSoft
         public uct_ChupHinhDS()
         {
             InitializeComponent();
+        }
+
+        public string EnsureStorageFolder(ImageStorageSettingDTO setting, DateTime imageDate)
+        {
+            return ImageStorageService.EnsureStorageFolder(setting, imageDate);
         }
     }
 }

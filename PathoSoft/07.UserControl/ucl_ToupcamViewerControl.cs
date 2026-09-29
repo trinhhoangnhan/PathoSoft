@@ -5,7 +5,9 @@ using System.Drawing;
 using System.Drawing.Imaging;
 using System.Threading;
 using System.Windows.Forms;
+using DTO;
 using PathoSoft.Helpers;
+using PathoSoft.Infrastructure;
 
 namespace PathoSoft
 {
@@ -576,6 +578,15 @@ namespace PathoSoft
             }
             catch { }
             return bmp;
+        }
+
+        public Bitmap CaptureAndNotify(ImageStorageSettingDTO setting,
+            DateTime imageDate, string fileName, out string savedPath,
+            int timeoutMs = 5000)
+        {
+            savedPath = ImageStorageService.EnsureStorageFilePath(
+                setting, imageDate, fileName);
+            return CaptureAndNotify(savedPath, timeoutMs);
         }
 
         // Optional helper to save last captured image (original size/format)

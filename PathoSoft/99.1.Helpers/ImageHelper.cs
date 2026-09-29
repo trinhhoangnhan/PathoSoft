@@ -11,13 +11,35 @@ namespace PathoSoft.Helpers
     {
         public static Bitmap SafeLoadBitmap(string filePath)
         {
+            if (string.IsNullOrWhiteSpace(filePath) || !File.Exists(filePath))
+                return null;
+
             try
             {
                 using (var fs = new FileStream(filePath, FileMode.Open, FileAccess.Read, FileShare.ReadWrite))
-                using (var img = Image.FromStream(fs))
+                using (var img = Image.FromStream(fs, true, true))
                 {
                     return new Bitmap(img);
                 }
+            }
+            catch
+            {
+                return null;
+            }
+        }
+
+        /// <summary>
+        /// Tạo bản sao ảnh độc lập với stream/file nguồn để DevExpress report
+        /// có thể dựng trang in sau khi stream nguồn đã được đóng.
+        /// </summary>
+        public static Bitmap SafeCloneBitmap(Image source)
+        {
+            if (source == null)
+                return null;
+
+            try
+            {
+                return new Bitmap(source);
             }
             catch
             {

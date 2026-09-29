@@ -1,4 +1,4 @@
-﻿namespace PathoSoft
+namespace PathoSoft
 {
     partial class FrmFunctionAction
     {
@@ -17,20 +17,20 @@
 
         private void InitializeComponent()
         {
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
             this.cboFunction = new System.Windows.Forms.ComboBox();
-            this.grdActions = new System.Windows.Forms.DataGridView();
-            this.colIsChecked = new System.Windows.Forms.DataGridViewCheckBoxColumn();
-            this.colActionName = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colControlName = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colEventName = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colActionCode = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colIsExistsInDb = new System.Windows.Forms.DataGridViewCheckBoxColumn();
+            this.grdActions = new DevExpress.XtraGrid.GridControl();
+            this.viewActions = new DevExpress.XtraGrid.Views.Grid.GridView();
+            this.colIsChecked = new DevExpress.XtraGrid.Columns.GridColumn();
+            this.colActionName = new DevExpress.XtraGrid.Columns.GridColumn();
+            this.colControlName = new DevExpress.XtraGrid.Columns.GridColumn();
+            this.colEventName = new DevExpress.XtraGrid.Columns.GridColumn();
+            this.colActionCode = new DevExpress.XtraGrid.Columns.GridColumn();
+            this.colIsExistsInDb = new DevExpress.XtraGrid.Columns.GridColumn();
             this.btnSelectAll = new DevExpress.XtraEditors.SimpleButton();
             this.btnUnselectAll = new DevExpress.XtraEditors.SimpleButton();
             this.btnSave = new DevExpress.XtraEditors.SimpleButton();
             ((System.ComponentModel.ISupportInitialize)(this.grdActions)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.viewActions)).BeginInit();
             this.SuspendLayout();
             // 
             // cboFunction
@@ -46,71 +46,99 @@
             // 
             // grdActions
             // 
-            this.grdActions.AllowUserToAddRows = false;
-            this.grdActions.AllowUserToDeleteRows = false;
             this.grdActions.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
             | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.grdActions.AutoGenerateColumns = false;
-            dataGridViewCellStyle1.Font = new System.Drawing.Font("Tahoma", 9F);
-            this.grdActions.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
-            this.grdActions.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.grdActions.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
+            this.grdActions.Location = new System.Drawing.Point(12, 44);
+            this.grdActions.MainView = this.viewActions;
+            this.grdActions.Name = "grdActions";
+            this.grdActions.Size = new System.Drawing.Size(960, 545);
+            this.grdActions.TabIndex = 4;
+            this.grdActions.ViewCollection.AddRange(new DevExpress.XtraGrid.Views.Base.BaseView[] {
+            this.viewActions});
+            // 
+            // viewActions
+            // 
+            this.viewActions.Columns.AddRange(new DevExpress.XtraGrid.Columns.GridColumn[] {
             this.colIsChecked,
             this.colActionName,
             this.colControlName,
             this.colEventName,
             this.colActionCode,
             this.colIsExistsInDb});
-            dataGridViewCellStyle2.Font = new System.Drawing.Font("Tahoma", 9F);
-            this.grdActions.DefaultCellStyle = dataGridViewCellStyle2;
-            this.grdActions.Font = new System.Drawing.Font("Tahoma", 9F);
-            this.grdActions.Location = new System.Drawing.Point(12, 44);
-            this.grdActions.Name = "grdActions";
-            this.grdActions.Size = new System.Drawing.Size(960, 545);
-            this.grdActions.TabIndex = 4;
+            this.viewActions.GridControl = this.grdActions;
+            this.viewActions.Name = "viewActions";
+            this.viewActions.OptionsBehavior.AutoPopulateColumns = false;
+            this.viewActions.OptionsFind.AlwaysVisible = true;
+            this.viewActions.OptionsFind.Condition = DevExpress.Data.Filtering.FilterCondition.Contains;
+            this.viewActions.OptionsFind.FindFilterColumns = "*";
+            this.viewActions.OptionsSelection.EnableAppearanceFocusedCell = false;
+            this.viewActions.OptionsView.ShowAutoFilterRow = true;
+            this.viewActions.OptionsView.ShowGroupPanel = false;
+            this.viewActions.OptionsView.ShowIndicator = false;
             // 
             // colIsChecked
             // 
-            this.colIsChecked.DataPropertyName = "IsChecked";
-            this.colIsChecked.HeaderText = "Chọn";
+            this.colIsChecked.Caption = "Chọn";
+            this.colIsChecked.FieldName = "IsChecked";
             this.colIsChecked.Name = "colIsChecked";
+            this.colIsChecked.Visible = true;
+            this.colIsChecked.VisibleIndex = 0;
             this.colIsChecked.Width = 50;
             // 
             // colActionName
             // 
-            this.colActionName.DataPropertyName = "ActionName";
-            this.colActionName.HeaderText = "Tên action";
+            this.colActionName.Caption = "Tên action";
+            this.colActionName.FieldName = "ActionName";
             this.colActionName.Name = "colActionName";
-            this.colActionName.Width = 250;
+            this.colActionName.OptionsColumn.AllowEdit = false;
+            this.colActionName.OptionsFilter.AutoFilterCondition = DevExpress.XtraGrid.Columns.AutoFilterCondition.Contains;
+            this.colActionName.Visible = true;
+            this.colActionName.VisibleIndex = 1;
+            this.colActionName.Width = 220;
             // 
             // colControlName
             // 
-            this.colControlName.DataPropertyName = "ControlName";
-            this.colControlName.HeaderText = "Control";
+            this.colControlName.Caption = "SimpleButton";
+            this.colControlName.FieldName = "ControlName";
             this.colControlName.Name = "colControlName";
-            this.colControlName.Width = 200;
+            this.colControlName.OptionsColumn.AllowEdit = false;
+            this.colControlName.OptionsFilter.AutoFilterCondition = DevExpress.XtraGrid.Columns.AutoFilterCondition.Contains;
+            this.colControlName.Visible = true;
+            this.colControlName.VisibleIndex = 2;
+            this.colControlName.Width = 180;
             // 
             // colEventName
             // 
-            this.colEventName.DataPropertyName = "EventName";
-            this.colEventName.HeaderText = "Event";
+            this.colEventName.Caption = "Event";
+            this.colEventName.FieldName = "EventName";
             this.colEventName.Name = "colEventName";
-            this.colEventName.Width = 120;
+            this.colEventName.OptionsColumn.AllowEdit = false;
+            this.colEventName.OptionsFilter.AutoFilterCondition = DevExpress.XtraGrid.Columns.AutoFilterCondition.Contains;
+            this.colEventName.Visible = true;
+            this.colEventName.VisibleIndex = 3;
+            this.colEventName.Width = 80;
             // 
             // colActionCode
             // 
-            this.colActionCode.DataPropertyName = "ActionCode";
-            this.colActionCode.HeaderText = "ActionCode";
+            this.colActionCode.Caption = "ActionCode";
+            this.colActionCode.FieldName = "ActionCode";
             this.colActionCode.Name = "colActionCode";
-            this.colActionCode.Width = 280;
+            this.colActionCode.OptionsColumn.AllowEdit = false;
+            this.colActionCode.OptionsFilter.AutoFilterCondition = DevExpress.XtraGrid.Columns.AutoFilterCondition.Contains;
+            this.colActionCode.Visible = true;
+            this.colActionCode.VisibleIndex = 4;
+            this.colActionCode.Width = 300;
             // 
             // colIsExistsInDb
             // 
-            this.colIsExistsInDb.DataPropertyName = "IsExistsInDB";
-            this.colIsExistsInDb.HeaderText = "Đã có DB";
+            this.colIsExistsInDb.Caption = "Đã có DB";
+            this.colIsExistsInDb.FieldName = "IsExistsInDB";
             this.colIsExistsInDb.Name = "colIsExistsInDb";
-            this.colIsExistsInDb.ReadOnly = true;
+            this.colIsExistsInDb.OptionsColumn.AllowEdit = false;
+            this.colIsExistsInDb.OptionsColumn.ReadOnly = true;
+            this.colIsExistsInDb.Visible = true;
+            this.colIsExistsInDb.VisibleIndex = 5;
             this.colIsExistsInDb.Width = 70;
             // 
             // btnSelectAll
@@ -158,9 +186,10 @@
             this.Controls.Add(this.cboFunction);
             this.Font = new System.Drawing.Font("Tahoma", 9F);
             this.Name = "FrmFunctionAction";
-            this.Text = "Thêm action cho form";
+            this.Text = "Action SimpleButton cho form";
             this.Load += new System.EventHandler(this.FrmFunctionAction_Load);
             ((System.ComponentModel.ISupportInitialize)(this.grdActions)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.viewActions)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -168,16 +197,16 @@
         #endregion
 
         private System.Windows.Forms.ComboBox cboFunction;
-        private System.Windows.Forms.DataGridView grdActions;
+        private DevExpress.XtraGrid.GridControl grdActions;
+        private DevExpress.XtraGrid.Views.Grid.GridView viewActions;
+        private DevExpress.XtraGrid.Columns.GridColumn colIsChecked;
+        private DevExpress.XtraGrid.Columns.GridColumn colActionName;
+        private DevExpress.XtraGrid.Columns.GridColumn colControlName;
+        private DevExpress.XtraGrid.Columns.GridColumn colEventName;
+        private DevExpress.XtraGrid.Columns.GridColumn colActionCode;
+        private DevExpress.XtraGrid.Columns.GridColumn colIsExistsInDb;
         private DevExpress.XtraEditors.SimpleButton btnSelectAll;
         private DevExpress.XtraEditors.SimpleButton btnUnselectAll;
         private DevExpress.XtraEditors.SimpleButton btnSave;
-        private System.Windows.Forms.DataGridViewCheckBoxColumn colIsChecked;
-        private System.Windows.Forms.DataGridViewTextBoxColumn colActionName;
-        private System.Windows.Forms.DataGridViewTextBoxColumn colControlName;
-        private System.Windows.Forms.DataGridViewTextBoxColumn colEventName;
-        private System.Windows.Forms.DataGridViewTextBoxColumn colActionCode;
-        private System.Windows.Forms.DataGridViewCheckBoxColumn colIsExistsInDb;
     }
 }
-

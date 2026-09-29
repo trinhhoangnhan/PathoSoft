@@ -1,276 +1,163 @@
-﻿namespace PathoSoft
+namespace PathoSoft
 {
     partial class frmUser
     {
-        /// <summary>
-        /// Required designer variable.
-        /// </summary>
         private System.ComponentModel.IContainer components = null;
-
-        /// <summary>
-        /// Clean up any resources being used.
-        /// </summary>
-        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
-            if (disposing && (components != null))
-            {
-                components.Dispose();
-            }
+            if (disposing && components != null) components.Dispose();
             base.Dispose(disposing);
         }
 
-        #region Windows Form Designer generated code
-
-        /// <summary>
-        /// Required method for Designer support - do not modify
-        /// the contents of this method with the code editor.
-        /// </summary>
         private void InitializeComponent()
         {
+            this.groupEdit = new DevExpress.XtraEditors.GroupControl();
+            this.cboNhanVien = new DevExpress.XtraEditors.SearchLookUpEdit();
+            this.gvNhanVien = new PathoSoft.Controls.ExtraGridView();
+            this.colNVId = new DevExpress.XtraGrid.Columns.GridColumn();
+            this.colNVMa = new DevExpress.XtraGrid.Columns.GridColumn();
+            this.colNVHoTen = new DevExpress.XtraGrid.Columns.GridColumn();
+            this.colNVLoai = new DevExpress.XtraGrid.Columns.GridColumn();
+            this.colNVDaTaoUser = new DevExpress.XtraGrid.Columns.GridColumn();
+            this.txtUserID = new DevExpress.XtraEditors.TextEdit();
+            this.txtMatKhau = new DevExpress.XtraEditors.TextEdit();
+            this.txtTenUser = new DevExpress.XtraEditors.TextEdit();
+            this.txtPhanLoai = new DevExpress.XtraEditors.TextEdit();
+            this.txtCDate = new DevExpress.XtraEditors.TextEdit();
+            this.chkTinhTrang = new DevExpress.XtraEditors.CheckEdit();
+            this.chkChoPhepGhiDe = new DevExpress.XtraEditors.CheckEdit();
+            this.lblNhanVien = new DevExpress.XtraEditors.LabelControl();
+            this.lblUser = new DevExpress.XtraEditors.LabelControl();
+            this.lblPassword = new DevExpress.XtraEditors.LabelControl();
+            this.lblFullName = new DevExpress.XtraEditors.LabelControl();
+            this.lblPhanLoai = new DevExpress.XtraEditors.LabelControl();
+            this.lblCreated = new DevExpress.XtraEditors.LabelControl();
             this.btnThem = new DevExpress.XtraEditors.SimpleButton();
             this.btnLamMoi = new DevExpress.XtraEditors.SimpleButton();
-            this.btnThoat = new DevExpress.XtraEditors.SimpleButton();
-            this.txtUserID = new DevExpress.XtraEditors.TextEdit();
-            this.labelControl1 = new DevExpress.XtraEditors.LabelControl();
-            this.txtMatKhau = new DevExpress.XtraEditors.TextEdit();
-            this.labelControl2 = new DevExpress.XtraEditors.LabelControl();
-            this.txtTenUser = new DevExpress.XtraEditors.TextEdit();
-            this.labelControl3 = new DevExpress.XtraEditors.LabelControl();
             this.btnCapNhat = new DevExpress.XtraEditors.SimpleButton();
-            this.txtCDate = new DevExpress.XtraEditors.TextEdit();
-            this.labelControl4 = new DevExpress.XtraEditors.LabelControl();
-            this.chkTinhTrang = new DevExpress.XtraEditors.CheckEdit();
-            this.labelControl5 = new DevExpress.XtraEditors.LabelControl();
-            this.txtGhiChu = new DevExpress.XtraEditors.MemoEdit();
-            this.lstUser = new DevExpress.XtraEditors.ListBoxControl();
-            this.labelControl6 = new DevExpress.XtraEditors.LabelControl();
+            this.btnThoat = new DevExpress.XtraEditors.SimpleButton();
+            this.grdUser = new DevExpress.XtraGrid.GridControl();
+            this.gvUser = new PathoSoft.Controls.ExtraGridView(this.grdUser);
+            this.colUserLogin = new DevExpress.XtraGrid.Columns.GridColumn();
+            this.colUserFullName = new DevExpress.XtraGrid.Columns.GridColumn();
+            this.colUserEmployee = new DevExpress.XtraGrid.Columns.GridColumn();
+            this.colUserLoai = new DevExpress.XtraGrid.Columns.GridColumn();
+            this.colUserActive = new DevExpress.XtraGrid.Columns.GridColumn();
+            ((System.ComponentModel.ISupportInitialize)(this.groupEdit)).BeginInit();
+            this.groupEdit.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.cboNhanVien.Properties)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.gvNhanVien)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtUserID.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtMatKhau.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtTenUser.Properties)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtPhanLoai.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtCDate.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.chkTinhTrang.Properties)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtGhiChu.Properties)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.lstUser)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.chkChoPhepGhiDe.Properties)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.grdUser)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.gvUser)).BeginInit();
             this.SuspendLayout();
-            // 
-            // btnThem
-            // 
-            this.btnThem.Appearance.Font = new System.Drawing.Font("Tahoma", 10F);
-            this.btnThem.Appearance.Options.UseFont = true;
-            this.btnThem.Location = new System.Drawing.Point(36, 233);
-            this.btnThem.Name = "btnThem";
-            this.btnThem.Size = new System.Drawing.Size(75, 43);
-            this.btnThem.TabIndex = 3;
-            this.btnThem.Text = "Thêm ";
-            this.btnThem.Click += new System.EventHandler(this.btnThem_Click);
-            // 
-            // btnLamMoi
-            // 
-            this.btnLamMoi.Appearance.Font = new System.Drawing.Font("Tahoma", 10F);
-            this.btnLamMoi.Appearance.Options.UseFont = true;
-            this.btnLamMoi.Location = new System.Drawing.Point(132, 233);
-            this.btnLamMoi.Name = "btnLamMoi";
-            this.btnLamMoi.Size = new System.Drawing.Size(86, 43);
-            this.btnLamMoi.TabIndex = 4;
-            this.btnLamMoi.Text = "Thêm mới";
-            this.btnLamMoi.Click += new System.EventHandler(this.btnLamMoi_Click);
-            // 
-            // btnThoat
-            // 
-            this.btnThoat.Appearance.Font = new System.Drawing.Font("Tahoma", 10F);
-            this.btnThoat.Appearance.Options.UseFont = true;
-            this.btnThoat.Location = new System.Drawing.Point(337, 233);
-            this.btnThoat.Name = "btnThoat";
-            this.btnThoat.Size = new System.Drawing.Size(75, 43);
-            this.btnThoat.TabIndex = 6;
-            this.btnThoat.Text = "Thoát";
-            this.btnThoat.Click += new System.EventHandler(this.btnThoat_Click);
-            // 
-            // txtUserID
-            // 
-            this.txtUserID.Location = new System.Drawing.Point(132, 21);
-            this.txtUserID.Name = "txtUserID";
-            this.txtUserID.Properties.Appearance.Font = new System.Drawing.Font("Tahoma", 10F);
-            this.txtUserID.Properties.Appearance.Options.UseFont = true;
-            this.txtUserID.Size = new System.Drawing.Size(186, 23);
-            this.txtUserID.TabIndex = 0;
-            this.txtUserID.EditValueChanged += new System.EventHandler(this.txtUserID_EditValueChanged);
-            this.txtUserID.Validated += new System.EventHandler(this.txtUserID_Validated);
-            // 
-            // labelControl1
-            // 
-            this.labelControl1.Appearance.Font = new System.Drawing.Font("Tahoma", 10F);
-            this.labelControl1.Location = new System.Drawing.Point(28, 24);
-            this.labelControl1.Name = "labelControl1";
-            this.labelControl1.Size = new System.Drawing.Size(98, 17);
-            this.labelControl1.TabIndex = 3;
-            this.labelControl1.Text = "Tên đăng nhập:";
-            // 
-            // txtMatKhau
-            // 
-            this.txtMatKhau.Location = new System.Drawing.Point(132, 47);
-            this.txtMatKhau.Name = "txtMatKhau";
-            this.txtMatKhau.Properties.Appearance.Font = new System.Drawing.Font("Tahoma", 10F);
-            this.txtMatKhau.Properties.Appearance.Options.UseFont = true;
-            this.txtMatKhau.Properties.PasswordChar = '*';
-            this.txtMatKhau.Size = new System.Drawing.Size(186, 23);
-            this.txtMatKhau.TabIndex = 1;
-            // 
-            // labelControl2
-            // 
-            this.labelControl2.Appearance.Font = new System.Drawing.Font("Tahoma", 10F);
-            this.labelControl2.Location = new System.Drawing.Point(57, 50);
-            this.labelControl2.Name = "labelControl2";
-            this.labelControl2.Size = new System.Drawing.Size(69, 17);
-            this.labelControl2.TabIndex = 3;
-            this.labelControl2.Text = "Mật khuẩu:";
-            // 
-            // txtTenUser
-            // 
-            this.txtTenUser.Location = new System.Drawing.Point(132, 73);
-            this.txtTenUser.Name = "txtTenUser";
-            this.txtTenUser.Properties.Appearance.Font = new System.Drawing.Font("Tahoma", 10F);
-            this.txtTenUser.Properties.Appearance.Options.UseFont = true;
-            this.txtTenUser.Size = new System.Drawing.Size(186, 23);
-            this.txtTenUser.TabIndex = 2;
-            // 
-            // labelControl3
-            // 
-            this.labelControl3.Appearance.Font = new System.Drawing.Font("Tahoma", 10F);
-            this.labelControl3.Location = new System.Drawing.Point(5, 76);
-            this.labelControl3.Name = "labelControl3";
-            this.labelControl3.Size = new System.Drawing.Size(121, 17);
-            this.labelControl3.TabIndex = 3;
-            this.labelControl3.Text = "Họ tên người dùng:";
-            // 
-            // btnCapNhat
-            // 
-            this.btnCapNhat.Appearance.Font = new System.Drawing.Font("Tahoma", 10F);
-            this.btnCapNhat.Appearance.Options.UseFont = true;
-            this.btnCapNhat.Location = new System.Drawing.Point(237, 233);
-            this.btnCapNhat.Name = "btnCapNhat";
-            this.btnCapNhat.Size = new System.Drawing.Size(75, 43);
-            this.btnCapNhat.TabIndex = 5;
-            this.btnCapNhat.Text = "Xóa";
-            this.btnCapNhat.Click += new System.EventHandler(this.btnCapNhat_Click);
-            // 
-            // txtCDate
-            // 
-            this.txtCDate.Location = new System.Drawing.Point(132, 99);
-            this.txtCDate.Name = "txtCDate";
-            this.txtCDate.Properties.Appearance.Font = new System.Drawing.Font("Tahoma", 10F);
-            this.txtCDate.Properties.Appearance.Options.UseFont = true;
-            this.txtCDate.Size = new System.Drawing.Size(186, 23);
-            this.txtCDate.TabIndex = 3;
-            // 
-            // labelControl4
-            // 
-            this.labelControl4.Appearance.Font = new System.Drawing.Font("Tahoma", 10F);
-            this.labelControl4.Location = new System.Drawing.Point(66, 102);
-            this.labelControl4.Name = "labelControl4";
-            this.labelControl4.Size = new System.Drawing.Size(60, 17);
-            this.labelControl4.TabIndex = 3;
-            this.labelControl4.Text = "Ngày tạo:";
-            // 
-            // chkTinhTrang
-            // 
-            this.chkTinhTrang.Location = new System.Drawing.Point(132, 125);
-            this.chkTinhTrang.Name = "chkTinhTrang";
-            this.chkTinhTrang.Properties.Appearance.Font = new System.Drawing.Font("Tahoma", 10F);
-            this.chkTinhTrang.Properties.Appearance.Options.UseFont = true;
-            this.chkTinhTrang.Properties.Caption = "Đang hoạt động";
-            this.chkTinhTrang.Size = new System.Drawing.Size(186, 21);
-            this.chkTinhTrang.TabIndex = 4;
-            // 
-            // labelControl5
-            // 
-            this.labelControl5.Appearance.Font = new System.Drawing.Font("Tahoma", 10F);
-            this.labelControl5.Location = new System.Drawing.Point(79, 154);
-            this.labelControl5.Name = "labelControl5";
-            this.labelControl5.Size = new System.Drawing.Size(47, 17);
-            this.labelControl5.TabIndex = 3;
-            this.labelControl5.Text = "Ghi chú:";
-            // 
-            // txtGhiChu
-            // 
-            this.txtGhiChu.Location = new System.Drawing.Point(132, 151);
-            this.txtGhiChu.Name = "txtGhiChu";
-            this.txtGhiChu.Size = new System.Drawing.Size(186, 68);
-            this.txtGhiChu.TabIndex = 5;
-            // 
-            // lstUser
-            // 
-            this.lstUser.Location = new System.Drawing.Point(337, 33);
-            this.lstUser.Name = "lstUser";
-            this.lstUser.Size = new System.Drawing.Size(224, 249);
-            this.lstUser.TabIndex = 6;
-            this.lstUser.SelectedIndexChanged += new System.EventHandler(this.lstUser_SelectedIndexChanged);
-            // 
-            // labelControl6
-            // 
-            this.labelControl6.Appearance.Font = new System.Drawing.Font("Tahoma", 10F);
-            this.labelControl6.Location = new System.Drawing.Point(337, 10);
-            this.labelControl6.Name = "labelControl6";
-            this.labelControl6.Size = new System.Drawing.Size(149, 17);
-            this.labelControl6.TabIndex = 3;
-            this.labelControl6.Text = "Danh sách người dùng:";
-            // 
+            // groupEdit
+            this.groupEdit.Controls.Add(this.cboNhanVien); this.groupEdit.Controls.Add(this.txtUserID);
+            this.groupEdit.Controls.Add(this.txtMatKhau); this.groupEdit.Controls.Add(this.txtTenUser);
+            this.groupEdit.Controls.Add(this.txtPhanLoai); this.groupEdit.Controls.Add(this.txtCDate);
+            this.groupEdit.Controls.Add(this.chkTinhTrang); this.groupEdit.Controls.Add(this.chkChoPhepGhiDe); this.groupEdit.Controls.Add(this.lblNhanVien);
+            this.groupEdit.Controls.Add(this.lblUser); this.groupEdit.Controls.Add(this.lblPassword);
+            this.groupEdit.Controls.Add(this.lblFullName); this.groupEdit.Controls.Add(this.lblPhanLoai);
+            this.groupEdit.Controls.Add(this.lblCreated); this.groupEdit.Controls.Add(this.btnThem);
+            this.groupEdit.Controls.Add(this.btnLamMoi); this.groupEdit.Controls.Add(this.btnCapNhat);
+            this.groupEdit.Controls.Add(this.btnThoat);
+            this.groupEdit.Location = new System.Drawing.Point(12, 12); this.groupEdit.Name = "groupEdit";
+            this.groupEdit.Size = new System.Drawing.Size(430, 552); this.groupEdit.Text = "Tài khoản nhân viên GPB";
+            // cboNhanVien
+            this.cboNhanVien.Location = new System.Drawing.Point(125, 42); this.cboNhanVien.Name = "cboNhanVien"; this.cboNhanVien.Size = new System.Drawing.Size(280, 22);
+            this.cboNhanVien.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo) });
+            this.cboNhanVien.Properties.NullText = "-- Chọn nhân viên GPB --"; this.cboNhanVien.Properties.PopupView = this.gvNhanVien;
+            this.cboNhanVien.EditValueChanged += new System.EventHandler(this.cboNhanVien_EditValueChanged);
+            this.gvNhanVien.Columns.AddRange(new DevExpress.XtraGrid.Columns.GridColumn[] { this.colNVId, this.colNVMa, this.colNVHoTen, this.colNVLoai, this.colNVDaTaoUser });
+            this.gvNhanVien.FocusRectStyle = DevExpress.XtraGrid.Views.Grid.DrawFocusRectStyle.RowFocus; this.gvNhanVien.Name = "gvNhanVien";
+            this.gvNhanVien.OptionsSelection.EnableAppearanceFocusedCell = false; this.gvNhanVien.OptionsView.ShowGroupPanel = false;
+            this.colNVId.Caption = "Mã BS"; this.colNVId.FieldName = "IDBS"; this.colNVId.Visible = true; this.colNVId.VisibleIndex = 0;
+            this.colNVMa.Caption = "Mã NV"; this.colNVMa.FieldName = "MaNhanVien"; this.colNVMa.Visible = true; this.colNVMa.VisibleIndex = 1;
+            this.colNVHoTen.Caption = "Họ tên"; this.colNVHoTen.FieldName = "HoTen"; this.colNVHoTen.Visible = true; this.colNVHoTen.VisibleIndex = 2; this.colNVHoTen.Width = 160;
+            this.colNVLoai.Caption = "Phân loại"; this.colNVLoai.FieldName = "TenPhanLoai"; this.colNVLoai.Visible = true; this.colNVLoai.VisibleIndex = 3;
+            this.colNVDaTaoUser.Caption = "Đã tạo user"; this.colNVDaTaoUser.FieldName = "DaTaoUser"; this.colNVDaTaoUser.Visible = true; this.colNVDaTaoUser.VisibleIndex = 4;
+            // labels/editors
+            this.lblNhanVien.Location = new System.Drawing.Point(20, 45); this.lblNhanVien.Name = "lblNhanVien"; this.lblNhanVien.Text = "Nhân viên GPB:";
+            this.lblUser.Location = new System.Drawing.Point(20, 84); this.lblUser.Name = "lblUser"; this.lblUser.Text = "Tên đăng nhập:";
+            this.txtUserID.Location = new System.Drawing.Point(125, 81); this.txtUserID.Name = "txtUserID"; this.txtUserID.Size = new System.Drawing.Size(280, 22);
+            this.lblPassword.Location = new System.Drawing.Point(20, 123); this.lblPassword.Name = "lblPassword"; this.lblPassword.Text = "Mật khẩu:";
+            this.txtMatKhau.Location = new System.Drawing.Point(125, 120); this.txtMatKhau.Name = "txtMatKhau"; this.txtMatKhau.Size = new System.Drawing.Size(280, 22); this.txtMatKhau.Properties.UseSystemPasswordChar = true;
+            this.lblFullName.Location = new System.Drawing.Point(20, 162); this.lblFullName.Name = "lblFullName"; this.lblFullName.Text = "Họ tên:";
+            this.txtTenUser.Location = new System.Drawing.Point(125, 159); this.txtTenUser.Name = "txtTenUser"; this.txtTenUser.Size = new System.Drawing.Size(280, 22); this.txtTenUser.Properties.ReadOnly = true;
+            this.lblPhanLoai.Location = new System.Drawing.Point(20, 201); this.lblPhanLoai.Name = "lblPhanLoai"; this.lblPhanLoai.Text = "Phân loại:";
+            this.txtPhanLoai.Location = new System.Drawing.Point(125, 198); this.txtPhanLoai.Name = "txtPhanLoai"; this.txtPhanLoai.Size = new System.Drawing.Size(280, 22); this.txtPhanLoai.Properties.ReadOnly = true;
+            this.lblCreated.Location = new System.Drawing.Point(20, 240); this.lblCreated.Name = "lblCreated"; this.lblCreated.Text = "Ngày tạo:";
+            this.txtCDate.Location = new System.Drawing.Point(125, 237); this.txtCDate.Name = "txtCDate"; this.txtCDate.Size = new System.Drawing.Size(280, 22); this.txtCDate.Properties.ReadOnly = true;
+            this.chkTinhTrang.Location = new System.Drawing.Point(123, 276); this.chkTinhTrang.Name = "chkTinhTrang"; this.chkTinhTrang.Size = new System.Drawing.Size(180, 22); this.chkTinhTrang.Properties.Caption = "Đang hoạt động";
+            this.chkChoPhepGhiDe.Location = new System.Drawing.Point(123, 299); this.chkChoPhepGhiDe.Name = "chkChoPhepGhiDe"; this.chkChoPhepGhiDe.Size = new System.Drawing.Size(245, 22); this.chkChoPhepGhiDe.Properties.Caption = "Cho phép ghi đè kết quả";
+            // buttons
+            this.btnThem.Location = new System.Drawing.Point(20, 330); this.btnThem.Name = "btnThem"; this.btnThem.Size = new System.Drawing.Size(105, 36); this.btnThem.Text = "Lưu"; this.btnThem.Click += new System.EventHandler(this.btnThem_Click);
+            this.btnLamMoi.Location = new System.Drawing.Point(137, 330); this.btnLamMoi.Name = "btnLamMoi"; this.btnLamMoi.Size = new System.Drawing.Size(105, 36); this.btnLamMoi.Text = "Thêm mới"; this.btnLamMoi.Click += new System.EventHandler(this.btnLamMoi_Click);
+            this.btnCapNhat.Location = new System.Drawing.Point(254, 330); this.btnCapNhat.Name = "btnCapNhat"; this.btnCapNhat.Size = new System.Drawing.Size(151, 36); this.btnCapNhat.Text = "Ngưng tài khoản"; this.btnCapNhat.Click += new System.EventHandler(this.btnCapNhat_Click);
+            this.btnThoat.Location = new System.Drawing.Point(300, 495); this.btnThoat.Name = "btnThoat"; this.btnThoat.Size = new System.Drawing.Size(105, 36); this.btnThoat.Text = "Đóng"; this.btnThoat.Click += new System.EventHandler(this.btnThoat_Click);
+            // grdUser
+            this.grdUser.Location = new System.Drawing.Point(454, 12); this.grdUser.MainView = this.gvUser; this.grdUser.Name = "grdUser"; this.grdUser.Size = new System.Drawing.Size(735, 552);
+            this.grdUser.ViewCollection.AddRange(new DevExpress.XtraGrid.Views.Base.BaseView[] { this.gvUser });
+            this.gvUser.Columns.AddRange(new DevExpress.XtraGrid.Columns.GridColumn[] { this.colUserLogin, this.colUserFullName, this.colUserEmployee, this.colUserLoai, this.colUserActive });
+            this.gvUser.GridControl = this.grdUser; this.gvUser.Name = "gvUser"; this.gvUser.OptionsBehavior.Editable = false; this.gvUser.OptionsView.ShowGroupPanel = false;
+            this.gvUser.FocusedRowChanged += new DevExpress.XtraGrid.Views.Base.FocusedRowChangedEventHandler(this.gvUser_FocusedRowChanged);
+            this.colUserLogin.Caption = "Tên đăng nhập"; this.colUserLogin.FieldName = "LoginName"; this.colUserLogin.Visible = true; this.colUserLogin.VisibleIndex = 0; this.colUserLogin.Width = 120;
+            this.colUserFullName.Caption = "Họ tên"; this.colUserFullName.FieldName = "FullName"; this.colUserFullName.Visible = true; this.colUserFullName.VisibleIndex = 1; this.colUserFullName.Width = 190;
+            this.colUserEmployee.Caption = "Mã nhân viên"; this.colUserEmployee.FieldName = "MaNhanVien"; this.colUserEmployee.Visible = true; this.colUserEmployee.VisibleIndex = 2; this.colUserEmployee.Width = 100;
+            this.colUserLoai.Caption = "Phân loại"; this.colUserLoai.FieldName = "TenPhanLoai"; this.colUserLoai.Visible = true; this.colUserLoai.VisibleIndex = 3; this.colUserLoai.Width = 110;
+            this.colUserActive.Caption = "Hoạt động"; this.colUserActive.FieldName = "IsActive"; this.colUserActive.Visible = true; this.colUserActive.VisibleIndex = 4; this.colUserActive.Width = 70;
             // frmUser
-            // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(573, 292);
-            this.Controls.Add(this.labelControl6);
-            this.Controls.Add(this.lstUser);
-            this.Controls.Add(this.btnLamMoi);
-            this.Controls.Add(this.txtGhiChu);
-            this.Controls.Add(this.labelControl5);
-            this.Controls.Add(this.chkTinhTrang);
-            this.Controls.Add(this.txtCDate);
-            this.Controls.Add(this.labelControl4);
-            this.Controls.Add(this.labelControl3);
-            this.Controls.Add(this.labelControl2);
-            this.Controls.Add(this.labelControl1);
-            this.Controls.Add(this.txtTenUser);
-            this.Controls.Add(this.txtMatKhau);
-            this.Controls.Add(this.txtUserID);
-            this.Controls.Add(this.btnThoat);
-            this.Controls.Add(this.btnCapNhat);
-            this.Controls.Add(this.btnThem);
-            this.Name = "frmUser";
-            this.Text = "Người dùng";
+            this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F); this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.ClientSize = new System.Drawing.Size(1202, 576); this.Controls.Add(this.groupEdit); this.Controls.Add(this.grdUser);
+            this.Name = "frmUser"; this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent; this.Text = "Quản lý người dùng PathoSoft";
             this.Load += new System.EventHandler(this.frmUser_Load);
-            ((System.ComponentModel.ISupportInitialize)(this.txtUserID.Properties)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtMatKhau.Properties)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtTenUser.Properties)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtCDate.Properties)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.chkTinhTrang.Properties)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtGhiChu.Properties)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.lstUser)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.groupEdit)).EndInit(); this.groupEdit.ResumeLayout(false); this.groupEdit.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.cboNhanVien.Properties)).EndInit(); ((System.ComponentModel.ISupportInitialize)(this.gvNhanVien)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtUserID.Properties)).EndInit(); ((System.ComponentModel.ISupportInitialize)(this.txtMatKhau.Properties)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtTenUser.Properties)).EndInit(); ((System.ComponentModel.ISupportInitialize)(this.txtPhanLoai.Properties)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtCDate.Properties)).EndInit(); ((System.ComponentModel.ISupportInitialize)(this.chkTinhTrang.Properties)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.chkChoPhepGhiDe.Properties)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.grdUser)).EndInit(); ((System.ComponentModel.ISupportInitialize)(this.gvUser)).EndInit();
             this.ResumeLayout(false);
-            this.PerformLayout();
-
         }
 
-        #endregion
-
+        private DevExpress.XtraEditors.GroupControl groupEdit;
+        private DevExpress.XtraEditors.SearchLookUpEdit cboNhanVien;
+        private PathoSoft.Controls.ExtraGridView gvNhanVien;
+        private DevExpress.XtraGrid.Columns.GridColumn colNVId;
+        private DevExpress.XtraGrid.Columns.GridColumn colNVMa;
+        private DevExpress.XtraGrid.Columns.GridColumn colNVHoTen;
+        private DevExpress.XtraGrid.Columns.GridColumn colNVLoai;
+        private DevExpress.XtraGrid.Columns.GridColumn colNVDaTaoUser;
+        private DevExpress.XtraEditors.TextEdit txtUserID;
+        private DevExpress.XtraEditors.TextEdit txtMatKhau;
+        private DevExpress.XtraEditors.TextEdit txtTenUser;
+        private DevExpress.XtraEditors.TextEdit txtPhanLoai;
+        private DevExpress.XtraEditors.TextEdit txtCDate;
+        private DevExpress.XtraEditors.CheckEdit chkTinhTrang;
+        private DevExpress.XtraEditors.CheckEdit chkChoPhepGhiDe;
+        private DevExpress.XtraEditors.LabelControl lblNhanVien;
+        private DevExpress.XtraEditors.LabelControl lblUser;
+        private DevExpress.XtraEditors.LabelControl lblPassword;
+        private DevExpress.XtraEditors.LabelControl lblFullName;
+        private DevExpress.XtraEditors.LabelControl lblPhanLoai;
+        private DevExpress.XtraEditors.LabelControl lblCreated;
         private DevExpress.XtraEditors.SimpleButton btnThem;
         private DevExpress.XtraEditors.SimpleButton btnLamMoi;
-        private DevExpress.XtraEditors.SimpleButton btnThoat;
-        private DevExpress.XtraEditors.TextEdit txtUserID;
-        private DevExpress.XtraEditors.LabelControl labelControl1;
-        private DevExpress.XtraEditors.TextEdit txtMatKhau;
-        private DevExpress.XtraEditors.LabelControl labelControl2;
-        private DevExpress.XtraEditors.TextEdit txtTenUser;
-        private DevExpress.XtraEditors.LabelControl labelControl3;
         private DevExpress.XtraEditors.SimpleButton btnCapNhat;
-        private DevExpress.XtraEditors.TextEdit txtCDate;
-        private DevExpress.XtraEditors.LabelControl labelControl4;
-        private DevExpress.XtraEditors.CheckEdit chkTinhTrang;
-        private DevExpress.XtraEditors.LabelControl labelControl5;
-        private DevExpress.XtraEditors.MemoEdit txtGhiChu;
-        private DevExpress.XtraEditors.ListBoxControl lstUser;
-        private DevExpress.XtraEditors.LabelControl labelControl6;
+        private DevExpress.XtraEditors.SimpleButton btnThoat;
+        private DevExpress.XtraGrid.GridControl grdUser;
+        private PathoSoft.Controls.ExtraGridView gvUser;
+        private DevExpress.XtraGrid.Columns.GridColumn colUserLogin;
+        private DevExpress.XtraGrid.Columns.GridColumn colUserFullName;
+        private DevExpress.XtraGrid.Columns.GridColumn colUserEmployee;
+        private DevExpress.XtraGrid.Columns.GridColumn colUserLoai;
+        private DevExpress.XtraGrid.Columns.GridColumn colUserActive;
     }
 }

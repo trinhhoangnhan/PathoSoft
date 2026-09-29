@@ -119,8 +119,71 @@ namespace DAO
 
                 DataTable result = new DataTable();
                 adapter.Fill(result);
+
+                if (!result.Columns.Contains("ViTriLayMau"))
+                    result.Columns.Add("ViTriLayMau", typeof(string));
+                if (!result.Columns.Contains("IDChiDinh"))
+                    result.Columns.Add("IDChiDinh", typeof(long));
+                if (!result.Columns.Contains("IDChiTietChiDinh"))
+                    result.Columns.Add("IDChiTietChiDinh", typeof(long));
+                if (!result.Columns.Contains("MaVaoVien"))
+                    result.Columns.Add("MaVaoVien", typeof(string));
+                if (!result.Columns.Contains("SlgMau"))
+                    result.Columns.Add("SlgMau", typeof(int));
+
+                if (result.Rows.Count > 0)
+                {
+                    bool closeAfterRead = conpk.State != ConnectionState.Open;
+                    try
+                    {
+                        if (closeAfterRead)
+                            conpk.Open();
+
+                        using (SqlCommand thongTinCommand = new SqlCommand(@"
+SELECT TOP (1)
+       ViTriLayMau,
+       IDChiDinh,
+       IDChiTietChiDinh,
+       SoNhapVien AS MaVaoVien,
+       SlgMau
+FROM dbo.GPB_NHANMAU
+WHERE SoTieuBan = @SoTieuBan;",
+                            conpk))
+                        {
+                            thongTinCommand.Parameters.Add("@SoTieuBan", SqlDbType.VarChar, 50).Value =
+                                (object)(SoTieuBan ?? string.Empty);
+                            using (SqlDataReader reader = thongTinCommand.ExecuteReader())
+                            {
+                                if (reader.Read())
+                                {
+                                    result.Rows[0]["ViTriLayMau"] = DbValue(reader, "ViTriLayMau", string.Empty);
+                                    result.Rows[0]["IDChiDinh"] = DbValue(reader, "IDChiDinh", DBNull.Value);
+                                    result.Rows[0]["IDChiTietChiDinh"] = DbValue(reader, "IDChiTietChiDinh", DBNull.Value);
+                                    result.Rows[0]["MaVaoVien"] = DbValue(reader, "MaVaoVien", string.Empty);
+                                    result.Rows[0]["SlgMau"] = DbValue(reader, "SlgMau", 1);
+                                }
+                            }
+                        }
+                    }
+                    catch (SqlException)
+                    {
+                        // Tương thích với cơ sở dữ liệu cũ trong thời gian chưa cập nhật đủ cột HIS.
+                        result.Rows[0]["ViTriLayMau"] = string.Empty;
+                    }
+                    finally
+                    {
+                        if (closeAfterRead && conpk.State == ConnectionState.Open)
+                            conpk.Close();
+                    }
+                }
                 return result;
             }
+        }
+
+        private static object DbValue(IDataRecord reader, string columnName, object defaultValue)
+        {
+            int ordinal = reader.GetOrdinal(columnName);
+            return reader.IsDBNull(ordinal) ? defaultValue : reader.GetValue(ordinal);
         }
         public static DataTable GetDSPPNhuom(SqlConnection conpk)
         {
@@ -269,17 +332,26 @@ namespace DAO
         public static DataTable GetURLHinh(string MaThamSo, SqlConnection conpk)
         {
             DataTable dtKQ = new DataTable();
-            string sp = "SELECT                        \n"
-                        + "	[MaThamSo]                  \n"
-                        + "    ,[MoTa]                   \n"
-                        + "    ,[GiaTri]                 \n"
-                        + "    ,[ChuongTrinh]            \n"
-                        + "    ,[GhiChu]                 \n"
-                        + "FROM                          \n"
-                        + "	[dbo].[utb_SYS_ThamSo]      \n"
-                        + "WHERE                         \n"
-                        + "	MaThamSo ='" + MaThamSo + "' \n";
-            dtKQ = Uit.it_SQL.getDataTable(sp, conpk);
+            const string sql = @"
+SELECT TOP (1)
+       MaThamSo,
+       MoTa,
+       GiaTri,
+       ChuongTrinh,
+       GhiChu,
+       BK,
+       BK1
+FROM dbo.utb_SYS_ThamSo
+WHERE MaThamSo = @MaThamSo
+ORDER BY CASE WHEN IDDoiTac = 0 THEN 0 ELSE 1 END, IDDoiTac;";
+            using (SqlCommand command = new SqlCommand(sql, conpk))
+            {
+                command.Parameters.Add("@MaThamSo", SqlDbType.VarChar, 50).Value = MaThamSo;
+                using (SqlDataAdapter adapter = new SqlDataAdapter(command))
+                {
+                    adapter.Fill(dtKQ);
+                }
+            }
             return dtKQ;
         }
 

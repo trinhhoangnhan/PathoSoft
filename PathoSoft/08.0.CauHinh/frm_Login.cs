@@ -222,10 +222,13 @@ namespace PathoSoft
             switch ((int)arrData[0])
             {
                 case hensu.OUT:
-                    // Ẩn form main thay vì đóng nó
-                    if (frm != null && !frm.IsDisposed)
+                    frmFromMain signedOutMain = frm;
+                    frm = null;
+                    if (signedOutMain != null && !signedOutMain.IsDisposed)
                     {
-                        frm.Hide();
+                        signedOutMain.SignOutEven -= new frmFromMain.DlgSingOut(frm_SingOutEven);
+                        signedOutMain.Close();
+                        signedOutMain.Dispose();
                     }
                     txtMatKhau.Text = string.Empty;
                     SetLoginStatus("Chưa đăng nhập", "Bạn đã đăng xuất. Vui lòng đăng nhập lại.", Color.DimGray);

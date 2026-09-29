@@ -64,7 +64,7 @@ namespace DAO
         public static DataTable GetNhanVienNhanMau(SqlConnection connection)
         {
             using (SqlCommand command = new SqlCommand(
-                "usp_GPB_DM_NHANVIEN_GetDangSuDung", connection))
+                "usp_GPB_NHANVIEN_GPB_GetDangSuDung", connection))
             using (SqlDataAdapter adapter = new SqlDataAdapter(command))
             {
                 command.CommandType = CommandType.StoredProcedure;

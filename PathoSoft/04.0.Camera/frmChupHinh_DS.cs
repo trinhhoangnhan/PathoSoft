@@ -16,6 +16,8 @@ using System.Drawing.Imaging;
 using System.Diagnostics;
 using System.Net.NetworkInformation;
 using System.Data.SqlClient;
+using DTO;
+using PathoSoft.Infrastructure;
 
 namespace PathoSoft
 {
@@ -114,9 +116,8 @@ namespace PathoSoft
         }
         public void getPathStrHinh(SqlConnection conpk)
         {
-            DataTable dtUrl = GetThongTinSearchBUS.GetURLHinh(hensu.URLHINH_CONF, conpk);
-            if (dtUrl != null)
-                sThuGoc = Convert.ToString(dtUrl.Rows[0]["GiaTri"]);
+            ImageStorageSettingDTO setting = ImageStorageSettingBUS.Get(conpk);
+            sThuGoc = setting.RootPath;
         }
 
         // --- Sự kiện Form ---
@@ -657,13 +658,10 @@ namespace PathoSoft
         }
         void CreateDir(DateTime NgNhan)
         {
-            DateTime dt = NgNhan;
-            string namthang = dt.Year.ToString() + Uit.it_String.Right("0" + dt.Month.ToString(), 2);
-            string urlNam = sThuGoc + "\\" + namthang.Substring(0, 4);
-            string urlThang = sThuGoc + "\\" + namthang.Substring(0, 4) + "\\" + namthang.Substring(2, 4);
-            if (!Directory.Exists(urlNam)) Directory.CreateDirectory(urlNam);
-            if (!Directory.Exists(urlThang)) Directory.CreateDirectory(urlThang);
-            UrlSave = urlThang + "\\";
+            ImageStorageSettingDTO setting = ImageStorageSettingBUS.Get(conpk);
+            sThuGoc = setting.RootPath;
+            UrlSave = ImageStorageService.EnsureStorageFolder(setting, NgNhan)
+                + Path.DirectorySeparatorChar;
         }
         void OnCaptureDone()
         {

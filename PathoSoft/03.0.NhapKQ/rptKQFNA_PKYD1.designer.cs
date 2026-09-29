@@ -78,6 +78,7 @@
             this.GroupHeader1 = new DevExpress.XtraReports.UI.GroupHeaderBand();
             this.ReportFooter = new DevExpress.XtraReports.UI.ReportFooterBand();
             this.GroupFooter2 = new DevExpress.XtraReports.UI.GroupFooterBand();
+            this.lblchuky = new DevExpress.XtraReports.UI.XRLabel();
             ((System.ComponentModel.ISupportInitialize)(this)).BeginInit();
             // 
             // Detail
@@ -662,6 +663,7 @@
             // GroupFooter2
             // 
             this.GroupFooter2.Controls.AddRange(new DevExpress.XtraReports.UI.XRControl[] {
+            this.lblchuky,
             this.xrLabel6,
             this.txtketluan,
             this.txtngaythang,
@@ -670,6 +672,20 @@
             this.GroupFooter2.HeightF = 169.7884F;
             this.GroupFooter2.Level = 1;
             this.GroupFooter2.Name = "GroupFooter2";
+            // 
+            // lblchuky
+            // 
+            this.lblchuky.Font = new DevExpress.Drawing.DXFont("Times New Roman", 11F);
+            this.lblchuky.ForeColor = System.Drawing.Color.Transparent;
+            this.lblchuky.LocationFloat = new DevExpress.Utils.PointFloat(409.537F, 96.58325F);
+            this.lblchuky.Name = "lblchuky";
+            this.lblchuky.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
+            this.lblchuky.SizeF = new System.Drawing.SizeF(183.3334F, 18.83334F);
+            this.lblchuky.StylePriority.UseFont = false;
+            this.lblchuky.StylePriority.UseForeColor = false;
+            this.lblchuky.StylePriority.UseTextAlignment = false;
+            this.lblchuky.Text = "chuky";
+            this.lblchuky.TextAlignment = DevExpress.XtraPrinting.TextAlignment.TopCenter;
             // 
             // rptKQFNA_PKYD1
             // 
@@ -743,5 +759,6 @@
         public DevExpress.XtraReports.UI.ReportFooterBand ReportFooter;
         private DevExpress.XtraReports.UI.GroupFooterBand GroupFooter2;
         private DevExpress.XtraReports.UI.XRLabel xrLabel9;
+        private DevExpress.XtraReports.UI.XRLabel lblchuky;
     }
 }

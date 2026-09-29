@@ -6,6 +6,9 @@ namespace DTO
 {
     public class TTXacNhanDTO
     {
+        public long? IDChiDinh { get; set; }
+        public string CodeBenhPham { get; set; }
+
         long? _IDChiTietChiDinh;
         public long? IDChiTietChiDinh
         {
@@ -232,6 +235,13 @@ namespace DTO
             set { _chatBP = value; }
         }
 
+        string _viTriLayMau;
+        public string ViTriLayMau
+        {
+            get { return _viTriLayMau; }
+            set { _viTriLayMau = value; }
+        }
+
         string _DienThoai;
         public string DienThoai
         {
@@ -375,5 +385,18 @@ namespace DTO
             get { return _NguoiNhan; }
             set { _NguoiNhan = value; }
         }
+    }
+
+    /// <summary>
+    /// Trạng thái mới nhất của hồ sơ tiếp nhận tại thời điểm thao tác.
+    /// Dùng để chặn cập nhật/hủy xác nhận khi đã có hoặc đã phát hành kết quả.
+    /// </summary>
+    public class TrangThaiTiepNhanDTO
+    {
+        public string SoTieuBan { get; set; }
+        public long? IDChiTietChiDinh { get; set; }
+        public bool TonTai { get; set; }
+        public bool CoKetQua { get; set; }
+        public bool DaPhatHanh { get; set; }
     }
 }

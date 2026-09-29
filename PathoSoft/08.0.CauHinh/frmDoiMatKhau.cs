@@ -63,6 +63,7 @@ namespace PathoSoft
                 CnPKham();
                 txtUserID.Text = UserDTO.LoginName;
                 txtTenUser.Text = UserDTO.Name;
+                LoadSigningAccount();
                 txtMatKhau.Focus();
             }
             catch (Exception ex)
@@ -242,6 +243,117 @@ WHERE IsActive = 1
         private void btnThoat_Click(object sender, EventArgs e)
         {
             this.Close();
+        }
+
+        private void LoadSigningAccount()
+        {
+            string loginName = Convert.ToString(UserDTO.LoginName).Trim();
+            if (string.IsNullOrWhiteSpace(loginName))
+                throw new InvalidOperationException("Không xác định được người dùng đang đăng nhập.");
+
+            DigitalSignatureConfigurationDTO item;
+            using (SqlConnection connection = new SqlConnection(PathoSoftDatabase.GetConnectionString()))
+            {
+                connection.Open();
+                item = DigitalSignatureBUS.GetCurrentUserMapping(loginName, connection);
+            }
+
+            txtLoginName.Text = loginName;
+            txtSsoUserName.Text = string.IsNullOrWhiteSpace(item.SsoPassword)
+                ? string.Empty : item.SsoUserName;
+            txtSsoPassword.Text = item.SsoPassword;
+            txtMappingType.Text = item.MappingType;
+            txtMappingUserId.Text = item.MappingUserId;
+            txtUserFullName.Text = string.IsNullOrWhiteSpace(item.UserFullName)
+                ? Convert.ToString(UserDTO.Name).Trim() : item.UserFullName;
+            txtCCCD.Text = item.CCCD;
+            txtSignatureType.Text = item.SignatureType.HasValue
+                ? item.SignatureType.Value.ToString() : string.Empty;
+            txtSignatureUserName.Text = item.SignatureUserName;
+            txtSignaturePassword.Text = item.SignaturePassword;
+            chkUserActive.Checked = item.UserIsActive;
+        }
+
+        private void txtMappingType_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            lblMappingUserId.Text = "Mã ánh xạ:";
+            switch (txtMappingType.Text)
+            {
+                case "HISUserId": txtMappingUserId.ToolTip = "Sys_Users.User_Id (số nguyên dương)"; break;
+                case "HISNhanVienId": txtMappingUserId.ToolTip = "NhanVien.Nhanvien_Id (số nguyên dương)"; break;
+                case "HISPatientId": txtMappingUserId.ToolTip = "DM_BenhNhan.BenhNhan_Id (số nguyên dương)"; break;
+                case "HINNOUserId": txtMappingUserId.ToolTip = "Mã tài khoản Portal"; break;
+                default: txtMappingUserId.ToolTip = "Sys_Users.User_Code (tên đăng nhập HIS)"; break;
+            }
+        }
+
+        private void btnTaiLaiTaiKhoanKy_Click(object sender, EventArgs e)
+        {
+            try { LoadSigningAccount(); }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Không tải được tài khoản ký",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void btnLuuTaiKhoanKy_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                // Xác thực mật khẩu PathoSoft trước khi thay đổi tài khoản ký hiện tại.
+                string loginName = Convert.ToString(UserDTO.LoginName).Trim();
+                string currentPassword = txtMatKhau.Text;
+                if (string.IsNullOrWhiteSpace(loginName) || string.IsNullOrWhiteSpace(currentPassword) ||
+                    !KiemTraMatKhauHienTai(loginName,
+                        Uit.it_Encryt.EncryptMD5(currentPassword, true)))
+                {
+                    MessageBox.Show("Nhập đúng mật khẩu PathoSoft hiện tại để lưu tài khoản ký.",
+                        "Tài khoản ký số", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    txtMatKhau.Focus();
+                    return;
+                }
+
+                int signatureType = 0;
+                string typeText = txtSignatureType.Text.Trim();
+                if (typeText.Length != 0 &&
+                    (!int.TryParse(typeText, out signatureType) || signatureType <= 0))
+                {
+                    MessageBox.Show("Signature type phải là số nguyên dương hoặc để trống.",
+                        "Tài khoản ký số", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    txtSignatureType.Focus();
+                    return;
+                }
+
+                DigitalSignatureConfigurationDTO item = new DigitalSignatureConfigurationDTO
+                {
+                    LoginName = loginName,
+                    SsoUserName = txtSsoUserName.Text.Trim(),
+                    SsoPassword = txtSsoPassword.Text,
+                    MappingType = txtMappingType.Text.Trim(),
+                    MappingUserId = txtMappingUserId.Text.Trim(),
+                    UserFullName = txtUserFullName.Text.Trim(),
+                    CCCD = txtCCCD.Text.Trim(),
+                    SignatureType = typeText.Length == 0 ? (int?)null : signatureType,
+                    SignatureUserName = txtSignatureUserName.Text.Trim(),
+                    SignaturePassword = txtSignaturePassword.Text,
+                    UserIsActive = chkUserActive.Checked
+                };
+
+                using (SqlConnection connection = new SqlConnection(PathoSoftDatabase.GetConnectionString()))
+                {
+                    connection.Open();
+                    DigitalSignatureBUS.SaveCurrentUserMapping(item, loginName, connection);
+                }
+                txtMatKhau.Text = string.Empty;
+                MessageBox.Show("Đã lưu tài khoản ký của người dùng hiện tại.",
+                    "Tài khoản ký số", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Không lưu được tài khoản ký số",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
 
         private void txtMatKhau_Validated(object sender, EventArgs e)

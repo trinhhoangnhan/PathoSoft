@@ -65,6 +65,34 @@ namespace BUS
             return TTXacNhanDAO.DeleteDaXacNhan(SoTieuBan, conpk);
         }
 
+        public static TrangThaiTiepNhanDTO GetTrangThaiTiepNhan(
+            string soTieuBan, SqlConnection conpk)
+        {
+            if (string.IsNullOrWhiteSpace(soTieuBan))
+            {
+                return new TrangThaiTiepNhanDTO
+                {
+                    SoTieuBan = string.Empty,
+                    TonTai = false
+                };
+            }
+
+            return TTXacNhanDAO.GetTrangThaiTiepNhan(
+                soTieuBan.Trim(), conpk);
+        }
+
+        public static bool HuyXacNhanLocal(string soTieuBan,
+            long idChiTietChiDinh, SqlConnection conpk)
+        {
+            if (string.IsNullOrWhiteSpace(soTieuBan))
+                throw new ArgumentException("Số tiêu bản không hợp lệ.");
+            if (idChiTietChiDinh <= 0)
+                throw new ArgumentException("ID chi tiết chỉ định HIS không hợp lệ.");
+
+            return TTXacNhanDAO.HuyXacNhanLocal(
+                soTieuBan.Trim(), idChiTietChiDinh, conpk);
+        }
+
         public static DataTable GetMax(int LoaiSo, int Nam, int Thang, SqlConnection conpk)
         {
             return TTXacNhanDAO.GetMax(LoaiSo, Nam, Thang, conpk);

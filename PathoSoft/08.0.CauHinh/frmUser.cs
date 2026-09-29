@@ -1,354 +1,187 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
+using System;
 using System.Data;
 using System.Data.SqlClient;
-using System.Drawing;
-using System.Linq;
+using System.Globalization;
 using System.Text;
-//using System.Threading.Tasks;
 using System.Windows.Forms;
 using BUS;
+using DevExpress.XtraEditors;
 using DTO;
 
 namespace PathoSoft
 {
-    public partial class frmUser : Form
+    public partial class frmUser : XtraForm
     {
+        private int _userId;
+        private bool _loading;
+
         public frmUser()
         {
             InitializeComponent();
         }
 
-        public static string _strConnectPK;
-        SqlConnection conpk;
-        private bool _isLoadingUser;
-
-        public void getConnectStringPK()
+        private void frmUser_Load(object sender, EventArgs e)
         {
-            string _sConnection = DTO.PathoSoftDatabase.GetConnectionString();
-            _strConnectPK = _sConnection;
+            ReloadData();
+            ClearForm();
         }
 
-        public void CnPKham()
+        private void ReloadData()
         {
-            if (conpk == null || conpk.State == ConnectionState.Closed)
+            using (SqlConnection connection = new SqlConnection(PathoSoftDatabase.GetConnectionString()))
             {
-                getConnectStringPK();
-                conpk = new SqlConnection();
-                conpk = Uit.it_Conn.getConnect(_strConnectPK);
+                connection.Open();
+                DataTable employees = NhanVienGPBBUS.GetDangSuDung(connection);
+                cboNhanVien.Properties.DataSource = employees;
+                cboNhanVien.Properties.ValueMember = "IDBS";
+                cboNhanVien.Properties.DisplayMember = "HoTen";
+                grdUser.DataSource = NhanVienGPBBUS.GetUsers(connection);
             }
         }
 
-        private void frmUser_Load(object sender, EventArgs e)
+        private void ClearForm()
         {
-            CnPKham();
-            LoadUserList();
-            ClearFormForNewUser();
-        }
-
-        private void ClearFormForNewUser()
-        {
-            _isLoadingUser = true;
+            _loading = true;
+            _userId = 0;
+            cboNhanVien.EditValue = null;
             txtUserID.Text = string.Empty;
             txtMatKhau.Text = string.Empty;
             txtTenUser.Text = string.Empty;
-            txtGhiChu.Text = string.Empty;
+            txtPhanLoai.Text = string.Empty;
             txtCDate.Text = DateTime.Now.ToString("dd/MM/yyyy HH:mm");
             chkTinhTrang.Checked = true;
-            txtMatKhau.Enabled = true;
-            btnThem.Text = "Thêm";
-            lstUser.UnSelectAll();
-            _isLoadingUser = false;
-
-            txtUserID.Focus();
+            chkChoPhepGhiDe.Checked = false;
+            txtUserID.Properties.ReadOnly = false;
+            _loading = false;
         }
 
-        private void LoadUserList()
+        private void cboNhanVien_EditValueChanged(object sender, EventArgs e)
         {
-            const string sql = @"SELECT LoginName
-                                 FROM dbo.GPB_PQ_User
-                                 ORDER BY LoginName";
-
-            using (SqlDataAdapter da = new SqlDataAdapter(sql, conpk))
+            if (_loading || cboNhanVien.EditValue == null) return;
+            DataRowView selected = cboNhanVien.GetSelectedDataRow() as DataRowView;
+            if (selected == null) return;
+            txtTenUser.Text = Convert.ToString(selected["HoTen"]);
+            txtPhanLoai.Text = Convert.ToString(selected["TenPhanLoai"]);
+            chkChoPhepGhiDe.Enabled = selected["ChoPhepGhiDe"] != DBNull.Value &&
+                Convert.ToBoolean(selected["ChoPhepGhiDe"]);
+            if (!chkChoPhepGhiDe.Enabled) chkChoPhepGhiDe.Checked = false;
+            if (_userId == 0)
             {
-                DataTable dt = new DataTable();
-                da.Fill(dt);
-                lstUser.DataSource = dt;
-                lstUser.DisplayMember = "LoginName";
-                lstUser.ValueMember = "LoginName";
+                txtUserID.Text = TaoTenDangNhap(Convert.ToString(selected["HoTen"]));
             }
         }
 
-        private void LoadUserDetail(string userId)
+        private static string TaoTenDangNhap(string hoTen)
         {
-            DataTable dt = GetUserById(userId);
+            if (string.IsNullOrWhiteSpace(hoTen)) return string.Empty;
 
-            if (dt.Rows.Count <= 0)
+            string normalized = hoTen.Trim().Normalize(NormalizationForm.FormD);
+            StringBuilder plain = new StringBuilder(normalized.Length);
+            foreach (char character in normalized)
             {
-                btnThem.Text = "Thêm";
-                txtMatKhau.Text = "";
-                txtTenUser.Text = "";
-                txtGhiChu.Text = "";
-                txtCDate.Text = DateTime.Now.ToString("dd/MM/yyyy HH:mm");
-                chkTinhTrang.Checked = true;
-                txtMatKhau.Enabled = true;
-                return;
+                UnicodeCategory category = CharUnicodeInfo.GetUnicodeCategory(character);
+                if (category == UnicodeCategory.NonSpacingMark) continue;
+                if (character == 'đ') plain.Append('d');
+                else if (character == 'Đ') plain.Append('D');
+                else if (char.IsLetterOrDigit(character) || char.IsWhiteSpace(character))
+                    plain.Append(character);
             }
 
-            btnThem.Text = "Cập nhật";
-            txtMatKhau.Text = Uit.it_Encryt.DecryptMD5(dt.Rows[0]["Passwork"].ToString(), true);
-            txtTenUser.Text = dt.Rows[0]["FullName"] == DBNull.Value ? string.Empty : dt.Rows[0]["FullName"].ToString();
-            txtGhiChu.Text = dt.Rows[0]["UpdatedBy"] == DBNull.Value ? string.Empty : dt.Rows[0]["UpdatedBy"].ToString();
-            txtCDate.Text = dt.Rows[0]["CreatedDate"] == DBNull.Value ? DateTime.Now.ToString("dd/MM/yyyy HH:mm") : Convert.ToDateTime(dt.Rows[0]["CreatedDate"]).ToString("dd/MM/yyyy HH:mm");
-            chkTinhTrang.Checked = dt.Rows[0]["IsActive"] != DBNull.Value && Convert.ToBoolean(dt.Rows[0]["IsActive"]);
-            txtMatKhau.Enabled = false;
+            string[] parts = plain.ToString().Normalize(NormalizationForm.FormC)
+                .Split(new[] { ' ', '\t', '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries);
+            if (parts.Length == 0) return string.Empty;
+
+            StringBuilder loginName = new StringBuilder(parts[parts.Length - 1].ToLowerInvariant());
+            for (int i = 0; i < parts.Length - 1; i++)
+            {
+                if (parts[i].Length > 0)
+                    loginName.Append(char.ToLowerInvariant(parts[i][0]));
+            }
+            return loginName.ToString();
+        }
+
+        private void gvUser_FocusedRowChanged(object sender,
+            DevExpress.XtraGrid.Views.Base.FocusedRowChangedEventArgs e)
+        {
+            DataRow row = gvUser.GetFocusedDataRow();
+            if (row == null) return;
+            _loading = true;
+            _userId = Convert.ToInt32(row["UserID"]);
+            cboNhanVien.EditValue = row["IDBS"] == DBNull.Value ? null : row["IDBS"];
+            txtUserID.Text = Convert.ToString(row["LoginName"]);
+            txtMatKhau.Text = string.Empty;
+            txtTenUser.Text = Convert.ToString(row["FullName"]);
+            txtPhanLoai.Text = Convert.ToString(row["TenPhanLoai"]);
+            txtCDate.Text = row["CreatedDate"] == DBNull.Value ? string.Empty
+                : Convert.ToDateTime(row["CreatedDate"]).ToString("dd/MM/yyyy HH:mm");
+            chkTinhTrang.Checked = row["IsActive"] != DBNull.Value && Convert.ToBoolean(row["IsActive"]);
+            chkChoPhepGhiDe.Checked = row["ChoPhepGhiDe"] != DBNull.Value && Convert.ToBoolean(row["ChoPhepGhiDe"]);
+            chkChoPhepGhiDe.Enabled = row["QuyenGhiDeNhanSu"] != DBNull.Value && Convert.ToBoolean(row["QuyenGhiDeNhanSu"]);
+            txtUserID.Properties.ReadOnly = true;
+            _loading = false;
         }
 
         private void btnThem_Click(object sender, EventArgs e)
         {
             try
             {
-                string UserID = txtUserID.Text.Trim();
-                string MatKhau = Uit.it_Encryt.EncryptMD5(txtMatKhau.Text, true);
-                string TenUser = txtTenUser.Text.Trim();
-                string ghiChu = txtGhiChu.Text.Trim();
-                int tinhTrang = chkTinhTrang.Checked ? 0 : 1;
-                DateTime cDate;
-
-                if (string.IsNullOrWhiteSpace(UserID))
+                // Tên này được lưu đồng thời vào LoginName và UserName; mã nhân viên lấy từ danh mục GPB.
+                string loginName = txtUserID.Text.Trim();
+                string encrypted = string.IsNullOrWhiteSpace(txtMatKhau.Text) ? null
+                    : Uit.it_Encryt.EncryptMD5(txtMatKhau.Text, true);
+                using (SqlConnection connection = new SqlConnection(PathoSoftDatabase.GetConnectionString()))
                 {
-                    MessageBox.Show("Vui lòng nhập tên đăng nhập.");
-                    txtUserID.Focus();
-                    return;
-                }
-
-                if (string.IsNullOrWhiteSpace(TenUser))
-                {
-                    MessageBox.Show("Vui lòng nhập tên người dùng.");
-                    txtTenUser.Focus();
-                    return;
-                }
-
-                if (string.IsNullOrWhiteSpace(txtMatKhau.Text))
-                {
-                    MessageBox.Show("Vui lòng nhập mật khẩu.");
-                    txtMatKhau.Focus();
-                    return;
-                }
-
-                //if (!DateTime.TryParse(txtCDate.Text, out cDate))
-                //{
-                //    MessageBox.Show("Ngày tạo không hợp lệ.");
-                //    txtCDate.Focus();
-                //    return;
-                //}
-
-                DataTable dt = new DataTable();
-                dt = KQBUS.check_User(UserID, conpk);
-                bool rs;
-                if (dt.Rows.Count > 0)
-                {
-                    
-                    rs = KQBUS.upd_User(UserID, MatKhau, TenUser, tinhTrang, ghiChu, conpk);
-                    if (rs)
+                    connection.Open();
+                    NhanVienGPBBUS.SaveUser(new GPBUserDTO
                     {
-                       
-                        MessageBox.Show("Cập nhật người dùng thành công");
-                    }
-                    else
-                    {
-                        MessageBox.Show("Cập nhật người dùng thất bại");
-                    }
+                        UserID = _userId,
+                        IDBS = Convert.ToString(cboNhanVien.EditValue),
+                        LoginName = loginName,
+                        PasswordHash = encrypted,
+                        IsActive = chkTinhTrang.Checked,
+                        ChoPhepGhiDe = chkChoPhepGhiDe.Checked,
+                        UpdatedBy = UserDTO.LoginName
+                    }, connection);
                 }
-                else
-                {
-                    
-                    rs = KQBUS.ins_User(UserID, MatKhau, TenUser,  tinhTrang, ghiChu, conpk);
-                    if (rs)
-                    {
-                       
-                        MessageBox.Show("Thêm người dùng thành công");
-                    }
-                    else
-                    {
-                        MessageBox.Show("Thêm người dùng thất bại");
-                    }
-                }               
-                
+                XtraMessageBox.Show(_userId == 0 ? "Đã tạo tài khoản." : "Đã cập nhật tài khoản.",
+                    "Người dùng", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                ReloadData();
+                ClearForm();
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.Message);                
+                XtraMessageBox.Show(ex.Message, "Không thể lưu người dùng",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
-        }
-
-        private void ReloadUserUI(string userId)
-        {
-            LoadUserList();
-
-            _isLoadingUser = true;
-            txtUserID.Text = userId;
-            lstUser.SelectedValue = userId;
-            _isLoadingUser = false;
-
-            LoadUserDetail(userId);
-        }
-
-        private DataTable GetUserById(string userId)
-        {
-            const string sql = @"SELECT UserID, LoginName, UserName, FullName, CreatedDate, IsActive, UpdatedBy, Passwork
-                                 FROM dbo.GPB_PQ_User
-                                 WHERE LoginName = @UserID";
-
-            using (SqlCommand cmd = new SqlCommand(sql, conpk))
-            {
-                cmd.Parameters.Add("@UserID", SqlDbType.VarChar, 50).Value = userId;
-                using (SqlDataAdapter da = new SqlDataAdapter(cmd))
-                {
-                    DataTable dt = new DataTable();
-                    da.Fill(dt);
-                    return dt;
-                }
-            }
-        }
-   
-        private void btnThoat_Click(object sender, EventArgs e)
-        {
-            this.Close();
-        }
-
-        private void txtUserID_EditValueChanged(object sender, EventArgs e)
-        {
-            
         }
 
         private void btnCapNhat_Click(object sender, EventArgs e)
         {
+            if (_userId <= 0)
+            {
+                XtraMessageBox.Show("Chưa chọn tài khoản cần ngưng.");
+                return;
+            }
+            if (XtraMessageBox.Show("Ngưng sử dụng tài khoản đã chọn?", "Xác nhận",
+                MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes) return;
             try
             {
-                string userId = txtUserID.Text.Trim();
-                if (string.IsNullOrWhiteSpace(userId))
+                using (SqlConnection connection = new SqlConnection(PathoSoftDatabase.GetConnectionString()))
                 {
-                    MessageBox.Show("Vui lòng nhập người dùng cần xóa.");
-                    txtUserID.Focus();
-                    return;
+                    connection.Open();
+                    NhanVienGPBBUS.DeactivateUser(_userId, UserDTO.LoginName, connection);
                 }
-
-                DataTable dt = KQBUS.check_User(userId, conpk);
-                if (dt.Rows.Count <= 0)
-                {
-                    MessageBox.Show("Người dùng không tồn tại.");
-                    return;
-                }
-
-                if (MessageBox.Show("Bạn có chắc muốn xóa người dùng này không?", "Xác nhận", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
-                {
-                    return;
-                }
-
-                using (SqlTransaction tran = conpk.BeginTransaction())
-                {
-                    try
-                    {
-                        int userPkId = GetUserPkIdByLoginName(userId, conpk, tran);
-                        if (userPkId <= 0)
-                        {
-                            throw new Exception("Không tìm thấy người dùng.");
-                        }
-
-                        using (SqlCommand cmd = new SqlCommand("DELETE FROM dbo.GPB_PQ_UserActionPermission WHERE UserID = @UserID", conpk, tran))
-                        {
-                            cmd.Parameters.AddWithValue("@UserID", userPkId);
-                            cmd.ExecuteNonQuery();
-                        }
-
-                        using (SqlCommand cmd = new SqlCommand("DELETE FROM dbo.GPB_PQ_UserFunctionPermission WHERE UserID = @UserID", conpk, tran))
-                        {
-                            cmd.Parameters.AddWithValue("@UserID", userPkId);
-                            cmd.ExecuteNonQuery();
-                        }
-
-                        using (SqlCommand cmd = new SqlCommand("DELETE FROM dbo.GPB_PQ_User WHERE LoginName = @UserID", conpk, tran))
-                        {
-                            cmd.Parameters.AddWithValue("@UserID", userId);
-                            int affected = cmd.ExecuteNonQuery();
-                            if (affected <= 0)
-                            {
-                                throw new Exception("Không xóa được người dùng.");
-                            }
-                        }
-
-                        tran.Commit();
-                    }
-                    catch
-                    {
-                        tran.Rollback();
-                        throw;
-                    }
-                }
-
-                MessageBox.Show("Xóa người dùng và phân quyền liên quan thành công.");
-                txtUserID.Text = string.Empty;
-                txtMatKhau.Text = string.Empty;
-                txtTenUser.Text = string.Empty;
-                txtGhiChu.Text = string.Empty;
-                txtCDate.Text = DateTime.Now.ToString("dd/MM/yyyy HH:mm");
-                chkTinhTrang.Checked = true;
-                txtMatKhau.Enabled = true;
-                btnThem.Text = "Thêm";
-                LoadUserList();
-                ClearFormForNewUser();
+                ReloadData();
+                ClearForm();
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.Message);
+                XtraMessageBox.Show(ex.Message, "Không thể ngưng tài khoản",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
-        private void btnLamMoi_Click(object sender, EventArgs e)
-        {
-            ClearFormForNewUser();
-        }
-
-        private void txtUserID_Validated(object sender, EventArgs e)
-        {
-            if (_isLoadingUser)
-            {
-                return;
-            }
-
-            string UserID = txtUserID.Text.Trim();
-            LoadUserDetail(UserID);
-        }
-
-        private void lstUser_SelectedIndexChanged(object sender, EventArgs e)
-        {
-            if (lstUser.SelectedValue == null)
-            {
-                return;
-            }
-
-            string userId = lstUser.SelectedValue.ToString();
-            if (string.IsNullOrWhiteSpace(userId))
-            {
-                return;
-            }
-
-            _isLoadingUser = true;
-            txtUserID.Text = userId;
-            _isLoadingUser = false;
-            LoadUserDetail(userId);
-        }
-
-        private int GetUserPkIdByLoginName(string loginName, SqlConnection connection, SqlTransaction tran)
-        {
-            using (SqlCommand cmd = new SqlCommand("SELECT UserID FROM dbo.GPB_PQ_User WHERE LoginName = @LoginName", connection, tran))
-            {
-                cmd.Parameters.AddWithValue("@LoginName", loginName);
-                object value = cmd.ExecuteScalar();
-                return value == null || value == DBNull.Value ? 0 : Convert.ToInt32(value);
-            }
-        }
+        private void btnLamMoi_Click(object sender, EventArgs e) { ClearForm(); }
+        private void btnThoat_Click(object sender, EventArgs e) { Close(); }
     }
 }

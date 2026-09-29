@@ -1,6 +1,8 @@
 ﻿using BUS;
 using DevExpress.XtraEditors;
+using DTO;
 using PathoSoft.Helpers;
+using PathoSoft.Infrastructure;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -1808,33 +1810,22 @@ namespace PathoSoft
         }
         public void getPathStrHinh(System.Data.SqlClient.SqlConnection cnn)
         {
-            var dt = GetThongTinSearchBUS.GetURLHinh(hensu.URLHINH_CONF, cnn);
-            if (dt != null && dt.Rows.Count > 0)
-            {
-                sThuGoc = Convert.ToString(dt.Rows[0]["GiaTri"]);
-            }
+            ImageStorageSettingDTO setting = ImageStorageSettingBUS.Get(cnn);
+            sThuGoc = setting.RootPath;
         }
         private void CreateDir(DateTime NgNhan)
         {
             try
             {
-                DateTime dt = NgNhan == default ? DateTime.Today : NgNhan;
-                string urlNam = Path.Combine(sThuGoc, dt.Year.ToString());
-                string urlThang = Path.Combine(urlNam, dt.ToString("yyMM"));
-                if (!Directory.Exists(urlNam))
-                {
-                    Directory.CreateDirectory(urlNam);
-                }
-                if (!Directory.Exists(urlThang))
-                {
-                    Directory.CreateDirectory(urlThang);
-                }
-                UrlSave = urlThang + Path.DirectorySeparatorChar;
+                ImageStorageSettingDTO setting = ImageStorageSettingBUS.Get(conpk);
+                sThuGoc = setting.RootPath;
+                UrlSave = ImageStorageService.EnsureStorageFolder(setting, NgNhan)
+                    + Path.DirectorySeparatorChar;
             }
             catch (Exception ex)
             {
+                UrlSave = string.Empty;
                 XtraMessageBox.Show($"Lỗi tạo thư mục lưu trữ: {ex.Message}", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                UrlSave = Path.Combine(sThuGoc, DateTime.Today.Year.ToString(), DateTime.Today.ToString("yyMM")) + Path.DirectorySeparatorChar;
             }
         }
         public void ReloadImage(string urlTemp, string urlSer)

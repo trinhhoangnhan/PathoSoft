@@ -61,6 +61,10 @@ namespace PathoSoft
         // Khóa duy nhất của chỉ định HIS đang chọn. Giá trị này được lưu cùng hồ sơ GPB
         // để xác nhận/phát hành có thể cập nhật đúng bản ghi bên HIS.
         private long _selectedHISChiDinhId = 0;
+        private long _selectedHISOrderId = 0;
+        private string _selectedCodeBenhPham = string.Empty;
+        private int _selectedLoaiDichVuId = 0;
+        private bool _dangGanDichVu;
         private string _selectedSoNhapVien = string.Empty;
         private int _selectedLoaiBenhNhan = 1;
         private string _selectedBacSiChiDinh = string.Empty;
@@ -161,10 +165,17 @@ namespace PathoSoft
             comHoaChatNhuom.EditValue = "2";
             _selectedYeuCauId = 0;
             _selectedHISChiDinhId = 0;
+            _selectedHISOrderId = 0;
+            _selectedCodeBenhPham = string.Empty;
+            _selectedLoaiDichVuId = 0;
             _selectedSoNhapVien = string.Empty;
             _selectedLoaiBenhNhan = 1;
             _selectedBacSiChiDinh = string.Empty;
             _selectedNgayChiDinh = null;
+            txtIDChiDinh.Text = string.Empty;
+            txtIDChiTietChiDinh.Text = string.Empty;
+            txtMaVaoVien.Text = string.Empty;
+            txtSoHS.Text = string.Empty;
 
             try
             {
@@ -179,89 +190,8 @@ namespace PathoSoft
                     "Lỗi tải dữ liệu", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
             btnXacNhan.Enabled = false;
-            btnUpdInf_BN.Enabled = trangThai != 0;
-        }
-
-        // Kích thước/font được gán ngay trước mỗi lần Show popup.
-        // Height = 0: DevExpress tự tính chiều cao theo nội dung.
-        private int _popupSoTiepTheoWidth = 650;
-        private int _popupSoTiepTheoHeight = 0;
-        private float _popupSoTiepTheoFontSize = 12F;
-
-        /// <summary>
-        /// Hiển thị popup không modal cho biết số tiếp theo theo GPB_SOMAX.
-        /// Có thể tùy chỉnh Width, Height và FontSize ngay khi gọi hàm.
-        /// Height = 0 sẽ tự động tính chiều cao theo số dòng dữ liệu.
-        /// </summary>
-        private void ShowPopupSoTiepTheo(int width = 650, int height = 0, float fontSize = 12F)
-        {
-            try
-            {
-                // Chặn các giá trị quá nhỏ gây popup khó đọc.
-                _popupSoTiepTheoWidth = Math.Max(650, width);
-                _popupSoTiepTheoHeight = height <= 0 ? 0 : Math.Max(180, height);
-                _popupSoTiepTheoFontSize = Math.Max(8F, fontSize);
-
-                // Nếu không truyền Height thì để AlertControl tự tính chiều cao.
-                alertSoTiepTheo.AutoHeight = (_popupSoTiepTheoHeight == 0);
-
-                // Cho phép tùy chỉnh cỡ chữ ngay khi Show.
-                alertSoTiepTheo.AppearanceCaption.Font =
-                    new Font("Tahoma", _popupSoTiepTheoFontSize, FontStyle.Bold);
-                alertSoTiepTheo.AppearanceCaption.Options.UseFont = true;
-
-                alertSoTiepTheo.AppearanceText.Font =
-                    new Font("Tahoma", _popupSoTiepTheoFontSize, FontStyle.Regular);
-                alertSoTiepTheo.AppearanceText.Options.UseFont = true;
-
-                alertSoTiepTheo.AppearanceHotTrackedText.Font =
-                    new Font("Tahoma", _popupSoTiepTheoFontSize, FontStyle.Regular);
-                alertSoTiepTheo.AppearanceHotTrackedText.Options.UseFont = true;
-
-                CnPKham();
-                DataTable dt = TTXacNhanBUS.GetDanhSachSoTiepTheo(conpk);
-
-                if (dt == null || dt.Rows.Count == 0)
-                    return;
-
-                // AlertControl hiển thị HTML để bảo đảm mỗi loại số luôn nằm trên 1 dòng.
-                List<string> dongSoTiepTheo = new List<string>();
-                foreach (DataRow row in dt.Rows)
-                {
-                    string tenLoaiSo = Convert.ToString(row["TenLoaiSo"]);
-                    int soTiepTheo = Uit.it_Parse.ToInteger(row["SoTiepTheo"]);
-                    int soMax = Uit.it_Parse.ToInteger(row["SoMax"]);
-
-                    dongSoTiepTheo.Add(string.Format(
-                        "<b>{0}</b>: {1} &nbsp;&nbsp;(Max hiện tại: {2})",
-                        tenLoaiSo, soTiepTheo, soMax));
-                }
-
-                string noiDungPopup = string.Join("<br>", dongSoTiepTheo.ToArray());
-
-                alertSoTiepTheo.Show(
-                    this,
-                    "SỐ TIÊU BẢN TIẾP THEO",
-                    noiDungPopup);
-            }
-            catch (Exception ex)
-            {
-                // Popup chỉ mang tính thông báo nên không làm gián đoạn luồng tiếp nhận.
-                Debug.WriteLine("Không đọc được DỮU LIỆU: " + ex.Message);
-            }
-        }
-
-        /// <summary>
-        /// Cho phép đặt chính xác kích thước popup trước khi hiển thị.
-        /// Nếu Height = 0 thì giữ chiều cao do AutoHeight tính toán.
-        /// </summary>
-        private void alertSoTiepTheo_BeforeFormShow(object sender, DevExpress.XtraBars.Alerter.AlertFormEventArgs e)
-        {
-            int popupHeight = _popupSoTiepTheoHeight > 0
-                ? _popupSoTiepTheoHeight
-                : e.AlertForm.Height;
-
-            e.AlertForm.Size = new Size(_popupSoTiepTheoWidth, popupHeight);
+            btnUpdInf_BN.Enabled = false;
+            btnHuyXacNhan.Enabled = false;
         }
 
         DataRow drForcus;
@@ -272,14 +202,16 @@ namespace PathoSoft
             xn.IDChiTietChiDinh = _selectedHISChiDinhId > 0
                 ? (long?)_selectedHISChiDinhId
                 : null;
+            xn.IDChiDinh = _selectedHISOrderId > 0 ? (long?)_selectedHISOrderId : null;
+            xn.CodeBenhPham = _selectedCodeBenhPham;
 
             xn.SoHS = txtSoHS.Text;
-            xn.SoBN =  txtSoBN.Text ;
+            xn.SoBN =  "" ;
             xn.SoNV = _selectedSoNhapVien;
             xn.LoaiBN = _selectedLoaiBenhNhan.ToString();//1: ngoai tru; 2: noi tru; 3: mien giam; 4: chuong trinh; 5: ksk
             xn.HoTen =  txtHoTen.Text ;
             xn.NamSinh =  txtNS.Text;
-            xn.Tuoi =  txtNS.Text;
+            xn.Tuoi = txtTuoi.Text;
             xn.Gioi =  radGioiTinh.EditValue.ToString();
             xn.Nghe =  "-" ;
             xn.Diachi =  txtdiachi.Text ;
@@ -294,6 +226,7 @@ namespace PathoSoft
             xn.ChuanDoan =  txtChuanDoan.Text ;
 
             xn.ChatBP =  txtChatBP.Text ;
+            xn.ViTriLayMau = txtViTriLayMau.Text;
             xn.SlgLo = Uit.it_Parse.ToInteger(txtSlgLo.Text);
             xn.IDMoTang = DefaultMoTangId;
             xn.TenDViChiDinh =  comDVChiDinh.Text ;
@@ -415,7 +348,7 @@ namespace PathoSoft
             comDSDoiTac.Properties.ReadOnly = true;
             comDSDoiTac.TabStop = false;
 
-            comDichVu.Properties.DataSource = GetThongTinSearchBUS.GetDsDVuCoGia(DefaultDoiTacId, conpk);
+            NapDanhSachDichVu(0);
 
             LoadDanhMucTiepNhan();
 
@@ -426,7 +359,6 @@ namespace PathoSoft
             SetSelectedMarkersByIDString("2");
             firtLoad = false;
             LoadDanhSachTheoTrangThai();
-            ShowPopupSoTiepTheo();
         }
 
         private void LoadDanhMucTiepNhan()
@@ -449,6 +381,70 @@ namespace PathoSoft
                 kichThuocMau, "IDKichThuocMau");
 
             ApplyDefaultDanhMucTiepNhan();
+            SetDefaultNguoiNhan();
+        }
+
+        private void SetDefaultNguoiNhan()
+        {
+            DataTable table = comNguoiNhan.Properties.DataSource as DataTable;
+            if (table == null || !table.Columns.Contains("MaNhanVien"))
+                return;
+
+            string[] maCanTim =
+            {
+                DTO.UserDTO.LoginName ?? string.Empty,
+                DTO.UserDTO.Id ?? string.Empty
+            };
+
+            foreach (string ma in maCanTim)
+            {
+                if (string.IsNullOrWhiteSpace(ma))
+                    continue;
+
+                DataRow row = table.AsEnumerable().FirstOrDefault(r =>
+                    string.Equals(Convert.ToString(r["MaNhanVien"]).Trim(),
+                        ma.Trim(), StringComparison.OrdinalIgnoreCase));
+                if (row != null)
+                {
+                    comNguoiNhan.EditValue = Convert.ToString(row["MaNhanVien"]);
+                    return;
+                }
+            }
+
+            if (table.Columns.Contains("HoTen") &&
+                !string.IsNullOrWhiteSpace(DTO.UserDTO.Name))
+            {
+                DataRow row = table.AsEnumerable().FirstOrDefault(r =>
+                    string.Equals(Convert.ToString(r["HoTen"]).Trim(),
+                        DTO.UserDTO.Name.Trim(), StringComparison.OrdinalIgnoreCase));
+                if (row != null)
+                {
+                    comNguoiNhan.EditValue = Convert.ToString(row["MaNhanVien"]);
+                    return;
+                }
+            }
+
+            // Vẫn thể hiện đúng tài khoản đang đăng nhập nếu danh mục nhân viên
+            // chưa được đồng bộ mã tương ứng.
+            comNguoiNhan.EditValue = !string.IsNullOrWhiteSpace(DTO.UserDTO.LoginName)
+                ? DTO.UserDTO.LoginName
+                : DTO.UserDTO.Id;
+        }
+
+        private void NapDanhSachDichVu(int idLoaiDichVu)
+        {
+            DataTable source = GetThongTinSearchBUS.GetDsDVuCoGia(
+                DefaultDoiTacId, conpk);
+            if (source == null || idLoaiDichVu <= 0 ||
+                !source.Columns.Contains("IDLoaiDVu"))
+            {
+                comDichVu.Properties.DataSource = source;
+                return;
+            }
+
+            DataView view = new DataView(source);
+            view.RowFilter = "IDLoaiDVu = " + idLoaiDichVu.ToString(CultureInfo.InvariantCulture);
+            comDichVu.Properties.DataSource = view.ToTable();
         }
 
         private static int GetDefaultDanhMucId(DataTable table, string idColumn)
@@ -509,6 +505,28 @@ namespace PathoSoft
             }
         }
 
+        /// <summary>
+        /// Khi chọn dịch vụ cho hồ sơ chưa xác nhận, tự chọn kích thước mẫu có
+        /// MacDinh = 1 nếu người dùng chưa chọn. Không ghi đè lựa chọn thủ công
+        /// hoặc dữ liệu đã lưu của hồ sơ đã xác nhận.
+        /// </summary>
+        private void ApplyDefaultKichThuocMauIfEmpty()
+        {
+            if (_defaultKichThuocMauId <= 0 ||
+                Uit.it_Parse.ToInteger(comKichThuocMau.EditValue) > 0)
+                return;
+
+            _dangApDungDanhMucMacDinh = true;
+            try
+            {
+                comKichThuocMau.EditValue = _defaultKichThuocMauId;
+            }
+            finally
+            {
+                _dangApDungDanhMucMacDinh = false;
+            }
+        }
+
         private static object GetDanhMucEditValue(
             DataRow row, string columnName, int defaultId, bool useDefault)
         {
@@ -554,6 +572,34 @@ namespace PathoSoft
         private void btnTim_Click(object sender, EventArgs e)
         {
             LoadDanhSachTheoTrangThai();
+        }
+
+        private bool KiemTraNgayNhanMau()
+        {
+            if (datNgayLayMau.EditValue == null ||
+                datNgayNhanMau.EditValue == null)
+            {
+                XtraMessageBox.Show(
+                    "Vui lòng nhập đầy đủ ngày lấy mẫu và ngày nhận mẫu.",
+                    "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return false;
+            }
+
+            DateTime ngayLayMau = datNgayLayMau.DateTime.Date;
+            DateTime ngayNhanMau = datNgayNhanMau.DateTime.Date;
+            if (ngayNhanMau < ngayLayMau)
+            {
+                dxErrorProvider1.SetError(datNgayNhanMau,
+                    "Ngày nhận mẫu phải lớn hơn ngày lấy mẫu.");
+                XtraMessageBox.Show(
+                    "Ngày nhận mẫu phải lớn hơn ngày lấy mẫu.",
+                    "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                datNgayNhanMau.Focus();
+                return false;
+            }
+
+            dxErrorProvider1.SetError(datNgayNhanMau, null);
+            return true;
         }
 
         bool checkXacNhan()
@@ -659,17 +705,6 @@ namespace PathoSoft
                 rs &= true;
             }
 
-            if ((string)lblDonGia.Text == "")
-            {
-                dxErrorProvider1.SetError(lblDonGia, "Xin hãy nhập số tiền");
-                return false;
-            }
-            else
-            {
-                dxErrorProvider1.ClearErrors();
-                rs &= true;
-            }
-
             if (Uit.it_Parse.ToString(comDDCoDinh.EditValue) == "")
             {
                 dxErrorProvider1.SetError(comDDCoDinh, "Xin hãy chọn dung dịch cố định mẫu");
@@ -680,6 +715,9 @@ namespace PathoSoft
                 dxErrorProvider1.ClearErrors();
                 rs &= true;
             }
+
+            if (!KiemTraNgayNhanMau())
+                return false;
 
             return rs;
         }
@@ -772,11 +810,6 @@ namespace PathoSoft
                         }
                     }
 
-                    if (GetTrangThaiGetData() == 0)
-                    {
-                        ShowPopupSoTiepTheo();
-                    }
-
                     // đánh dấu dòng CSV đã nhận nếu đang chọn từ comBNNgoai
                     try
                     {
@@ -806,7 +839,7 @@ namespace PathoSoft
                     {
                         HISIntegrationBUS.XacNhanDichVu(
                             _selectedHISChiDinhId,
-                            DTO.UserDTO.LoginName,
+                            DTO.UserDTO.Id,
                             conHis);
                     }
                 }
@@ -866,12 +899,20 @@ namespace PathoSoft
                         int.TryParse(Convert.ToString(dr["IDYeuCau"]), out _selectedYeuCauId);
 
                     _selectedHISChiDinhId = 0;
-                    if (isChuaXacNhan && dr.Table.Columns.Contains("IDChiTietChiDinh"))
+                    if (dr.Table.Columns.Contains("IDChiTietChiDinh"))
                         long.TryParse(Convert.ToString(dr["IDChiTietChiDinh"]), out _selectedHISChiDinhId);
+                    _selectedHISOrderId = 0;
+                    if (dr.Table.Columns.Contains("IDChiDinh"))
+                        long.TryParse(Convert.ToString(dr["IDChiDinh"]), out _selectedHISOrderId);
+                    _selectedCodeBenhPham = dr.Table.Columns.Contains("CodeBenhPhamHIS")
+                        ? Convert.ToString(dr["CodeBenhPhamHIS"])
+                        : string.Empty;
 
                     _selectedSoNhapVien = dr.Table.Columns.Contains("SoNhapVien")
                         ? Convert.ToString(dr["SoNhapVien"])
-                        : string.Empty;
+                        : (dr.Table.Columns.Contains("sonhapvien")
+                            ? Convert.ToString(dr["sonhapvien"])
+                            : string.Empty);
 
                     _selectedLoaiBenhNhan = 1;
                     if (dr.Table.Columns.Contains("LoaiBN"))
@@ -900,9 +941,40 @@ namespace PathoSoft
                     }
 
                     //set value to information panel
-                    txtSoHS.Text = dr["sohs"].ToString();
-                    txtSoBN.Text = dr["sobn"].ToString();
+                    // HIS MaBenhNhan được ánh xạ vào sohs; GPB_NHANMAU lưu ở SoHS.
+                    string maBenhNhan = dr.Table.Columns.Contains("MaBenhNhan")
+                        ? Convert.ToString(dr["MaBenhNhan"])
+                        : string.Empty;
+                    txtSoHS.Text = !string.IsNullOrWhiteSpace(maBenhNhan)
+                        ? maBenhNhan
+                        : (dr.Table.Columns.Contains("sohs")
+                            ? Convert.ToString(dr["sohs"])
+                            : string.Empty);
+                    txtIDChiDinh.Text = _selectedHISOrderId > 0
+                        ? _selectedHISOrderId.ToString()
+                        : string.Empty;
+                    txtIDChiTietChiDinh.Text = _selectedHISChiDinhId > 0
+                        ? _selectedHISChiDinhId.ToString()
+                        : string.Empty;
+                    txtMaVaoVien.Text = _selectedSoNhapVien;
+                    
                     string dvcode = dr["dvucode"].ToString();
+                    _selectedLoaiDichVuId = 0;
+                    string loaiColumn = dr.Table.Columns.Contains("IDLoai")
+                        ? "IDLoai"
+                        : (dr.Table.Columns.Contains("IDLoaiDVu") ? "IDLoaiDVu" : null);
+                    if (loaiColumn != null)
+                        int.TryParse(Convert.ToString(dr[loaiColumn]), out _selectedLoaiDichVuId);
+                    if (_selectedLoaiDichVuId <= 0 && !string.IsNullOrWhiteSpace(dvcode))
+                    {
+                        DataTable phanLoai = GetThongTinSearchBUS.SearchPhanLoaiDV(dvcode, conpk);
+                        if (phanLoai != null && phanLoai.Rows.Count > 0 &&
+                            phanLoai.Columns.Contains("IDLoai"))
+                        {
+                            int.TryParse(Convert.ToString(phanLoai.Rows[0]["IDLoai"]),
+                                out _selectedLoaiDichVuId);
+                        }
+                    }
                     txtHoTen.Text = dr["hoten"].ToString();
                     txtNS.Text = dr["namsinh"].ToString();
                     txtTuoi.Text = dr["tuoi"].ToString();
@@ -914,10 +986,13 @@ namespace PathoSoft
 
                     txtdiachi.Text = dr["diachi"].ToString();
                     txtChatBP.Text = dr["chatbp"].ToString();
-                    txtViTriLayMau.Text = isChuaXacNhan &&
-                        dr.Table.Columns.Contains("ViTriLayMauHIS")
-                        ? Convert.ToString(dr["ViTriLayMauHIS"])
-                        : string.Empty;
+                    txtViTriLayMau.Text = isChuaXacNhan
+                        ? (dr.Table.Columns.Contains("ViTriLayMauHIS")
+                            ? Convert.ToString(dr["ViTriLayMauHIS"])
+                            : string.Empty)
+                        : (dr.Table.Columns.Contains("ViTriLayMau")
+                            ? Convert.ToString(dr["ViTriLayMau"])
+                            : string.Empty);
                     txtPara.Text = dr["para"].ToString();
                     if (Uit.it_Parse.ToBoolean(dr["gioi"].ToString()) == true)
                     {
@@ -964,7 +1039,16 @@ namespace PathoSoft
                     comDVChiDinh.EditValue = dr["madonvi"].ToString();
                     txtChuanDoan.Text = dr["chandoan"].ToString();
 
-                    comDichVu.EditValue = dr["dvucode"].ToString();
+                    _dangGanDichVu = true;
+                    try
+                    {
+                        NapDanhSachDichVu(isChuaXacNhan ? 0 : _selectedLoaiDichVuId);
+                        comDichVu.EditValue = dvcode;
+                    }
+                    finally
+                    {
+                        _dangGanDichVu = false;
+                    }
                   
                     // update previous code when loading confirmed row
                     _previousDvCode = comDichVu.EditValue != null ? comDichVu.EditValue.ToString() : string.Empty;
@@ -979,6 +1063,9 @@ namespace PathoSoft
                     comNguoiNhan.EditValue = dr.Table.Columns.Contains("NguoiNhan")
                         ? Convert.ToString(dr["NguoiNhan"])
                         : string.Empty;
+                    if (isChuaXacNhan &&
+                        string.IsNullOrWhiteSpace(Uit.it_Parse.ToString(comNguoiNhan.EditValue)))
+                        SetDefaultNguoiNhan();
                     txtSoTieuBan.Text = dr["sotieuban"].ToString();
 
                     if (isChuaXacNhan)
@@ -988,12 +1075,13 @@ namespace PathoSoft
                         CreSoTieuBan();
                         btnXacNhan.Enabled = true;
                         btnUpdInf_BN.Enabled = false;
+                        btnHuyXacNhan.Enabled = false;
                     }
                     else
                     {
                         txtSoTieuBan.Enabled = false;
                         btnXacNhan.Enabled = false;
-                        btnUpdInf_BN.Enabled = true;
+                        CapNhatTrangThaiNutTheoHoSo();
                     }
 
                     // Cập nhật hiển thị comHoaChatNhuom
@@ -1012,6 +1100,32 @@ namespace PathoSoft
             {
                 MessageBox.Show(ex.Message.ToString(), "Thông Báo");
             }
+        }
+
+        private TrangThaiTiepNhanDTO LayTrangThaiTiepNhanMoiNhat()
+        {
+            CnPKham();
+            return TTXacNhanBUS.GetTrangThaiTiepNhan(
+                (txtSoTieuBan.Text ?? string.Empty).Trim(), conpk);
+        }
+
+        private void CapNhatTrangThaiNutTheoHoSo()
+        {
+            if (GetTrangThaiGetData() == 0 ||
+                string.IsNullOrWhiteSpace(txtSoTieuBan.Text))
+            {
+                btnUpdInf_BN.Enabled = false;
+                btnHuyXacNhan.Enabled = false;
+                return;
+            }
+
+            TrangThaiTiepNhanDTO trangThai = LayTrangThaiTiepNhanMoiNhat();
+            btnUpdInf_BN.Enabled = trangThai.TonTai && !trangThai.DaPhatHanh;
+            // Hồ sơ đã có kết quả nhưng chưa phát hành vẫn cho bấm để hiển thị
+            // lý do không được hủy. Hồ sơ đã phát hành bị khóa nút ngay từ UI.
+            btnHuyXacNhan.Enabled = trangThai.TonTai &&
+                !trangThai.DaPhatHanh &&
+                trangThai.IDChiTietChiDinh.HasValue;
         }
 
         private void ReLoadForm(object sender)
@@ -1086,10 +1200,6 @@ namespace PathoSoft
                     //TTXacNhanBUS.UpdateProcess(xn.SoBN, xn.SoHS, xnSoNV
                     // , xn.DVuCode, true, nLoaiBN, conpk, UserDTO.MaDonVi);
 
-                    if (GetTrangThaiGetData() == 0)
-                    {
-                        ShowPopupSoTiepTheo();
-                    }
                 }
                 else
                 {
@@ -1164,9 +1274,10 @@ namespace PathoSoft
             txtSoTieuBan.Text = string.Empty;
             SoThuTuTieuBan = 0;
 
-            // Nơi thực hiện mặc định phải được áp dụng trước khi resolve
+            // Các danh mục mặc định phải được áp dụng trước khi resolve
             // GPB_LOAI_CAUHINH_STB cho dịch vụ vừa chọn.
             ApplyDefaultNoiThucHienIfEmpty();
+            ApplyDefaultKichThuocMauIfEmpty();
 
             string dvcode = Uit.it_Parse.ToString(comDichVu.EditValue);
             if (!CapNhatPhanLoaiDichVu(dvcode))
@@ -1232,9 +1343,14 @@ namespace PathoSoft
             reload = false;
             
             initControl(this);
+            _selectedHISOrderId = 0;
+            _selectedHISChiDinhId = 0;
+            _selectedSoNhapVien = string.Empty;
+            _selectedCodeBenhPham = string.Empty;
             dxErrorProvider1.ClearErrors();
             comNguoiNhan.EditValue = string.Empty;
             ApplyDefaultDanhMucTiepNhan();
+            SetDefaultNguoiNhan();
         }
 
         private void comDichVu_EditValueChanged(object sender, EventArgs e)
@@ -1242,7 +1358,7 @@ namespace PathoSoft
             try
             {
                 var sle = sender as SearchLookUpEdit;
-                if (sle == null) 
+                if (sle == null || _dangGanDichVu)
                     return;
 
                 // Determine new service code early
@@ -1260,8 +1376,7 @@ namespace PathoSoft
                         if (dtPLNew != null && dtPLNew.Rows.Count > 0)
                             int.TryParse(Convert.ToString(dtPLNew.Rows[0]["IDLoai"]), out newLoai);
 
-                        int curLoai = 0;
-                        int.TryParse(txtLoaiBenhPham.Text, out curLoai);
+                        int curLoai = _selectedLoaiDichVuId;
                         bool diffClass = newLoai > 0 && curLoai > 0 && newLoai != curLoai;
                         bool isPreviousDvCode = sle.EditValue != null &&
                             sle.EditValue.Equals(_previousDvCode);
@@ -1332,6 +1447,10 @@ namespace PathoSoft
                 // dịch vụ vừa được gán, kể cả khi control được gán bằng code.
                 if (GetTrangThaiGetData() == 0)
                 {
+                    if (string.IsNullOrWhiteSpace(
+                        Uit.it_Parse.ToString(comNguoiNhan.EditValue)))
+                        SetDefaultNguoiNhan();
+
                     if (!reload)
                         CreSoTieuBan();
                     else
@@ -1439,7 +1558,9 @@ namespace PathoSoft
 
             LoadDViGui_CDbyIDDoiTac(DefaultDoiTacId);
 
-            comDichVu.Properties.DataSource = GetThongTinSearchBUS.GetDsDVuCoGia(DefaultDoiTacId, conpk);
+            NapDanhSachDichVu(GetTrangThaiGetData() == 0
+                ? 0
+                : _selectedLoaiDichVuId);
 
             //get lại giá theo đối tác mới và dịch vụ hiện tại
             int Dongia = getDonGia(DefaultDoiTacId,
@@ -1479,7 +1600,19 @@ namespace PathoSoft
 
         private void btnRefreshDvu_Click(object sender, EventArgs e)
         {
-            comDichVu.Properties.DataSource = GetThongTinSearchBUS.GetDMDichVu(conpk);
+            object dichVuDangChon = comDichVu.EditValue;
+            _dangGanDichVu = true;
+            try
+            {
+                NapDanhSachDichVu(GetTrangThaiGetData() == 0
+                    ? 0
+                    : _selectedLoaiDichVuId);
+                comDichVu.EditValue = dichVuDangChon;
+            }
+            finally
+            {
+                _dangGanDichVu = false;
+            }
         }
 
         private void comDSDoiTac_EditValueChanging(object sender, DevExpress.XtraEditors.Controls.ChangingEventArgs e)
@@ -1802,7 +1935,7 @@ namespace PathoSoft
                 SafeAssignText(dr, "tenbn", txtHoTen);
                 SafeAssignText(dr, "para", txtPara);
                 SafeAssignText(dr, "sohoso", txtSoHS);
-                SafeAssignText(dr, "idbn", txtSoBN);
+                //SafeAssignText(dr, "idbn", txtSoBN);
                 SafeAssignText(dr, "namsinh", txtNS);
                 SafeAssignText(dr, "sodt", txtSoDT);
                 SafeAssignText(dr, "chandoan", txtChuanDoan);
@@ -1845,12 +1978,34 @@ namespace PathoSoft
                 }
 
                 CnPKham();
+                TrangThaiTiepNhanDTO trangThai = LayTrangThaiTiepNhanMoiNhat();
+                if (!trangThai.TonTai)
+                {
+                    XtraMessageBox.Show(
+                        "Không tìm thấy hồ sơ tiếp nhận cần cập nhật.",
+                        "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+                if (trangThai.DaPhatHanh)
+                {
+                    btnUpdInf_BN.Enabled = false;
+                    btnHuyXacNhan.Enabled = false;
+                    XtraMessageBox.Show(
+                        "Số tiêu bản đã phát hành kết quả nên không được cập nhật.",
+                        "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+                if (!KiemTraNgayNhanMau())
+                    return;
+
+                string soTieuBan = txtSoTieuBan.Text;
                 var xn = setDataXacNhan();
                 if (TTXacNhanBUS.Upd_TT_BenhNhan(xn, conpk))
                 {
                     MessageBox.Show("Update thành công", "Thông báo");
                     btnTim_Click(sender, e);
-                    RefreshBenhNhanBySoTieuBan(txtSoTieuBan.Text);
+                    RefreshBenhNhanBySoTieuBan(soTieuBan);
+                    CapNhatTrangThaiNutTheoHoSo();
                 }
                 else
                 {
@@ -1860,6 +2015,105 @@ namespace PathoSoft
             catch (Exception ex)
             {
                 MessageBox.Show("Lỗi cập nhật: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void btnHuyXacNhan_Click(object sender, EventArgs e)
+        {
+            if (GetTrangThaiGetData() == 0)
+                return;
+
+            string soTieuBan = (txtSoTieuBan.Text ?? string.Empty).Trim();
+            if (string.IsNullOrWhiteSpace(soTieuBan))
+                return;
+
+            bool daHuyLocal = false;
+            long idChiTietChiDinh = 0;
+            try
+            {
+                TrangThaiTiepNhanDTO trangThai = LayTrangThaiTiepNhanMoiNhat();
+                if (!trangThai.TonTai)
+                {
+                    XtraMessageBox.Show(
+                        "Hồ sơ tiếp nhận không còn tồn tại trong database.",
+                        "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    btnTim_Click(sender, e);
+                    return;
+                }
+                if (trangThai.DaPhatHanh)
+                {
+                    btnUpdInf_BN.Enabled = false;
+                    btnHuyXacNhan.Enabled = false;
+                    XtraMessageBox.Show(
+                        "Kết quả đã phát hành nên không được bỏ xác nhận.",
+                        "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+                if (trangThai.CoKetQua)
+                {
+                    XtraMessageBox.Show(
+                        "Số tiêu bản đã có kết quả nên không được bỏ xác nhận.",
+                        "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+
+                idChiTietChiDinh = trangThai.IDChiTietChiDinh ?? _selectedHISChiDinhId;
+                if (idChiTietChiDinh <= 0)
+                {
+                    XtraMessageBox.Show(
+                        "Hồ sơ không có ID chỉ định HIS nên không thể bỏ xác nhận an toàn.",
+                        "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+
+                DialogResult confirm = XtraMessageBox.Show(
+                    "Bạn có chắc muốn bỏ xác nhận số tiêu bản " + soTieuBan +
+                    "?\r\nDữ liệu tiếp nhận sẽ bị xóa và trạng thái HIS sẽ được cập nhật.",
+                    "Xác nhận bỏ tiếp nhận",
+                    MessageBoxButtons.YesNo,
+                    MessageBoxIcon.Question);
+                if (confirm != DialogResult.Yes)
+                    return;
+
+                if (!TTXacNhanBUS.HuyXacNhanLocal(
+                    soTieuBan, idChiTietChiDinh, conpk))
+                    throw new InvalidOperationException(
+                        "Không xóa được dữ liệu tiếp nhận trong database GPB.");
+                daHuyLocal = true;
+
+                using (SqlConnection conHis = HISDatabase.OpenConnection())
+                {
+                    HISIntegrationBUS.HuyXacNhanDichVu(
+                        idChiTietChiDinh,
+                        DTO.UserDTO.Id,
+                        conHis);
+                }
+
+                XtraMessageBox.Show(
+                    "Bỏ xác nhận thành công.",
+                    "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+                initControl(this);
+                ApplyDefaultDanhMucTiepNhan();
+                SetDefaultNguoiNhan();
+                btnTim_Click(sender, e);
+            }
+            catch (Exception ex)
+            {
+                if (daHuyLocal)
+                {
+                    initControl(this);
+                    ApplyDefaultDanhMucTiepNhan();
+                    SetDefaultNguoiNhan();
+                    btnTim_Click(sender, e);
+                }
+
+                XtraMessageBox.Show(
+                    (daHuyLocal
+                        ? "Đã bỏ xác nhận trong GPB nhưng chưa cập nhật được HIS. " +
+                          "Cần đối soát thủ công chỉ định HIS ID " + idChiTietChiDinh + ".\r\n\r\n"
+                        : "Không thể bỏ xác nhận.\r\n\r\n") + ex.Message,
+                    "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
@@ -2361,14 +2615,29 @@ namespace PathoSoft
                 if (dt == null || dt.Rows.Count == 0) return;
                 var dr = dt.Rows[0];
                 txtSoHS.Text = dr["SoHS"].ToString();
-                txtSoBN.Text = dr["SoBN"].ToString();
+                txtIDChiDinh.Text = dr.Table.Columns.Contains("IDChiDinh")
+                    ? Convert.ToString(dr["IDChiDinh"])
+                    : string.Empty;
+                txtIDChiTietChiDinh.Text = dr.Table.Columns.Contains("IDChiTietChiDinh")
+                    ? Convert.ToString(dr["IDChiTietChiDinh"])
+                    : string.Empty;
+                _selectedSoNhapVien = dr.Table.Columns.Contains("sonhapvien")
+                    ? Convert.ToString(dr["sonhapvien"])
+                    : string.Empty;
+                txtMaVaoVien.Text = _selectedSoNhapVien;
+              
                 txtHoTen.Text = dr["HoTen"].ToString();
                 txtNS.Text = dr["NamSinh"].ToString();
+                txtTuoi.Text = dr.Table.Columns.Contains("Tuoi")
+                    ? Convert.ToString(dr["Tuoi"])
+                    : string.Empty;
                 lblGioi.Text = dr["GioiTinh"].ToString();
                 txtSlgMau.Text = dr["SlgMau"].ToString();
                 txtdiachi.Text = dr["DiaChi"].ToString();
                 txtChatBP.Text = dr["ChatBP"].ToString();
-                txtViTriLayMau.Text = string.Empty;
+                txtViTriLayMau.Text = dr.Table.Columns.Contains("ViTriLayMau")
+                    ? Convert.ToString(dr["ViTriLayMau"])
+                    : string.Empty;
                 txtPara.Text = dr["Para"].ToString();
                 radGioiTinh.EditValue = Uit.it_Parse.ToBoolean(dr["GioiTinh"]) ? 1 : 0;
                 comDSDoiTac.EditValue = DefaultDoiTacId;
@@ -2382,7 +2651,20 @@ namespace PathoSoft
                 comDDCoDinh.EditValue = dr["DDCoDinhMau"].ToString();
                 txtSoTieuBan.Text = dr["SoTieuBan"].ToString();
                 txtChuanDoan.Text = dr["ChuanDoan"].ToString();
-                comDichVu.EditValue = dr["DVuCode"].ToString();
+                _selectedLoaiDichVuId = dr.Table.Columns.Contains("IDLoai")
+                    ? Uit.it_Parse.ToInteger(dr["IDLoai"])
+                    : 0;
+                _dangGanDichVu = true;
+                try
+                {
+                    NapDanhSachDichVu(_selectedLoaiDichVuId);
+                    comDichVu.EditValue = dr["DVuCode"].ToString();
+                }
+                finally
+                {
+                    _dangGanDichVu = false;
+                }
+                _previousDvCode = Convert.ToString(comDichVu.EditValue);
                 lblDonGia.Text = Uit.it_Parse.ToInteger(dr["DonGia"].ToString()).ToString("#,#");
                 comNoiThuHien.EditValue = dr.Table.Columns.Contains("IDNoiThucHien")
                     ? dr["IDNoiThucHien"]
@@ -2393,6 +2675,23 @@ namespace PathoSoft
                 comNguoiNhan.EditValue = dr.Table.Columns.Contains("NguoiNhan")
                     ? Convert.ToString(dr["NguoiNhan"])
                     : string.Empty;
+                txtSlgLo.Text = dr.Table.Columns.Contains("SlgLo")
+                    ? Convert.ToString(dr["SlgLo"])
+                    : "0";
+                _selectedHISChiDinhId = dr.Table.Columns.Contains("IDChiTietChiDinh")
+                    ? Convert.ToInt64(dr["IDChiTietChiDinh"] == DBNull.Value
+                        ? 0L
+                        : dr["IDChiTietChiDinh"])
+                    : 0L;
+                _selectedHISOrderId = dr.Table.Columns.Contains("IDChiDinh")
+                    ? Convert.ToInt64(dr["IDChiDinh"] == DBNull.Value ? 0L : dr["IDChiDinh"])
+                    : 0L;
+                _selectedCodeBenhPham = dr.Table.Columns.Contains("CodeBenhPham")
+                    ? Convert.ToString(dr["CodeBenhPham"])
+                    : string.Empty;
+                if (dr.Table.Columns.Contains("IDMarker"))
+                    SetSelectedMarkersByIDString(Convert.ToString(dr["IDMarker"]));
+                CapNhatTrangThaiNutTheoHoSo();
             }
             catch { }
         }
@@ -2404,6 +2703,16 @@ namespace PathoSoft
         }
 
         private void btnImportNhanBenh_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void groupControl2_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
+
+        private void txtIDChiDinh_EditValueChanged(object sender, EventArgs e)
         {
 
         }

@@ -86,6 +86,8 @@ namespace BUS
                 DataRow target = result.NewRow();
                 target["IDChiDinh"] = ToLong(GetValue(source, "IDChiDinh"));
                 target["IDChiTietChiDinh"] = idChiTiet;
+                target["CodeBenhPhamHIS"] = ToText(GetValue(source,
+                    "CodeBenhPham", "MaBenhPham", "MaBenhPhamHIS"));
                 target["IDYeuCau"] = 0;
                 // Mapping sheet: MaBenhNhan -> sohs, SoHoSo -> sobn.
                 target["sohs"] = ToText(GetValue(source,
@@ -175,13 +177,69 @@ namespace BUS
             string nguoiXacNhan,
             SqlConnection hisConnection)
         {
-            if (idChiTietChiDinh <= 0)
-                throw new ArgumentException("IDChiTietChiDinh không hợp lệ.");
             HISIntegrationDAO.XacNhanDichVu(
-                idChiTietChiDinh,
+                RequireHisId(idChiTietChiDinh),
                 DateTime.Now,
-                nguoiXacNhan ?? string.Empty,
+                RequirePositiveInt(nguoiXacNhan, "NguoiXacNhan"),
                 hisConnection);
+        }
+
+        public static void HuyXacNhanDichVu(
+            long idChiTietChiDinh,
+            string nguoiHuy,
+            SqlConnection hisConnection)
+        {
+            HISIntegrationDAO.HuyXacNhanDichVu(
+                RequireHisId(idChiTietChiDinh),
+                DateTime.Now,
+                RequirePositiveInt(nguoiHuy, "NguoiHuyXacNhan"),
+                hisConnection);
+        }
+
+        public static bool KiemTraThongTinXoaKetQuaHIS(
+            string soTieuBan, int lanKetQua, SqlConnection localConnection,
+            out long idChiTietChiDinh, out string maBacSiKetLuan)
+        {
+            idChiTietChiDinh = 0;
+            maBacSiKetLuan = string.Empty;
+            if (string.IsNullOrWhiteSpace(soTieuBan))
+                throw new ArgumentException("Chưa có số tiêu bản để xóa kết quả.");
+
+            long? id = HISIntegrationDAO.GetIDChiTietChiDinh(soTieuBan, localConnection);
+            if (!id.HasValue || id.Value <= 0)
+                return false; // Hồ sơ tạo nội bộ không cần đồng bộ HIS.
+
+            RequireHisId(id.Value);
+            idChiTietChiDinh = id.Value;
+            maBacSiKetLuan = HISIntegrationDAO.GetMaBacSiKetLuan(
+                soTieuBan, lanKetQua, localConnection);
+            RequirePositiveInt(maBacSiKetLuan, "MaBacSiKetLuan");
+            return true;
+        }
+
+        public static void XoaKetQua(
+            long idChiTietChiDinh, string maBacSiKetLuan,
+            SqlConnection hisConnection)
+        {
+            HISIntegrationDAO.XoaKetQua(
+                RequireHisId(idChiTietChiDinh), DateTime.Now,
+                RequirePositiveInt(maBacSiKetLuan, "MaBacSiKetLuan"),
+                hisConnection);
+        }
+
+        private static int RequireHisId(long idChiTietChiDinh)
+        {
+            if (idChiTietChiDinh <= 0 || idChiTietChiDinh > int.MaxValue)
+                throw new ArgumentException("IDChiTietChiDinh không hợp lệ cho HIS (int).");
+            return (int)idChiTietChiDinh;
+        }
+
+        private static int RequirePositiveInt(string value, string parameterName)
+        {
+            int parsed;
+            if (!int.TryParse(value, out parsed) || parsed <= 0)
+                throw new ArgumentException(parameterName + " phải là mã số nguyên dương theo HIS.");
+            return parsed;
         }
 
         public static string GetSoTieuBanDaTiepNhan(
@@ -190,22 +248,16 @@ namespace BUS
             return HISIntegrationDAO.GetSoTieuBanDaTiepNhan(idChiTietChiDinh, localConnection);
         }
 
-        public static bool HoanThanhKetQuaTheoSoTieuBan(
-            string soTieuBan,
-            SqlConnection hisConnection,
-            SqlConnection localConnection)
+        public static void HoanThanhKetQua(
+            long idChiTietChiDinh,
+            string maBacSiKetLuan,
+            SqlConnection hisConnection)
         {
-            if (string.IsNullOrWhiteSpace(soTieuBan))
-                return false;
-
-            ValidateSeparatedConnections(hisConnection, localConnection);
-
-            long? id = HISIntegrationDAO.GetIDChiTietChiDinh(soTieuBan, localConnection);
-            if (!id.HasValue || id.Value <= 0)
-                return false; // Hồ sơ tạo nội bộ, không có chỉ định HIS để cập nhật.
-
-            HISIntegrationDAO.HoanThanhKetQua(id.Value, DateTime.Now, hisConnection);
-            return true;
+            HISIntegrationDAO.HoanThanhKetQua(
+                RequireHisId(idChiTietChiDinh),
+                DateTime.Now,
+                RequirePositiveInt(maBacSiKetLuan, "MaBacSiKetLuan"),
+                hisConnection);
         }
 
         public static long? GetIDChiTietChiDinh(
@@ -214,6 +266,26 @@ namespace BUS
             if (string.IsNullOrWhiteSpace(soTieuBan))
                 return null;
             return HISIntegrationDAO.GetIDChiTietChiDinh(soTieuBan, localConnection);
+        }
+
+        public static void CapNhatURLPdfKySo(
+            long idChiDinh,
+            long idChiTietChiDinh,
+            int nguoiTao,
+            string fileSigned,
+            string ghiChuHuy,
+            bool trangThai,
+            SqlConnection hisConnection)
+        {
+            if (idChiDinh <= 0 || idChiDinh > int.MaxValue)
+                throw new ArgumentException("IDChiDinh không hợp lệ cho HIS (int).");
+            if (string.IsNullOrWhiteSpace(fileSigned) || fileSigned.Length > 500)
+                throw new ArgumentException("Đường dẫn PDF ký số không hợp lệ hoặc dài quá 500 ký tự.");
+            if (nguoiTao <= 0)
+                throw new ArgumentException("Không xác định được UserID người ký để cập nhật HIS.");
+            HISIntegrationDAO.CapNhatURLPdfKySo((int)idChiDinh,
+                RequireHisId(idChiTietChiDinh), nguoiTao, fileSigned,
+                ghiChuHuy, trangThai, hisConnection);
         }
 
         public static HISSyncResultDTO DongBoBacSi(
@@ -366,6 +438,7 @@ namespace BUS
             DataTable table = new DataTable("HIS_GPB_DanhSachChiDinh");
             AddColumn<long>(table, "IDChiDinh");
             AddColumn<long>(table, "IDChiTietChiDinh");
+            AddColumn<string>(table, "CodeBenhPhamHIS");
             AddColumn<int>(table, "IDYeuCau");
             AddColumn<string>(table, "sohs");
             AddColumn<string>(table, "sobn");
