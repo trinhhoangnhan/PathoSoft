@@ -150,6 +150,7 @@ namespace DTO
         public bool HasResult { get; set; }
         public bool IsSigned { get; set; }
         public string DoctorId { get; set; }
+        public string ReviewerId { get; set; }
     }
 
     public class HISDigitalSignatureContextDTO

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
@@ -55,6 +55,8 @@ namespace DTO
             get { return _urlHinh2; }
             set { _urlHinh2 = value; }
         }
+
+        public string IDBacSiDuyet { get; set; }
 
         string _IDBacSiTH;
         public string IDBacSiTH

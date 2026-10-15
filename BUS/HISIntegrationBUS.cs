@@ -1,3 +1,8 @@
+﻿// File: BUS/HISIntegrationBUS.cs
+// Version: v2026.10.10.9
+// Updated: 2026-10-10
+// Changes: Skip individual signature conversion/storage failures, continue every remaining doctor and sync doctors with a null failed-image path.
+
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -283,19 +288,28 @@ namespace BUS
                 throw new ArgumentException("Đường dẫn PDF ký số không hợp lệ hoặc dài quá 500 ký tự.");
             if (nguoiTao <= 0)
                 throw new ArgumentException("Không xác định được UserID người ký để cập nhật HIS.");
+            if (ghiChuHuy != null && ghiChuHuy.Length > 1000)
+                throw new ArgumentException("GhiChuHuy dài quá 1000 ký tự theo hợp đồng SP HIS.");
             HISIntegrationDAO.CapNhatURLPdfKySo((int)idChiDinh,
                 RequireHisId(idChiTietChiDinh), nguoiTao, fileSigned,
                 ghiChuHuy, trangThai, hisConnection);
         }
 
+        public static void ValidateDigitalSignaturePublishConnection(SqlConnection hisConnection)
+        {
+            HISIntegrationDAO.ValidateDigitalSignaturePublishConnection(hisConnection);
+        }
+
         public static HISSyncResultDTO DongBoBacSi(
-            SqlConnection hisConnection, SqlConnection localConnection)
+            SqlConnection hisConnection, SqlConnection localConnection,
+            Func<HISBacSiDTO, string> saveSignatureImage = null)
         {
             ValidateSeparatedConnections(hisConnection, localConnection);
             DataTable table = HISIntegrationDAO.GetDanhMuc(
                 "HIS_GPB_GetDMBacSi", hisConnection);
             RequireColumn(table, "MaBacSi", "HIS_GPB_GetDMBacSi");
             RequireColumn(table, "TrangThai", "HIS_GPB_GetDMBacSi");
+            RequireColumn(table, "NhanVien_HinhChuKy", "HIS_GPB_GetDMBacSi");
             List<HISBacSiDTO> items = new List<HISBacSiDTO>();
 
             foreach (DataRow row in table.Rows)
@@ -315,11 +329,63 @@ namespace BUS
                     ChucDanh = ToText(GetValue(row, "ChucDanh")),
                     ChucVu = ToText(GetValue(row, "ChucVu")),
                     ChungChiHanhNghe = ToText(GetValue(row, "ChungChiHanhNghe")),
+                    NhanVienHinhChuKyBase64 = ToSignatureBase64(GetValue(row, "NhanVien_HinhChuKy")),
                     TinhTrang = MapTrangThai(trangThaiHIS)
                 });
             }
 
-            return HISIntegrationDAO.DongBoBacSi(items, localConnection);
+            // Mỗi ảnh xử lý độc lập. Ảnh lỗi không làm dừng danh sách bác sĩ cần đồng bộ.
+            List<string> imageErrors = new List<string>();
+            int imageSaved = 0;
+            int imageMissing = 0;
+            foreach (HISBacSiDTO item in items)
+            {
+                if (string.IsNullOrWhiteSpace(item.MaBacSi))
+                    continue;
+                if (string.IsNullOrWhiteSpace(item.NhanVienHinhChuKyBase64))
+                {
+                    imageMissing++;
+                    continue;
+                }
+                try
+                {
+                    if (saveSignatureImage == null)
+                        throw new InvalidOperationException("Chưa cấu hình thao tác lưu ảnh chữ ký bác sĩ HIS.");
+                    item.NhanVienHinhChuKyPath = saveSignatureImage(item);
+                    if (string.IsNullOrWhiteSpace(item.NhanVienHinhChuKyPath) ||
+                        item.NhanVienHinhChuKyPath.Length > 1000)
+                        throw new InvalidOperationException("Đường dẫn ảnh chữ ký phải có dữ liệu và tối đa 1000 ký tự.");
+                    imageSaved++;
+                }
+                catch (Exception ex)
+                {
+                    // Bác sĩ vẫn được đồng bộ thông tin; không ghi đường dẫn ảnh lỗi vào DB.
+                    item.NhanVienHinhChuKyPath = null;
+                    imageErrors.Add("Bác sĩ mã " + item.MaBacSi + ": " + ex.Message);
+                    continue;
+                }
+            }
+
+            HISSyncResultDTO result = HISIntegrationDAO.DongBoBacSi(items, localConnection);
+            result.DaXuLyHinhChuKy = true;
+            result.HinhChuKyDaLuu = imageSaved;
+            result.HinhChuKyKhongCo = imageMissing;
+            result.LoiHinhChuKy.AddRange(imageErrors);
+            return result;
+        }
+
+        private static string ToSignatureBase64(object value)
+        {
+            byte[] bytes = value as byte[];
+            return bytes == null ? ToText(value) : Convert.ToBase64String(bytes);
+        }
+
+        public static OrderingDoctorSignatureDTO GetOrderingDoctorSignature(
+            string soTieuBan, SqlConnection localConnection)
+        {
+            if (string.IsNullOrWhiteSpace(soTieuBan) || soTieuBan.Trim().Length > 20)
+                throw new ArgumentException("Số tiêu bản không hợp lệ để lấy chữ ký bác sĩ chỉ định.");
+            return HISIntegrationDAO.GetOrderingDoctorSignature(soTieuBan.Trim(), localConnection);
         }
 
         /// <summary>

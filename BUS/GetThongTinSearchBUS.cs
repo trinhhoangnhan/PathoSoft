@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Text;
 using DTO;
@@ -374,6 +374,11 @@ namespace BUS
                 DVuCode, idNoiThucHien, idKichThuocMau, conpk);
         }
         
+        public static DataTable GetGPBPersonnelByRole(bool doctors, SqlConnection conpk)
+        {
+            return GetThongTinSearchDAO.GetGPBPersonnelByRole(doctors, conpk);
+        }
+
         public static DataTable SearchDSBacSi(SqlConnection conpk)
         {
             return GetThongTinSearchDAO.SearchDSBacSi(conpk);

@@ -1,4 +1,9 @@
-﻿using System;
+﻿// File: DAO/TTXacNhanDAO.cs
+// Version: v2026.10.14.15
+// Updated: 2026-10-14
+// Changes: Pass Unicode sender/tube text to receiving insert/update; retain null for callers that do not edit these fields.
+
+using System;
 using System.Collections.Generic;
 using System.Text;
 using System.Data;
@@ -156,6 +161,10 @@ namespace DAO
                 cmd.Parameters.Add("@DienGiaiPPMo", SqlDbType.NVarChar).Value = dto.DienGiaiPPMo ?? "";
                 cmd.Parameters.Add("@ListMarker", SqlDbType.VarChar).Value = dto.ListMarker ?? "";
                 cmd.Parameters.Add("@NguoiNhan", SqlDbType.NVarChar, 500).Value = dto.NguoiNhan ?? "";
+                cmd.Parameters.Add("@NguoiGuiMau", SqlDbType.NVarChar, 500).Value =
+                    (object)dto.NguoiGuiMau ?? DBNull.Value;
+                cmd.Parameters.Add("@OngPhong", SqlDbType.NVarChar, 500).Value =
+                    (object)dto.OngPhong ?? DBNull.Value;
 
                 // ====== INT / BIT ======
                 cmd.Parameters.Add("@LoaiBN", SqlDbType.Int).Value = ToInt(dto.LoaiBN);
@@ -345,21 +354,33 @@ WHERE SoTieuBan = @SoTieuBan;", connection, transaction))
         public static bool HuyXacNhanLocal(string soTieuBan,
             long idChiTietChiDinh, SqlConnection conpk)
         {
-            using (SqlCommand cmd = new SqlCommand(
-                "dbo.usp_GPB_TiepNhan_HuyXacNhanLocal", conpk))
+            DataSet result = HuyXacNhanWithFiles(soTieuBan, idChiTietChiDinh, conpk);
+            return result.Tables.Count > 0 && result.Tables[0].Rows.Count == 1 &&
+                Convert.ToInt32(result.Tables[0].Rows[0]["KetQua"]) == 1;
+        }
+
+        public static DataSet HuyXacNhanWithFiles(string soTieuBan,
+            long idChiTietChiDinh, SqlConnection conpk)
+        {
+            if (conpk == null) throw new ArgumentNullException("conpk");
+            bool shouldClose = conpk.State != ConnectionState.Open;
+            try
             {
-                cmd.CommandType = CommandType.StoredProcedure;
-                cmd.Parameters.Add("@SoTieuBan", SqlDbType.VarChar, 100).Value =
-                    (soTieuBan ?? string.Empty).Trim();
-                cmd.Parameters.Add("@IDChiTietChiDinh", SqlDbType.BigInt).Value =
-                    idChiTietChiDinh;
-
-                if (conpk.State != ConnectionState.Open)
-                    conpk.Open();
-
-                object result = cmd.ExecuteScalar();
-                return result != null && result != DBNull.Value &&
-                    Convert.ToInt32(result) == 1;
+                if (shouldClose) conpk.Open();
+                using (SqlCommand cmd = new SqlCommand("dbo.usp_GPB_TiepNhan_HuyXacNhanLocal", conpk))
+                {
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    cmd.CommandTimeout = 120;
+                    cmd.Parameters.Add("@SoTieuBan", SqlDbType.VarChar, 100).Value = soTieuBan.Trim();
+                    cmd.Parameters.Add("@IDChiTietChiDinh", SqlDbType.BigInt).Value = idChiTietChiDinh;
+                    DataSet result = new DataSet();
+                    using (SqlDataAdapter adapter = new SqlDataAdapter(cmd)) adapter.Fill(result);
+                    return result;
+                }
+            }
+            finally
+            {
+                if (shouldClose) conpk.Close();
             }
         }
 
@@ -556,6 +577,10 @@ ORDER BY
                 cmd.Parameters.Add("@Ver", SqlDbType.VarChar, 550).Value = tt.Ver ?? "TEST";
                 cmd.Parameters.Add("@DienGiaiPPMo", SqlDbType.NVarChar, 500).Value = tt.DienGiaiPPMo ?? "";
                 cmd.Parameters.Add("@NguoiNhan", SqlDbType.NVarChar, 500).Value = tt.NguoiNhan ?? "";
+                cmd.Parameters.Add("@NguoiGuiMau", SqlDbType.NVarChar, 500).Value =
+                    (object)tt.NguoiGuiMau ?? DBNull.Value;
+                cmd.Parameters.Add("@OngPhong", SqlDbType.NVarChar, 500).Value =
+                    (object)tt.OngPhong ?? DBNull.Value;
                 cmd.Parameters.Add("@ListMarker", SqlDbType.VarChar, 500).Value = tt.ListMarker ?? "";
                 cmd.Parameters.Add("@ViTriLayMau", SqlDbType.NVarChar, 500).Value = tt.ViTriLayMau ?? "";
 

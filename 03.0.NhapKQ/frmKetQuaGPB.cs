@@ -1,3 +1,8 @@
+﻿// File: PathoSoft/03.0.NhapKQ/frmKetQuaGPB.cs
+// Version: v2026.10.10.10
+// Updated: 2026-10-10
+// Changes: Cache SignedPdfRootPath on form load, construct the PNG path using the current PTV ID and set the public report picture directly during data binding.
+
 using AForge.Video;
 using AForge.Video.DirectShow;
 using BUS;
@@ -265,9 +270,10 @@ namespace PathoSoft
         int IDBS = 0;
         private void loadComboBox()
         {
-            DataTable dtbs = GetThongTinSearchBUS.SearchDSBacSi(conpk);
+            DataTable dtbs = GetThongTinSearchBUS.GetGPBPersonnelByRole(true, conpk);
             comBacSi.Properties.DataSource = dtbs;
-            comKTV.Properties.DataSource = dtbs.Copy();
+            combsDuyetKQ.Properties.DataSource = dtbs.Copy();
+            comKTV.Properties.DataSource = GetThongTinSearchBUS.GetGPBPersonnelByRole(false, conpk);
             comKTV.EditValue = 1;
 
             //DataTable dtBSCD = GetThongTinSearchBUS.SearchDSBacSiCD(conpk);
@@ -288,7 +294,7 @@ namespace PathoSoft
             comPPNhuom.SetEditValue(1);
             // Disable the H&E item.
             comPPNhuom.Properties.Items[0].Enabled  = false;
-            DataTable dtNgCat                       = GetThongTinSearchBUS.SearchDSNguoiCatLoc(conpk);
+            DataTable dtNgCat = GetThongTinSearchBUS.GetGPBPersonnelByRole(true, conpk);
             comNguoiCatLoc.Properties.DataSource    = dtNgCat;
             datNgayCatLoc.DateTime                  = DateTime.Now.Date;
             datNgayLenLam.DateTime                  = DateTime.Now.Date;
@@ -855,6 +861,50 @@ ORDER BY m.MoTaDaiTheID DESC;", conpk))
         public string urlLogin = "";
         public string urlService = "";
         private SequenceManager _seq;
+        private string signedPdfRootPath = string.Empty;
+        private string signedPdfShareUserName = string.Empty;
+        private string signedPdfSharePassword = string.Empty;
+
+        private void LoadDoctorSignatureStorage()
+        {
+            DigitalSignatureConfigurationDTO configuration =
+                DigitalSignatureBUS.GetConfiguration(UserDTO.LoginName, conpk);
+            signedPdfRootPath = (configuration.SignedPdfRootPath ?? string.Empty).Trim();
+            signedPdfShareUserName = configuration.FileShareUserName;
+            signedPdfSharePassword = configuration.FileSharePassword;
+        }
+
+        private Bitmap LoadDoctorSignatureImage(object ptvId)
+        {
+            string doctorCode = Convert.ToString(ptvId).Trim();
+            if (string.IsNullOrWhiteSpace(doctorCode) ||
+                string.Equals(doctorCode, "NULL", StringComparison.OrdinalIgnoreCase))
+                return null;
+            if (string.IsNullOrWhiteSpace(signedPdfRootPath))
+                throw new InvalidOperationException("Chưa có SignedPdfRootPath để đọc ảnh chữ ký bác sĩ chỉ định.");
+            string imagePath = Path.Combine(signedPdfRootPath, "NhanVien_HinhChuKy", doctorCode + ".png");
+            try
+            {
+                byte[] bytes = SignedPdfStorage.ReadDoctorSignatureImageFile(
+                    imagePath, signedPdfRootPath, signedPdfShareUserName, signedPdfSharePassword);
+                if (bytes == null)
+                {
+                    Logger.Warn("Không có ảnh chữ ký bác sĩ chỉ định mã " + doctorCode + "; path=" + imagePath);
+                    return null;
+                }
+                // Clone để ảnh vẫn dùng được khi stream đọc đã đóng; không giữ khóa file PNG.
+                using (MemoryStream stream = new MemoryStream(bytes, false))
+                using (Image image = Image.FromStream(stream, true, true))
+                    return new Bitmap(image);
+            }
+            catch (Exception ex)
+            {
+                Logger.Error("Đọc ảnh chữ ký bác sĩ chỉ định mã " + doctorCode + "; path=" + imagePath, ex);
+                throw new InvalidOperationException("Không thể đọc ảnh chữ ký bác sĩ chỉ định mã " +
+                    doctorCode + " tại " + imagePath + ". " + ex.Message, ex);
+            }
+        }
+
         private void frmKetQua_Load(object sender, EventArgs e)        
         {
             try
@@ -862,6 +912,7 @@ ORDER BY m.MoTaDaiTheID DESC;", conpk))
                 urlLogin = hensu.URLLOGIN;
                 urlService = hensu.URLLOGIN;
                 CnPKham();
+                LoadDoctorSignatureStorage();
                 getPathStrHinh();
                 if (ByTB != 1)
                 {
@@ -965,6 +1016,7 @@ ORDER BY m.MoTaDaiTheID DESC;", conpk))
                     return;
                 }
                 kq.IDBacSiTH = comBacSi.EditValue.ToString();
+                kq.IDBacSiDuyet = Convert.ToString(combsDuyetKQ.EditValue);
                 if (comKTV.EditValue.ToString() == "")
                 {
                     kq.IDKTV = "0";
@@ -1100,6 +1152,13 @@ ORDER BY m.MoTaDaiTheID DESC;", conpk))
             }
         }
 
+        private static string FormatSampleDate(string value)
+        {
+            DateTime parsed;
+            return DateTime.TryParse(value, out parsed)
+                ? parsed.ToString("dd/MM/yyyy HH:mm") : string.Empty;
+        }
+
         private readonly ResultDoctorAccessGuard resultAccessGuard =
             new ResultDoctorAccessGuard();
         private string lastDoctorNotice;
@@ -1121,10 +1180,18 @@ ORDER BY m.MoTaDaiTheID DESC;", conpk))
             var profile = Infrastructure.ResultOverrideService.GetProfile(conpk);
             string message = Infrastructure.ResultOverrideService.MayTakeover(state, profile)
                 ? "Kết quả cần được tiếp quản trước khi sửa. Hãy dùng nút Ghi đè kết quả và ghi lý do."
-                : ResultDoctorAccessGuard.DeniedMessage(state, owner);
+                : ResultAccessDeniedMessage(state, owner);
             XtraMessageBox.Show(message, "Quyền thao tác kết quả",
                 MessageBoxButtons.OK, MessageBoxIcon.Warning);
             return false;
+        }
+
+        private static string ResultAccessDeniedMessage(
+            ResultDoctorAccessDTO state, bool owner)
+        {
+            return state.IsSigned && owner
+                ? "Kết quả đã ký số. Nội dung kết quả chỉ đọc trên màn hình này."
+                : ResultDoctorAccessGuard.DeniedMessage(state, owner);
         }
 
         private void SetResultEditorsReadOnly(bool readOnly)
@@ -1147,13 +1214,14 @@ ORDER BY m.MoTaDaiTheID DESC;", conpk))
                 resultAccessGuard.Restore();
                 SetResultEditorsReadOnly(false);
                 btnKyVaPhatHanh.Visible = true;
-                btnHuyKySo.Visible = false;
-                btnHuyKySo.Enabled = false;
                 btnGhiDe.Enabled = false;
                 return;
             }
             var state = ResultDoctorAccessGuard.Read(specimen, "GPB", conpk);
             bool owner = ResultDoctorAccessGuard.IsCurrentDoctor(state, conpk);
+            combsDuyetKQ.EditValue = state.HasResult &&
+                !string.IsNullOrWhiteSpace(state.ReviewerId)
+                    ? (object)state.ReviewerId : null;
             if (state.HasResult)
                 comBacSi.EditValue = state.DoctorId;
             else
@@ -1165,19 +1233,16 @@ ORDER BY m.MoTaDaiTheID DESC;", conpk))
             SetResultEditorsReadOnly(restricted || (state.HasResult && !btnCapnhat.Visible));
             resultAccessGuard.SetLocked(this, restricted,
                 btnPrintRevew, btnInKQ, btnThoat, btngo, btnPrevious, btnNext,
-                state.IsSigned && owner ? btnHuyKySo : null,
                 mayTakeover ? btnGhiDe : null);
             btnGhiDe.Enabled = mayTakeover;
             btnKyVaPhatHanh.Visible = !state.IsSigned;
-            btnHuyKySo.Visible = state.IsSigned;
             btnKyVaPhatHanh.Enabled = state.HasResult && !state.IsSigned && owner &&
                 flagKQ == 1 && flagLuu == 1 &&
                 NhanVienGPBBUS.CanUseDigitalSignature(UserDTO.LoginName, conpk);
-            btnHuyKySo.Enabled = state.IsSigned && owner &&
-                Infrastructure.DigitalSignatureCancellation.CanCancel(specimen, "GPB");
             btnPrintRevew.Enabled = state.HasResult;
             btnInKQ.Enabled = state.HasResult;
             comBacSi.Enabled = !state.HasResult;
+            combsDuyetKQ.Enabled = !state.IsSigned && (!state.HasResult || owner);
 
             string notice = state.HasResult && !owner
                 ? specimen + ":" + state.DoctorId + ":" + state.IsSigned : null;
@@ -1187,7 +1252,7 @@ ORDER BY m.MoTaDaiTheID DESC;", conpk))
                 lastDoctorNotice = notice;
                 XtraMessageBox.Show(mayTakeover
                     ? "Bác sĩ thực hiện khác với tài khoản đang đăng nhập. Hãy dùng nút Ghi đè kết quả để tiếp quản và ghi nhật ký trước khi sửa."
-                    : ResultDoctorAccessGuard.DeniedMessage(state, owner),
+                    : ResultAccessDeniedMessage(state, owner),
                     "Quyền thao tác kết quả", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
             if (notice == null) lastDoctorNotice = null;
@@ -1206,7 +1271,7 @@ ORDER BY m.MoTaDaiTheID DESC;", conpk))
                 return;
             }
             string warning = state.IsSigned
-                ? "Kết quả đã ký số. Hệ thống sẽ hủy chữ ký HSM, rút PDF/HIS và hủy trạng thái hoàn thành trước khi tiếp quản. Tiếp tục?"
+                ? "Kết quả đã ký số. Hệ thống sẽ thử hủy HSM, xóa PDF và rút phát hành HIS/GPB trước khi tiếp quản; vẫn thực hiện khi HSM báo lỗi. Tiếp tục?"
                 : "Tiếp quản kết quả của bác sĩ khác? Bản gốc sẽ được lưu để tra soát và hoàn tác.";
             if (XtraMessageBox.Show(warning, "Xác nhận ghi đè",
                 MessageBoxButtons.YesNo, MessageBoxIcon.Warning) != DialogResult.Yes) return;
@@ -1214,54 +1279,30 @@ ORDER BY m.MoTaDaiTheID DESC;", conpk))
                 "Nhập lý do ghi đè kết quả:", "Lý do ghi đè", ""));
             if (string.IsNullOrWhiteSpace(reason)) return;
             btnGhiDe.Enabled = false;
+            string cancellationWarning = null;
             try
             {
                 long auditId = await Infrastructure.ResultOverrideService.TakeoverAsync(
-                    specimen, "GPB", reason, state.DoctorId);
+                    specimen, "GPB", reason, state.DoctorId,
+                    warningText => cancellationWarning = warningText);
                 loadKQ();
                 RefreshHuyKySo();
                 XtraMessageBox.Show("Đã tiếp quản kết quả cho bác sĩ đang đăng nhập. Mã nhật ký: " + auditId +
-                    "\r\nCác chỉnh sửa tiếp theo được ghi vào nhật ký đối soát.",
-                    "Ghi đè kết quả", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    "\r\nCác chỉnh sửa tiếp theo được ghi vào nhật ký đối soát." +
+                    (string.IsNullOrEmpty(cancellationWarning) ? string.Empty : "\r\n" + cancellationWarning),
+                    "Ghi đè kết quả", MessageBoxButtons.OK,
+                    string.IsNullOrEmpty(cancellationWarning) ? MessageBoxIcon.Information : MessageBoxIcon.Warning);
             }
             catch (Exception ex)
             {
-                RefreshHuyKySo();
-                XtraMessageBox.Show(ex.Message +
-                    "\r\nNếu hủy ký/HIS đã hoàn tất nhưng tiếp quản thất bại, hãy tải lại và thử tiếp quản lần nữa.",
+                Infrastructure.Logger.Error("Ghi đè kết quả GPB chưa hoàn tất.", ex);
+                try { RefreshHuyKySo(); }
+                catch (Exception refreshError)
+                {
+                    Infrastructure.Logger.Error("Không tải lại được trạng thái kết quả GPB sau lỗi ghi đè.", refreshError);
+                }
+                XtraMessageBox.Show(ex.Message,
                     "Ghi đè chưa hoàn tất", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
-        }
-
-        private async void btnHuyKySo_Click(object sender, EventArgs e)
-        {
-            var signedState = ResultDoctorAccessGuard.Read(
-                txtSoTieuBan.Text, "GPB", conpk);
-            if (!signedState.HasResult || !signedState.IsSigned ||
-                !ResultDoctorAccessGuard.IsCurrentDoctor(signedState, conpk))
-            {
-                XtraMessageBox.Show("Chỉ bác sĩ thực hiện của kết quả đã ký số mới được hủy ký.",
-                    "Quyền hủy ký", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
-            if (XtraMessageBox.Show("Hủy chữ ký số và rút phát hành kết quả này?",
-                "Xác nhận hủy ký", MessageBoxButtons.YesNo, MessageBoxIcon.Warning)
-                != DialogResult.Yes) return;
-            btnHuyKySo.Enabled = false;
-            try
-            {
-                await Infrastructure.DigitalSignatureCancellation.CancelAsync(
-                    txtSoTieuBan.Text, "GPB");
-                loadKQ();
-                XtraMessageBox.Show("Đã hủy chữ ký số; kết quả trở về trạng thái chưa ký.",
-                    "Ký số", MessageBoxButtons.OK, MessageBoxIcon.Information);
-            }
-            catch (Exception ex)
-            {
-                RefreshHuyKySo();
-                XtraMessageBox.Show(ex.Message +
-                    "\r\nNếu bước hủy đã được ghi nhận, hãy nhấn lại nút để hoàn tất các bước còn thiếu.",
-                    "Hủy ký số chưa hoàn tất", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
@@ -1361,6 +1402,37 @@ ORDER BY m.MoTaDaiTheID DESC;", conpk))
             return string.Join(Environment.NewLine, lines.ToArray());
         }
 
+        private string GetTenDungDichCoDinhBenhPham()
+        {
+            string giaTriDungDich = Xn == null
+                ? string.Empty
+                : Convert.ToString(Xn.DDCoDinhMau).Trim();
+
+            if (string.IsNullOrWhiteSpace(giaTriDungDich) || giaTriDungDich == "0")
+                return string.Empty;
+
+            DataTable dtDungDich = GetThongTinSearchBUS.GetMDDungDichCD(conpk);
+            if (dtDungDich == null
+                || !dtDungDich.Columns.Contains("IDDungDichCD")
+                || !dtDungDich.Columns.Contains("TenDungDichCD"))
+            {
+                return giaTriDungDich;
+            }
+
+            foreach (DataRow row in dtDungDich.Rows)
+            {
+                string idDungDich = Convert.ToString(row["IDDungDichCD"]).Trim();
+                if (string.Equals(idDungDich, giaTriDungDich,
+                    StringComparison.OrdinalIgnoreCase))
+                {
+                    return Convert.ToString(row["TenDungDichCD"]).Trim();
+                }
+            }
+
+            // Tương thích dữ liệu cũ nếu DDCoDinhMau đã lưu trực tiếp tên dung dịch.
+            return giaTriDungDich;
+        }
+
         public int SerDataToReport(rptPhieuKQ rptKQ)
         {
             DateTime cdate = DateTime.Today;
@@ -1392,8 +1464,8 @@ ORDER BY m.MoTaDaiTheID DESC;", conpk))
                 }
 
                 rptKQ.txtTraiBenh.Text = comDVGuiMau.Text;
-                rptKQ.txtchatBP.Text = lblChatBP.Text;
                 rptKQ.txtViTriLayMau.Text = Xn.ViTriLayMau;
+                rptKQ.txtDDCoDinhBenhPham.Text = GetTenDungDichCoDinhBenhPham();
                 rptKQ.txtPPNhuom.Text = comPPNhuom.Text;
                
                 rptKQ.txtNguoiCatLoc.Text = comNguoiCatLoc.Text;
@@ -1413,7 +1485,9 @@ ORDER BY m.MoTaDaiTheID DESC;", conpk))
                 else
                     rptKQ.txtSoMau.Text = "-1";
 
-                rptKQ.txtSoLam.Text = dt.Rows[0]["SoLam"].ToString();
+                string soLam = dt.Rows[0]["SoLam"].ToString();
+                rptKQ.txtSoLam.Text = soLam;
+                rptKQ.xrLabel26.Text = soLam;
             }
             else
             {
@@ -1434,9 +1508,9 @@ ORDER BY m.MoTaDaiTheID DESC;", conpk))
             rptKQ.txttuoi.Text      = Xn.NamSinh.ToString();
                                     //+ "(" +Xn.Tuoi.ToString() + " Tuổi)";
             rptKQ.txtchuandoan.Text     = Xn.ChuanDoan;
-            rptKQ.txtngaylaymau.Text    = Uit.it_Parse.ToDateTime( Xn.NgayLayMau).ToString("dd/MM/yyyy");
+            rptKQ.txtngaylaymau.Text    = FormatSampleDate(Xn.NgayLayMau);
             rptKQ.txtptv.Text           = comPTV.Text;
-            rptKQ.txtngaynhanmau.Text   = Uit.it_Parse.ToDateTime(Xn.NgayNhan).ToString("dd/MM/yyyy");
+            rptKQ.txtngaynhanmau.Text   = FormatSampleDate(Xn.NgayNhan);
 
             //load hình vi thể
             rptKQ.piclan1.Image     = null;
@@ -1483,8 +1557,9 @@ ORDER BY m.MoTaDaiTheID DESC;", conpk))
                                   " Năm " + cdate.Year.ToString("0000");
           
            
-            rptKQ.txtngaygioin.Text = DateTime.Now.ToString("dd/MM/yyyy, HH:mm:ss");
+            //rptKQ.txtngaygioin.Text = DateTime.Now.ToString("dd/MM/yyyy, HH:mm:ss");
             rptKQ.txtbsthuchien.Text = comBacSi.Text;
+            rptKQ.txtBSDuyetKQ.Text = combsDuyetKQ.Text;
 
             string IDBSTH = Uit.it_Parse.ToString(comBacSi.EditValue);
             DataTable dtBS = GetThongTinSearchBUS.SearchDSBacSi_ID(IDBSTH, conpk);
@@ -1494,6 +1569,12 @@ ORDER BY m.MoTaDaiTheID DESC;", conpk))
                 rptKQ.txtbsthuchien.Text = Uit.it_Parse.ToString(dtBS.Rows[0]["ChucDanh"]) + " " +
                                                            Uit.it_Parse.ToString(dtBS.Rows[0]["HoTen_VN"]);
             }
+            Bitmap signatureImage = LoadDoctorSignatureImage(comPTV.EditValue);
+            rptKQ.picBSCD_HinhChuKy.Image = signatureImage;
+            rptKQ.picBSCD_HinhChuKy.Sizing = DevExpress.XtraPrinting.ImageSizeMode.StretchImage;
+            rptKQ.picBSCD_HinhChuKy.Visible = signatureImage != null;
+            if (signatureImage != null)
+                rptKQ.Disposed += (sender, args) => signatureImage.Dispose();
             return 0;
         }
         /// <summary>
@@ -1681,6 +1762,7 @@ ORDER BY m.MoTaDaiTheID DESC;", conpk))
             {
                 kq.SoBN = Xn.SoBN;
                 kq.IDBacSiTH = comBacSi.EditValue.ToString();
+                kq.IDBacSiDuyet = Convert.ToString(combsDuyetKQ.EditValue);
                 kq.CDate = DateTime.Today;
 
                 Boolean rs      = false;
@@ -1959,13 +2041,16 @@ ORDER BY m.MoTaDaiTheID DESC;", conpk))
                     txtSlgMauNhan.Text = Math.Max(1, Xn.SlgMau).ToString();
                     comPTV.EditValue    = dt.Rows[0]["ptvid"].ToString();
 
-                    Xn.NgayLayMau       = Uit.it_Parse.ToDateTime( dt.Rows[0]["ngaylaymau"]).ToString("yyyy-MM-dd");
-                    Xn.NgayNhan         = Uit.it_Parse.ToDateTime(dt.Rows[0]["ngaynhan"]).ToString("yyyy-MM-dd");
+                    Xn.NgayLayMau       = Uit.it_Parse.ToDateTime( dt.Rows[0]["ngaylaymau"]).ToString("yyyy-MM-dd HH:mm:ss");
+                    Xn.NgayNhan         = Uit.it_Parse.ToDateTime(dt.Rows[0]["ngaynhan"]).ToString("yyyy-MM-dd HH:mm:ss");
                     Xn.DVuCode          = dt.Rows[0]["dvucode"].ToString();
                     lblChatBP.Text      = dt.Rows[0]["ChatBP"].ToString();
                     Xn.ChatBP           = lblChatBP.Text;
                     Xn.ViTriLayMau      = dt.Columns.Contains("ViTriLayMau")
                         ? Convert.ToString(dt.Rows[0]["ViTriLayMau"])
+                        : string.Empty;
+                    Xn.DDCoDinhMau      = dt.Columns.Contains("DDCoDinhMau")
+                        ? Convert.ToString(dt.Rows[0]["DDCoDinhMau"])
                         : string.Empty;
 
                     comDVGuiMau.EditValue = dt.Rows[0]["IDDViGuiMau"].ToString();
@@ -2161,13 +2246,13 @@ ORDER BY m.MoTaDaiTheID DESC;", conpk))
                 rptKQ.txtketluan.Text = dr["KetLuan"].ToString();
                 //rptKQ.txtketluan2.Text = dr["KetLuan"].ToString();
             }
-            rptKQ.txtchatBP.Text = Uit.it_Font.Vni2Unicode(dr["ChatBP"].ToString(), false);
             rptKQ.txtTraiBenh.Text = dr.Table.Columns.Contains("TenDViGuiMau")
                 ? Convert.ToString(dr["TenDViGuiMau"])
                 : string.Empty;
             rptKQ.txtViTriLayMau.Text = dr.Table.Columns.Contains("ViTriLayMau")
                 ? Convert.ToString(dr["ViTriLayMau"])
                 : string.Empty;
+            rptKQ.txtDDCoDinhBenhPham.Text = GetTenDungDichCoDinhBenhPham();
 
             if (Convert.ToBoolean(dr["GioiTinh"].ToString()))
                 gioi = "Nam";
@@ -2186,7 +2271,7 @@ ORDER BY m.MoTaDaiTheID DESC;", conpk))
             rptKQ.txtchuandoan.Text = dr["ChuanDoan"].ToString();
             DateTime ngaylm = new DateTime();
             ngaylm = Convert.ToDateTime(dr["NgayLayMau"].ToString());
-            rptKQ.txtngaylaymau.Text = ngaylm.ToString("dd/MM/yyyy");
+            rptKQ.txtngaylaymau.Text = ngaylm.ToString("dd/MM/yyyy HH:mm");
             rptKQ.txtptv.Text = dr["PTVien"].ToString();
 
             cdate = DateTime.Parse(dr["CDate"].ToString());
@@ -2196,7 +2281,7 @@ ORDER BY m.MoTaDaiTheID DESC;", conpk))
 
             DateTime ngaynhan = new DateTime();
             ngaynhan = Convert.ToDateTime(dr["NgayNhan"].ToString());
-            rptKQ.txtngaynhanmau.Text = ngaynhan.ToString("dd/MM/yyyy, hh:mm");
+            rptKQ.txtngaynhanmau.Text = ngaynhan.ToString("dd/MM/yyyy HH:mm");
 
             //PP nhuom
             string idppn = dr["IDPPNhuom"].ToString();
@@ -2207,7 +2292,9 @@ ORDER BY m.MoTaDaiTheID DESC;", conpk))
                 rptKQ.txtSoMau.Text = dr["SlgMau"].ToString();
             else
                 rptKQ.txtSoMau.Text = "1";
-            rptKQ.txtSoLam.Text = dr["SoLam"].ToString();
+            string soLam = dr["SoLam"].ToString();
+            rptKQ.txtSoLam.Text = soLam;
+            rptKQ.xrLabel26.Text = soLam;
             rptKQ.txtNguoiCatLoc.Text = dr["HoTenCat"].ToString();
             if(dr["NgayCat"].ToString()!="")
                 rptKQ.txtNgayCat.Text = Convert.ToDateTime(dr["NgayCat"]).ToString("dd/MM/yyyy");
@@ -2247,13 +2334,33 @@ ORDER BY m.MoTaDaiTheID DESC;", conpk))
             {
                 rptKQ.piclan2.Visible = false;
             }
-            rptKQ.txtngaygioin.Text = DateTime.Now.ToString("dd/MM/yyyy, hh:mm:ss");
+            //rptKQ.txtngaygioin.Text = DateTime.Now.ToString("dd/MM/yyyy, hh:mm:ss");
             rptKQ.txtbsthuchien.Text = dr["HoTenBSTH"].ToString();
                      
             if (dr["SlgMau"].ToString() != "")
                 rptKQ.txtSoMau.Text = dr["SlgMau"].ToString();
             else
                 rptKQ.txtSoMau.Text = "";
+
+            // Report theo DataRow phải lấy đúng ptvid của dòng đó.
+            // Cột PTVien trong một số SP kết quả là HỌ TÊN, không dùng để đặt tên PNG.
+            object reportPtvId;
+            if (dr.Table.Columns.Contains("ptvid"))
+                reportPtvId = dr["ptvid"];
+            else
+            {
+                DataTable receiving = GetThongTinSearchBUS.SearchDaXacNhanBySoTB(
+                    Convert.ToString(dr["SoTieuBan"]), conpk);
+                if (receiving == null || receiving.Rows.Count == 0 || !receiving.Columns.Contains("ptvid"))
+                    throw new InvalidOperationException("Không lấy được mã PTV của dòng kết quả để đọc ảnh chữ ký.");
+                reportPtvId = receiving.Rows[0]["ptvid"];
+            }
+            Bitmap signatureImage = LoadDoctorSignatureImage(reportPtvId);
+            rptKQ.picBSCD_HinhChuKy.Image = signatureImage;
+            rptKQ.picBSCD_HinhChuKy.Sizing = DevExpress.XtraPrinting.ImageSizeMode.StretchImage;
+            rptKQ.picBSCD_HinhChuKy.Visible = signatureImage != null;
+            if (signatureImage != null)
+                rptKQ.Disposed += (sender, args) => signatureImage.Dispose();
         }
 
         public string TuVietTat(string text, int vt)

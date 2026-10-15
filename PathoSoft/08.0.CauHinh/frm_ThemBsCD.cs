@@ -1,4 +1,9 @@
-﻿using System;
+﻿// File: PathoSoft/08.0.CauHinh/frm_ThemBsCD.cs
+// Version: v2026.10.10.9
+// Updated: 2026-10-10
+// Changes: Show final signature image counts and a bounded error list; log every skipped image without interrupting the batch.
+
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -10,6 +15,7 @@ using BUS;
 using DevExpress.XtraGrid.Views.Grid;
 using System.Data.SqlClient;
 using System.Diagnostics;
+using PathoSoft.Infrastructure;
 
 namespace PathoSoft
 {
@@ -35,10 +41,29 @@ namespace PathoSoft
                 DTO.HISSyncResultDTO result;
                 using (SqlConnection conHis = DTO.HISDatabase.OpenConnection())
                 {
-                    result = HISIntegrationBUS.DongBoBacSi(conHis, conpk);
+                    DTO.DigitalSignatureConfigurationDTO configuration =
+                        DigitalSignatureBUS.GetConfiguration(DTO.UserDTO.LoginName, conpk);
+                    result = HISIntegrationBUS.DongBoBacSi(conHis, conpk,
+                        item => SignedPdfStorage.SaveDoctorSignatureImage(
+                            item.NhanVienHinhChuKyBase64, item.MaBacSi,
+                            configuration.SignedPdfRootPath,
+                            configuration.FileShareUserName, configuration.FileSharePassword));
                 }
+                foreach (string imageError in result.LoiHinhChuKy)
+                    Logger.Warn("Đồng bộ ảnh chữ ký bác sĩ HIS: " + imageError);
                 btnRefet_Click(sender, e);
-                XtraMessageBox.Show(result.ToString(), "Đồng bộ bác sĩ HIS");
+                string message = result.ToString();
+                if (result.LoiHinhChuKy.Count > 0)
+                {
+                    int displayedErrors = Math.Min(10, result.LoiHinhChuKy.Count);
+                    message += "\r\n\r\nCác ảnh đã bỏ qua:\r\n" +
+                        string.Join("\r\n", result.LoiHinhChuKy.GetRange(0, displayedErrors));
+                    if (displayedErrors < result.LoiHinhChuKy.Count)
+                        message += "\r\n... còn " + (result.LoiHinhChuKy.Count - displayedErrors) + " ảnh lỗi.";
+                    message += "\r\nThông tin danh mục bác sĩ vẫn được đồng bộ. Chi tiết lỗi ảnh xem log ứng dụng.";
+                }
+                XtraMessageBox.Show(message, "Đồng bộ bác sĩ HIS", MessageBoxButtons.OK,
+                    result.LoiHinhChuKy.Count > 0 ? MessageBoxIcon.Warning : MessageBoxIcon.Information);
             }
             catch (Exception ex)
             {

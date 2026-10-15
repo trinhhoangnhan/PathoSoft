@@ -1,3 +1,8 @@
+﻿// File: DAO/HISIntegrationDAO.cs
+// Version: v2026.10.13.1
+// Updated: 2026-10-13
+// Changes: Resolve the stored result doctor for both GPB and frozen-section lanes before deleting and withdrawing the HIS result; preserve existing HIS contracts and ptvid mapping.
+
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -9,6 +14,13 @@ namespace DAO
     public static class HISIntegrationDAO
     {
         private const int CommandTimeoutSeconds = 120;
+
+        public static void ValidateDigitalSignaturePublishConnection(SqlConnection hisConnection)
+        {
+            EnsureHisConnection(hisConnection);
+            EnsureHisProcedure("dbo.HIS_GPB_CapNhatURL_PDFKySo", hisConnection);
+            EnsureHisProcedure("dbo.HIS_GPB_HoanThanhKetQua", hisConnection);
+        }
 
         public static DataTable GetDanhSachChiDinh(
             DateTime tuNgay, DateTime denNgay, SqlConnection hisConnection)
@@ -235,7 +247,9 @@ SELECT TOP (1) BSTH FROM dbo.GPB_KQBENHPAP
 WHERE SoTieuBan = @SoTieuBan;";
             const string gpbSql = @"
 SELECT TOP (1) IDBacSiTH FROM dbo.GPB_KETQUAGPB
-WHERE SoTieuBan = @SoTieuBan AND Lan = @LanKetQua;";
+WHERE SoTieuBan = @SoTieuBan
+  AND (Lan = @LanKetQua OR (@LanKetQua = 2 AND Lan = 1))
+ORDER BY CASE WHEN Lan = @LanKetQua THEN 0 ELSE 1 END;";
 
             using (SqlCommand command = new SqlCommand(
                 lanKetQua == 0 ? papSql : gpbSql, localConnection))
@@ -389,6 +403,10 @@ WHERE SoTieuBan = @SoTieuBan AND Lan = @LanKetQua;";
                         "SELECT DVuCode, IDDDCoDinh FROM dbo.GPB_DICHVU WHERE NgayDongBoHIS IS NOT NULL OR TrangThaiHIS IS NOT NULL;",
                         "DVuCode", "IDDDCoDinh", localConnection, transaction);
 
+                    Dictionary<string, int?> noiThucHienCu = LoadNullableIntByCode(
+                        "SELECT DVuCode, IDNoiThucHien FROM dbo.GPB_DICHVU WHERE NgayDongBoHIS IS NOT NULL OR TrangThaiHIS IS NOT NULL;",
+                        "DVuCode", "IDNoiThucHien", localConnection, transaction);
+
                     result.DaXoa = DeleteDanhMucCu(
                         "DELETE dbo.GPB_DICHVU WHERE NgayDongBoHIS IS NOT NULL OR TrangThaiHIS IS NOT NULL;",
                         localConnection, transaction);
@@ -410,6 +428,17 @@ WHERE SoTieuBan = @SoTieuBan AND Lan = @LanKetQua;";
 
                         if (ExecuteDichVuUpsert(item, localConnection, transaction)) result.ThemMoi++;
                         else result.CapNhat++;
+                        if (noiThucHienCu.TryGetValue(item.MaDichVu, out value) && value.HasValue)
+                        {
+                            using (var setPlace = new SqlCommand(
+                                "UPDATE dbo.GPB_DICHVU SET IDNoiThucHien=@Place WHERE DVuCode=@Code",
+                                localConnection, transaction))
+                            {
+                                setPlace.Parameters.Add("@Place", SqlDbType.Int).Value = value.Value;
+                                setPlace.Parameters.Add("@Code", SqlDbType.VarChar, 20).Value = item.MaDichVu;
+                                setPlace.ExecuteNonQuery();
+                            }
+                        }
                     }
 
                     transaction.Commit();
@@ -422,6 +451,33 @@ WHERE SoTieuBan = @SoTieuBan AND Lan = @LanKetQua;";
             }
 
             return result;
+        }
+
+        public static OrderingDoctorSignatureDTO GetOrderingDoctorSignature(
+            string soTieuBan, SqlConnection localConnection)
+        {
+            EnsureOpen(localConnection);
+            // Các SP nhận mẫu trả GPB_NHANMAU.PTVien AS ptvid: đây là mã MaBSi để lấy ảnh.
+            const string sql = @"
+SELECT LTRIM(RTRIM(n.PTVien)) AS ptvid, b.NhanVien_HinhChuKy
+FROM dbo.GPB_NHANMAU AS n
+LEFT JOIN dbo.utb_DM_BacSi_BV AS b ON b.MaBSi = LTRIM(RTRIM(n.PTVien))
+WHERE n.SoTieuBan = @SoTieuBan;";
+            using (SqlCommand command = new SqlCommand(sql, localConnection))
+            {
+                command.CommandTimeout = CommandTimeoutSeconds;
+                command.Parameters.Add("@SoTieuBan", SqlDbType.VarChar, 20).Value = soTieuBan;
+                using (SqlDataReader reader = command.ExecuteReader())
+                {
+                    if (!reader.Read())
+                        throw new InvalidOperationException("Không tìm thấy hồ sơ nhận mẫu để lấy bác sĩ chỉ định.");
+                    return new OrderingDoctorSignatureDTO
+                    {
+                        MaBacSi = reader.IsDBNull(0) ? null : Convert.ToString(reader.GetValue(0)).Trim(),
+                        FilePath = reader.IsDBNull(1) ? null : Convert.ToString(reader.GetValue(1)).Trim()
+                    };
+                }
+            }
         }
 
         private static bool ExecuteBacSiUpsert(HISBacSiDTO item, SqlConnection connection, SqlTransaction transaction)
@@ -437,6 +493,7 @@ WHERE SoTieuBan = @SoTieuBan AND Lan = @LanKetQua;";
                 AddString(command, "@ChucDanh", SqlDbType.NVarChar, 250, item.ChucDanh);
                 AddString(command, "@ChucVu", SqlDbType.NVarChar, 250, item.ChucVu);
                 AddString(command, "@ChungChiHanhNghe", SqlDbType.NVarChar, 250, item.ChungChiHanhNghe);
+                AddString(command, "@NhanVien_HinhChuKy", SqlDbType.NVarChar, 1000, item.NhanVienHinhChuKyPath);
                 command.Parameters.Add("@TinhTrang", SqlDbType.Int).Value = item.TinhTrang;
                 SqlParameter output = command.Parameters.Add("@WasInserted", SqlDbType.Bit);
                 output.Direction = ParameterDirection.Output;
@@ -504,11 +561,69 @@ WHERE SoTieuBan = @SoTieuBan AND Lan = @LanKetQua;";
 
         private static SqlCommand CreateHisCommand(string name, SqlConnection connection)
         {
+            EnsureHisConnection(connection);
             return new SqlCommand(name, connection)
             {
                 CommandType = CommandType.StoredProcedure,
                 CommandTimeout = CommandTimeoutSeconds
             };
+        }
+
+        private static void EnsureHisConnection(SqlConnection connection)
+        {
+            if (connection == null)
+                throw new ArgumentNullException("connection");
+
+            SqlConnectionStringBuilder expected = new SqlConnectionStringBuilder(
+                PathoSoftDatabase.GetHisConnectionString());
+            if (string.Equals(expected.InitialCatalog, PathoSoftDatabase.DatabaseName,
+                    StringComparison.OrdinalIgnoreCase))
+                throw new InvalidOperationException(
+                    "ConnectHIS đang trỏ vào database GPB_PathoSoft. " +
+                    "Vui lòng cấu hình đúng server và database HIS.");
+
+            if (!string.Equals(connection.DataSource, expected.DataSource,
+                    StringComparison.OrdinalIgnoreCase))
+                throw new InvalidOperationException(
+                    "Kết nối gọi SP HIS không đúng server của ConnectHIS. " +
+                    "Server hiện tại: " + connection.DataSource +
+                    "; server ConnectHIS: " + expected.DataSource + ".");
+
+            EnsureOpen(connection);
+            if (!string.Equals(connection.Database, expected.InitialCatalog,
+                    StringComparison.OrdinalIgnoreCase))
+                throw new InvalidOperationException(
+                    "Kết nối gọi SP HIS không đúng database của ConnectHIS. " +
+                    "Server: " + connection.DataSource +
+                    "; database hiện tại: " + connection.Database +
+                    "; database ConnectHIS: " + expected.InitialCatalog + ".");
+        }
+
+        private static void EnsureHisProcedure(string procedure, SqlConnection connection)
+        {
+            const string sql = @"
+SELECT OBJECT_ID(@ProcedureName, N'P') AS ProcedureId,
+       HAS_PERMS_BY_NAME(@ProcedureName, N'OBJECT', N'EXECUTE') AS CanExecute;";
+            using (SqlCommand command = new SqlCommand(sql, connection))
+            {
+                command.CommandTimeout = CommandTimeoutSeconds;
+                command.Parameters.Add("@ProcedureName", SqlDbType.NVarChar, 256).Value = procedure;
+                using (SqlDataReader reader = command.ExecuteReader())
+                {
+                    if (!reader.Read() || reader["ProcedureId"] == DBNull.Value)
+                        throw new InvalidOperationException(
+                            "Không tìm thấy hoặc tài khoản không nhìn thấy SP " + procedure +
+                            " trên HIS (server: " + connection.DataSource +
+                            "; database: " + connection.Database + "). " +
+                            "Kiểm tra ConnectHIS, schema dbo và việc triển khai SP trên HIS.");
+                    if (reader["CanExecute"] == DBNull.Value ||
+                        Convert.ToInt32(reader["CanExecute"]) != 1)
+                        throw new InvalidOperationException(
+                            "Tài khoản ConnectHIS chưa có quyền EXECUTE SP " + procedure +
+                            " trên HIS (server: " + connection.DataSource +
+                            "; database: " + connection.Database + ").");
+                }
+            }
         }
 
         private static SqlCommand CreateLocalUpsertCommand(

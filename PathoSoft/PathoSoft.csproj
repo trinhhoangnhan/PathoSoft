@@ -1,4 +1,9 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
+<!-- File: PathoSoft/PathoSoft.csproj
+Version: v2026.10.14.8
+Updated: 2026-10-14
+Changes: Include the new result-deletion workflow; preserve receiving cancellation and report configuration.
+-->
 <Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <PropertyGroup>
     <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
@@ -609,6 +614,13 @@
     <Compile Include="08.0.CauHinh\frmCauHinhKetNoiHIS.designer.cs">
       <DependentUpon>frmCauHinhKetNoiHIS.cs</DependentUpon>
     </Compile>
+    <!-- Version: v2026.10.14.18; compile independent admin signing mapping form and designer. -->
+    <Compile Include="08.0.CauHinh\frmCauHinhMappingKySo.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="08.0.CauHinh\frmCauHinhMappingKySo.designer.cs">
+      <DependentUpon>frmCauHinhMappingKySo.cs</DependentUpon>
+    </Compile>
     <Compile Include="08.0.CauHinh\frmCauHinhKySo.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -689,7 +701,10 @@
     <Compile Include="Infrastructure\DigitalSignatureCancellation.cs" />
     <Compile Include="Infrastructure\DigitalSignatureWorkflow.cs" />
     <Compile Include="Infrastructure\SignedPdfStorage.cs" />
+    <Compile Include="Infrastructure\OrderingDoctorSignatureReport.cs" />
     <Compile Include="Infrastructure\SignedPdfOutput.cs" />
+    <Compile Include="Infrastructure\ReceivingCancellation.cs" />
+    <Compile Include="Infrastructure\ResultDeletion.cs" />
     <Compile Include="Infrastructure\ResultDoctorAccessGuard.cs" />
     <Compile Include="Infrastructure\ResultOverrideService.cs" />
     <Compile Include="Infrastructure\ImageStorageService.cs" />
@@ -980,10 +995,6 @@
       <DependentUpon>rptKQFNA.cs</DependentUpon>
       <SubType>Designer</SubType>
     </EmbeddedResource>
-    <EmbeddedResource Include="03.0.NhapKQ\rptKQFNA_PKYD1.resx">
-      <DependentUpon>rptKQFNA_PKYD1.cs</DependentUpon>
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
     <EmbeddedResource Include="03.0.NhapKQ\rptKQPAP.resx">
       <DependentUpon>rptKQPAP.cs</DependentUpon>
       <SubType>Designer</SubType>
@@ -1080,12 +1091,6 @@
     </Compile>
     <Compile Include="03.0.NhapKQ\rptKQFNA.designer.cs">
       <DependentUpon>rptKQFNA.cs</DependentUpon>
-    </Compile>
-    <Compile Include="03.0.NhapKQ\rptKQFNA_PKYD1.cs">
-      <SubType>Component</SubType>
-    </Compile>
-    <Compile Include="03.0.NhapKQ\rptKQFNA_PKYD1.designer.cs">
-      <DependentUpon>rptKQFNA_PKYD1.cs</DependentUpon>
     </Compile>
     <Compile Include="03.0.NhapKQ\rptKQPAP.cs">
       <SubType>Component</SubType>

@@ -110,6 +110,13 @@ namespace BUS
             DanhMucSoTieuBanDAO.SavePhanLoaiDichVu(idLoai, maDichVu, connection);
         }
 
+        public static void SaveServiceExecutionLocation(string code, int? locationId,
+            SqlConnection connection)
+        {
+            if (string.IsNullOrWhiteSpace(code)) throw new ArgumentException("Chưa chọn dịch vụ.");
+            DanhMucSoTieuBanDAO.SaveServiceExecutionLocation(code.Trim(), locationId, connection);
+        }
+
         public static DataTable GetSoMax(SqlConnection connection)
         {
             return DanhMucSoTieuBanDAO.GetSoMax(connection);

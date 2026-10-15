@@ -1,4 +1,9 @@
-﻿using System;
+﻿// File: PathoSoft/03.0.NhapKQ/rptPhieuKQ.cs
+// Version: v2026.10.13.1
+// Updated: 2026-10-13
+// Changes: Preserve logo control height and derive width from the loaded original image aspect ratio; use ZoomImage for preview, print and signed PDF.
+
+using System;
 using System.Drawing;
 using System.Collections;
 using System.ComponentModel;
@@ -12,6 +17,7 @@ namespace PathoSoft
         public rptPhieuKQ()
         {
             InitializeComponent();
+            ConfigureLogoSize();
             ConfigureGrossImageSection();
         }
 
@@ -20,7 +26,7 @@ namespace PathoSoft
             xrPictureBox1.Image = visible
                 ? PathoSoft.Helpers.ImageHelper.SafeLoadBitmap(logoPath)
                 : null;
-            xrPictureBox1.Sizing = DevExpress.XtraPrinting.ImageSizeMode.StretchImage;
+            ConfigureLogoSize();
             xrPictureBox1.ImageAlignment = DevExpress.XtraPrinting.ImageAlignment.MiddleCenter;
             xrPictureBox1.Visible = visible && xrPictureBox1.Image != null;
             XRRichText headerControl = FindControl("xrRichText1", true) as XRRichText;
@@ -268,10 +274,23 @@ namespace PathoSoft
                 GroupHeader4.Visible = hasAny;
         }
 
+        private void ConfigureLogoSize()
+        {
+            float aspectRatio = 478F / 80F;
+            Image logo = xrPictureBox1.Image;
+            if (logo != null && logo.Height > 0)
+                aspectRatio = (float)logo.Width / logo.Height;
+
+            // Giữ nguyên chiều cao; chiều rộng theo tỷ lệ ảnh logo gốc.
+            xrPictureBox1.WidthF = xrPictureBox1.HeightF * aspectRatio;
+            xrPictureBox1.Sizing = DevExpress.XtraPrinting.ImageSizeMode.ZoomImage;
+            xrPictureBox1.ImageAlignment = DevExpress.XtraPrinting.ImageAlignment.MiddleCenter;
+        }
+
         private void picLogo_BeforePrint(object sender, CancelEventArgs e)
         {
             // Ensure logo fits within control bounds and keeps aspect ratio
-            xrPictureBox1.Sizing = DevExpress.XtraPrinting.ImageSizeMode.ZoomImage;
+            ConfigureLogoSize();
             xrPictureBox1.ImageAlignment = DevExpress.XtraPrinting.ImageAlignment.MiddleCenter;
 
             try

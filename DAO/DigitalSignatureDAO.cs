@@ -1,3 +1,8 @@
+﻿// File: DAO/DigitalSignatureDAO.cs
+// Version: v2026.10.14.18
+// Updated: 2026-10-14
+// Changes: Add permission-checked admin mapping list/get/save with separate actor and selected login; preserve existing signing APIs.
+
 using System;
 using System.Data;
 using System.Data.SqlClient;
@@ -180,21 +185,94 @@ namespace DAO
                 using (SqlDataReader reader = command.ExecuteReader())
                 {
                     if (!reader.Read()) return null;
-                    return new DigitalSignatureConfigurationDTO
-                    {
-                        LoginName = GetString(reader, "LoginName"),
-                        SsoUserName = GetString(reader, "SsoUserName"),
-                        SsoPassword = GetString(reader, "SsoPassword"),
-                        MappingType = GetString(reader, "MappingType"),
-                        MappingUserId = GetString(reader, "MappingUserId"),
-                        UserFullName = GetString(reader, "UserFullName"),
-                        CCCD = GetString(reader, "CCCD"),
-                        SignatureType = GetNullableInt32(reader, "SignatureType"),
-                        SignatureUserName = GetString(reader, "SignatureUserName"),
-                        SignaturePassword = GetString(reader, "SignaturePassword"),
-                        UserIsActive = GetBoolean(reader, "UserIsActive")
-                    };
+                    return ReadUserMapping(reader);
                 }
+            }
+        }
+
+        private static DigitalSignatureConfigurationDTO ReadUserMapping(SqlDataReader reader)
+        {
+            return new DigitalSignatureConfigurationDTO
+            {
+                LoginName = GetString(reader, "LoginName"),
+                SsoUserName = GetString(reader, "SsoUserName"),
+                SsoPassword = GetString(reader, "SsoPassword"),
+                MappingType = GetString(reader, "MappingType"),
+                MappingUserId = GetString(reader, "MappingUserId"),
+                UserFullName = GetString(reader, "UserFullName"),
+                CCCD = GetString(reader, "CCCD"),
+                SignatureType = GetNullableInt32(reader, "SignatureType"),
+                SignatureUserName = GetString(reader, "SignatureUserName"),
+                SignaturePassword = GetString(reader, "SignaturePassword"),
+                UserIsActive = GetBoolean(reader, "UserIsActive")
+            };
+        }
+
+        public static bool CanManageUserMappings(string actorLoginName, SqlConnection connection)
+        {
+            EnsureOpen(connection);
+            using (SqlCommand command = new SqlCommand("dbo.usp_GPB_CKS_UserMapping_CanManage", connection))
+            {
+                command.CommandType = CommandType.StoredProcedure;
+                AddString(command, "@ActorLoginName", 100, actorLoginName);
+                object result = command.ExecuteScalar();
+                return result != null && result != DBNull.Value && Convert.ToBoolean(result);
+            }
+        }
+
+        public static DataTable GetMappingUsersForAdmin(string actorLoginName, SqlConnection connection)
+        {
+            EnsureOpen(connection);
+            using (SqlCommand command = new SqlCommand("dbo.usp_GPB_CKS_UserMapping_AdminUsers", connection))
+            using (SqlDataAdapter adapter = new SqlDataAdapter(command))
+            {
+                command.CommandType = CommandType.StoredProcedure;
+                AddString(command, "@ActorLoginName", 100, actorLoginName);
+                DataTable users = new DataTable();
+                adapter.Fill(users);
+                return users;
+            }
+        }
+
+        public static DigitalSignatureConfigurationDTO GetUserMappingForAdmin(
+            string loginName, string actorLoginName, SqlConnection connection)
+        {
+            EnsureOpen(connection);
+            using (SqlCommand command = new SqlCommand("dbo.usp_GPB_CKS_UserMapping_AdminGet", connection))
+            {
+                command.CommandType = CommandType.StoredProcedure;
+                AddString(command, "@ActorLoginName", 100, actorLoginName);
+                AddString(command, "@LoginName", 100, loginName);
+                using (SqlDataReader reader = command.ExecuteReader())
+                {
+                    return reader.Read() ? ReadUserMapping(reader) : null;
+                }
+            }
+        }
+
+        public static void SaveUserMappingForAdmin(DigitalSignatureConfigurationDTO item,
+            string actorLoginName, SqlConnection connection)
+        {
+            EnsureOpen(connection);
+            using (SqlCommand command = new SqlCommand("usp_GPB_CKS_UserMapping_AdminSave", connection))
+            {
+                command.CommandType = CommandType.StoredProcedure;
+                AddString(command, "@ActorLoginName", 100, actorLoginName);
+                AddString(command, "@LoginName", 100, item.LoginName);
+                command.Parameters.Add("@SsoUserName", SqlDbType.NVarChar, 200).Value =
+                    item.SsoUserName ?? string.Empty;
+                command.Parameters.Add("@SsoPassword", SqlDbType.NVarChar, 500).Value =
+                    item.SsoPassword ?? string.Empty;
+                AddString(command, "@MappingType", 100, item.MappingType);
+                AddString(command, "@MappingUserId", 200, item.MappingUserId);
+                AddString(command, "@UserFullName", 300, item.UserFullName);
+                AddString(command, "@CCCD", 50, item.CCCD);
+                command.Parameters.Add("@SignatureType", SqlDbType.Int).Value =
+                    item.SignatureType.HasValue ? (object)item.SignatureType.Value : DBNull.Value;
+                AddString(command, "@SignatureUserName", 200, item.SignatureUserName);
+                AddString(command, "@SignaturePassword", 500, item.SignaturePassword);
+                command.Parameters.Add("@UserIsActive", SqlDbType.Bit).Value = item.UserIsActive;
+                command.ExecuteNonQuery();
             }
         }
 
@@ -272,7 +350,8 @@ namespace DAO
                     {
                         HasResult = GetBoolean(reader, "HasResult"),
                         IsSigned = GetBoolean(reader, "IsSigned"),
-                        DoctorId = GetString(reader, "DoctorId")
+                        DoctorId = GetString(reader, "DoctorId"),
+                        ReviewerId = GetString(reader, "ReviewerId")
                     };
                 }
             }

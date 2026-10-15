@@ -30,7 +30,6 @@
         private void InitializeComponent()
         {
             this.saveFileDialog1 = new System.Windows.Forms.SaveFileDialog();
-            this.saveFileDialog1.Filter = "Excel Workbook (*.xlsx)|*.xlsx";
             this.grdDSDV = new DevExpress.XtraGrid.GridControl();
             this.gvDSDV = new PathoSoft.Controls.ExtraGridView();
             this.gridColumn1 = new DevExpress.XtraGrid.Columns.GridColumn();
@@ -61,8 +60,8 @@
             this.lblFlatDaCo = new DevExpress.XtraEditors.LabelControl();
             this.txtTenDonVi = new DevExpress.XtraEditors.TextEdit();
             this.labelControl1 = new DevExpress.XtraEditors.LabelControl();
-            this.btnRefet = new DevExpress.XtraEditors.SimpleButton();
             this.btnDongBoHIS = new DevExpress.XtraEditors.SimpleButton();
+            this.btnRefet = new DevExpress.XtraEditors.SimpleButton();
             ((System.ComponentModel.ISupportInitialize)(this.grdDSDV)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.gvDSDV)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.repositoryItemMemoEdit1)).BeginInit();
@@ -80,13 +79,17 @@
             ((System.ComponentModel.ISupportInitialize)(this.txtTenDonVi.Properties)).BeginInit();
             this.SuspendLayout();
             // 
+            // saveFileDialog1
+            // 
+            this.saveFileDialog1.Filter = "Excel Workbook (*.xlsx)|*.xlsx";
+            // 
             // grdDSDV
             // 
             this.grdDSDV.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.grdDSDV.EmbeddedNavigator.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.grdDSDV.EmbeddedNavigator.Margin = new System.Windows.Forms.Padding(4);
             this.grdDSDV.Location = new System.Drawing.Point(2, 2);
             this.grdDSDV.MainView = this.gvDSDV;
-            this.grdDSDV.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.grdDSDV.Margin = new System.Windows.Forms.Padding(4);
             this.grdDSDV.Name = "grdDSDV";
             this.grdDSDV.RepositoryItems.AddRange(new DevExpress.XtraEditors.Repository.RepositoryItem[] {
             this.repositoryItemTextEdit1,
@@ -185,8 +188,8 @@
             this.btnThem.Appearance.Options.UseBackColor = true;
             this.btnThem.Appearance.Options.UseForeColor = true;
             this.btnThem.ButtonStyle = DevExpress.XtraEditors.Controls.BorderStyles.HotFlat;
-            this.btnThem.Location = new System.Drawing.Point(528, 92);
-            this.btnThem.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnThem.Location = new System.Drawing.Point(486, 92);
+            this.btnThem.Margin = new System.Windows.Forms.Padding(4);
             this.btnThem.Name = "btnThem";
             this.btnThem.Size = new System.Drawing.Size(88, 47);
             this.btnThem.TabIndex = 2;
@@ -201,8 +204,8 @@
             this.btnUpd.Appearance.Options.UseBackColor = true;
             this.btnUpd.Appearance.Options.UseForeColor = true;
             this.btnUpd.ButtonStyle = DevExpress.XtraEditors.Controls.BorderStyles.HotFlat;
-            this.btnUpd.Location = new System.Drawing.Point(634, 92);
-            this.btnUpd.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnUpd.Location = new System.Drawing.Point(592, 92);
+            this.btnUpd.Margin = new System.Windows.Forms.Padding(4);
             this.btnUpd.Name = "btnUpd";
             this.btnUpd.Size = new System.Drawing.Size(88, 47);
             this.btnUpd.TabIndex = 3;
@@ -214,7 +217,7 @@
             // 
             this.txtMaDV.Anchor = System.Windows.Forms.AnchorStyles.Top;
             this.txtMaDV.Location = new System.Drawing.Point(117, 49);
-            this.txtMaDV.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.txtMaDV.Margin = new System.Windows.Forms.Padding(4);
             this.txtMaDV.Name = "txtMaDV";
             this.txtMaDV.Properties.Appearance.BackColor = System.Drawing.SystemColors.Info;
             this.txtMaDV.Properties.Appearance.Font = new System.Drawing.Font("Tahoma", 12F);
@@ -236,7 +239,7 @@
             this.labTVi.Appearance.Options.UseBackColor = true;
             this.labTVi.Appearance.Options.UseFont = true;
             this.labTVi.Location = new System.Drawing.Point(26, 58);
-            this.labTVi.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.labTVi.Margin = new System.Windows.Forms.Padding(4);
             this.labTVi.Name = "labTVi";
             this.labTVi.Size = new System.Drawing.Size(86, 22);
             this.labTVi.TabIndex = 6;
@@ -250,8 +253,8 @@
             this.btnXoa.Appearance.Options.UseBackColor = true;
             this.btnXoa.Appearance.Options.UseForeColor = true;
             this.btnXoa.ButtonStyle = DevExpress.XtraEditors.Controls.BorderStyles.HotFlat;
-            this.btnXoa.Location = new System.Drawing.Point(738, 92);
-            this.btnXoa.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnXoa.Location = new System.Drawing.Point(696, 92);
+            this.btnXoa.Margin = new System.Windows.Forms.Padding(4);
             this.btnXoa.Name = "btnXoa";
             this.btnXoa.Size = new System.Drawing.Size(88, 47);
             this.btnXoa.TabIndex = 4;
@@ -268,7 +271,7 @@
             this.btnThoat.Appearance.Options.UseForeColor = true;
             this.btnThoat.ButtonStyle = DevExpress.XtraEditors.Controls.BorderStyles.HotFlat;
             this.btnThoat.Location = new System.Drawing.Point(1068, 92);
-            this.btnThoat.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnThoat.Margin = new System.Windows.Forms.Padding(4);
             this.btnThoat.Name = "btnThoat";
             this.btnThoat.Size = new System.Drawing.Size(88, 47);
             this.btnThoat.TabIndex = 6;
@@ -283,7 +286,7 @@
             this.panel1.Controls.Add(this.panelControl1);
             this.panel1.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panel1.Location = new System.Drawing.Point(0, 0);
-            this.panel1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.panel1.Margin = new System.Windows.Forms.Padding(4);
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(1171, 735);
             this.panel1.TabIndex = 9;
@@ -293,7 +296,7 @@
             this.panelControl2.Controls.Add(this.grdDSDV);
             this.panelControl2.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panelControl2.Location = new System.Drawing.Point(0, 144);
-            this.panelControl2.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.panelControl2.Margin = new System.Windows.Forms.Padding(4);
             this.panelControl2.Name = "panelControl2";
             this.panelControl2.Size = new System.Drawing.Size(1171, 591);
             this.panelControl2.TabIndex = 1;
@@ -317,7 +320,7 @@
             this.panelControl1.Controls.Add(this.btnThem);
             this.panelControl1.Dock = System.Windows.Forms.DockStyle.Top;
             this.panelControl1.Location = new System.Drawing.Point(0, 0);
-            this.panelControl1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.panelControl1.Margin = new System.Windows.Forms.Padding(4);
             this.panelControl1.Name = "panelControl1";
             this.panelControl1.Size = new System.Drawing.Size(1171, 144);
             this.panelControl1.TabIndex = 0;
@@ -326,7 +329,7 @@
             // 
             this.comLoaiDonVi.EditValue = "";
             this.comLoaiDonVi.Location = new System.Drawing.Point(961, 14);
-            this.comLoaiDonVi.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.comLoaiDonVi.Margin = new System.Windows.Forms.Padding(4);
             this.comLoaiDonVi.Name = "comLoaiDonVi";
             this.comLoaiDonVi.Properties.Appearance.Font = new System.Drawing.Font("Tahoma", 11F, System.Drawing.FontStyle.Bold);
             this.comLoaiDonVi.Properties.Appearance.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(0)))), ((int)(((byte)(192)))));
@@ -380,7 +383,7 @@
             this.labelControl2.Appearance.Options.UseFont = true;
             this.labelControl2.Appearance.Options.UseForeColor = true;
             this.labelControl2.Location = new System.Drawing.Point(844, 17);
-            this.labelControl2.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.labelControl2.Margin = new System.Windows.Forms.Padding(4);
             this.labelControl2.Name = "labelControl2";
             this.labelControl2.Size = new System.Drawing.Size(115, 23);
             this.labelControl2.TabIndex = 100;
@@ -390,7 +393,7 @@
             // 
             this.comDSDoiTac.EditValue = "";
             this.comDSDoiTac.Location = new System.Drawing.Point(117, 14);
-            this.comDSDoiTac.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.comDSDoiTac.Margin = new System.Windows.Forms.Padding(4);
             this.comDSDoiTac.Name = "comDSDoiTac";
             this.comDSDoiTac.Properties.Appearance.Font = new System.Drawing.Font("Tahoma", 11F, System.Drawing.FontStyle.Bold);
             this.comDSDoiTac.Properties.Appearance.ForeColor = System.Drawing.Color.Red;
@@ -446,7 +449,7 @@
             this.labelControl26.Appearance.Options.UseFont = true;
             this.labelControl26.Appearance.Options.UseForeColor = true;
             this.labelControl26.Location = new System.Drawing.Point(36, 17);
-            this.labelControl26.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.labelControl26.Margin = new System.Windows.Forms.Padding(4);
             this.labelControl26.Name = "labelControl26";
             this.labelControl26.Size = new System.Drawing.Size(75, 23);
             this.labelControl26.TabIndex = 98;
@@ -460,7 +463,7 @@
             this.lblFlatDaCo.Appearance.Options.UseBackColor = true;
             this.lblFlatDaCo.Appearance.Options.UseFont = true;
             this.lblFlatDaCo.Location = new System.Drawing.Point(24, 114);
-            this.lblFlatDaCo.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.lblFlatDaCo.Margin = new System.Windows.Forms.Padding(4);
             this.lblFlatDaCo.Name = "lblFlatDaCo";
             this.lblFlatDaCo.Size = new System.Drawing.Size(9, 18);
             this.lblFlatDaCo.TabIndex = 14;
@@ -472,7 +475,7 @@
             // 
             this.txtTenDonVi.Anchor = System.Windows.Forms.AnchorStyles.Top;
             this.txtTenDonVi.Location = new System.Drawing.Point(436, 49);
-            this.txtTenDonVi.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.txtTenDonVi.Margin = new System.Windows.Forms.Padding(4);
             this.txtTenDonVi.Name = "txtTenDonVi";
             this.txtTenDonVi.Properties.Appearance.BackColor = System.Drawing.SystemColors.Info;
             this.txtTenDonVi.Properties.Appearance.Font = new System.Drawing.Font("Tahoma", 12F);
@@ -494,28 +497,11 @@
             this.labelControl1.Appearance.Options.UseBackColor = true;
             this.labelControl1.Appearance.Options.UseFont = true;
             this.labelControl1.Location = new System.Drawing.Point(338, 58);
-            this.labelControl1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.labelControl1.Margin = new System.Windows.Forms.Padding(4);
             this.labelControl1.Name = "labelControl1";
             this.labelControl1.Size = new System.Drawing.Size(94, 22);
             this.labelControl1.TabIndex = 13;
             this.labelControl1.Text = "Tên đơn vị:";
-            // 
-            // btnRefet
-            // 
-            this.btnRefet.Anchor = System.Windows.Forms.AnchorStyles.Top;
-            this.btnRefet.Appearance.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(236)))), ((int)(((byte)(236)))), ((int)(((byte)(236)))));
-            this.btnRefet.Appearance.ForeColor = System.Drawing.Color.Maroon;
-            this.btnRefet.Appearance.Options.UseBackColor = true;
-            this.btnRefet.Appearance.Options.UseForeColor = true;
-            this.btnRefet.ButtonStyle = DevExpress.XtraEditors.Controls.BorderStyles.HotFlat;
-            this.btnRefet.Location = new System.Drawing.Point(961, 92);
-            this.btnRefet.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
-            this.btnRefet.Name = "btnRefet";
-            this.btnRefet.Size = new System.Drawing.Size(88, 47);
-            this.btnRefet.TabIndex = 5;
-            this.btnRefet.TabStop = false;
-            this.btnRefet.Text = "Làm mới";
-            this.btnRefet.Click += new System.EventHandler(this.btnRefet_Click);
             // 
             // btnDongBoHIS
             // 
@@ -528,13 +514,30 @@
             this.btnDongBoHIS.Text = "Đồng bộ HIS";
             this.btnDongBoHIS.Click += new System.EventHandler(this.btnDongBoHIS_Click);
             // 
+            // btnRefet
+            // 
+            this.btnRefet.Anchor = System.Windows.Forms.AnchorStyles.Top;
+            this.btnRefet.Appearance.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(236)))), ((int)(((byte)(236)))), ((int)(((byte)(236)))));
+            this.btnRefet.Appearance.ForeColor = System.Drawing.Color.Maroon;
+            this.btnRefet.Appearance.Options.UseBackColor = true;
+            this.btnRefet.Appearance.Options.UseForeColor = true;
+            this.btnRefet.ButtonStyle = DevExpress.XtraEditors.Controls.BorderStyles.HotFlat;
+            this.btnRefet.Location = new System.Drawing.Point(961, 92);
+            this.btnRefet.Margin = new System.Windows.Forms.Padding(4);
+            this.btnRefet.Name = "btnRefet";
+            this.btnRefet.Size = new System.Drawing.Size(88, 47);
+            this.btnRefet.TabIndex = 5;
+            this.btnRefet.TabStop = false;
+            this.btnRefet.Text = "Làm mới";
+            this.btnRefet.Click += new System.EventHandler(this.btnRefet_Click);
+            // 
             // frm_ThemDVGui
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1171, 735);
             this.Controls.Add(this.panel1);
-            this.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.Margin = new System.Windows.Forms.Padding(4);
             this.Name = "frm_ThemDVGui";
             this.Text = "Thêm đơn vị gửi mẫu/chỉ định";
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.frm_ThemBsCD_FormClosing);

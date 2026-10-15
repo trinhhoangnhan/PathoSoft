@@ -1,4 +1,9 @@
-﻿using System;
+﻿// File: PathoSoft/03.0.NhapKQ/rptKQFNA_PKYD1.cs
+// Version: v2026.10.13.1
+// Updated: 2026-10-13
+// Changes: Preserve logo control height and derive width from the loaded original image aspect ratio; use ZoomImage for preview, print and signed PDF.
+
+using System;
 using System.Drawing;
 using System.Collections;
 using System.ComponentModel;
@@ -11,6 +16,7 @@ namespace PathoSoft
         public rptKQFNA_PKYD1()
         {
             InitializeComponent();
+            ConfigureLogoSize();
         }
 
         private void xrTableCell7_BeforePrint(object sender, CancelEventArgs e)
@@ -18,9 +24,22 @@ namespace PathoSoft
 
         }
 
+        private void ConfigureLogoSize()
+        {
+            float aspectRatio = 300F / 73F;
+            Image logo = picLogo.Image;
+            if (logo != null && logo.Height > 0)
+                aspectRatio = (float)logo.Width / logo.Height;
+
+            // Giữ nguyên chiều cao; chiều rộng theo tỷ lệ ảnh logo gốc.
+            picLogo.WidthF = picLogo.HeightF * aspectRatio;
+            picLogo.Sizing = DevExpress.XtraPrinting.ImageSizeMode.ZoomImage;
+            picLogo.ImageAlignment = DevExpress.XtraPrinting.ImageAlignment.MiddleCenter;
+        }
+
         private void picLogo_BeforePrint(object sender, CancelEventArgs e)
         {
-            picLogo.Sizing = DevExpress.XtraPrinting.ImageSizeMode.ZoomImage;
+            ConfigureLogoSize();
             picLogo.ImageAlignment = DevExpress.XtraPrinting.ImageAlignment.MiddleCenter;
             try
             {

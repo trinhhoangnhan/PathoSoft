@@ -1,3 +1,8 @@
+﻿// File: PathoSoft/03.0.NhapKQ/frmKQTeBaoPAP.designer.cs
+// Version: v2026.10.15.20
+// Updated: 2026-10-15
+// Changes: Adopt the latest PAP layout supplied by the user; cancellation uses the existing btnGhiDe button.
+
 namespace PathoSoft
 {
     partial class frmKQTeBaoPAP
@@ -29,21 +34,22 @@ namespace PathoSoft
         private void InitializeComponent()
         {
             this.components = new System.ComponentModel.Container();
-            DevExpress.Utils.SuperToolTip superToolTip10 = new DevExpress.Utils.SuperToolTip();
-            DevExpress.Utils.ToolTipTitleItem toolTipTitleItem11 = new DevExpress.Utils.ToolTipTitleItem();
-            DevExpress.Utils.ToolTipItem toolTipItem10 = new DevExpress.Utils.ToolTipItem();
-            DevExpress.Utils.ToolTipSeparatorItem toolTipSeparatorItem1 = new DevExpress.Utils.ToolTipSeparatorItem();
-            DevExpress.Utils.ToolTipTitleItem toolTipTitleItem12 = new DevExpress.Utils.ToolTipTitleItem();
-            DevExpress.XtraGrid.GridLevelNode gridLevelNode1 = new DevExpress.XtraGrid.GridLevelNode();
-            DevExpress.XtraGrid.GridLevelNode gridLevelNode2 = new DevExpress.XtraGrid.GridLevelNode();
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmKQTeBaoPAP));
             DevExpress.Utils.SuperToolTip superToolTip8 = new DevExpress.Utils.SuperToolTip();
             DevExpress.Utils.ToolTipTitleItem toolTipTitleItem9 = new DevExpress.Utils.ToolTipTitleItem();
             DevExpress.Utils.ToolTipItem toolTipItem8 = new DevExpress.Utils.ToolTipItem();
-            DevExpress.Utils.SuperToolTip superToolTip11 = new DevExpress.Utils.SuperToolTip();
+            DevExpress.Utils.ToolTipSeparatorItem toolTipSeparatorItem2 = new DevExpress.Utils.ToolTipSeparatorItem();
             DevExpress.Utils.ToolTipTitleItem toolTipTitleItem10 = new DevExpress.Utils.ToolTipTitleItem();
-            DevExpress.Utils.ToolTipItem toolTipItem11 = new DevExpress.Utils.ToolTipItem();
+            DevExpress.XtraGrid.GridLevelNode gridLevelNode3 = new DevExpress.XtraGrid.GridLevelNode();
+            DevExpress.XtraGrid.GridLevelNode gridLevelNode4 = new DevExpress.XtraGrid.GridLevelNode();
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmKQTeBaoPAP));
+            DevExpress.Utils.SuperToolTip superToolTip6 = new DevExpress.Utils.SuperToolTip();
+            DevExpress.Utils.ToolTipTitleItem toolTipTitleItem7 = new DevExpress.Utils.ToolTipTitleItem();
+            DevExpress.Utils.ToolTipItem toolTipItem6 = new DevExpress.Utils.ToolTipItem();
+            DevExpress.Utils.SuperToolTip superToolTip9 = new DevExpress.Utils.SuperToolTip();
+            DevExpress.Utils.ToolTipTitleItem toolTipTitleItem8 = new DevExpress.Utils.ToolTipTitleItem();
+            DevExpress.Utils.ToolTipItem toolTipItem9 = new DevExpress.Utils.ToolTipItem();
             this.groupControl2 = new DevExpress.XtraEditors.GroupControl();
+            this.labelControl25 = new DevExpress.XtraEditors.LabelControl();
             this.labelControl10 = new DevExpress.XtraEditors.LabelControl();
             this.txtIDChiTietChiDinh = new DevExpress.XtraEditors.TextEdit();
             this.labelControl9 = new DevExpress.XtraEditors.LabelControl();
@@ -62,7 +68,6 @@ namespace PathoSoft
             this.gridView7 = new DevExpress.XtraGrid.Views.Grid.GridView();
             this.gridColumn4 = new DevExpress.XtraGrid.Columns.GridColumn();
             this.gridColumn14 = new DevExpress.XtraGrid.Columns.GridColumn();
-            this.labelControl25 = new DevExpress.XtraEditors.LabelControl();
             this.comPTVien = new DevExpress.XtraEditors.SearchLookUpEdit();
             this.gridView3 = new DevExpress.XtraGrid.Views.Grid.GridView();
             this.gridColumn23 = new DevExpress.XtraGrid.Columns.GridColumn();
@@ -109,7 +114,6 @@ namespace PathoSoft
             this.btnThoat = new DevExpress.XtraEditors.SimpleButton();
             this.btnInKQ = new DevExpress.XtraEditors.SimpleButton();
             this.btnKyVaPhatHanh = new DevExpress.XtraEditors.SimpleButton();
-            this.btnHuyKySo = new DevExpress.XtraEditors.SimpleButton();
             this.btnGhiDe = new DevExpress.XtraEditors.SimpleButton();
             this.btnPrintRevew = new DevExpress.XtraEditors.SimpleButton();
             this.btnSuaKQ = new DevExpress.XtraEditors.SimpleButton();
@@ -147,6 +151,11 @@ namespace PathoSoft
             this.panelControl5 = new DevExpress.XtraEditors.PanelControl();
             this.ucl_ToupcamViewerControl1 = new PathoSoft.ucl_ToupcamViewerControl();
             this.panelControl4 = new DevExpress.XtraEditors.PanelControl();
+            this.combsDuyetKQ = new DevExpress.XtraEditors.SearchLookUpEdit();
+            this.viewBSDuyetKQ = new DevExpress.XtraGrid.Views.Grid.GridView();
+            this.gridColumn13 = new DevExpress.XtraGrid.Columns.GridColumn();
+            this.gridColumn15 = new DevExpress.XtraGrid.Columns.GridColumn();
+            this.lblBSDuyetKQ = new DevExpress.XtraEditors.LabelControl();
             ((System.ComponentModel.ISupportInitialize)(this.groupControl2)).BeginInit();
             this.groupControl2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.txtIDChiTietChiDinh.Properties)).BeginInit();
@@ -202,6 +211,8 @@ namespace PathoSoft
             this.panelControl5.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.panelControl4)).BeginInit();
             this.panelControl4.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.combsDuyetKQ.Properties)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.viewBSDuyetKQ)).BeginInit();
             this.SuspendLayout();
             // 
             // groupControl2
@@ -211,6 +222,9 @@ namespace PathoSoft
             this.groupControl2.Appearance.Options.UseTextOptions = true;
             this.groupControl2.Appearance.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
             this.groupControl2.Appearance.TextOptions.VAlignment = DevExpress.Utils.VertAlignment.Center;
+            this.groupControl2.Controls.Add(this.combsDuyetKQ);
+            this.groupControl2.Controls.Add(this.lblBSDuyetKQ);
+            this.groupControl2.Controls.Add(this.labelControl25);
             this.groupControl2.Controls.Add(this.labelControl10);
             this.groupControl2.Controls.Add(this.txtIDChiTietChiDinh);
             this.groupControl2.Controls.Add(this.labelControl9);
@@ -223,7 +237,6 @@ namespace PathoSoft
             this.groupControl2.Controls.Add(this.labelControl3);
             this.groupControl2.Controls.Add(this.txtPara);
             this.groupControl2.Controls.Add(this.comDSDoiTac);
-            this.groupControl2.Controls.Add(this.labelControl25);
             this.groupControl2.Controls.Add(this.comPTVien);
             this.groupControl2.Controls.Add(this.lblNgayChiDinh);
             this.groupControl2.Controls.Add(this.lblDVCode);
@@ -258,11 +271,24 @@ namespace PathoSoft
             this.groupControl2.TabIndex = 0;
             this.groupControl2.Text = "Thông Tin Bệnh Nhân";
             // 
+            // labelControl25
+            // 
+            this.labelControl25.Appearance.Font = new System.Drawing.Font("Tahoma", 11F, System.Drawing.FontStyle.Bold);
+            this.labelControl25.Appearance.ForeColor = System.Drawing.Color.Red;
+            this.labelControl25.Appearance.Options.UseFont = true;
+            this.labelControl25.Appearance.Options.UseForeColor = true;
+            this.labelControl25.Location = new System.Drawing.Point(35, 187);
+            this.labelControl25.Margin = new System.Windows.Forms.Padding(4);
+            this.labelControl25.Name = "labelControl25";
+            this.labelControl25.Size = new System.Drawing.Size(69, 23);
+            this.labelControl25.TabIndex = 110;
+            this.labelControl25.Text = "Đơn vị:";
+            // 
             // labelControl10
             // 
             this.labelControl10.Appearance.Font = new System.Drawing.Font("Tahoma", 9F);
             this.labelControl10.Appearance.Options.UseFont = true;
-            this.labelControl10.Location = new System.Drawing.Point(465, 67);
+            this.labelControl10.Location = new System.Drawing.Point(468, 67);
             this.labelControl10.Margin = new System.Windows.Forms.Padding(4);
             this.labelControl10.Name = "labelControl10";
             this.labelControl10.Size = new System.Drawing.Size(101, 18);
@@ -273,7 +299,7 @@ namespace PathoSoft
             // 
             this.txtIDChiTietChiDinh.EditValue = "";
             this.txtIDChiTietChiDinh.Enabled = false;
-            this.txtIDChiTietChiDinh.Location = new System.Drawing.Point(570, 63);
+            this.txtIDChiTietChiDinh.Location = new System.Drawing.Point(573, 63);
             this.txtIDChiTietChiDinh.Margin = new System.Windows.Forms.Padding(4);
             this.txtIDChiTietChiDinh.Name = "txtIDChiTietChiDinh";
             this.txtIDChiTietChiDinh.Properties.Appearance.Font = new System.Drawing.Font("Tahoma", 9.5F);
@@ -288,7 +314,7 @@ namespace PathoSoft
             // 
             this.labelControl9.Appearance.Font = new System.Drawing.Font("Tahoma", 9F);
             this.labelControl9.Appearance.Options.UseFont = true;
-            this.labelControl9.Location = new System.Drawing.Point(246, 67);
+            this.labelControl9.Location = new System.Drawing.Point(248, 67);
             this.labelControl9.Margin = new System.Windows.Forms.Padding(4);
             this.labelControl9.Name = "labelControl9";
             this.labelControl9.Size = new System.Drawing.Size(77, 18);
@@ -299,7 +325,7 @@ namespace PathoSoft
             // 
             this.txtIDChiDinh.EditValue = "";
             this.txtIDChiDinh.Enabled = false;
-            this.txtIDChiDinh.Location = new System.Drawing.Point(325, 63);
+            this.txtIDChiDinh.Location = new System.Drawing.Point(328, 63);
             this.txtIDChiDinh.Margin = new System.Windows.Forms.Padding(4);
             this.txtIDChiDinh.Name = "txtIDChiDinh";
             this.txtIDChiDinh.Properties.Appearance.Font = new System.Drawing.Font("Tahoma", 9.5F);
@@ -314,7 +340,7 @@ namespace PathoSoft
             // 
             this.labelControl8.Appearance.Font = new System.Drawing.Font("Tahoma", 9F);
             this.labelControl8.Appearance.Options.UseFont = true;
-            this.labelControl8.Location = new System.Drawing.Point(9, 67);
+            this.labelControl8.Location = new System.Drawing.Point(10, 67);
             this.labelControl8.Margin = new System.Windows.Forms.Padding(4);
             this.labelControl8.Name = "labelControl8";
             this.labelControl8.Size = new System.Drawing.Size(99, 18);
@@ -325,7 +351,7 @@ namespace PathoSoft
             // 
             this.txtSoHS.EditValue = "";
             this.txtSoHS.Enabled = false;
-            this.txtSoHS.Location = new System.Drawing.Point(108, 63);
+            this.txtSoHS.Location = new System.Drawing.Point(109, 63);
             this.txtSoHS.Margin = new System.Windows.Forms.Padding(4);
             this.txtSoHS.Name = "txtSoHS";
             this.txtSoHS.Properties.Appearance.Font = new System.Drawing.Font("Tahoma", 9.5F);
@@ -365,7 +391,7 @@ namespace PathoSoft
             // comDVChiDinh
             // 
             this.comDVChiDinh.EditValue = "...";
-            this.comDVChiDinh.Location = new System.Drawing.Point(105, 92);
+            this.comDVChiDinh.Location = new System.Drawing.Point(109, 92);
             this.comDVChiDinh.Margin = new System.Windows.Forms.Padding(4);
             this.comDVChiDinh.Name = "comDVChiDinh";
             this.comDVChiDinh.Properties.Appearance.Font = new System.Drawing.Font("Microsoft Sans Serif", 11F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -419,7 +445,7 @@ namespace PathoSoft
             // 
             this.labelControl3.Appearance.Font = new System.Drawing.Font("Tahoma", 9F);
             this.labelControl3.Appearance.Options.UseFont = true;
-            this.labelControl3.Location = new System.Drawing.Point(832, 158);
+            this.labelControl3.Location = new System.Drawing.Point(832, 128);
             this.labelControl3.Margin = new System.Windows.Forms.Padding(4);
             this.labelControl3.Name = "labelControl3";
             this.labelControl3.Size = new System.Drawing.Size(34, 18);
@@ -430,7 +456,7 @@ namespace PathoSoft
             // 
             this.txtPara.EditValue = "";
             this.txtPara.Enabled = false;
-            this.txtPara.Location = new System.Drawing.Point(870, 153);
+            this.txtPara.Location = new System.Drawing.Point(870, 122);
             this.txtPara.Margin = new System.Windows.Forms.Padding(4);
             this.txtPara.Name = "txtPara";
             this.txtPara.Properties.Appearance.Font = new System.Drawing.Font("Tahoma", 11F, System.Drawing.FontStyle.Bold);
@@ -446,7 +472,7 @@ namespace PathoSoft
             // comDSDoiTac
             // 
             this.comDSDoiTac.EditValue = "";
-            this.comDSDoiTac.Location = new System.Drawing.Point(105, 184);
+            this.comDSDoiTac.Location = new System.Drawing.Point(108, 184);
             this.comDSDoiTac.Margin = new System.Windows.Forms.Padding(4);
             this.comDSDoiTac.Name = "comDSDoiTac";
             this.comDSDoiTac.Properties.Appearance.Font = new System.Drawing.Font("Tahoma", 11F, System.Drawing.FontStyle.Bold);
@@ -460,7 +486,7 @@ namespace PathoSoft
             this.comDSDoiTac.Properties.PopupView = this.gridView7;
             this.comDSDoiTac.Properties.ValidateOnEnterKey = true;
             this.comDSDoiTac.Properties.ValueMember = "IDDoiTac";
-            this.comDSDoiTac.Size = new System.Drawing.Size(867, 28);
+            this.comDSDoiTac.Size = new System.Drawing.Size(423, 28);
             this.comDSDoiTac.TabIndex = 95;
             this.comDSDoiTac.Tag = "";
             // 
@@ -495,19 +521,6 @@ namespace PathoSoft
             this.gridColumn14.Visible = true;
             this.gridColumn14.VisibleIndex = 1;
             this.gridColumn14.Width = 378;
-            // 
-            // labelControl25
-            // 
-            this.labelControl25.Appearance.Font = new System.Drawing.Font("Tahoma", 11F, System.Drawing.FontStyle.Bold);
-            this.labelControl25.Appearance.ForeColor = System.Drawing.Color.Red;
-            this.labelControl25.Appearance.Options.UseFont = true;
-            this.labelControl25.Appearance.Options.UseForeColor = true;
-            this.labelControl25.Location = new System.Drawing.Point(9, 187);
-            this.labelControl25.Margin = new System.Windows.Forms.Padding(4);
-            this.labelControl25.Name = "labelControl25";
-            this.labelControl25.Size = new System.Drawing.Size(69, 23);
-            this.labelControl25.TabIndex = 96;
-            this.labelControl25.Text = "Đơn vị:";
             // 
             // comPTVien
             // 
@@ -669,8 +682,7 @@ namespace PathoSoft
             // 
             // comBacSi
             // 
-            this.comBacSi.EditValue = null;
-            this.comBacSi.Location = new System.Drawing.Point(105, 154);
+            this.comBacSi.Location = new System.Drawing.Point(108, 154);
             this.comBacSi.Margin = new System.Windows.Forms.Padding(4);
             this.comBacSi.Name = "comBacSi";
             this.comBacSi.Properties.Appearance.Font = new System.Drawing.Font("Tahoma", 9.5F, System.Drawing.FontStyle.Bold);
@@ -682,7 +694,7 @@ namespace PathoSoft
             this.comBacSi.Properties.PopupView = this.gridView4;
             this.comBacSi.Properties.ValidateOnEnterKey = true;
             this.comBacSi.Properties.ValueMember = "IDNhanVien";
-            this.comBacSi.Size = new System.Drawing.Size(284, 26);
+            this.comBacSi.Size = new System.Drawing.Size(423, 26);
             this.comBacSi.TabIndex = 3;
             this.comBacSi.Tag = "";
             // 
@@ -722,7 +734,7 @@ namespace PathoSoft
             // 
             this.labelControl22.Appearance.Font = new System.Drawing.Font("Tahoma", 9F);
             this.labelControl22.Appearance.Options.UseFont = true;
-            this.labelControl22.Location = new System.Drawing.Point(9, 158);
+            this.labelControl22.Location = new System.Drawing.Point(10, 158);
             this.labelControl22.Margin = new System.Windows.Forms.Padding(4);
             this.labelControl22.Name = "labelControl22";
             this.labelControl22.Size = new System.Drawing.Size(94, 18);
@@ -732,7 +744,7 @@ namespace PathoSoft
             // comKTV
             // 
             this.comKTV.EditValue = "...";
-            this.comKTV.Location = new System.Drawing.Point(512, 154);
+            this.comKTV.Location = new System.Drawing.Point(674, 154);
             this.comKTV.Margin = new System.Windows.Forms.Padding(4);
             this.comKTV.Name = "comKTV";
             this.comKTV.Properties.Appearance.Font = new System.Drawing.Font("Tahoma", 9.5F, System.Drawing.FontStyle.Bold);
@@ -784,7 +796,7 @@ namespace PathoSoft
             // 
             this.labelControl21.Appearance.Font = new System.Drawing.Font("Tahoma", 9F);
             this.labelControl21.Appearance.Options.UseFont = true;
-            this.labelControl21.Location = new System.Drawing.Point(407, 158);
+            this.labelControl21.Location = new System.Drawing.Point(565, 158);
             this.labelControl21.Margin = new System.Windows.Forms.Padding(4);
             this.labelControl21.Name = "labelControl21";
             this.labelControl21.Size = new System.Drawing.Size(105, 18);
@@ -795,7 +807,7 @@ namespace PathoSoft
             // 
             this.labelControl13.Appearance.Font = new System.Drawing.Font("Tahoma", 9F);
             this.labelControl13.Appearance.Options.UseFont = true;
-            this.labelControl13.Location = new System.Drawing.Point(9, 128);
+            this.labelControl13.Location = new System.Drawing.Point(10, 128);
             this.labelControl13.Margin = new System.Windows.Forms.Padding(4);
             this.labelControl13.Name = "labelControl13";
             this.labelControl13.Size = new System.Drawing.Size(85, 18);
@@ -806,14 +818,14 @@ namespace PathoSoft
             // 
             this.txtDichVu.EditValue = "";
             this.txtDichVu.Enabled = false;
-            this.txtDichVu.Location = new System.Drawing.Point(105, 124);
+            this.txtDichVu.Location = new System.Drawing.Point(108, 124);
             this.txtDichVu.Margin = new System.Windows.Forms.Padding(4);
             this.txtDichVu.Name = "txtDichVu";
             this.txtDichVu.Properties.Appearance.Font = new System.Drawing.Font("Tahoma", 9.5F, System.Drawing.FontStyle.Bold);
             this.txtDichVu.Properties.Appearance.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(192)))));
             this.txtDichVu.Properties.Appearance.Options.UseFont = true;
             this.txtDichVu.Properties.Appearance.Options.UseForeColor = true;
-            this.txtDichVu.Size = new System.Drawing.Size(867, 26);
+            this.txtDichVu.Size = new System.Drawing.Size(692, 26);
             this.txtDichVu.TabIndex = 38;
             this.txtDichVu.Tag = "text";
             // 
@@ -821,14 +833,14 @@ namespace PathoSoft
             // 
             this.txtChuanDoan.EditValue = "";
             this.txtChuanDoan.Enabled = false;
-            this.txtChuanDoan.Location = new System.Drawing.Point(610, 94);
+            this.txtChuanDoan.Location = new System.Drawing.Point(615, 94);
             this.txtChuanDoan.Margin = new System.Windows.Forms.Padding(4);
             this.txtChuanDoan.Name = "txtChuanDoan";
             this.txtChuanDoan.Properties.Appearance.Font = new System.Drawing.Font("Tahoma", 9F, System.Drawing.FontStyle.Bold);
             this.txtChuanDoan.Properties.Appearance.ForeColor = System.Drawing.Color.Navy;
             this.txtChuanDoan.Properties.Appearance.Options.UseFont = true;
             this.txtChuanDoan.Properties.Appearance.Options.UseForeColor = true;
-            this.txtChuanDoan.Size = new System.Drawing.Size(362, 24);
+            this.txtChuanDoan.Size = new System.Drawing.Size(357, 24);
             this.txtChuanDoan.TabIndex = 33;
             this.txtChuanDoan.Tag = "text";
             // 
@@ -836,7 +848,7 @@ namespace PathoSoft
             // 
             this.labelControl12.Appearance.Font = new System.Drawing.Font("Tahoma", 9F);
             this.labelControl12.Appearance.Options.UseFont = true;
-            this.labelControl12.Location = new System.Drawing.Point(531, 97);
+            this.labelControl12.Location = new System.Drawing.Point(536, 97);
             this.labelControl12.Margin = new System.Windows.Forms.Padding(4);
             this.labelControl12.Name = "labelControl12";
             this.labelControl12.Size = new System.Drawing.Size(77, 18);
@@ -891,7 +903,7 @@ namespace PathoSoft
             // 
             this.labelControl11.Appearance.Font = new System.Drawing.Font("Tahoma", 9F);
             this.labelControl11.Appearance.Options.UseFont = true;
-            this.labelControl11.Location = new System.Drawing.Point(9, 97);
+            this.labelControl11.Location = new System.Drawing.Point(10, 97);
             this.labelControl11.Margin = new System.Windows.Forms.Padding(4);
             this.labelControl11.Name = "labelControl11";
             this.labelControl11.Size = new System.Drawing.Size(80, 18);
@@ -988,7 +1000,7 @@ namespace PathoSoft
             // 
             this.labelControl4.Appearance.Font = new System.Drawing.Font("Tahoma", 9F);
             this.labelControl4.Appearance.Options.UseFont = true;
-            this.labelControl4.Location = new System.Drawing.Point(9, 35);
+            this.labelControl4.Location = new System.Drawing.Point(10, 35);
             this.labelControl4.Margin = new System.Windows.Forms.Padding(4);
             this.labelControl4.Name = "labelControl4";
             this.labelControl4.Size = new System.Drawing.Size(54, 18);
@@ -999,7 +1011,7 @@ namespace PathoSoft
             // 
             this.txtHoTen.EditValue = "Trịnh Hoàng Nhân";
             this.txtHoTen.Enabled = false;
-            this.txtHoTen.Location = new System.Drawing.Point(65, 31);
+            this.txtHoTen.Location = new System.Drawing.Point(67, 31);
             this.txtHoTen.Margin = new System.Windows.Forms.Padding(4);
             this.txtHoTen.Name = "txtHoTen";
             this.txtHoTen.Properties.Appearance.Font = new System.Drawing.Font("Tahoma", 9.5F, System.Drawing.FontStyle.Bold);
@@ -1041,17 +1053,17 @@ namespace PathoSoft
             this.txtSoTieuBan.Properties.Appearance.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
             this.txtSoTieuBan.Properties.Appearance.TextOptions.VAlignment = DevExpress.Utils.VertAlignment.Center;
             this.txtSoTieuBan.Size = new System.Drawing.Size(233, 40);
-            superToolTip10.AllowHtmlText = DevExpress.Utils.DefaultBoolean.True;
-            toolTipTitleItem11.Text = "Số tiêu bản";
-            toolTipItem10.LeftIndent = 6;
-            toolTipItem10.Text = "Có thể nhập số tiêu bản với độ dài và định dạng bất kỳ.";
-            toolTipTitleItem12.LeftIndent = 6;
-            toolTipTitleItem12.Text = "Rời ô nhập để tải kết quả.";
-            superToolTip10.Items.Add(toolTipTitleItem11);
-            superToolTip10.Items.Add(toolTipItem10);
-            superToolTip10.Items.Add(toolTipSeparatorItem1);
-            superToolTip10.Items.Add(toolTipTitleItem12);
-            this.txtSoTieuBan.SuperTip = superToolTip10;
+            superToolTip8.AllowHtmlText = DevExpress.Utils.DefaultBoolean.True;
+            toolTipTitleItem9.Text = "Số tiêu bản";
+            toolTipItem8.LeftIndent = 6;
+            toolTipItem8.Text = "Có thể nhập số tiêu bản với độ dài và định dạng bất kỳ.";
+            toolTipTitleItem10.LeftIndent = 6;
+            toolTipTitleItem10.Text = "Rời ô nhập để tải kết quả.";
+            superToolTip8.Items.Add(toolTipTitleItem9);
+            superToolTip8.Items.Add(toolTipItem8);
+            superToolTip8.Items.Add(toolTipSeparatorItem2);
+            superToolTip8.Items.Add(toolTipTitleItem10);
+            this.txtSoTieuBan.SuperTip = superToolTip8;
             this.txtSoTieuBan.TabIndex = 1;
             this.txtSoTieuBan.Tag = "";
             this.txtSoTieuBan.ToolTipTitle = "Số tiêu bản";
@@ -1136,35 +1148,6 @@ namespace PathoSoft
             this.btnInKQ.Text = "In Kết Quả";
             this.btnInKQ.Click += new System.EventHandler(this.btnInKQ_Click);
             // 
-            // btnHuyKySo
-            //
-            this.btnHuyKySo.Appearance.Font = new System.Drawing.Font("Tahoma", 9F, System.Drawing.FontStyle.Bold);
-            this.btnHuyKySo.Appearance.ForeColor = System.Drawing.Color.Firebrick;
-            this.btnHuyKySo.Appearance.Options.UseFont = true;
-            this.btnHuyKySo.Appearance.Options.UseForeColor = true;
-            this.btnHuyKySo.Enabled = false;
-            this.btnHuyKySo.Location = new System.Drawing.Point(559, 7);
-            this.btnHuyKySo.Name = "btnHuyKySo";
-            this.btnHuyKySo.Size = new System.Drawing.Size(133, 52);
-            this.btnHuyKySo.TabIndex = 20;
-            this.btnHuyKySo.Text = "Hủy ký số";
-            this.btnHuyKySo.Visible = false;
-            this.btnHuyKySo.Click += new System.EventHandler(this.btnHuyKySo_Click);
-            //
-            // btnGhiDe
-            //
-            this.btnGhiDe.Appearance.Font = new System.Drawing.Font("Tahoma", 9F, System.Drawing.FontStyle.Bold);
-            this.btnGhiDe.Appearance.ForeColor = System.Drawing.Color.DarkOrange;
-            this.btnGhiDe.Appearance.Options.UseFont = true;
-            this.btnGhiDe.Appearance.Options.UseForeColor = true;
-            this.btnGhiDe.Enabled = false;
-            this.btnGhiDe.Location = new System.Drawing.Point(955, 7);
-            this.btnGhiDe.Name = "btnGhiDe";
-            this.btnGhiDe.Size = new System.Drawing.Size(133, 52);
-            this.btnGhiDe.TabIndex = 21;
-            this.btnGhiDe.Text = "Ghi đè kết quả";
-            this.btnGhiDe.Click += new System.EventHandler(this.btnGhiDe_Click);
-            //
             // btnKyVaPhatHanh
             // 
             this.btnKyVaPhatHanh.Appearance.Font = new System.Drawing.Font("Tahoma", 9.5F, System.Drawing.FontStyle.Bold);
@@ -1173,13 +1156,28 @@ namespace PathoSoft
             this.btnKyVaPhatHanh.Appearance.Options.UseForeColor = true;
             this.btnKyVaPhatHanh.Appearance.Options.UseTextOptions = true;
             this.btnKyVaPhatHanh.Appearance.TextOptions.WordWrap = DevExpress.Utils.WordWrap.Wrap;
-            this.btnKyVaPhatHanh.Location = new System.Drawing.Point(559, 7);
+            this.btnKyVaPhatHanh.Location = new System.Drawing.Point(561, 8);
             this.btnKyVaPhatHanh.Margin = new System.Windows.Forms.Padding(4);
             this.btnKyVaPhatHanh.Name = "btnKyVaPhatHanh";
             this.btnKyVaPhatHanh.Size = new System.Drawing.Size(133, 52);
             this.btnKyVaPhatHanh.TabIndex = 9;
             this.btnKyVaPhatHanh.Text = "Ký && phát hành";
             this.btnKyVaPhatHanh.Click += new System.EventHandler(this.btnKyVaPhatHanh_Click);
+            // 
+            // btnGhiDe
+            // 
+            this.btnGhiDe.Appearance.Font = new System.Drawing.Font("Tahoma", 9F, System.Drawing.FontStyle.Bold);
+            this.btnGhiDe.Appearance.ForeColor = System.Drawing.Color.DarkOrange;
+            this.btnGhiDe.Appearance.Options.UseFont = true;
+            this.btnGhiDe.Appearance.Options.UseForeColor = true;
+            this.btnGhiDe.Enabled = false;
+            this.btnGhiDe.Location = new System.Drawing.Point(561, 8);
+            this.btnGhiDe.Name = "btnGhiDe";
+            this.btnGhiDe.Size = new System.Drawing.Size(133, 52);
+            this.btnGhiDe.TabIndex = 21;
+            this.btnGhiDe.Text = "Huỹ ký số";
+            this.btnGhiDe.Visible = false;
+            this.btnGhiDe.Click += new System.EventHandler(this.btnGhiDe_Click);
             // 
             // btnPrintRevew
             // 
@@ -1270,11 +1268,11 @@ namespace PathoSoft
             // 
             this.gridConListBenh.Dock = System.Windows.Forms.DockStyle.Fill;
             this.gridConListBenh.EmbeddedNavigator.Margin = new System.Windows.Forms.Padding(4);
-            gridLevelNode1.RelationName = "Level1";
-            gridLevelNode2.RelationName = "Level2";
+            gridLevelNode3.RelationName = "Level1";
+            gridLevelNode4.RelationName = "Level2";
             this.gridConListBenh.LevelTree.Nodes.AddRange(new DevExpress.XtraGrid.GridLevelNode[] {
-            gridLevelNode1,
-            gridLevelNode2});
+            gridLevelNode3,
+            gridLevelNode4});
             this.gridConListBenh.Location = new System.Drawing.Point(0, 70);
             this.gridConListBenh.MainView = this.gridVDSBenh;
             this.gridConListBenh.Margin = new System.Windows.Forms.Padding(4);
@@ -1529,10 +1527,10 @@ namespace PathoSoft
             // 
             // radioGroup1
             // 
-            this.radioGroup1.Location = new System.Drawing.Point(923, -6);
+            this.radioGroup1.Location = new System.Drawing.Point(907, 4);
             this.radioGroup1.Margin = new System.Windows.Forms.Padding(4);
             this.radioGroup1.Name = "radioGroup1";
-            this.radioGroup1.Properties.Appearance.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(235)))), ((int)(((byte)(236)))), ((int)(((byte)(239)))));
+            this.radioGroup1.Properties.Appearance.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(240)))), ((int)(((byte)(240)))), ((int)(((byte)(240)))));
             this.radioGroup1.Properties.Appearance.Font = new System.Drawing.Font("Tahoma", 9F);
             this.radioGroup1.Properties.Appearance.Options.UseBackColor = true;
             this.radioGroup1.Properties.Appearance.Options.UseFont = true;
@@ -1540,14 +1538,14 @@ namespace PathoSoft
             this.radioGroup1.Properties.Items.AddRange(new DevExpress.XtraEditors.Controls.RadioGroupItem[] {
             new DevExpress.XtraEditors.Controls.RadioGroupItem(0, "Mẫu Không đạt"),
             new DevExpress.XtraEditors.Controls.RadioGroupItem(1, "Mẫu Đạt")});
-            this.radioGroup1.Size = new System.Drawing.Size(181, 80);
+            this.radioGroup1.Size = new System.Drawing.Size(235, 70);
             this.radioGroup1.TabIndex = 55;
             // 
             // labelControl2
             // 
             this.labelControl2.Appearance.Font = new System.Drawing.Font("Tahoma", 10F, System.Drawing.FontStyle.Bold);
             this.labelControl2.Appearance.Options.UseFont = true;
-            this.labelControl2.Location = new System.Drawing.Point(748, 8);
+            this.labelControl2.Location = new System.Drawing.Point(737, 14);
             this.labelControl2.Margin = new System.Windows.Forms.Padding(4);
             this.labelControl2.Name = "labelControl2";
             this.labelControl2.Size = new System.Drawing.Size(170, 21);
@@ -1568,10 +1566,10 @@ namespace PathoSoft
             // 
             // radLoaiBenhPham
             // 
-            this.radLoaiBenhPham.Location = new System.Drawing.Point(180, -6);
+            this.radLoaiBenhPham.Location = new System.Drawing.Point(180, -2);
             this.radLoaiBenhPham.Margin = new System.Windows.Forms.Padding(4);
             this.radLoaiBenhPham.Name = "radLoaiBenhPham";
-            this.radLoaiBenhPham.Properties.Appearance.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(235)))), ((int)(((byte)(236)))), ((int)(((byte)(239)))));
+            this.radLoaiBenhPham.Properties.Appearance.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(240)))), ((int)(((byte)(240)))), ((int)(((byte)(240)))));
             this.radLoaiBenhPham.Properties.Appearance.Font = new System.Drawing.Font("Tahoma", 9F);
             this.radLoaiBenhPham.Properties.Appearance.Options.UseBackColor = true;
             this.radLoaiBenhPham.Properties.Appearance.Options.UseFont = true;
@@ -1581,7 +1579,7 @@ namespace PathoSoft
             new DevExpress.XtraEditors.Controls.RadioGroupItem(2, "Phết tường quy(Conventional smear)"),
             new DevExpress.XtraEditors.Controls.RadioGroupItem(3, "ThinPrep"),
             new DevExpress.XtraEditors.Controls.RadioGroupItem(4, "Khác")});
-            this.radLoaiBenhPham.Size = new System.Drawing.Size(560, 81);
+            this.radLoaiBenhPham.Size = new System.Drawing.Size(560, 70);
             this.radLoaiBenhPham.TabIndex = 1;
             this.radLoaiBenhPham.SelectedIndexChanged += new System.EventHandler(this.radLoaiBenhPham_SelectedIndexChanged);
             // 
@@ -1595,7 +1593,6 @@ namespace PathoSoft
             this.panelControl1.Controls.Add(this.btnPrintRevew);
             this.panelControl1.Controls.Add(this.btnInKQ);
             this.panelControl1.Controls.Add(this.btnKyVaPhatHanh);
-            this.panelControl1.Controls.Add(this.btnHuyKySo);
             this.panelControl1.Controls.Add(this.btnGhiDe);
             this.panelControl1.Controls.Add(this.btnThoat);
             this.panelControl1.Dock = System.Windows.Forms.DockStyle.Bottom;
@@ -1614,10 +1611,11 @@ namespace PathoSoft
             this.btnXoatKQ.Appearance.Options.UseTextOptions = true;
             this.btnXoatKQ.Appearance.TextOptions.VAlignment = DevExpress.Utils.VertAlignment.Center;
             this.btnXoatKQ.Appearance.TextOptions.WordWrap = DevExpress.Utils.WordWrap.Wrap;
-            this.btnXoatKQ.Location = new System.Drawing.Point(700, 9);
+            this.btnXoatKQ.Enabled = false;
+            this.btnXoatKQ.Location = new System.Drawing.Point(700, 7);
             this.btnXoatKQ.Margin = new System.Windows.Forms.Padding(4);
             this.btnXoatKQ.Name = "btnXoatKQ";
-            this.btnXoatKQ.Size = new System.Drawing.Size(115, 49);
+            this.btnXoatKQ.Size = new System.Drawing.Size(118, 52);
             this.btnXoatKQ.TabIndex = 8;
             this.btnXoatKQ.Text = "Xóa kết quả";
             this.btnXoatKQ.Click += new System.EventHandler(this.btnXoatKQ_Click);
@@ -1673,12 +1671,12 @@ namespace PathoSoft
             this.btnNext.Margin = new System.Windows.Forms.Padding(4);
             this.btnNext.Name = "btnNext";
             this.btnNext.Size = new System.Drawing.Size(56, 59);
-            toolTipTitleItem9.Text = "Phím tắt";
-            toolTipItem8.LeftIndent = 6;
-            toolTipItem8.Text = "F12\r\n";
-            superToolTip8.Items.Add(toolTipTitleItem9);
-            superToolTip8.Items.Add(toolTipItem8);
-            this.btnNext.SuperTip = superToolTip8;
+            toolTipTitleItem7.Text = "Phím tắt";
+            toolTipItem6.LeftIndent = 6;
+            toolTipItem6.Text = "F12\r\n";
+            superToolTip6.Items.Add(toolTipTitleItem7);
+            superToolTip6.Items.Add(toolTipItem6);
+            this.btnNext.SuperTip = superToolTip6;
             this.btnNext.TabIndex = 2;
             this.btnNext.ToolTip = "F12";
             this.btnNext.Click += new System.EventHandler(this.btnNext_Click);
@@ -1695,12 +1693,12 @@ namespace PathoSoft
             this.btnPrevious.Margin = new System.Windows.Forms.Padding(4);
             this.btnPrevious.Name = "btnPrevious";
             this.btnPrevious.Size = new System.Drawing.Size(56, 59);
-            toolTipTitleItem10.Text = "Phím tắt";
-            toolTipItem11.LeftIndent = 6;
-            toolTipItem11.Text = "F11\r\n";
-            superToolTip11.Items.Add(toolTipTitleItem10);
-            superToolTip11.Items.Add(toolTipItem11);
-            this.btnPrevious.SuperTip = superToolTip11;
+            toolTipTitleItem8.Text = "Phím tắt";
+            toolTipItem9.LeftIndent = 6;
+            toolTipItem9.Text = "F11\r\n";
+            superToolTip9.Items.Add(toolTipTitleItem8);
+            superToolTip9.Items.Add(toolTipItem9);
+            this.btnPrevious.SuperTip = superToolTip9;
             this.btnPrevious.TabIndex = 0;
             this.btnPrevious.ToolTip = "F11";
             this.btnPrevious.Click += new System.EventHandler(this.btnPrevious_Click);
@@ -1784,6 +1782,58 @@ namespace PathoSoft
             this.panelControl4.Size = new System.Drawing.Size(1168, 1024);
             this.panelControl4.TabIndex = 5;
             // 
+            // combsDuyetKQ
+            // 
+            this.combsDuyetKQ.Location = new System.Drawing.Point(672, 184);
+            this.combsDuyetKQ.Name = "combsDuyetKQ";
+            this.combsDuyetKQ.Properties.Appearance.Font = new System.Drawing.Font("Tahoma", 10F);
+            this.combsDuyetKQ.Properties.Appearance.Options.UseFont = true;
+            this.combsDuyetKQ.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
+            new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)});
+            this.combsDuyetKQ.Properties.DisplayMember = "HoTen";
+            this.combsDuyetKQ.Properties.NullText = " ...";
+            this.combsDuyetKQ.Properties.PopupView = this.viewBSDuyetKQ;
+            this.combsDuyetKQ.Properties.ValueMember = "IDNhanVien";
+            this.combsDuyetKQ.Size = new System.Drawing.Size(355, 28);
+            this.combsDuyetKQ.TabIndex = 111;
+            // 
+            // viewBSDuyetKQ
+            // 
+            this.viewBSDuyetKQ.Columns.AddRange(new DevExpress.XtraGrid.Columns.GridColumn[] {
+            this.gridColumn13,
+            this.gridColumn15});
+            this.viewBSDuyetKQ.FocusRectStyle = DevExpress.XtraGrid.Views.Grid.DrawFocusRectStyle.RowFocus;
+            this.viewBSDuyetKQ.Name = "viewBSDuyetKQ";
+            this.viewBSDuyetKQ.OptionsBehavior.Editable = false;
+            this.viewBSDuyetKQ.OptionsSelection.EnableAppearanceFocusedCell = false;
+            this.viewBSDuyetKQ.OptionsView.ShowGroupPanel = false;
+            // 
+            // gridColumn13
+            // 
+            this.gridColumn13.Caption = "Mã NV";
+            this.gridColumn13.FieldName = "IDNhanVien";
+            this.gridColumn13.Name = "gridColumn13";
+            this.gridColumn13.Visible = true;
+            this.gridColumn13.VisibleIndex = 0;
+            // 
+            // gridColumn15
+            // 
+            this.gridColumn15.Caption = "Họ tên bác sĩ";
+            this.gridColumn15.FieldName = "HoTen";
+            this.gridColumn15.Name = "gridColumn15";
+            this.gridColumn15.Visible = true;
+            this.gridColumn15.VisibleIndex = 1;
+            // 
+            // lblBSDuyetKQ
+            // 
+            this.lblBSDuyetKQ.Appearance.Font = new System.Drawing.Font("Tahoma", 9F);
+            this.lblBSDuyetKQ.Appearance.Options.UseFont = true;
+            this.lblBSDuyetKQ.Location = new System.Drawing.Point(573, 188);
+            this.lblBSDuyetKQ.Name = "lblBSDuyetKQ";
+            this.lblBSDuyetKQ.Size = new System.Drawing.Size(89, 18);
+            this.lblBSDuyetKQ.TabIndex = 112;
+            this.lblBSDuyetKQ.Text = "BS duyệt KQ:";
+            // 
             // frmKQTeBaoPAP
             // 
             this.Appearance.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(235)))), ((int)(((byte)(236)))), ((int)(((byte)(239)))));
@@ -1862,6 +1912,8 @@ namespace PathoSoft
             this.panelControl5.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.panelControl4)).EndInit();
             this.panelControl4.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.combsDuyetKQ.Properties)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.viewBSDuyetKQ)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -1890,7 +1942,6 @@ namespace PathoSoft
         public DevExpress.XtraEditors.TextEdit txtHoTen;
         private DevExpress.XtraEditors.SimpleButton btnInKQ;
         private DevExpress.XtraEditors.SimpleButton btnKyVaPhatHanh;
-        private DevExpress.XtraEditors.SimpleButton btnHuyKySo;
         private DevExpress.XtraEditors.SimpleButton btnGhiDe;
         private DevExpress.XtraEditors.SimpleButton btnPrintRevew;
         private DevExpress.XtraEditors.SimpleButton btnSuaKQ;
@@ -1950,7 +2001,6 @@ namespace PathoSoft
         private DevExpress.XtraGrid.Views.Grid.GridView gridView7;
         private DevExpress.XtraGrid.Columns.GridColumn gridColumn4;
         private DevExpress.XtraGrid.Columns.GridColumn gridColumn14;
-        private DevExpress.XtraEditors.LabelControl labelControl25;
         private DevExpress.XtraEditors.LabelControl labelControl3;
         private DevExpress.XtraEditors.TextEdit txtPara;
         private DevExpress.XtraEditors.PanelControl panelControl3;
@@ -1973,5 +2023,11 @@ namespace PathoSoft
         private DevExpress.XtraEditors.TextEdit txtSoHS;
         private DevExpress.XtraEditors.LabelControl lblMaVaoVien;
         private DevExpress.XtraEditors.TextEdit txtMaVaoVien;
+        private DevExpress.XtraEditors.LabelControl labelControl25;
+        private DevExpress.XtraEditors.SearchLookUpEdit combsDuyetKQ;
+        private DevExpress.XtraGrid.Views.Grid.GridView viewBSDuyetKQ;
+        private DevExpress.XtraGrid.Columns.GridColumn gridColumn13;
+        private DevExpress.XtraGrid.Columns.GridColumn gridColumn15;
+        private DevExpress.XtraEditors.LabelControl lblBSDuyetKQ;
     }
 }

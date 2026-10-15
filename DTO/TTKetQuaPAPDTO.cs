@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
@@ -33,6 +33,8 @@ namespace DTO
             get { return _KetLuan; }
             set { _KetLuan = value; }
         }
+
+        public string IDBacSiDuyet { get; set; }
 
         string _IDBacSiTH;
         public string IDBacSiTH

@@ -1,3 +1,8 @@
+﻿// File: PathoSoft/03.0.NhapKQ/frmKetQuaFNA.cs
+// Version: v2026.10.10.10
+// Updated: 2026-10-10
+// Changes: Cache SignedPdfRootPath on form load, construct the PNG path using the current PTV ID and set the public report picture directly during data binding.
+
 using BUS;
 using DevExpress.XtraEditors;
 using DevExpress.XtraReports.UI;
@@ -247,9 +252,10 @@ namespace PathoSoft
     
             //list phau thuat vien
             comPTV.Properties.DataSource = dtBSCD;
-            DataTable dtbs = GetThongTinSearchBUS.SearchDSBacSi(conpk);
+            DataTable dtbs = GetThongTinSearchBUS.GetGPBPersonnelByRole(true, conpk);
             comBacSi.Properties.DataSource = dtbs;
-            comKTV.Properties.DataSource = dtbs.Copy();
+            combsDuyetKQ.Properties.DataSource = dtbs.Copy();
+            comKTV.Properties.DataSource = GetThongTinSearchBUS.GetGPBPersonnelByRole(false, conpk);
             DataTable dtDVi = GetThongTinSearchBUS.SearchDonViGuiMau(conpk);
             comDonVi.Properties.DataSource = dtDVi;
                        
@@ -584,6 +590,50 @@ namespace PathoSoft
         public string urlLogin = "";
         public string urlService = "";
         private SequenceManager _seq;
+        private string signedPdfRootPath = string.Empty;
+        private string signedPdfShareUserName = string.Empty;
+        private string signedPdfSharePassword = string.Empty;
+
+        private void LoadDoctorSignatureStorage()
+        {
+            DigitalSignatureConfigurationDTO configuration =
+                DigitalSignatureBUS.GetConfiguration(UserDTO.LoginName, conpk);
+            signedPdfRootPath = (configuration.SignedPdfRootPath ?? string.Empty).Trim();
+            signedPdfShareUserName = configuration.FileShareUserName;
+            signedPdfSharePassword = configuration.FileSharePassword;
+        }
+
+        private Bitmap LoadDoctorSignatureImage(object ptvId)
+        {
+            string doctorCode = Convert.ToString(ptvId).Trim();
+            if (string.IsNullOrWhiteSpace(doctorCode) ||
+                string.Equals(doctorCode, "NULL", StringComparison.OrdinalIgnoreCase))
+                return null;
+            if (string.IsNullOrWhiteSpace(signedPdfRootPath))
+                throw new InvalidOperationException("Chưa có SignedPdfRootPath để đọc ảnh chữ ký bác sĩ chỉ định.");
+            string imagePath = Path.Combine(signedPdfRootPath, "NhanVien_HinhChuKy", doctorCode + ".png");
+            try
+            {
+                byte[] bytes = SignedPdfStorage.ReadDoctorSignatureImageFile(
+                    imagePath, signedPdfRootPath, signedPdfShareUserName, signedPdfSharePassword);
+                if (bytes == null)
+                {
+                    Logger.Warn("Không có ảnh chữ ký bác sĩ chỉ định mã " + doctorCode + "; path=" + imagePath);
+                    return null;
+                }
+                // Clone để ảnh vẫn dùng được khi stream đọc đã đóng; không giữ khóa file PNG.
+                using (MemoryStream stream = new MemoryStream(bytes, false))
+                using (Image image = Image.FromStream(stream, true, true))
+                    return new Bitmap(image);
+            }
+            catch (Exception ex)
+            {
+                Logger.Error("Đọc ảnh chữ ký bác sĩ chỉ định mã " + doctorCode + "; path=" + imagePath, ex);
+                throw new InvalidOperationException("Không thể đọc ảnh chữ ký bác sĩ chỉ định mã " +
+                    doctorCode + " tại " + imagePath + ". " + ex.Message, ex);
+            }
+        }
+
         private void frmKetQua_Load(object sender, EventArgs e)
         {
             try
@@ -591,6 +641,7 @@ namespace PathoSoft
                 //urlLogin = "https://dakhoabuudien.vncare.vn/vnpthis/RestService";
                 //urlService = "https://dakhoabuudien.vncare.vn/vnpthis/AjaxService";
                 CnPKham();
+                LoadDoctorSignatureStorage();
                 getPathStrHinh();
                 TryCreateDirForLoading();
                 if (ByTB != 1)
@@ -721,6 +772,7 @@ namespace PathoSoft
                     return;
                 }
                 kq.IDBacSiTH = Uit.it_Parse.ToString(comBacSi.EditValue);
+                kq.IDBacSiDuyet = Convert.ToString(combsDuyetKQ.EditValue);
                 if (comKTV.EditValue.ToString() == "")
                 {
                     kq.IDKTV = "0";
@@ -818,6 +870,13 @@ namespace PathoSoft
             }
         }
 
+        private static string FormatSampleDate(string value)
+        {
+            DateTime parsed;
+            return DateTime.TryParse(value, out parsed)
+                ? parsed.ToString("dd/MM/yyyy HH:mm") : string.Empty;
+        }
+
         private readonly ResultDoctorAccessGuard resultAccessGuard =
             new ResultDoctorAccessGuard();
         private string lastDoctorNotice;
@@ -872,6 +931,9 @@ namespace PathoSoft
             }
             var state = ResultDoctorAccessGuard.Read(specimen, "FNA", conpk);
             bool owner = ResultDoctorAccessGuard.IsCurrentDoctor(state, conpk);
+            combsDuyetKQ.EditValue = state.HasResult &&
+                !string.IsNullOrWhiteSpace(state.ReviewerId)
+                    ? (object)state.ReviewerId : null;
             if (state.HasResult)
                 comBacSi.EditValue = state.DoctorId;
             else
@@ -897,6 +959,7 @@ namespace PathoSoft
             btnPrintRevew.Enabled = state.HasResult;
             btnInKQ.Enabled = state.HasResult;
             comBacSi.Enabled = !state.HasResult;
+            combsDuyetKQ.Enabled = !state.IsSigned && (!state.HasResult || owner);
 
             string notice = state.HasResult && !owner
                 ? specimen + ":" + state.DoctorId + ":" + state.IsSigned : null;
@@ -925,7 +988,7 @@ namespace PathoSoft
                 return;
             }
             string warning = state.IsSigned
-                ? "Kết quả đã ký số. Hệ thống sẽ hủy chữ ký HSM, rút PDF/HIS và hủy trạng thái hoàn thành trước khi tiếp quản. Tiếp tục?"
+                ? "Kết quả đã ký số. Hệ thống sẽ thử hủy HSM, xóa PDF và rút phát hành HIS/GPB trước khi tiếp quản; vẫn thực hiện khi HSM báo lỗi. Tiếp tục?"
                 : "Tiếp quản kết quả của bác sĩ khác? Bản gốc sẽ được lưu để tra soát và hoàn tác.";
             if (XtraMessageBox.Show(warning, "Xác nhận ghi đè",
                 MessageBoxButtons.YesNo, MessageBoxIcon.Warning) != DialogResult.Yes) return;
@@ -933,21 +996,29 @@ namespace PathoSoft
                 "Nhập lý do ghi đè kết quả:", "Lý do ghi đè", ""));
             if (string.IsNullOrWhiteSpace(reason)) return;
             btnGhiDe.Enabled = false;
+            string cancellationWarning = null;
             try
             {
                 long auditId = await Infrastructure.ResultOverrideService.TakeoverAsync(
-                    specimen, "FNA", reason, state.DoctorId);
+                    specimen, "FNA", reason, state.DoctorId,
+                    warningText => cancellationWarning = warningText);
                 loadKQ();
                 RefreshHuyKySo();
                 XtraMessageBox.Show("Đã tiếp quản kết quả cho bác sĩ đang đăng nhập. Mã nhật ký: " + auditId +
-                    "\r\nCác chỉnh sửa tiếp theo được ghi vào nhật ký đối soát.",
-                    "Ghi đè kết quả", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    "\r\nCác chỉnh sửa tiếp theo được ghi vào nhật ký đối soát." +
+                    (string.IsNullOrEmpty(cancellationWarning) ? string.Empty : "\r\n" + cancellationWarning),
+                    "Ghi đè kết quả", MessageBoxButtons.OK,
+                    string.IsNullOrEmpty(cancellationWarning) ? MessageBoxIcon.Information : MessageBoxIcon.Warning);
             }
             catch (Exception ex)
             {
-                RefreshHuyKySo();
-                XtraMessageBox.Show(ex.Message +
-                    "\r\nNếu hủy ký/HIS đã hoàn tất nhưng tiếp quản thất bại, hãy tải lại và thử tiếp quản lần nữa.",
+                Infrastructure.Logger.Error("Ghi đè kết quả FNA chưa hoàn tất.", ex);
+                try { RefreshHuyKySo(); }
+                catch (Exception refreshError)
+                {
+                    Infrastructure.Logger.Error("Không tải lại được trạng thái FNA sau lỗi ghi đè.", refreshError);
+                }
+                XtraMessageBox.Show(ex.Message,
                     "Ghi đè chưa hoàn tất", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
@@ -963,17 +1034,18 @@ namespace PathoSoft
                     "Quyền hủy ký", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
-            if (XtraMessageBox.Show("Hủy chữ ký số và rút phát hành kết quả này?",
+            if (XtraMessageBox.Show("Xóa PDF ký số và rút phát hành kết quả này? Hệ thống vẫn tiếp tục nếu HSM báo lỗi.",
                 "Xác nhận hủy ký", MessageBoxButtons.YesNo, MessageBoxIcon.Warning)
                 != DialogResult.Yes) return;
             btnHuyKySo.Enabled = false;
             try
             {
-                await Infrastructure.DigitalSignatureCancellation.CancelAsync(
+                var cancellation = await Infrastructure.DigitalSignatureCancellation.CancelAsync(
                     txtSoTieuBan.Text, "FNA");
                 loadKQ();
-                XtraMessageBox.Show("Đã hủy chữ ký số; kết quả trở về trạng thái chưa ký.",
-                    "Ký số", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                XtraMessageBox.Show(cancellation.Message,
+                    "Ký số", MessageBoxButtons.OK,
+                    cancellation.HsmCancelled ? MessageBoxIcon.Information : MessageBoxIcon.Warning);
             }
             catch (Exception ex)
             {
@@ -1135,12 +1207,12 @@ namespace PathoSoft
             rptKQ.SetGioiTinh(gioi);
             rptKQ.txttuoi.Text = dt.Rows[0]["NamSinh"].ToString();
             rptKQ.txtTraiBenh.Text = comDonVi.Text;
-            rptKQ.txtchatBP.Text = Xn.ChatBP;
+            //rptKQ.txtchatBP.Text = Xn.ChatBP;
             rptKQ.txtViTriLayMau.Text = Xn.ViTriLayMau;
             rptKQ.txtchuandoan.Text = Xn.ChuanDoan;
-            rptKQ.txtngaylaymau.Text = Uit.it_Parse.ToDateTime(Xn.NgayLayMau).ToString("dd/MM/yyyy");
+            rptKQ.txtngaylaymau.Text = FormatSampleDate(Xn.NgayLayMau);
             rptKQ.txtptv.Text = comPTV.Text;
-            rptKQ.txtngaynhanmau.Text = Uit.it_Parse.ToDateTime(Xn.NgayNhan).ToString("dd/MM/yyyy");
+            rptKQ.txtngaynhanmau.Text = FormatSampleDate(Xn.NgayNhan);
            
             rptKQ.piclan1.Image = PathoSoft.Helpers.ImageHelper.SafeCloneBitmap(pic1.Image);
             rptKQ.piclan2.Image = PathoSoft.Helpers.ImageHelper.SafeCloneBitmap(pic2.Image);
@@ -1171,11 +1243,18 @@ namespace PathoSoft
             string IDBSTH = Uit.it_Parse.ToString(comBacSi.EditValue);
             DataTable dtBS = GetThongTinSearchBUS.SearchDSBacSi_ID(IDBSTH, conpk);
             rptKQ.txtbsthuchien.Text = comBacSi.Text;
+            rptKQ.txtBSDuyetKQ.Text = combsDuyetKQ.Text;
             if (dtBS != null && dtBS.Rows.Count > 0)
             {
                 rptKQ.txtbsthuchien.Text = Uit.it_Parse.ToString(dtBS.Rows[0]["ChucDanh"]) + " " +
                                                            Uit.it_Parse.ToString(dtBS.Rows[0]["HoTen_VN"]);
             }
+            Bitmap signatureImage = LoadDoctorSignatureImage(comPTV.EditValue);
+            rptKQ.picBSCD_HinhChuKy.Image = signatureImage;
+            rptKQ.picBSCD_HinhChuKy.Sizing = DevExpress.XtraPrinting.ImageSizeMode.StretchImage;
+            rptKQ.picBSCD_HinhChuKy.Visible = signatureImage != null;
+            if (signatureImage != null)
+                rptKQ.Disposed += (sender, args) => signatureImage.Dispose();
             return 0;
         }
 
@@ -1224,11 +1303,11 @@ namespace PathoSoft
                                        // + "(" + dt.Rows[0]["Tuoi"].ToString() + " Tuổi)";
             //rptKQ.txtnghe.Text = Xn.Nghe;
             rptKQ.txtchuandoan.Text = Xn.ChuanDoan;
-            rptKQ.txtngaylaymau.Text = Uit.it_Parse.ToDateTime(Xn.NgayLayMau).ToString("dd/MM/yyyy");
+            rptKQ.txtngaylaymau.Text = FormatSampleDate(Xn.NgayLayMau);
             //rptKQ.txtptv.Text           = comPTV.Text;
             //rptKQ.txtbscd.Text          = combscd.Text;
             rptKQ.txtptv.Text = comPTV.Text;
-            rptKQ.txtngaynhanmau.Text = Uit.it_Parse.ToDateTime(Xn.NgayNhan).ToString("dd/MM/yyyy HH:mm");
+            rptKQ.txtngaynhanmau.Text = FormatSampleDate(Xn.NgayNhan);
 
             rptKQ.piclan1.Image = PathoSoft.Helpers.ImageHelper.SafeCloneBitmap(pic1.Image);
             rptKQ.piclan2.Image = PathoSoft.Helpers.ImageHelper.SafeCloneBitmap(pic2.Image);
@@ -1263,6 +1342,12 @@ namespace PathoSoft
                 rptKQ.txtbsthuchien.Text = Uit.it_Parse.ToString(dtBS.Rows[0]["ChucDanh"]) + " " +
                                                            Uit.it_Parse.ToString(dtBS.Rows[0]["HoTen_VN"]);
             }
+            Bitmap signatureImage = LoadDoctorSignatureImage(comPTV.EditValue);
+            rptKQ.picBSCD_HinhChuKy.Image = signatureImage;
+            rptKQ.picBSCD_HinhChuKy.Sizing = DevExpress.XtraPrinting.ImageSizeMode.StretchImage;
+            rptKQ.picBSCD_HinhChuKy.Visible = signatureImage != null;
+            if (signatureImage != null)
+                rptKQ.Disposed += (sender, args) => signatureImage.Dispose();
             return 0;
         }
 
@@ -1417,6 +1502,7 @@ namespace PathoSoft
             {
                 kq.SoBN = Xn.SoBN;
                 kq.IDBacSiTH = Uit.it_Parse.ToString(comBacSi.EditValue);
+                kq.IDBacSiDuyet = Convert.ToString(combsDuyetKQ.EditValue);
                 kq.CDate = DateTime.Now;
 
                 Boolean rs = false;
@@ -1647,7 +1733,7 @@ namespace PathoSoft
                     comPTV.EditValue    = dt.Rows[0]["ptvid"].ToString();
 
                     Xn.NgayLayMau       = dt.Rows[0]["ngaylaymau"].ToString();
-                    Xn.NgayNhan = Uit.it_Parse.ToDateTime(dt.Rows[0]["ngaynhan"].ToString()).ToString("yyyy-MM-dd");
+                    Xn.NgayNhan = Uit.it_Parse.ToDateTime(dt.Rows[0]["ngaynhan"].ToString()).ToString("yyyy-MM-dd HH:mm:ss");
                     Xn.ChatBP = dt.Columns.Contains("ChatBP") ? Convert.ToString(dt.Rows[0]["ChatBP"]) : string.Empty;
                     Xn.ViTriLayMau = dt.Columns.Contains("ViTriLayMau") ? Convert.ToString(dt.Rows[0]["ViTriLayMau"]) : string.Empty;
                     Xn.SlgMau = dt.Columns.Contains("SlgMau") &&

@@ -1,4 +1,10 @@
+﻿// File: BUS/DigitalSignatureBUS.cs
+// Version: v2026.10.14.18
+// Updated: 2026-10-14
+// Changes: Add admin mapping operations and recheck permissions; reuse account validation while retaining the self-only legacy API.
+
 using System;
+using System.Data;
 using System.Data.SqlClient;
 using DAO;
 using DTO;
@@ -37,6 +43,61 @@ namespace BUS
             if (string.IsNullOrWhiteSpace(loginName) ||
                 !string.Equals(item.LoginName, loginName, StringComparison.OrdinalIgnoreCase))
                 throw new ArgumentException("Chỉ được cập nhật tài khoản ký của người dùng đang đăng nhập.");
+            ValidateSigningAccount(item, loginName, connection);
+            DigitalSignatureDAO.SaveCurrentUserMapping(item, loginName, connection);
+        }
+
+        public static DigitalSignatureConfigurationDTO GetCurrentUserMapping(
+            string loginName, SqlConnection connection)
+        {
+            if (string.IsNullOrWhiteSpace(loginName))
+                throw new ArgumentException("Không xác định được người dùng đang đăng nhập.");
+            return DigitalSignatureDAO.GetCurrentUserMapping(loginName, connection) ??
+                DigitalSignatureConfigurationDTO.CreateDefault(loginName);
+        }
+
+        public static bool CanManageUserMappings(string actorLoginName, SqlConnection connection)
+        {
+            return !string.IsNullOrWhiteSpace(actorLoginName) &&
+                DigitalSignatureDAO.CanManageUserMappings(actorLoginName.Trim(), connection);
+        }
+
+        private static void DemandMappingAdmin(string actorLoginName, SqlConnection connection)
+        {
+            if (!CanManageUserMappings(actorLoginName, connection))
+                throw new UnauthorizedAccessException("Bạn không có quyền cấu hình mapping ký số cho người dùng.");
+        }
+
+        public static DataTable GetMappingUsersForAdmin(string actorLoginName, SqlConnection connection)
+        {
+            DemandMappingAdmin(actorLoginName, connection);
+            return DigitalSignatureDAO.GetMappingUsersForAdmin(actorLoginName.Trim(), connection);
+        }
+
+        public static DigitalSignatureConfigurationDTO GetUserMappingForAdmin(
+            string loginName, string actorLoginName, SqlConnection connection)
+        {
+            DemandMappingAdmin(actorLoginName, connection);
+            if (string.IsNullOrWhiteSpace(loginName))
+                throw new ArgumentException("Vui lòng chọn người dùng cần mapping.");
+            string selectedLogin = loginName.Trim();
+            return DigitalSignatureDAO.GetUserMappingForAdmin(selectedLogin, actorLoginName.Trim(), connection)
+                ?? DigitalSignatureConfigurationDTO.CreateDefault(selectedLogin);
+        }
+
+        public static void SaveUserMappingForAdmin(DigitalSignatureConfigurationDTO item,
+            string actorLoginName, SqlConnection connection)
+        {
+            DemandMappingAdmin(actorLoginName, connection);
+            if (item == null || string.IsNullOrWhiteSpace(item.LoginName))
+                throw new ArgumentException("Vui lòng chọn người dùng cần mapping.");
+            ValidateSigningAccount(item, item.LoginName, connection);
+            DigitalSignatureDAO.SaveUserMappingForAdmin(item, actorLoginName.Trim(), connection);
+        }
+
+        private static void ValidateSigningAccount(DigitalSignatureConfigurationDTO item,
+            string loginName, SqlConnection connection)
+        {
             if (string.IsNullOrWhiteSpace(item.SsoUserName) != string.IsNullOrWhiteSpace(item.SsoPassword))
                 throw new ArgumentException("Tài khoản SSO riêng phải có cả tên và mật khẩu.");
             if (string.IsNullOrWhiteSpace(item.SsoUserName))
@@ -52,16 +113,6 @@ namespace BUS
             if (string.IsNullOrWhiteSpace(item.SignatureUserName) !=
                 string.IsNullOrWhiteSpace(item.SignaturePassword))
                 throw new ArgumentException("Vui lòng nhập đầy đủ tài khoản và mật khẩu HSM.");
-            DigitalSignatureDAO.SaveCurrentUserMapping(item, loginName, connection);
-        }
-
-        public static DigitalSignatureConfigurationDTO GetCurrentUserMapping(
-            string loginName, SqlConnection connection)
-        {
-            if (string.IsNullOrWhiteSpace(loginName))
-                throw new ArgumentException("Không xác định được người dùng đang đăng nhập.");
-            return DigitalSignatureDAO.GetCurrentUserMapping(loginName, connection) ??
-                DigitalSignatureConfigurationDTO.CreateDefault(loginName);
         }
 
         private static void ValidateUserMapping(DigitalSignatureConfigurationDTO item)

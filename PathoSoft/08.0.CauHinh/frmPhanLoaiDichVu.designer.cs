@@ -23,6 +23,9 @@ namespace PathoSoft
             this.btnBoChon = new System.Windows.Forms.Button();
             this.btnLamMoi = new System.Windows.Forms.Button();
             this.btnThoat = new System.Windows.Forms.Button();
+            this.lblNoiThucHienDichVu = new System.Windows.Forms.Label();
+            this.cboNoiThucHienDichVu = new System.Windows.Forms.ComboBox();
+            this.btnLuuNoiThucHienDichVu = new System.Windows.Forms.Button();
             this.lblThongKe = new System.Windows.Forms.Label();
             this.splitMain = new System.Windows.Forms.SplitContainer();
             this.gcDichVu = new DevExpress.XtraGrid.GridControl();
@@ -34,6 +37,7 @@ namespace PathoSoft
             this.colTenLoaiHienTai = new DevExpress.XtraGrid.Columns.GridColumn();
             this.colManHinhHienTai = new DevExpress.XtraGrid.Columns.GridColumn();
             this.colSoCauHinh = new DevExpress.XtraGrid.Columns.GridColumn();
+            this.colNoiThucHienDichVu = new DevExpress.XtraGrid.Columns.GridColumn();
             this.gcCauHinh = new DevExpress.XtraGrid.GridControl();
             this.grdCauHinh = new PathoSoft.Controls.ExtraGridView();
             this.colNoiThucHien = new DevExpress.XtraGrid.Columns.GridColumn();
@@ -76,6 +80,9 @@ namespace PathoSoft
             // 
             // pnlTop
             // 
+            this.pnlTop.Controls.Add(this.lblNoiThucHienDichVu);
+            this.pnlTop.Controls.Add(this.cboNoiThucHienDichVu);
+            this.pnlTop.Controls.Add(this.btnLuuNoiThucHienDichVu);
             this.pnlTop.Controls.Add(this.lblLoai);
             this.pnlTop.Controls.Add(this.cboLoaiDichVu);
             this.pnlTop.Controls.Add(this.lblManHinh);
@@ -161,6 +168,21 @@ namespace PathoSoft
             this.btnThoat.Text = "Đóng";
             this.btnThoat.Click += new System.EventHandler(this.btnThoat_Click);
             // 
+            // Nơi thực hiện riêng cho dịch vụ đang chọn
+            //
+            this.lblNoiThucHienDichVu.Location = new System.Drawing.Point(720, 54);
+            this.lblNoiThucHienDichVu.Name = "lblNoiThucHienDichVu";
+            this.lblNoiThucHienDichVu.Text = "Thực hiện tại:";
+            this.cboNoiThucHienDichVu.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cboNoiThucHienDichVu.Location = new System.Drawing.Point(810, 50);
+            this.cboNoiThucHienDichVu.Name = "cboNoiThucHienDichVu";
+            this.cboNoiThucHienDichVu.Size = new System.Drawing.Size(245, 24);
+            this.btnLuuNoiThucHienDichVu.Location = new System.Drawing.Point(1060, 48);
+            this.btnLuuNoiThucHienDichVu.Name = "btnLuuNoiThucHienDichVu";
+            this.btnLuuNoiThucHienDichVu.Size = new System.Drawing.Size(175, 30);
+            this.btnLuuNoiThucHienDichVu.Text = "Lưu nơi thực hiện DV";
+            this.btnLuuNoiThucHienDichVu.Click += new System.EventHandler(this.btnLuuNoiThucHienDichVu_Click);
+            //
             // lblThongKe
             // 
             this.lblThongKe.AutoSize = true;
@@ -206,7 +228,8 @@ namespace PathoSoft
             this.colTenDichVu,
             this.colTenLoaiHienTai,
             this.colManHinhHienTai,
-            this.colSoCauHinh});
+            this.colSoCauHinh,
+            this.colNoiThucHienDichVu});
             this.grdDichVu.GridControl = this.gcDichVu;
             this.grdDichVu.Name = "grdDichVu";
             this.grdDichVu.OptionsBehavior.Editable = true;
@@ -215,8 +238,19 @@ namespace PathoSoft
             this.grdDichVu.OptionsView.ColumnAutoWidth = false;
             this.grdDichVu.OptionsView.ShowAutoFilterRow = true;
             this.grdDichVu.OptionsView.ShowGroupPanel = false;
+            this.grdDichVu.FocusedRowChanged += new DevExpress.XtraGrid.Views.Base.FocusedRowChangedEventHandler(this.grdDichVu_FocusedRowChanged);
             this.grdDichVu.CellValueChanged += new DevExpress.XtraGrid.Views.Base.CellValueChangedEventHandler(this.grdDichVu_CellValueChanged);
             // 
+            // colNoiThucHienDichVu
+            //
+            this.colNoiThucHienDichVu.Caption = "Nơi thực hiện dịch vụ";
+            this.colNoiThucHienDichVu.FieldName = "TenNoiThucHienDichVu";
+            this.colNoiThucHienDichVu.Name = "colNoiThucHienDichVu";
+            this.colNoiThucHienDichVu.OptionsColumn.AllowEdit = false;
+            this.colNoiThucHienDichVu.Visible = true;
+            this.colNoiThucHienDichVu.VisibleIndex = 6;
+            this.colNoiThucHienDichVu.Width = 185;
+            //
             // colChon
             // 
             this.colChon.Caption = "Chọn";
@@ -568,6 +602,10 @@ namespace PathoSoft
         private System.Windows.Forms.Button btnBoChon;
         private System.Windows.Forms.Button btnLamMoi;
         private System.Windows.Forms.Button btnThoat;
+        private System.Windows.Forms.Label lblNoiThucHienDichVu;
+        private System.Windows.Forms.ComboBox cboNoiThucHienDichVu;
+        private System.Windows.Forms.Button btnLuuNoiThucHienDichVu;
+        private DevExpress.XtraGrid.Columns.GridColumn colNoiThucHienDichVu;
         private System.Windows.Forms.Label lblThongKe;
         private System.Windows.Forms.SplitContainer splitMain;
         private DevExpress.XtraGrid.GridControl gcDichVu;

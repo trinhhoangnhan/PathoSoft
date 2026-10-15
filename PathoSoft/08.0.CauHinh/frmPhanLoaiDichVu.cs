@@ -91,7 +91,12 @@ namespace PathoSoft
                 cboNoiThucHien.DisplayMember = "Ten";
                 cboNoiThucHien.ValueMember = "ID";
 
-                DataTable kichThuocMau = DanhMucTiepNhanBUS.GetDanhSach(
+                cboNoiThucHienDichVu.DataSource = CreateLookupTable(
+                    noiThucHien, "IDNoiThucHien", "TenNoiThucHien");
+            cboNoiThucHienDichVu.DisplayMember = "Ten";
+            cboNoiThucHienDichVu.ValueMember = "ID";
+
+            DataTable kichThuocMau = DanhMucTiepNhanBUS.GetDanhSach(
                     LoaiDanhMucTiepNhan.KichThuocMau, false, connection);
                 cboKichThuocMau.DataSource = CreateLookupTable(
                     kichThuocMau, "IDKichThuocMau", "TenKichThuocMau");
@@ -222,6 +227,36 @@ namespace PathoSoft
             catch (Exception ex)
             {
                 XtraMessageBox.Show(ex.Message, "Không tải được phân loại",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void grdDichVu_FocusedRowChanged(object sender,
+            DevExpress.XtraGrid.Views.Base.FocusedRowChangedEventArgs e)
+        {
+            DataRow row = grdDichVu.GetDataRow(e.FocusedRowHandle);
+            if (row == null) return;
+            cboNoiThucHienDichVu.SelectedValue = row["IDNoiThucHien"] == DBNull.Value
+                ? 0 : Convert.ToInt32(row["IDNoiThucHien"]);
+        }
+
+        private void btnLuuNoiThucHienDichVu_Click(object sender, EventArgs e)
+        {
+            DataRow row = grdDichVu.GetFocusedDataRow();
+            if (row == null) { XtraMessageBox.Show("Hãy chọn một dịch vụ."); return; }
+            int id = Convert.ToInt32(cboNoiThucHienDichVu.SelectedValue);
+            try
+            {
+                using (SqlConnection connection = OpenConnection())
+                    DanhMucSoTieuBanBUS.SaveServiceExecutionLocation(
+                        Convert.ToString(row["DVuCode"]), id > 0 ? (int?)id : null,
+                        connection);
+                LoadDichVuVaCauHinh();
+                XtraMessageBox.Show("Đã lưu nơi thực hiện riêng cho dịch vụ.");
+            }
+            catch (Exception ex)
+            {
+                XtraMessageBox.Show(ex.Message, "Không lưu được nơi thực hiện",
                     MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }

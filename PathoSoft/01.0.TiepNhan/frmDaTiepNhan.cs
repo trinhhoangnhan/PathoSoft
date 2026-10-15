@@ -1,4 +1,9 @@
-﻿using BUS;
+﻿// File: PathoSoft/01.0.TiepNhan/frmDaTiepNhan.cs
+// Version: v2026.10.14.12
+// Updated: 2026-10-14
+// Changes: Disable and recheck receiving-information updates when any corresponding result is signed or published; handle SQL rejection.
+
+using BUS;
 using DevExpress.XtraBars;
 using DevExpress.XtraEditors;
 using DevExpress.XtraEditors.Controls;
@@ -821,67 +826,66 @@ namespace PathoSoft
                 xn, loaiSTB, nam, thang, maxTB, true, conpk);
         }
 
-        private void btnBoXacNhan_Click(object sender, EventArgs e)
-        {
-            string soTieuBan = (txtSoTieuBan.Text ?? string.Empty).Trim();
-            bool daHuyLocal = false;
-            long idChiTietChiDinh = 0;
+        private bool dangBoXacNhan;
 
+        private async void btnBoXacNhan_Click(object sender, EventArgs e)
+        {
+            if (dangBoXacNhan) return;
+            string soTieuBan = (txtSoTieuBan.Text ?? string.Empty).Trim();
             try
             {
-                if (string.IsNullOrWhiteSpace(soTieuBan))
+                if (soTieuBan.Length == 0)
                     throw new InvalidOperationException("Chưa chọn số tiêu bản cần bỏ xác nhận.");
-
                 CnPKham();
-                TrangThaiTiepNhanDTO trangThai =
-                    TTXacNhanBUS.GetTrangThaiTiepNhan(soTieuBan, conpk);
-                if (!trangThai.TonTai)
-                    throw new InvalidOperationException(
-                        "Hồ sơ tiếp nhận không còn tồn tại trong database GPB.");
-                if (trangThai.DaPhatHanh)
-                    throw new InvalidOperationException(
-                        "Kết quả đã phát hành nên không được bỏ xác nhận.");
-                if (trangThai.CoKetQua)
-                    throw new InvalidOperationException(
-                        "Số tiêu bản đã có kết quả nên không được bỏ xác nhận.");
+                TrangThaiTiepNhanDTO state = TTXacNhanBUS.GetTrangThaiTiepNhan(soTieuBan, conpk);
+                if (!state.TonTai)
+                    throw new InvalidOperationException("Hồ sơ tiếp nhận không còn tồn tại.");
+                if (state.CoKetQua || state.DaPhatHanh)
+                    throw new InvalidOperationException("Số tiêu bản đã có kết quả, không được bỏ xác nhận.");
+                if (MessageBox.Show(this, "Bỏ xác nhận số tiêu bản " + soTieuBan +
+                    "?\r\nDữ liệu nhận mẫu, đại thể, block và hình ảnh liên quan sẽ bị xóa.",
+                    "Xác nhận bỏ tiếp nhận", MessageBoxButtons.YesNo,
+                    MessageBoxIcon.Warning) != DialogResult.Yes) return;
 
-                idChiTietChiDinh = trangThai.IDChiTietChiDinh ?? 0;
-                if (idChiTietChiDinh <= 0)
-                    throw new InvalidOperationException(
-                        "Hồ sơ không có ID chi tiết chỉ định HIS hợp lệ.");
-
-                if (!TTXacNhanBUS.HuyXacNhanLocal(
-                    soTieuBan, idChiTietChiDinh, conpk))
-                    throw new InvalidOperationException(
-                        "Không xóa được dữ liệu tiếp nhận trong database GPB.");
-                daHuyLocal = true;
-
-                using (SqlConnection conHis = HISDatabase.OpenConnection())
+                dangBoXacNhan = true;
+                btnBoXacNhan.Enabled = false;
+                var result = await Infrastructure.ReceivingCancellation.CancelAsync(
+                    soTieuBan, state.IDChiTietChiDinh ?? 0, UserDTO.Id);
+                if (IsDisposed || Disposing) return;
+                try { btnTim_Click(sender, e); }
+                catch (Exception reloadError)
                 {
-                    HISIntegrationBUS.HuyXacNhanDichVu(
-                        idChiTietChiDinh, DTO.UserDTO.Id, conHis);
+                    Infrastructure.Logger.Error("Đã bỏ xác nhận GPB nhưng không tải lại danh sách. SoTieuBan=" + soTieuBan, reloadError);
                 }
-
-                MessageBox.Show("Bỏ xác nhận thành công!", "Thông báo",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-                btnTim_Click(sender, e);
+                MessageBox.Show(this, result.Message, "Bỏ xác nhận", MessageBoxButtons.OK,
+                    result.HasImageWarning ? MessageBoxIcon.Warning : MessageBoxIcon.Information);
             }
             catch (Exception ex)
             {
-                if (daHuyLocal)
-                    btnTim_Click(sender, e);
-
-                MessageBox.Show(
-                    (daHuyLocal
-                        ? "Đã bỏ xác nhận trong GPB nhưng chưa cập nhật được HIS. " +
-                          "Cần đối soát thủ công chỉ định HIS ID " + idChiTietChiDinh + ".\r\n\r\n"
-                        : "Không thể bỏ xác nhận.\r\n\r\n") + ex.Message,
-                    "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                Infrastructure.Logger.Error("Bỏ xác nhận danh sách nhận mẫu | SoTieuBan=" + soTieuBan, ex);
+                if (!IsDisposed && !Disposing)
+                    MessageBox.Show(this, ex.Message, "Không thể bỏ xác nhận",
+                        MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            finally
+            {
+                dangBoXacNhan = false;
+                if (!IsDisposed && !Disposing)
+                {
+                    try
+                    {
+                        var state = TTXacNhanBUS.GetTrangThaiTiepNhan(
+                            (txtSoTieuBan.Text ?? string.Empty).Trim(), conpk);
+                        btnBoXacNhan.Enabled = state.TonTai && !state.CoKetQua && !state.DaPhatHanh;
+                    }
+                    catch (Exception refreshError) { Infrastructure.Logger.Error("Không tải lại được nút bỏ xác nhận.", refreshError); }
+                }
             }
         }
 
         private void gridMain_Click(object sender, EventArgs e)
         {
+            btnUpdInf_BN.Enabled = false;
             try
             {
                 DataRow dr;
@@ -941,7 +945,11 @@ namespace PathoSoft
                     comDVLayMau.EditValue   = dr["IDDViGuiMau"].ToString();
                     comPTV.EditValue        = dr["ptvid"].ToString();
                     comDDCoDinh.EditValue   = dr["IDdungdichcd"].ToString();
-                    txtSoTieuBan.Text       = dr["SoTieuBan"].ToString(); 
+                    txtSoTieuBan.Text       = dr["SoTieuBan"].ToString();
+                    var cancellationState = TTXacNhanBUS.GetTrangThaiTiepNhan(txtSoTieuBan.Text, conpk);
+                    btnUpdInf_BN.Enabled = cancellationState.TonTai && !cancellationState.DaPhatHanh;
+                    btnBoXacNhan.Enabled = !dangBoXacNhan && cancellationState.TonTai &&
+                        !cancellationState.CoKetQua && !cancellationState.DaPhatHanh;
                     txtChuanDoan.Text       = dr["chandoan"].ToString();
                     comDVChiDinh.EditValue       = dr["madonvi"].ToString();
 
@@ -1161,13 +1169,32 @@ namespace PathoSoft
 
         private void btnUpdInf_BN_Click(object sender, EventArgs e)
         {
-            TTXacNhanDTO xn = new TTXacNhanDTO();
-            xn = setDataXacNhan();
-
-            if (TTXacNhanBUS.Upd_TT_BenhNhan(xn, conpk))
+            try
             {
-                MessageBox.Show("Update thành công");
-                btnTim_Click(sender, e);
+                CnPKham();
+                var state = TTXacNhanBUS.GetTrangThaiTiepNhan(
+                    (txtSoTieuBan.Text ?? string.Empty).Trim(), conpk);
+                if (!state.TonTai || state.DaPhatHanh)
+                {
+                    btnUpdInf_BN.Enabled = false;
+                    MessageBox.Show(state.TonTai
+                        ? "Số tiêu bản đã ký số hoặc phát hành kết quả nên không được cập nhật thông tin."
+                        : "Không tìm thấy hồ sơ tiếp nhận cần cập nhật.",
+                        "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+                var xn = setDataXacNhan();
+                if (TTXacNhanBUS.Upd_TT_BenhNhan(xn, conpk))
+                {
+                    MessageBox.Show("Update thành công");
+                    btnTim_Click(sender, e);
+                }
+            }
+            catch (Exception ex)
+            {
+                btnUpdInf_BN.Enabled = false;
+                MessageBox.Show("Không cập nhật được thông tin tiếp nhận.\r\n\r\n" + ex.Message,
+                    "Lỗi cập nhật", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 

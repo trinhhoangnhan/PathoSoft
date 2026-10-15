@@ -141,6 +141,19 @@ namespace DAO
             }
         }
 
+        public static void SaveServiceExecutionLocation(string code, int? locationId,
+            SqlConnection connection)
+        {
+            using (var command = new SqlCommand("dbo.usp_GPB_DICHVU_NoiThucHien_Save", connection))
+            {
+                command.CommandType = CommandType.StoredProcedure;
+                command.Parameters.Add("@DVuCode", SqlDbType.VarChar, 20).Value = code;
+                command.Parameters.Add("@IDNoiThucHien", SqlDbType.Int).Value = DbInt(locationId);
+                EnsureOpen(connection);
+                command.ExecuteNonQuery();
+            }
+        }
+
         public static DataTable GetSoMax(SqlConnection connection)
         {
             const string sql = @"

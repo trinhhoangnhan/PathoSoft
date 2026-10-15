@@ -1,4 +1,9 @@
-﻿using System;
+﻿// File: DTO/TTXacNhanDTO.cs
+// Version: v2026.10.14.15
+// Updated: 2026-10-14
+// Changes: Add optional NguoiGuiMau and OngPhong text properties for receiving information.
+
+using System;
 using System.Collections.Generic;
 using System.Text;
 
@@ -385,6 +390,10 @@ namespace DTO
             get { return _NguoiNhan; }
             set { _NguoiNhan = value; }
         }
+
+        // Null means this caller does not edit the optional receiving fields.
+        public string NguoiGuiMau { get; set; }
+        public string OngPhong { get; set; }
     }
 
     /// <summary>

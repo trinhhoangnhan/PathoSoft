@@ -1,4 +1,9 @@
-﻿using System;
+﻿// File: BUS/InsertKQBUS.cs
+// Version: v2026.10.13.3
+// Updated: 2026-10-13
+// Changes: Expose result deletion with recoverable audit, HIS withdrawal logging and restoration using the current GPB login.
+
+using System;
 using System.Collections.Generic;
 using System.Text;
 using DTO;
@@ -66,6 +71,30 @@ namespace BUS
 
             ok = InsertKQDAO.UpdateKetQuaPAP(tt, conpk);
             return ok;
+        }
+
+        public static Boolean DeleteResultAndResetReceiving(
+            string soTieuBan, int lanKetQua, SqlConnection conpk)
+        {
+            return InsertKQDAO.DeleteResultAndResetReceiving(soTieuBan, lanKetQua, conpk);
+        }
+
+        public static long DeleteResultWithBackup(
+            string soTieuBan, int lanKetQua, string reason, SqlConnection conpk)
+        {
+            return InsertKQDAO.DeleteResultWithBackup(
+                soTieuBan, lanKetQua, UserDTO.LoginName, reason, conpk);
+        }
+
+        public static void UpdateResultDeleteHisStatus(
+            long logId, bool success, string message, SqlConnection conpk)
+        {
+            InsertKQDAO.UpdateResultDeleteHisStatus(logId, success, message, conpk);
+        }
+
+        public static void RestoreDeletedResult(long logId, string reason, SqlConnection conpk)
+        {
+            InsertKQDAO.RestoreDeletedResult(logId, UserDTO.LoginName, reason, conpk);
         }
 
         public static Boolean DeleteKQ(string SoTB, SqlConnection conpk)

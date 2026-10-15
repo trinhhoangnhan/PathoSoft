@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Text;
 using System.Data;
@@ -234,6 +234,27 @@ WHERE SoTieuBan = @SoTieuBan;",
                 DataTable table = new DataTable();
                 adapter.Fill(table);
                 return table;
+            }
+        }
+
+        public static DataTable GetGPBPersonnelByRole(bool doctors, SqlConnection connection)
+        {
+            const string sql = @"SELECT b.IDBS AS IDNhanVien,
+              LTRIM(RTRIM(COALESCE(NULLIF(b.ChucDanh,N'')+N' ',N'')+b.HoTen)) AS HoTen
+              FROM dbo.GPB_DM_BACSI b
+              JOIN dbo.GPB_DM_PHANLOAINHANVIEN p
+                ON p.IDPhanLoaiNhanVien=b.IDPhanLoaiNhanVien
+              WHERE b.TinhTrang=0 AND p.TinhTrang=0
+                AND ((@Doctor=1 AND p.MaPhanLoai IN ('BACSI','BACSI_TRUONGKHOA'))
+                  OR (@Doctor=0 AND p.MaPhanLoai IN ('KYTHUATVIEN','NHANVIEN')))
+              ORDER BY b.HoTen";
+            using (var command = new SqlCommand(sql, connection))
+            {
+                command.Parameters.Add("@Doctor", SqlDbType.Bit).Value = doctors;
+                if (connection.State != ConnectionState.Open) connection.Open();
+                DataTable result = new DataTable();
+                using (var adapter = new SqlDataAdapter(command)) adapter.Fill(result);
+                return result;
             }
         }
 

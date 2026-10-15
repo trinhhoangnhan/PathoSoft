@@ -1,4 +1,9 @@
-﻿namespace PathoSoft
+﻿// File: PathoSoft/03.0.NhapKQ/rptPhieuKQ.designer.cs
+// Version: v2026.10.14.9
+// Updated: 2026-10-14
+// Changes: Show result-reader and reviewer names below the signature; keep both name labels inside the signature footer.
+
+namespace PathoSoft
 {
     partial class rptPhieuKQ
     {
@@ -29,6 +34,7 @@
         private void InitializeComponent()
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(rptPhieuKQ));
+            DevExpress.XtraReports.UI.XRWatermark xrWatermark1 = new DevExpress.XtraReports.UI.XRWatermark();
             this.Detail = new DevExpress.XtraReports.UI.DetailBand();
             this.lblViThe = new DevExpress.XtraReports.UI.XRLabel();
             this.txtVithe = new DevExpress.XtraReports.UI.XRLabel();
@@ -49,14 +55,18 @@
             this.txtNguoiLamTB = new DevExpress.XtraReports.UI.XRLabel();
             this.TopMargin = new DevExpress.XtraReports.UI.TopMarginBand();
             this.BottomMargin = new DevExpress.XtraReports.UI.BottomMarginBand();
+            this.xrPageInfo2 = new DevExpress.XtraReports.UI.XRPageInfo();
             this.xrLabel5 = new DevExpress.XtraReports.UI.XRLabel();
             this.xrPageInfo1 = new DevExpress.XtraReports.UI.XRPageInfo();
-            this.txtngaygioin = new DevExpress.XtraReports.UI.XRLabel();
             this.lblphanhoi = new DevExpress.XtraReports.UI.XRLabel();
             this.xrLabel12 = new DevExpress.XtraReports.UI.XRLabel();
             this.txtSoTieuBan = new DevExpress.XtraReports.UI.XRLabel();
             this.xrLabel4 = new DevExpress.XtraReports.UI.XRLabel();
             this.ReportFooter = new DevExpress.XtraReports.UI.ReportFooterBand();
+            this.lblBSCD = new DevExpress.XtraReports.UI.XRLabel();
+            this.xrLabel7 = new DevExpress.XtraReports.UI.XRLabel();
+            this.picBSCD_HinhChuKy = new DevExpress.XtraReports.UI.XRPictureBox();
+            this.txtBSDuyetKQ = new DevExpress.XtraReports.UI.XRLabel();
             this.lblchuky = new DevExpress.XtraReports.UI.XRLabel();
             this.lblabelBS = new DevExpress.XtraReports.UI.XRLabel();
             this.txtngaythang = new DevExpress.XtraReports.UI.XRLabel();
@@ -66,10 +76,10 @@
             this.PageFooter = new DevExpress.XtraReports.UI.PageFooterBand();
             this.xrControlStyle1 = new DevExpress.XtraReports.UI.XRControlStyle();
             this.PageHeader = new DevExpress.XtraReports.UI.PageHeaderBand();
-            this.txtTTLienHe = new DevExpress.XtraReports.UI.XRLabel();
-            this.txtDCDoiTac = new DevExpress.XtraReports.UI.XRLabel();
-            this.txtTenDoiTac = new DevExpress.XtraReports.UI.XRLabel();
             this.xrPictureBox1 = new DevExpress.XtraReports.UI.XRPictureBox();
+            this.xrLabel24 = new DevExpress.XtraReports.UI.XRLabel();
+            this.xrLabel22 = new DevExpress.XtraReports.UI.XRLabel();
+            this.txtDDCoDinhBenhPham = new DevExpress.XtraReports.UI.XRLabel();
             this.txtPPNhuom = new DevExpress.XtraReports.UI.XRLabel();
             this.xrLabel21 = new DevExpress.XtraReports.UI.XRLabel();
             this.xrLabel20 = new DevExpress.XtraReports.UI.XRLabel();
@@ -84,8 +94,6 @@
             this.xrLabel37 = new DevExpress.XtraReports.UI.XRLabel();
             this.txtngaylaymau = new DevExpress.XtraReports.UI.XRLabel();
             this.xrLabel35 = new DevExpress.XtraReports.UI.XRLabel();
-            this.txtchatBP = new DevExpress.XtraReports.UI.XRLabel();
-            this.xrLabel33 = new DevExpress.XtraReports.UI.XRLabel();
             this.txtptv = new DevExpress.XtraReports.UI.XRLabel();
             this.xrLabel29 = new DevExpress.XtraReports.UI.XRLabel();
             this.txtTraiBenh = new DevExpress.XtraReports.UI.XRLabel();
@@ -98,16 +106,19 @@
             this.xrLabel9 = new DevExpress.XtraReports.UI.XRLabel();
             this.xrLabel6 = new DevExpress.XtraReports.UI.XRLabel();
             this.GroupHeader3 = new DevExpress.XtraReports.UI.GroupHeaderBand();
+            this.xrLabel25 = new DevExpress.XtraReports.UI.XRLabel();
+            this.xrLabel26 = new DevExpress.XtraReports.UI.XRLabel();
             this.txtdaithe = new DevExpress.XtraReports.UI.XRLabel();
             this.GrpKetLuan = new DevExpress.XtraReports.UI.GroupFooterBand();
             this.ReportHeader = new DevExpress.XtraReports.UI.ReportHeaderBand();
             this.GroupHeader1 = new DevExpress.XtraReports.UI.GroupHeaderBand();
             this.GroupHeader2 = new DevExpress.XtraReports.UI.GroupHeaderBand();
-            this.GroupHeader5 = new DevExpress.XtraReports.UI.GroupHeaderBand();
             this.GroupFooter2 = new DevExpress.XtraReports.UI.GroupFooterBand();
             this.picDT1 = new DevExpress.XtraReports.UI.XRPictureBox();
             this.picDT2 = new DevExpress.XtraReports.UI.XRPictureBox();
             this.GroupHeader4 = new DevExpress.XtraReports.UI.GroupHeaderBand();
+            this.xrLabel27 = new DevExpress.XtraReports.UI.XRLabel();
+            this.xrLabel28 = new DevExpress.XtraReports.UI.XRLabel();
             ((System.ComponentModel.ISupportInitialize)(this)).BeginInit();
             // 
             // Detail
@@ -204,10 +215,10 @@
             // txtNgayLam
             // 
             this.txtNgayLam.Font = new DevExpress.Drawing.DXFont("Times New Roman", 8.25F);
-            this.txtNgayLam.LocationFloat = new DevExpress.Utils.PointFloat(250.2816F, 39.94274F);
+            this.txtNgayLam.LocationFloat = new DevExpress.Utils.PointFloat(250.2816F, 39.94273F);
             this.txtNgayLam.Name = "txtNgayLam";
             this.txtNgayLam.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
-            this.txtNgayLam.SizeF = new System.Drawing.SizeF(126.9708F, 18.83342F);
+            this.txtNgayLam.SizeF = new System.Drawing.SizeF(131.1375F, 18.83342F);
             this.txtNgayLam.StylePriority.UseFont = false;
             this.txtNgayLam.StylePriority.UseTextAlignment = false;
             this.txtNgayLam.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleLeft;
@@ -227,22 +238,21 @@
             // txtSoLam
             // 
             this.txtSoLam.Font = new DevExpress.Drawing.DXFont("Times New Roman", 8.25F);
-            this.txtSoLam.LocationFloat = new DevExpress.Utils.PointFloat(610.2247F, 39.94275F);
+            this.txtSoLam.LocationFloat = new DevExpress.Utils.PointFloat(589.2247F, 39.94278F);
             this.txtSoLam.Name = "txtSoLam";
             this.txtSoLam.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
-            this.txtSoLam.SizeF = new System.Drawing.SizeF(49.29047F, 18.83335F);
+            this.txtSoLam.SizeF = new System.Drawing.SizeF(40.39923F, 18.83335F);
             this.txtSoLam.StylePriority.UseFont = false;
             this.txtSoLam.StylePriority.UseTextAlignment = false;
-            this.txtSoLam.Text = "99";
             this.txtSoLam.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleLeft;
             // 
             // txtSoMau
             // 
             this.txtSoMau.Font = new DevExpress.Drawing.DXFont("Times New Roman", 8.25F);
-            this.txtSoMau.LocationFloat = new DevExpress.Utils.PointFloat(481.5603F, 39.94275F);
+            this.txtSoMau.LocationFloat = new DevExpress.Utils.PointFloat(481.5603F, 39.94278F);
             this.txtSoMau.Name = "txtSoMau";
             this.txtSoMau.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
-            this.txtSoMau.SizeF = new System.Drawing.SizeF(47.6225F, 18.8334F);
+            this.txtSoMau.SizeF = new System.Drawing.SizeF(36.78918F, 18.8334F);
             this.txtSoMau.StylePriority.UseFont = false;
             this.txtSoMau.StylePriority.UseTextAlignment = false;
             this.txtSoMau.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleLeft;
@@ -297,7 +307,7 @@
             // xrLabel11
             // 
             this.xrLabel11.Font = new DevExpress.Drawing.DXFont("Times New Roman", 8.25F, DevExpress.Drawing.DXFontStyle.Bold);
-            this.xrLabel11.LocationFloat = new DevExpress.Utils.PointFloat(551.058F, 39.94275F);
+            this.xrLabel11.LocationFloat = new DevExpress.Utils.PointFloat(530.058F, 39.94275F);
             this.xrLabel11.Name = "xrLabel11";
             this.xrLabel11.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
             this.xrLabel11.SizeF = new System.Drawing.SizeF(59.16669F, 18.83336F);
@@ -331,9 +341,9 @@
             this.BottomMargin.BackColor = System.Drawing.Color.Transparent;
             this.BottomMargin.BorderColor = System.Drawing.Color.Transparent;
             this.BottomMargin.Controls.AddRange(new DevExpress.XtraReports.UI.XRControl[] {
+            this.xrPageInfo2,
             this.xrLabel5,
             this.xrPageInfo1,
-            this.txtngaygioin,
             this.lblphanhoi});
             this.BottomMargin.HeightF = 40F;
             this.BottomMargin.Name = "BottomMargin";
@@ -343,6 +353,17 @@
             this.BottomMargin.StylePriority.UseBorderColor = false;
             this.BottomMargin.StylePriority.UseForeColor = false;
             this.BottomMargin.TextAlignment = DevExpress.XtraPrinting.TextAlignment.TopLeft;
+            // 
+            // xrPageInfo2
+            // 
+            this.xrPageInfo2.Font = new DevExpress.Drawing.DXFont("Times New Roman", 8F, DevExpress.Drawing.DXFontStyle.Italic);
+            this.xrPageInfo2.LocationFloat = new DevExpress.Utils.PointFloat(531.6058F, 13.62508F);
+            this.xrPageInfo2.Name = "xrPageInfo2";
+            this.xrPageInfo2.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
+            this.xrPageInfo2.PageInfo = DevExpress.XtraPrinting.PageInfo.DateTime;
+            this.xrPageInfo2.SizeF = new System.Drawing.SizeF(100F, 13F);
+            this.xrPageInfo2.StylePriority.UseFont = false;
+            this.xrPageInfo2.TextFormatString = "{0:dd-MM-yyyy HH:mm:ss}";
             // 
             // xrLabel5
             // 
@@ -368,21 +389,6 @@
             this.xrPageInfo1.StylePriority.UseFont = false;
             this.xrPageInfo1.StylePriority.UseTextAlignment = false;
             this.xrPageInfo1.TextAlignment = DevExpress.XtraPrinting.TextAlignment.TopLeft;
-            // 
-            // txtngaygioin
-            // 
-            this.txtngaygioin.Font = new DevExpress.Drawing.DXFont("Microsoft Sans Serif", 6.75F, DevExpress.Drawing.DXFontStyle.Regular, DevExpress.Drawing.DXGraphicsUnit.Point, new DevExpress.Drawing.DXFontAdditionalProperty[] {
-            new DevExpress.Drawing.DXFontAdditionalProperty("GdiCharSet", ((byte)(0)))});
-            this.txtngaygioin.LocationFloat = new DevExpress.Utils.PointFloat(0F, 14.45829F);
-            this.txtngaygioin.Name = "txtngaygioin";
-            this.txtngaygioin.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
-            this.txtngaygioin.SizeF = new System.Drawing.SizeF(138.008F, 13.62508F);
-            this.txtngaygioin.StylePriority.UseBackColor = false;
-            this.txtngaygioin.StylePriority.UseFont = false;
-            this.txtngaygioin.StylePriority.UseTextAlignment = false;
-            this.txtngaygioin.Text = "hh:MM:ss, HH:SS:AAA";
-            this.txtngaygioin.TextAlignment = DevExpress.XtraPrinting.TextAlignment.TopLeft;
-            this.txtngaygioin.Visible = false;
             // 
             // lblphanhoi
             // 
@@ -430,7 +436,7 @@
             // 
             this.xrLabel4.Font = new DevExpress.Drawing.DXFont("Times New Roman", 17F, DevExpress.Drawing.DXFontStyle.Bold);
             this.xrLabel4.ForeColor = System.Drawing.Color.Navy;
-            this.xrLabel4.LocationFloat = new DevExpress.Utils.PointFloat(119.0826F, 63.54169F);
+            this.xrLabel4.LocationFloat = new DevExpress.Utils.PointFloat(130.0826F, 82.54169F);
             this.xrLabel4.Name = "xrLabel4";
             this.xrLabel4.Padding = new DevExpress.XtraPrinting.PaddingInfo(0, 0, 0, 0, 100F);
             this.xrLabel4.SizeF = new System.Drawing.SizeF(491.142F, 32.7083F);
@@ -444,23 +450,76 @@
             // ReportFooter
             // 
             this.ReportFooter.Controls.AddRange(new DevExpress.XtraReports.UI.XRControl[] {
+            this.xrLabel27,
+            this.xrLabel28,
+            this.lblBSCD,
+            this.xrLabel7,
+            this.picBSCD_HinhChuKy,
+            this.txtBSDuyetKQ,
             this.lblchuky,
             this.lblabelBS,
             this.txtngaythang,
             this.txtbsthuchien});
-            this.ReportFooter.HeightF = 112.4998F;
+            this.ReportFooter.HeightF = 156.3325F;
             this.ReportFooter.KeepTogether = true;
             this.ReportFooter.Name = "ReportFooter";
             this.ReportFooter.PrintAtBottom = true;
             // 
+            // lblBSCD
+            // 
+            this.lblBSCD.Font = new DevExpress.Drawing.DXFont("Times New Roman", 11F, DevExpress.Drawing.DXFontStyle.Bold);
+            this.lblBSCD.ForeColor = System.Drawing.Color.Navy;
+            this.lblBSCD.LocationFloat = new DevExpress.Utils.PointFloat(1.943207F, 107.6665F);
+            this.lblBSCD.Name = "lblBSCD";
+            this.lblBSCD.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
+            this.lblBSCD.SizeF = new System.Drawing.SizeF(304.5068F, 18.83334F);
+            this.lblBSCD.StylePriority.UseFont = false;
+            this.lblBSCD.StylePriority.UseForeColor = false;
+            this.lblBSCD.StylePriority.UseTextAlignment = false;
+            this.lblBSCD.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleCenter;
+            // 
+            // xrLabel7
+            // 
+            this.xrLabel7.Font = new DevExpress.Drawing.DXFont("Times New Roman", 11F);
+            this.xrLabel7.ForeColor = System.Drawing.Color.Black;
+            this.xrLabel7.LocationFloat = new DevExpress.Utils.PointFloat(32.04575F, 20.24999F);
+            this.xrLabel7.Name = "xrLabel7";
+            this.xrLabel7.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
+            this.xrLabel7.SizeF = new System.Drawing.SizeF(218.2359F, 17.99985F);
+            this.xrLabel7.StylePriority.UseFont = false;
+            this.xrLabel7.StylePriority.UseForeColor = false;
+            this.xrLabel7.StylePriority.UseTextAlignment = false;
+            this.xrLabel7.Text = "Bác sĩ điều trị";
+            this.xrLabel7.TextAlignment = DevExpress.XtraPrinting.TextAlignment.TopCenter;
+            // 
+            // picBSCD_HinhChuKy
+            // 
+            this.picBSCD_HinhChuKy.LocationFloat = new DevExpress.Utils.PointFloat(32.04575F, 31.99992F);
+            this.picBSCD_HinhChuKy.Name = "picBSCD_HinhChuKy";
+            this.picBSCD_HinhChuKy.SizeF = new System.Drawing.SizeF(218.2359F, 80.49991F);
+            this.picBSCD_HinhChuKy.Sizing = DevExpress.XtraPrinting.ImageSizeMode.StretchImage;
+            // 
+            // txtBSDuyetKQ
+            // 
+            this.txtBSDuyetKQ.Font = new DevExpress.Drawing.DXFont("Times New Roman", 11F, DevExpress.Drawing.DXFontStyle.Bold);
+            this.txtBSDuyetKQ.ForeColor = System.Drawing.Color.Navy;
+            this.txtBSDuyetKQ.LocationFloat = new DevExpress.Utils.PointFloat(420.9602F, 133.3334F);
+            this.txtBSDuyetKQ.Name = "txtBSDuyetKQ";
+            this.txtBSDuyetKQ.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
+            this.txtBSDuyetKQ.SizeF = new System.Drawing.SizeF(265.8882F, 18.83334F);
+            this.txtBSDuyetKQ.StylePriority.UseFont = false;
+            this.txtBSDuyetKQ.StylePriority.UseForeColor = false;
+            this.txtBSDuyetKQ.StylePriority.UseTextAlignment = false;
+            this.txtBSDuyetKQ.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleCenter;
+            // 
             // lblchuky
             // 
             this.lblchuky.Font = new DevExpress.Drawing.DXFont("Times New Roman", 11F);
-            this.lblchuky.ForeColor = System.Drawing.Color.Transparent;
-            this.lblchuky.LocationFloat = new DevExpress.Utils.PointFloat(446.2905F, 43.66658F);
+            this.lblchuky.ForeColor = System.Drawing.Color.FloralWhite;
+            this.lblchuky.LocationFloat = new DevExpress.Utils.PointFloat(428.5152F, 31.99992F);
             this.lblchuky.Name = "lblchuky";
             this.lblchuky.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
-            this.lblchuky.SizeF = new System.Drawing.SizeF(183.3334F, 18.83334F);
+            this.lblchuky.SizeF = new System.Drawing.SizeF(258.3333F, 80.49989F);
             this.lblchuky.StylePriority.UseFont = false;
             this.lblchuky.StylePriority.UseForeColor = false;
             this.lblchuky.StylePriority.UseTextAlignment = false;
@@ -470,7 +529,7 @@
             // lblabelBS
             // 
             this.lblabelBS.Font = new DevExpress.Drawing.DXFont("Times New Roman", 11F);
-            this.lblabelBS.LocationFloat = new DevExpress.Utils.PointFloat(446.2905F, 19.83325F);
+            this.lblabelBS.LocationFloat = new DevExpress.Utils.PointFloat(467.5151F, 19.83325F);
             this.lblabelBS.Name = "lblabelBS";
             this.lblabelBS.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
             this.lblabelBS.SizeF = new System.Drawing.SizeF(183.3334F, 18.83334F);
@@ -482,7 +541,7 @@
             // txtngaythang
             // 
             this.txtngaythang.Font = new DevExpress.Drawing.DXFont("Times New Roman", 11F);
-            this.txtngaythang.LocationFloat = new DevExpress.Utils.PointFloat(421.2905F, 0F);
+            this.txtngaythang.LocationFloat = new DevExpress.Utils.PointFloat(442.5151F, 0F);
             this.txtngaythang.Name = "txtngaythang";
             this.txtngaythang.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
             this.txtngaythang.SizeF = new System.Drawing.SizeF(233.3333F, 19.83331F);
@@ -495,14 +554,13 @@
             // 
             this.txtbsthuchien.Font = new DevExpress.Drawing.DXFont("Times New Roman", 11F, DevExpress.Drawing.DXFontStyle.Bold);
             this.txtbsthuchien.ForeColor = System.Drawing.Color.Navy;
-            this.txtbsthuchien.LocationFloat = new DevExpress.Utils.PointFloat(385.7038F, 93.66646F);
+            this.txtbsthuchien.LocationFloat = new DevExpress.Utils.PointFloat(420.9602F, 114.5F);
             this.txtbsthuchien.Name = "txtbsthuchien";
             this.txtbsthuchien.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
-            this.txtbsthuchien.SizeF = new System.Drawing.SizeF(304.5068F, 18.83334F);
+            this.txtbsthuchien.SizeF = new System.Drawing.SizeF(265.8882F, 18.83335F);
             this.txtbsthuchien.StylePriority.UseFont = false;
             this.txtbsthuchien.StylePriority.UseForeColor = false;
             this.txtbsthuchien.StylePriority.UseTextAlignment = false;
-            this.txtbsthuchien.Text = "ho ten bac si";
             this.txtbsthuchien.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleCenter;
             // 
             // xrLabel17
@@ -553,10 +611,10 @@
             // PageHeader
             // 
             this.PageHeader.Controls.AddRange(new DevExpress.XtraReports.UI.XRControl[] {
-            this.txtTTLienHe,
-            this.txtDCDoiTac,
-            this.txtTenDoiTac,
             this.xrPictureBox1,
+            this.xrLabel24,
+            this.xrLabel22,
+            this.txtDDCoDinhBenhPham,
             this.txtPPNhuom,
             this.xrLabel21,
             this.xrLabel20,
@@ -571,8 +629,6 @@
             this.xrLabel37,
             this.txtngaylaymau,
             this.xrLabel35,
-            this.txtchatBP,
-            this.xrLabel33,
             this.txtptv,
             this.xrLabel29,
             this.txtTraiBenh,
@@ -587,55 +643,62 @@
             this.xrLabel4,
             this.txtSoTieuBan,
             this.xrLabel12});
-            this.PageHeader.HeightF = 302.3338F;
+            this.PageHeader.HeightF = 286.584F;
             this.PageHeader.Name = "PageHeader";
-            // 
-            // txtTTLienHe
-            // 
-            this.txtTTLienHe.Font = new DevExpress.Drawing.DXFont("Times New Roman", 9F);
-            this.txtTTLienHe.LocationFloat = new DevExpress.Utils.PointFloat(111.5984F, 42F);
-            this.txtTTLienHe.Name = "txtTTLienHe";
-            this.txtTTLienHe.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 0, 0, 0, 100F);
-            this.txtTTLienHe.SizeF = new System.Drawing.SizeF(366.4644F, 16F);
-            this.txtTTLienHe.StylePriority.UseFont = false;
-            this.txtTTLienHe.StylePriority.UsePadding = false;
-            this.txtTTLienHe.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleLeft;
-            // 
-            // txtDCDoiTac
-            // 
-            this.txtDCDoiTac.Font = new DevExpress.Drawing.DXFont("Times New Roman", 9F);
-            this.txtDCDoiTac.LocationFloat = new DevExpress.Utils.PointFloat(111.5984F, 26.00002F);
-            this.txtDCDoiTac.Name = "txtDCDoiTac";
-            this.txtDCDoiTac.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 0, 0, 0, 100F);
-            this.txtDCDoiTac.SizeF = new System.Drawing.SizeF(366.4644F, 16F);
-            this.txtDCDoiTac.StylePriority.UseFont = false;
-            this.txtDCDoiTac.StylePriority.UsePadding = false;
-            this.txtDCDoiTac.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleLeft;
-            // 
-            // txtTenDoiTac
-            // 
-            this.txtTenDoiTac.Font = new DevExpress.Drawing.DXFont("Times New Roman", 10.5F, DevExpress.Drawing.DXFontStyle.Bold);
-            this.txtTenDoiTac.LocationFloat = new DevExpress.Utils.PointFloat(111.5984F, 8.00001F);
-            this.txtTenDoiTac.Name = "txtTenDoiTac";
-            this.txtTenDoiTac.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 0, 0, 0, 100F);
-            this.txtTenDoiTac.SizeF = new System.Drawing.SizeF(366.4644F, 18F);
-            this.txtTenDoiTac.StylePriority.UseFont = false;
-            this.txtTenDoiTac.StylePriority.UsePadding = false;
-            this.txtTenDoiTac.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleLeft;
             // 
             // xrPictureBox1
             // 
+            this.xrPictureBox1.ImageAlignment = DevExpress.XtraPrinting.ImageAlignment.MiddleCenter;
             this.xrPictureBox1.LocationFloat = new DevExpress.Utils.PointFloat(0F, 0F);
             this.xrPictureBox1.Name = "xrPictureBox1";
-            this.xrPictureBox1.SizeF = new System.Drawing.SizeF(111.5983F, 62.49999F);
+            this.xrPictureBox1.SizeF = new System.Drawing.SizeF(373.4374F, 62.49999F);
+            this.xrPictureBox1.Sizing = DevExpress.XtraPrinting.ImageSizeMode.ZoomImage;
+            // 
+            // xrLabel24
+            // 
+            this.xrLabel24.Font = new DevExpress.Drawing.DXFont("Times New Roman", 10.5F, DevExpress.Drawing.DXFontStyle.Bold);
+            this.xrLabel24.LocationFloat = new DevExpress.Utils.PointFloat(51.23571F, 62.5F);
+            this.xrLabel24.Name = "xrLabel24";
+            this.xrLabel24.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 0, 0, 0, 100F);
+            this.xrLabel24.SizeF = new System.Drawing.SizeF(214.5853F, 18F);
+            this.xrLabel24.StylePriority.UseFont = false;
+            this.xrLabel24.StylePriority.UsePadding = false;
+            this.xrLabel24.StylePriority.UseTextAlignment = false;
+            this.xrLabel24.Text = "KHOA GIẢI PHẪU BỆNH";
+            this.xrLabel24.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleCenter;
+            // 
+            // xrLabel22
+            // 
+            this.xrLabel22.Font = new DevExpress.Drawing.DXFont("Times New Roman", 10F);
+            this.xrLabel22.LocationFloat = new DevExpress.Utils.PointFloat(361.3346F, 269.8339F);
+            this.xrLabel22.Name = "xrLabel22";
+            this.xrLabel22.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 0, 0, 0, 100F);
+            this.xrLabel22.SizeF = new System.Drawing.SizeF(144.8858F, 16.75009F);
+            this.xrLabel22.StylePriority.UseFont = false;
+            this.xrLabel22.StylePriority.UsePadding = false;
+            this.xrLabel22.StylePriority.UseTextAlignment = false;
+            this.xrLabel22.Text = "Chất cố định bệnh phẩm:";
+            this.xrLabel22.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleLeft;
+            // 
+            // txtDDCoDinhBenhPham
+            // 
+            this.txtDDCoDinhBenhPham.Font = new DevExpress.Drawing.DXFont("Times New Roman", 10F);
+            this.txtDDCoDinhBenhPham.LocationFloat = new DevExpress.Utils.PointFloat(506.2203F, 269.8339F);
+            this.txtDDCoDinhBenhPham.Name = "txtDDCoDinhBenhPham";
+            this.txtDDCoDinhBenhPham.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 0, 0, 0, 100F);
+            this.txtDDCoDinhBenhPham.SizeF = new System.Drawing.SizeF(230.5708F, 16.75003F);
+            this.txtDDCoDinhBenhPham.StylePriority.UseFont = false;
+            this.txtDDCoDinhBenhPham.StylePriority.UsePadding = false;
+            this.txtDDCoDinhBenhPham.StylePriority.UseTextAlignment = false;
+            this.txtDDCoDinhBenhPham.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleLeft;
             // 
             // txtPPNhuom
             // 
             this.txtPPNhuom.Font = new DevExpress.Drawing.DXFont("Times New Roman", 10F);
-            this.txtPPNhuom.LocationFloat = new DevExpress.Utils.PointFloat(187.1135F, 285.5838F);
+            this.txtPPNhuom.LocationFloat = new DevExpress.Utils.PointFloat(176.124F, 269.8339F);
             this.txtPPNhuom.Name = "txtPPNhuom";
             this.txtPPNhuom.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 0, 0, 0, 100F);
-            this.txtPPNhuom.SizeF = new System.Drawing.SizeF(547.2375F, 16.75003F);
+            this.txtPPNhuom.SizeF = new System.Drawing.SizeF(172.2644F, 16.75003F);
             this.txtPPNhuom.StylePriority.UseFont = false;
             this.txtPPNhuom.StylePriority.UsePadding = false;
             this.txtPPNhuom.StylePriority.UseTextAlignment = false;
@@ -644,7 +707,7 @@
             // xrLabel21
             // 
             this.xrLabel21.Font = new DevExpress.Drawing.DXFont("Times New Roman", 10F);
-            this.xrLabel21.LocationFloat = new DevExpress.Utils.PointFloat(1.943207F, 285.5837F);
+            this.xrLabel21.LocationFloat = new DevExpress.Utils.PointFloat(1.943207F, 269.8339F);
             this.xrLabel21.Name = "xrLabel21";
             this.xrLabel21.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 0, 0, 0, 100F);
             this.xrLabel21.SizeF = new System.Drawing.SizeF(167.3857F, 16.75009F);
@@ -657,10 +720,10 @@
             // xrLabel20
             // 
             this.xrLabel20.Font = new DevExpress.Drawing.DXFont("Times New Roman", 10F);
-            this.xrLabel20.LocationFloat = new DevExpress.Utils.PointFloat(1.943207F, 209.5836F);
+            this.xrLabel20.LocationFloat = new DevExpress.Utils.PointFloat(1.943207F, 215.5836F);
             this.xrLabel20.Name = "xrLabel20";
             this.xrLabel20.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 0, 0, 0, 100F);
-            this.xrLabel20.SizeF = new System.Drawing.SizeF(230.194F, 16.75006F);
+            this.xrLabel20.SizeF = new System.Drawing.SizeF(90.19399F, 16.75005F);
             this.xrLabel20.StylePriority.UseFont = false;
             this.xrLabel20.StylePriority.UsePadding = false;
             this.xrLabel20.StylePriority.UseTextAlignment = false;
@@ -670,10 +733,10 @@
             // txtViTriLayMau
             // 
             this.txtViTriLayMau.Font = new DevExpress.Drawing.DXFont("Times New Roman", 10F);
-            this.txtViTriLayMau.LocationFloat = new DevExpress.Utils.PointFloat(246.3156F, 209.5836F);
+            this.txtViTriLayMau.LocationFloat = new DevExpress.Utils.PointFloat(92.13721F, 215.5836F);
             this.txtViTriLayMau.Name = "txtViTriLayMau";
             this.txtViTriLayMau.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 0, 0, 0, 100F);
-            this.txtViTriLayMau.SizeF = new System.Drawing.SizeF(493.6844F, 16.75006F);
+            this.txtViTriLayMau.SizeF = new System.Drawing.SizeF(647.8627F, 16.75005F);
             this.txtViTriLayMau.StylePriority.UseFont = false;
             this.txtViTriLayMau.StylePriority.UsePadding = false;
             this.txtViTriLayMau.StylePriority.UseTextAlignment = false;
@@ -708,7 +771,7 @@
             // txtDiaChi
             // 
             this.txtDiaChi.Font = new DevExpress.Drawing.DXFont("Times New Roman", 10F);
-            this.txtDiaChi.LocationFloat = new DevExpress.Utils.PointFloat(113.5416F, 146.25F);
+            this.txtDiaChi.LocationFloat = new DevExpress.Utils.PointFloat(113.5416F, 152.25F);
             this.txtDiaChi.Name = "txtDiaChi";
             this.txtDiaChi.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 0, 0, 0, 100F);
             this.txtDiaChi.SizeF = new System.Drawing.SizeF(620.0237F, 18.83339F);
@@ -720,7 +783,7 @@
             // xrLabel14
             // 
             this.xrLabel14.Font = new DevExpress.Drawing.DXFont("Times New Roman", 10F);
-            this.xrLabel14.LocationFloat = new DevExpress.Utils.PointFloat(1.943207F, 146.25F);
+            this.xrLabel14.LocationFloat = new DevExpress.Utils.PointFloat(1.943207F, 152.25F);
             this.xrLabel14.Name = "xrLabel14";
             this.xrLabel14.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 0, 0, 0, 100F);
             this.xrLabel14.SizeF = new System.Drawing.SizeF(111.5983F, 18.83339F);
@@ -733,7 +796,7 @@
             // txtchuandoan
             // 
             this.txtchuandoan.Font = new DevExpress.Drawing.DXFont("Times New Roman", 10F);
-            this.txtchuandoan.LocationFloat = new DevExpress.Utils.PointFloat(189.5536F, 266.8337F);
+            this.txtchuandoan.LocationFloat = new DevExpress.Utils.PointFloat(189.5536F, 251.0839F);
             this.txtchuandoan.Name = "txtchuandoan";
             this.txtchuandoan.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 0, 0, 0, 100F);
             this.txtchuandoan.SizeF = new System.Drawing.SizeF(547.2375F, 16.75003F);
@@ -745,7 +808,7 @@
             // xrLabel39
             // 
             this.xrLabel39.Font = new DevExpress.Drawing.DXFont("Times New Roman", 10F);
-            this.xrLabel39.LocationFloat = new DevExpress.Utils.PointFloat(1.943207F, 266.8337F);
+            this.xrLabel39.LocationFloat = new DevExpress.Utils.PointFloat(1.943207F, 251.0839F);
             this.xrLabel39.Name = "xrLabel39";
             this.xrLabel39.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 0, 0, 0, 100F);
             this.xrLabel39.SizeF = new System.Drawing.SizeF(187.6104F, 16.75003F);
@@ -758,7 +821,7 @@
             // txtngaynhanmau
             // 
             this.txtngaynhanmau.Font = new DevExpress.Drawing.DXFont("Times New Roman", 10F);
-            this.txtngaynhanmau.LocationFloat = new DevExpress.Utils.PointFloat(548.5404F, 248.0836F);
+            this.txtngaynhanmau.LocationFloat = new DevExpress.Utils.PointFloat(548.5404F, 232.3338F);
             this.txtngaynhanmau.Name = "txtngaynhanmau";
             this.txtngaynhanmau.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 0, 0, 0, 100F);
             this.txtngaynhanmau.SizeF = new System.Drawing.SizeF(178.843F, 16.75003F);
@@ -770,7 +833,7 @@
             // xrLabel37
             // 
             this.xrLabel37.Font = new DevExpress.Drawing.DXFont("Times New Roman", 10F);
-            this.xrLabel37.LocationFloat = new DevExpress.Utils.PointFloat(348.3884F, 248.0836F);
+            this.xrLabel37.LocationFloat = new DevExpress.Utils.PointFloat(348.3884F, 232.3338F);
             this.xrLabel37.Name = "xrLabel37";
             this.xrLabel37.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 0, 0, 0, 100F);
             this.xrLabel37.SizeF = new System.Drawing.SizeF(200.152F, 16.75F);
@@ -784,10 +847,10 @@
             // 
             this.txtngaylaymau.BorderColor = System.Drawing.Color.Black;
             this.txtngaylaymau.Font = new DevExpress.Drawing.DXFont("Times New Roman", 10F);
-            this.txtngaylaymau.LocationFloat = new DevExpress.Utils.PointFloat(208.4475F, 248.0836F);
+            this.txtngaylaymau.LocationFloat = new DevExpress.Utils.PointFloat(204.3821F, 232.3338F);
             this.txtngaylaymau.Name = "txtngaylaymau";
             this.txtngaylaymau.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 0, 0, 0, 100F);
-            this.txtngaylaymau.SizeF = new System.Drawing.SizeF(112.521F, 16.75003F);
+            this.txtngaylaymau.SizeF = new System.Drawing.SizeF(140.8543F, 16.75003F);
             this.txtngaylaymau.StylePriority.UseBorderColor = false;
             this.txtngaylaymau.StylePriority.UseFont = false;
             this.txtngaylaymau.StylePriority.UsePadding = false;
@@ -797,7 +860,7 @@
             // xrLabel35
             // 
             this.xrLabel35.Font = new DevExpress.Drawing.DXFont("Times New Roman", 10F);
-            this.xrLabel35.LocationFloat = new DevExpress.Utils.PointFloat(1.943207F, 248.0835F);
+            this.xrLabel35.LocationFloat = new DevExpress.Utils.PointFloat(1.943207F, 232.3337F);
             this.xrLabel35.Name = "xrLabel35";
             this.xrLabel35.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 0, 0, 0, 100F);
             this.xrLabel35.SizeF = new System.Drawing.SizeF(205.719F, 16.75009F);
@@ -807,38 +870,13 @@
             this.xrLabel35.Text = "Ngày lấy mẫu (Date of Collection): ";
             this.xrLabel35.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleLeft;
             // 
-            // txtchatBP
-            // 
-            this.txtchatBP.Font = new DevExpress.Drawing.DXFont("Times New Roman", 10F);
-            this.txtchatBP.LocationFloat = new DevExpress.Utils.PointFloat(205.9823F, 229.3336F);
-            this.txtchatBP.Name = "txtchatBP";
-            this.txtchatBP.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 0, 0, 0, 100F);
-            this.txtchatBP.SizeF = new System.Drawing.SizeF(528.3684F, 16.75006F);
-            this.txtchatBP.StylePriority.UseFont = false;
-            this.txtchatBP.StylePriority.UsePadding = false;
-            this.txtchatBP.StylePriority.UseTextAlignment = false;
-            this.txtchatBP.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleLeft;
-            // 
-            // xrLabel33
-            // 
-            this.xrLabel33.Font = new DevExpress.Drawing.DXFont("Times New Roman", 10F);
-            this.xrLabel33.LocationFloat = new DevExpress.Utils.PointFloat(1.943207F, 229.3336F);
-            this.xrLabel33.Name = "xrLabel33";
-            this.xrLabel33.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 0, 0, 0, 100F);
-            this.xrLabel33.SizeF = new System.Drawing.SizeF(204.0391F, 16.75003F);
-            this.xrLabel33.StylePriority.UseFont = false;
-            this.xrLabel33.StylePriority.UsePadding = false;
-            this.xrLabel33.StylePriority.UseTextAlignment = false;
-            this.xrLabel33.Text = "Chất bệnh phẩm (Specimen Type):";
-            this.xrLabel33.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleLeft;
-            // 
             // txtptv
             // 
             this.txtptv.Font = new DevExpress.Drawing.DXFont("Times New Roman", 10F);
-            this.txtptv.LocationFloat = new DevExpress.Utils.PointFloat(246.3156F, 188.7501F);
+            this.txtptv.LocationFloat = new DevExpress.Utils.PointFloat(194.3156F, 194.7501F);
             this.txtptv.Name = "txtptv";
             this.txtptv.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 0, 0, 0, 100F);
-            this.txtptv.SizeF = new System.Drawing.SizeF(487.2496F, 18.83339F);
+            this.txtptv.SizeF = new System.Drawing.SizeF(539.2495F, 18.83339F);
             this.txtptv.StylePriority.UseFont = false;
             this.txtptv.StylePriority.UsePadding = false;
             this.txtptv.StylePriority.UseTextAlignment = false;
@@ -847,10 +885,10 @@
             // xrLabel29
             // 
             this.xrLabel29.Font = new DevExpress.Drawing.DXFont("Times New Roman", 10F);
-            this.xrLabel29.LocationFloat = new DevExpress.Utils.PointFloat(1.943207F, 188.7501F);
+            this.xrLabel29.LocationFloat = new DevExpress.Utils.PointFloat(1.943207F, 194.7501F);
             this.xrLabel29.Name = "xrLabel29";
             this.xrLabel29.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 0, 0, 0, 100F);
-            this.xrLabel29.SizeF = new System.Drawing.SizeF(204.0391F, 18.83339F);
+            this.xrLabel29.SizeF = new System.Drawing.SizeF(192.3724F, 18.83339F);
             this.xrLabel29.StylePriority.UseFont = false;
             this.xrLabel29.StylePriority.UsePadding = false;
             this.xrLabel29.StylePriority.UseTextAlignment = false;
@@ -860,7 +898,7 @@
             // txtTraiBenh
             // 
             this.txtTraiBenh.Font = new DevExpress.Drawing.DXFont("Times New Roman", 10F);
-            this.txtTraiBenh.LocationFloat = new DevExpress.Utils.PointFloat(246.3156F, 167.9167F);
+            this.txtTraiBenh.LocationFloat = new DevExpress.Utils.PointFloat(246.3156F, 173.9167F);
             this.txtTraiBenh.Name = "txtTraiBenh";
             this.txtTraiBenh.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 0, 0, 0, 100F);
             this.txtTraiBenh.SizeF = new System.Drawing.SizeF(487.2498F, 18.83339F);
@@ -872,7 +910,7 @@
             // xrLabel23
             // 
             this.xrLabel23.Font = new DevExpress.Drawing.DXFont("Times New Roman", 10F);
-            this.xrLabel23.LocationFloat = new DevExpress.Utils.PointFloat(1.943207F, 167.9167F);
+            this.xrLabel23.LocationFloat = new DevExpress.Utils.PointFloat(1.943207F, 173.9167F);
             this.xrLabel23.Name = "xrLabel23";
             this.xrLabel23.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 0, 0, 0, 100F);
             this.xrLabel23.SizeF = new System.Drawing.SizeF(244.3724F, 18.83339F);
@@ -885,7 +923,7 @@
             // txtGioiTinh
             // 
             this.txtGioiTinh.Font = new DevExpress.Drawing.DXFont("Times New Roman", 10F);
-            this.txtGioiTinh.LocationFloat = new DevExpress.Utils.PointFloat(676.1444F, 124.4166F);
+            this.txtGioiTinh.LocationFloat = new DevExpress.Utils.PointFloat(676.1444F, 130.4166F);
             this.txtGioiTinh.Name = "txtGioiTinh";
             this.txtGioiTinh.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 0, 0, 0, 100F);
             this.txtGioiTinh.SizeF = new System.Drawing.SizeF(58.20642F, 18.83339F);
@@ -897,7 +935,7 @@
             // xrLabel18
             // 
             this.xrLabel18.Font = new DevExpress.Drawing.DXFont("Times New Roman", 10F);
-            this.xrLabel18.LocationFloat = new DevExpress.Utils.PointFloat(581.8835F, 124.4166F);
+            this.xrLabel18.LocationFloat = new DevExpress.Utils.PointFloat(581.8835F, 130.4166F);
             this.xrLabel18.Name = "xrLabel18";
             this.xrLabel18.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 0, 0, 0, 100F);
             this.xrLabel18.SizeF = new System.Drawing.SizeF(94.26068F, 18.83339F);
@@ -910,7 +948,7 @@
             // txttuoi
             // 
             this.txttuoi.Font = new DevExpress.Drawing.DXFont("Times New Roman", 10F);
-            this.txttuoi.LocationFloat = new DevExpress.Utils.PointFloat(466.86F, 124.4166F);
+            this.txttuoi.LocationFloat = new DevExpress.Utils.PointFloat(466.86F, 130.4166F);
             this.txttuoi.Name = "txttuoi";
             this.txttuoi.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 0, 0, 0, 100F);
             this.txttuoi.SizeF = new System.Drawing.SizeF(100.895F, 18.83339F);
@@ -922,7 +960,7 @@
             // xrLabel16
             // 
             this.xrLabel16.Font = new DevExpress.Drawing.DXFont("Times New Roman", 10F);
-            this.xrLabel16.LocationFloat = new DevExpress.Utils.PointFloat(394.2199F, 124.4166F);
+            this.xrLabel16.LocationFloat = new DevExpress.Utils.PointFloat(394.2199F, 130.4166F);
             this.xrLabel16.Name = "xrLabel16";
             this.xrLabel16.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 0, 0, 0, 100F);
             this.xrLabel16.SizeF = new System.Drawing.SizeF(72.64008F, 18.83339F);
@@ -935,7 +973,7 @@
             // txthoten
             // 
             this.txthoten.Font = new DevExpress.Drawing.DXFont("Times New Roman", 12F, DevExpress.Drawing.DXFontStyle.Bold);
-            this.txthoten.LocationFloat = new DevExpress.Utils.PointFloat(108.3332F, 124.4166F);
+            this.txthoten.LocationFloat = new DevExpress.Utils.PointFloat(108.3332F, 130.4166F);
             this.txthoten.Name = "txthoten";
             this.txthoten.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 0, 0, 0, 100F);
             this.txthoten.SizeF = new System.Drawing.SizeF(283.7087F, 18.83339F);
@@ -947,7 +985,7 @@
             // xrLabel9
             // 
             this.xrLabel9.Font = new DevExpress.Drawing.DXFont("Times New Roman", 11F, DevExpress.Drawing.DXFontStyle.Bold);
-            this.xrLabel9.LocationFloat = new DevExpress.Utils.PointFloat(1.943207F, 124.4166F);
+            this.xrLabel9.LocationFloat = new DevExpress.Utils.PointFloat(1.943207F, 130.4166F);
             this.xrLabel9.Name = "xrLabel9";
             this.xrLabel9.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
             this.xrLabel9.SizeF = new System.Drawing.SizeF(106.39F, 18.83339F);
@@ -962,7 +1000,7 @@
             this.xrLabel6.BorderColor = System.Drawing.SystemColors.ControlDarkDark;
             this.xrLabel6.Font = new DevExpress.Drawing.DXFont("Times New Roman", 12F, DevExpress.Drawing.DXFontStyle.Bold);
             this.xrLabel6.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.xrLabel6.LocationFloat = new DevExpress.Utils.PointFloat(177.4143F, 96.25F);
+            this.xrLabel6.LocationFloat = new DevExpress.Utils.PointFloat(188.4143F, 107.25F);
             this.xrLabel6.Name = "xrLabel6";
             this.xrLabel6.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
             this.xrLabel6.SizeF = new System.Drawing.SizeF(394.4769F, 22.99995F);
@@ -976,6 +1014,8 @@
             // GroupHeader3
             // 
             this.GroupHeader3.Controls.AddRange(new DevExpress.XtraReports.UI.XRControl[] {
+            this.xrLabel25,
+            this.xrLabel26,
             this.txtdaithe,
             this.xrLabel10,
             this.txtNguoiCatLoc,
@@ -991,8 +1031,31 @@
             this.xrLabel11,
             this.xrLabel1});
             this.GroupHeader3.HeightF = 107.4584F;
-            this.GroupHeader3.Level = 3;
+            this.GroupHeader3.Level = 2;
             this.GroupHeader3.Name = "GroupHeader3";
+            // 
+            // xrLabel25
+            // 
+            this.xrLabel25.Font = new DevExpress.Drawing.DXFont("Times New Roman", 8.25F, DevExpress.Drawing.DXFontStyle.Bold);
+            this.xrLabel25.LocationFloat = new DevExpress.Utils.PointFloat(638.5151F, 39.94283F);
+            this.xrLabel25.Name = "xrLabel25";
+            this.xrLabel25.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
+            this.xrLabel25.SizeF = new System.Drawing.SizeF(48.33337F, 18.83337F);
+            this.xrLabel25.StylePriority.UseFont = false;
+            this.xrLabel25.StylePriority.UseTextAlignment = false;
+            this.xrLabel25.Text = "Số lame:";
+            this.xrLabel25.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleLeft;
+            // 
+            // xrLabel26
+            // 
+            this.xrLabel26.Font = new DevExpress.Drawing.DXFont("Times New Roman", 8.25F);
+            this.xrLabel26.LocationFloat = new DevExpress.Utils.PointFloat(686.8485F, 39.94283F);
+            this.xrLabel26.Name = "xrLabel26";
+            this.xrLabel26.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
+            this.xrLabel26.SizeF = new System.Drawing.SizeF(33.94025F, 18.83335F);
+            this.xrLabel26.StylePriority.UseFont = false;
+            this.xrLabel26.StylePriority.UseTextAlignment = false;
+            this.xrLabel26.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleLeft;
             // 
             // txtdaithe
             // 
@@ -1016,7 +1079,7 @@
             this.xrLabel17});
             this.GrpKetLuan.HeightF = 46.04161F;
             this.GrpKetLuan.KeepTogether = true;
-            this.GrpKetLuan.Level = 4;
+            this.GrpKetLuan.Level = 3;
             this.GrpKetLuan.Name = "GrpKetLuan";
             // 
             // ReportHeader
@@ -1027,7 +1090,7 @@
             // GroupHeader1
             // 
             this.GroupHeader1.HeightF = 0F;
-            this.GroupHeader1.Level = 4;
+            this.GroupHeader1.Level = 3;
             this.GroupHeader1.Name = "GroupHeader1";
             // 
             // GroupHeader2
@@ -1038,19 +1101,13 @@
             this.GroupHeader2.HeightF = 47.70851F;
             this.GroupHeader2.Name = "GroupHeader2";
             // 
-            // GroupHeader5
-            // 
-            this.GroupHeader5.HeightF = 0F;
-            this.GroupHeader5.Level = 1;
-            this.GroupHeader5.Name = "GroupHeader5";
-            // 
             // GroupFooter2
             // 
             this.GroupFooter2.Controls.AddRange(new DevExpress.XtraReports.UI.XRControl[] {
             this.piclan2,
             this.piclan1});
             this.GroupFooter2.HeightF = 203.75F;
-            this.GroupFooter2.Level = 2;
+            this.GroupFooter2.Level = 1;
             this.GroupFooter2.Name = "GroupFooter2";
             // 
             // picDT1
@@ -1077,8 +1134,36 @@
             this.picDT2,
             this.picDT1});
             this.GroupHeader4.HeightF = 210.625F;
-            this.GroupHeader4.Level = 2;
+            this.GroupHeader4.Level = 1;
             this.GroupHeader4.Name = "GroupHeader4";
+            // 
+            // xrLabel27
+            // 
+            this.xrLabel27.Font = new DevExpress.Drawing.DXFont("Times New Roman", 11F);
+            this.xrLabel27.ForeColor = System.Drawing.Color.Black;
+            this.xrLabel27.LocationFloat = new DevExpress.Utils.PointFloat(294.7558F, 116.1672F);
+            this.xrLabel27.Name = "xrLabel27";
+            this.xrLabel27.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
+            this.xrLabel27.SizeF = new System.Drawing.SizeF(126.2044F, 17.99984F);
+            this.xrLabel27.StylePriority.UseFont = false;
+            this.xrLabel27.StylePriority.UseForeColor = false;
+            this.xrLabel27.StylePriority.UseTextAlignment = false;
+            this.xrLabel27.Text = "Bác sĩ đọc kết quả:";
+            this.xrLabel27.TextAlignment = DevExpress.XtraPrinting.TextAlignment.TopCenter;
+            // 
+            // xrLabel28
+            // 
+            this.xrLabel28.Font = new DevExpress.Drawing.DXFont("Times New Roman", 11F);
+            this.xrLabel28.ForeColor = System.Drawing.Color.Black;
+            this.xrLabel28.LocationFloat = new DevExpress.Utils.PointFloat(283.0891F, 134.1669F);
+            this.xrLabel28.Name = "xrLabel28";
+            this.xrLabel28.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
+            this.xrLabel28.SizeF = new System.Drawing.SizeF(137.8711F, 17.99985F);
+            this.xrLabel28.StylePriority.UseFont = false;
+            this.xrLabel28.StylePriority.UseForeColor = false;
+            this.xrLabel28.StylePriority.UseTextAlignment = false;
+            this.xrLabel28.Text = "Bác sĩ duyện kết quả:";
+            this.xrLabel28.TextAlignment = DevExpress.XtraPrinting.TextAlignment.TopCenter;
             // 
             // rptPhieuKQ
             // 
@@ -1094,7 +1179,6 @@
             this.ReportHeader,
             this.GroupHeader1,
             this.GroupHeader2,
-            this.GroupHeader5,
             this.GroupFooter2,
             this.GroupHeader4});
             this.Font = new DevExpress.Drawing.DXFont("Times New Roman", 9.75F);
@@ -1106,6 +1190,8 @@
             this.StyleSheet.AddRange(new DevExpress.XtraReports.UI.XRControlStyle[] {
             this.xrControlStyle1});
             this.Version = "23.2";
+            xrWatermark1.Id = "Watermark1";
+            this.Watermarks.Add(xrWatermark1);
             ((System.ComponentModel.ISupportInitialize)(this)).EndInit();
 
         }
@@ -1151,7 +1237,6 @@
         private DevExpress.XtraReports.UI.XRLabel xrLabel23;
         private DevExpress.XtraReports.UI.XRLabel xrLabel37;
         private DevExpress.XtraReports.UI.XRLabel xrLabel35;
-        private DevExpress.XtraReports.UI.XRLabel xrLabel33;
         private DevExpress.XtraReports.UI.XRLabel xrLabel29;
         private DevExpress.XtraReports.UI.XRLabel xrLabel39;
         private DevExpress.XtraReports.UI.XRLabel xrLabel14;
@@ -1160,7 +1245,6 @@
         public DevExpress.XtraReports.UI.XRLabel txtGioiTinh;
         public DevExpress.XtraReports.UI.XRLabel txtngaynhanmau;
         public DevExpress.XtraReports.UI.XRLabel txtngaylaymau;
-        public DevExpress.XtraReports.UI.XRLabel txtchatBP;
         public DevExpress.XtraReports.UI.XRLabel txtptv;
         public DevExpress.XtraReports.UI.XRLabel txtTraiBenh;
         public DevExpress.XtraReports.UI.XRLabel txtchuandoan;
@@ -1175,8 +1259,6 @@
         private DevExpress.XtraReports.UI.GroupHeaderBand GroupHeader1;
         private DevExpress.XtraReports.UI.GroupHeaderBand GroupHeader2;
         public DevExpress.XtraReports.UI.XRLabel lblphanhoi;
-        public DevExpress.XtraReports.UI.XRLabel txtngaygioin;
-        private DevExpress.XtraReports.UI.GroupHeaderBand GroupHeader5;
         private DevExpress.XtraReports.UI.GroupFooterBand GroupFooter2;
         public DevExpress.XtraReports.UI.XRPictureBox picDT2;
         public DevExpress.XtraReports.UI.XRPictureBox picDT1;
@@ -1187,9 +1269,18 @@
         public DevExpress.XtraReports.UI.XRLabel txtViTriLayMau;
         private DevExpress.XtraReports.UI.XRLabel xrLabel21;
         public DevExpress.XtraReports.UI.XRLabel txtPPNhuom;
-        public DevExpress.XtraReports.UI.XRLabel txtTTLienHe;
-        public DevExpress.XtraReports.UI.XRLabel txtDCDoiTac;
-        public DevExpress.XtraReports.UI.XRLabel txtTenDoiTac;
+        public DevExpress.XtraReports.UI.XRLabel txtBSDuyetKQ;
+        private DevExpress.XtraReports.UI.XRLabel xrLabel7;
+        private DevExpress.XtraReports.UI.XRLabel xrLabel22;
+        public DevExpress.XtraReports.UI.XRLabel txtDDCoDinhBenhPham;
         private DevExpress.XtraReports.UI.XRPictureBox xrPictureBox1;
+        public DevExpress.XtraReports.UI.XRLabel xrLabel24;
+        private DevExpress.XtraReports.UI.XRLabel xrLabel25;
+        public DevExpress.XtraReports.UI.XRLabel xrLabel26;
+        private DevExpress.XtraReports.UI.XRPageInfo xrPageInfo2;
+        public DevExpress.XtraReports.UI.XRPictureBox picBSCD_HinhChuKy;
+        public DevExpress.XtraReports.UI.XRLabel lblBSCD;
+        private DevExpress.XtraReports.UI.XRLabel xrLabel27;
+        private DevExpress.XtraReports.UI.XRLabel xrLabel28;
     }
 }

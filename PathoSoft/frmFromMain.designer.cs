@@ -1,4 +1,9 @@
-﻿namespace PathoSoft
+﻿// File: PathoSoft/frmFromMain.designer.cs
+// Version: v2026.10.14.18
+// Updated: 2026-10-14
+// Changes: Declare/wire the permission-controlled Mapping ky so item under He thong/Nguoi dung.
+
+namespace PathoSoft
 {
     partial class frmFromMain
     {
@@ -76,6 +81,7 @@
             this.barMayIn = new DevExpress.XtraBars.BarButtonItem();
             this.barCauHinhKetNoiHIS = new DevExpress.XtraBars.BarButtonItem();
             this.barCauHinhKySo = new DevExpress.XtraBars.BarButtonItem();
+            this.barCauHinhMappingKySo = new DevExpress.XtraBars.BarButtonItem();
             this.barCauHinhLuuTruHinh = new DevExpress.XtraBars.BarButtonItem();
             this.barButtonItem23 = new DevExpress.XtraBars.BarButtonItem();
             this.barXemLog2 = new DevExpress.XtraBars.BarButtonItem();
@@ -234,6 +240,7 @@
             this.barMayIn,
             this.barCauHinhKetNoiHIS,
             this.barCauHinhKySo,
+            this.barCauHinhMappingKySo,
             this.barCauHinhLuuTruHinh,
             this.barButtonItem23,
             this.barXemLog2,
@@ -293,7 +300,7 @@
             this.barTimKiemKetQua});
             this.ribbonControl1.Location = new System.Drawing.Point(0, 0);
             this.ribbonControl1.Margin = new System.Windows.Forms.Padding(4);
-            this.ribbonControl1.MaxItemId = 130;
+            this.ribbonControl1.MaxItemId = 131;
             this.ribbonControl1.Name = "ribbonControl1";
             this.ribbonControl1.OptionsMenuMinWidth = 385;
             this.ribbonControl1.PageCategories.AddRange(new DevExpress.XtraBars.Ribbon.RibbonPageCategory[] {
@@ -656,6 +663,14 @@
             this.barCauHinhKySo.Id = 123;
             this.barCauHinhKySo.Name = "barCauHinhKySo";
             this.barCauHinhKySo.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.barCauHinhKySo_ItemClick);
+            //
+            // barCauHinhMappingKySo
+            //
+            this.barCauHinhMappingKySo.Caption = "Mapping ký số";
+            this.barCauHinhMappingKySo.Id = 130;
+            this.barCauHinhMappingKySo.Name = "barCauHinhMappingKySo";
+            this.barCauHinhMappingKySo.Visibility = DevExpress.XtraBars.BarItemVisibility.Never;
+            this.barCauHinhMappingKySo.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.barCauHinhMappingKySo_ItemClick);
             // 
             // barCauHinhLuuTruHinh
             // 
@@ -1374,6 +1389,7 @@
             // groupNguoiDung
             // 
             this.groupNguoiDung.ItemLinks.Add(this.barNguoiDung);
+            this.groupNguoiDung.ItemLinks.Add(this.barCauHinhMappingKySo);
             this.groupNguoiDung.ItemLinks.Add(this.barNhanVienGPB);
             this.groupNguoiDung.ItemLinks.Add(this.btnMatKhau1);
             this.groupNguoiDung.ItemLinks.Add(this.barDangXuat);
@@ -1551,6 +1567,7 @@
         private DevExpress.XtraBars.BarButtonItem barMayIn;
         private DevExpress.XtraBars.BarButtonItem barCauHinhKetNoiHIS;
         private DevExpress.XtraBars.BarButtonItem barCauHinhKySo;
+        private DevExpress.XtraBars.BarButtonItem barCauHinhMappingKySo;
         private DevExpress.XtraBars.BarButtonItem barCauHinhLuuTruHinh;
         private DevExpress.XtraBars.BarButtonItem barButtonItem23;
         private DevExpress.XtraBars.Ribbon.RibbonPageGroup groupDuLieu;

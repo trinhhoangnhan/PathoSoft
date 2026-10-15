@@ -1,4 +1,9 @@
-﻿namespace PathoSoft
+﻿// File: PathoSoft/03.0.NhapKQ/rptKQFNA_PKYD1.designer.cs
+// Version: v2026.10.13.1
+// Updated: 2026-10-13
+// Changes: Match the existing 300:73 partner logo aspect ratio while preserving the original logo height and report layout.
+
+namespace PathoSoft
 {
     partial class rptKQFNA_PKYD1
     {
@@ -79,6 +84,7 @@
             this.ReportFooter = new DevExpress.XtraReports.UI.ReportFooterBand();
             this.GroupFooter2 = new DevExpress.XtraReports.UI.GroupFooterBand();
             this.lblchuky = new DevExpress.XtraReports.UI.XRLabel();
+            this.picBSCD_HinhChuKy = new DevExpress.XtraReports.UI.XRPictureBox();
             ((System.ComponentModel.ISupportInitialize)(this)).BeginInit();
             // 
             // Detail
@@ -218,7 +224,7 @@
             this.picLogo.Image = ((System.Drawing.Image)(resources.GetObject("picLogo.Image")));
             this.picLogo.LocationFloat = new DevExpress.Utils.PointFloat(0F, 2.083333F);
             this.picLogo.Name = "picLogo";
-            this.picLogo.SizeF = new System.Drawing.SizeF(385.7487F, 88.04169F);
+            this.picLogo.SizeF = new System.Drawing.SizeF(361.815164F, 88.04169F);
             this.picLogo.Sizing = DevExpress.XtraPrinting.ImageSizeMode.ZoomImage;
             this.picLogo.ImageAlignment = DevExpress.XtraPrinting.ImageAlignment.MiddleCenter;
             this.picLogo.BeforePrint += new DevExpress.XtraReports.UI.BeforePrintEventHandler(this.picLogo_BeforePrint);
@@ -663,6 +669,7 @@
             // GroupFooter2
             // 
             this.GroupFooter2.Controls.AddRange(new DevExpress.XtraReports.UI.XRControl[] {
+            this.picBSCD_HinhChuKy,
             this.lblchuky,
             this.xrLabel6,
             this.txtketluan,
@@ -686,6 +693,13 @@
             this.lblchuky.StylePriority.UseTextAlignment = false;
             this.lblchuky.Text = "chuky";
             this.lblchuky.TextAlignment = DevExpress.XtraPrinting.TextAlignment.TopCenter;
+            //
+            // picBSCD_HinhChuKy
+            //
+            this.picBSCD_HinhChuKy.LocationFloat = new DevExpress.Utils.PointFloat(32.04575F, 96.58325F);
+            this.picBSCD_HinhChuKy.Name = "picBSCD_HinhChuKy";
+            this.picBSCD_HinhChuKy.SizeF = new System.Drawing.SizeF(218.2359F, 55F);
+            this.picBSCD_HinhChuKy.Sizing = DevExpress.XtraPrinting.ImageSizeMode.StretchImage;
             // 
             // rptKQFNA_PKYD1
             // 
@@ -760,5 +774,6 @@
         private DevExpress.XtraReports.UI.GroupFooterBand GroupFooter2;
         private DevExpress.XtraReports.UI.XRLabel xrLabel9;
         private DevExpress.XtraReports.UI.XRLabel lblchuky;
+        public DevExpress.XtraReports.UI.XRPictureBox picBSCD_HinhChuKy;
     }
 }

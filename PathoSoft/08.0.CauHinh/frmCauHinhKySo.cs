@@ -1,3 +1,8 @@
+﻿// File: PathoSoft/08.0.CauHinh/frmCauHinhKySo.cs
+// Version: v2026.10.14.18
+// Updated: 2026-10-14
+// Changes: Point the signing account documentation to the independent admin mapping screen; preserve global configuration behavior.
+
 using System;
 using System.Data.SqlClient;
 using System.Windows.Forms;
@@ -54,7 +59,7 @@ namespace PathoSoft
             {
                 DigitalSignatureConfigurationDTO item = ReadFromForm();
                 bool sslSettingNotSaved;
-                // Tài khoản người ký được quản lý trong frmDoiMatKhau.
+                // Tài khoản người ký được admin quản lý trong frmCauHinhMappingKySo.
                 // Chỉ lấy bản đã lưu để kiểm tra kết nối, không ghi đè thông tin user.
                 using (SqlConnection connection = new SqlConnection(PathoSoftDatabase.GetConnectionString()))
                 {

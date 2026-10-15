@@ -1,4 +1,9 @@
-﻿using BUS;
+﻿// File: PathoSoft/frmFormMain.cs
+// Version: v2026.10.14.18
+// Updated: 2026-10-14
+// Changes: Open the independent admin signing-user mapping screen from its own menu item.
+
+using BUS;
 using DevExpress.XtraEditors;
 using DTO;
 using System;
@@ -207,6 +212,21 @@ namespace PathoSoft
             using (frmCauHinhKetNoiHIS frm = new frmCauHinhKetNoiHIS())
             {
                 frm.ShowDialog(this);
+            }
+        }
+
+        private void barCauHinhMappingKySo_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+        {
+            try
+            {
+                using (frmCauHinhMappingKySo frm = new frmCauHinhMappingKySo())
+                {
+                    frm.ShowDialog(this);
+                }
+            }
+            catch (Exception ex)
+            {
+                ShowError("Mở cấu hình mapping ký số", ex);
             }
         }
 

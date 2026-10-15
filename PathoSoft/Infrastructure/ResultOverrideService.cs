@@ -1,3 +1,8 @@
+// File: PathoSoft/Infrastructure/ResultOverrideService.cs
+// Version: v2026.10.10.6
+// Updated: 2026-10-10
+// Changes: Allow takeover after local/HIS cancellation when HSM fails and forward the separate HSM warning.
+
 using System;
 using System.Data;
 using System.Data.SqlClient;
@@ -44,17 +49,23 @@ namespace PathoSoft.Infrastructure
         {
             if (state == null || !state.HasResult || profile == null ||
                 string.IsNullOrWhiteSpace(profile.DoctorId)) return false;
-            if (state.IsSigned) return profile.IsChief;
-            return (profile.IsChief || profile.CanOverride) &&
+            bool reviewer = !string.IsNullOrWhiteSpace(state.ReviewerId) &&
+                string.Equals(state.ReviewerId, profile.DoctorId,
+                    StringComparison.OrdinalIgnoreCase);
+            if (state.IsSigned) return profile.IsChief || reviewer;
+            return (profile.IsChief || profile.CanOverride || reviewer) &&
                 !string.Equals(state.DoctorId, profile.DoctorId,
                     StringComparison.OrdinalIgnoreCase);
         }
 
         public static async Task<long> TakeoverAsync(string specimen, string type,
-            string reason, string expectedDoctor)
+            string reason, string expectedDoctor, Action<string> cancellationWarningReceived = null)
         {
             if (string.IsNullOrWhiteSpace(reason))
                 throw new InvalidOperationException("Phải ghi lý do ghi đè kết quả.");
+            reason = reason.Trim();
+            if (reason.Length > 1000)
+                throw new InvalidOperationException("Lý do ghi đè tối đa 1000 ký tự; chưa thực hiện hủy ký.");
             bool wasSigned;
             long? previousLogId = null;
             using (var local = new SqlConnection(PathoSoftDatabase.GetConnectionString()))
@@ -85,26 +96,45 @@ namespace PathoSoft.Infrastructure
                 }
             }
 
-            // Remove HSM signature, revoke HIS PDF/result, then clear local signed state.
-            // A remote failure leaves the report locked and prevents takeover.
-            if (wasSigned) await DigitalSignatureCancellation.CancelAsync(specimen, type);
-
-            using (var local = new SqlConnection(PathoSoftDatabase.GetConnectionString()))
+            // HSM failure is advisory; PDF/HIS/GPB cancellation must complete before takeover.
+            string cancellationWarning = null;
+            if (wasSigned)
             {
-                local.Open();
-                using (var command = new SqlCommand("usp_GPB_ResultOverride_Takeover", local))
+                var cancellation = await DigitalSignatureCancellation.CancelAsync(specimen, type, reason);
+                cancellationWarning = cancellation.Warning;
+                if (!string.IsNullOrEmpty(cancellationWarning) && cancellationWarningReceived != null)
+                    cancellationWarningReceived(cancellationWarning);
+            }
+
+            try
+            {
+                using (var local = new SqlConnection(PathoSoftDatabase.GetConnectionString()))
                 {
-                    command.CommandType = CommandType.StoredProcedure;
-                    command.Parameters.Add("@SoTieuBan", SqlDbType.VarChar, 20).Value = specimen;
-                    command.Parameters.Add("@LoaiKetQua", SqlDbType.VarChar, 10).Value = type;
-                    command.Parameters.Add("@LoginName", SqlDbType.NVarChar, 100).Value = UserDTO.LoginName;
-                    command.Parameters.Add("@Reason", SqlDbType.NVarChar, 1000).Value = reason.Trim();
-                    command.Parameters.Add("@ExpectedDoctor", SqlDbType.VarChar, 100).Value = expectedDoctor;
-                    command.Parameters.Add("@WasSigned", SqlDbType.Bit).Value = wasSigned;
-                    command.Parameters.Add("@PreviousSignatureLogID", SqlDbType.BigInt).Value =
-                        previousLogId.HasValue ? (object)previousLogId.Value : DBNull.Value;
-                    return Convert.ToInt64(command.ExecuteScalar());
+                    local.Open();
+                    using (var command = new SqlCommand("usp_GPB_ResultOverride_Takeover", local))
+                    {
+                        command.CommandType = CommandType.StoredProcedure;
+                        command.Parameters.Add("@SoTieuBan", SqlDbType.VarChar, 20).Value = specimen;
+                        command.Parameters.Add("@LoaiKetQua", SqlDbType.VarChar, 10).Value = type;
+                        command.Parameters.Add("@LoginName", SqlDbType.NVarChar, 100).Value = UserDTO.LoginName;
+                        command.Parameters.Add("@Reason", SqlDbType.NVarChar, 1000).Value = reason;
+                        command.Parameters.Add("@ExpectedDoctor", SqlDbType.VarChar, 100).Value = expectedDoctor;
+                        command.Parameters.Add("@WasSigned", SqlDbType.Bit).Value = wasSigned;
+                        command.Parameters.Add("@PreviousSignatureLogID", SqlDbType.BigInt).Value =
+                            previousLogId.HasValue ? (object)previousLogId.Value : DBNull.Value;
+                        return Convert.ToInt64(command.ExecuteScalar());
+                    }
                 }
+            }
+            catch (Exception ex)
+            {
+                string message = (wasSigned
+                    ? "Đã xóa PDF, rút kết quả HIS (nếu có) và hủy trạng thái ký tại GPB, nhưng tiếp quản chưa hoàn tất. "
+                    : "Tiếp quản kết quả tại GPB chưa hoàn tất. ") + ex.Message +
+                    "\r\nTải lại hồ sơ để kiểm tra bác sĩ sở hữu và nhật ký trước khi thử tiếp quản lại." +
+                    (string.IsNullOrEmpty(cancellationWarning) ? string.Empty : "\r\n" + cancellationWarning);
+                Logger.Error(message, ex);
+                throw new InvalidOperationException(message, ex);
             }
         }
 

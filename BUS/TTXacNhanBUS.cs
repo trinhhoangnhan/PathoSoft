@@ -1,4 +1,9 @@
-﻿using System;
+﻿// File: BUS/TTXacNhanBUS.cs
+// Version: v2026.10.14.5
+// Updated: 2026-10-14
+// Changes: Allow internal specimens without HIS identifiers; expose atomic cancellation with captured image metadata.
+
+using System;
 using System.Collections.Generic;
 using System.Text;
 using System.Data;
@@ -86,11 +91,22 @@ namespace BUS
         {
             if (string.IsNullOrWhiteSpace(soTieuBan))
                 throw new ArgumentException("Số tiêu bản không hợp lệ.");
-            if (idChiTietChiDinh <= 0)
+            if (idChiTietChiDinh < 0)
                 throw new ArgumentException("ID chi tiết chỉ định HIS không hợp lệ.");
 
             return TTXacNhanDAO.HuyXacNhanLocal(
                 soTieuBan.Trim(), idChiTietChiDinh, conpk);
+        }
+
+        public static DataSet HuyXacNhanWithFiles(string soTieuBan,
+            long idChiTietChiDinh, SqlConnection conpk)
+        {
+            soTieuBan = (soTieuBan ?? string.Empty).Trim();
+            if (soTieuBan.Length == 0 || soTieuBan.Length > 20)
+                throw new ArgumentException("Số tiêu bản không hợp lệ.");
+            if (idChiTietChiDinh < 0)
+                throw new ArgumentException("ID chi tiết chỉ định HIS không hợp lệ.");
+            return TTXacNhanDAO.HuyXacNhanWithFiles(soTieuBan, idChiTietChiDinh, conpk);
         }
 
         public static DataTable GetMax(int LoaiSo, int Nam, int Thang, SqlConnection conpk)
