@@ -1,8 +1,14 @@
+﻿// File: PathoSoft/09.0.Phan_Quyen/FormActionScanner.cs
+// Version: v2026.10.18.11
+// Updated: 2026-10-18
+// Changes: Scan command fields and actual event bindings without executing form constructors; support toolbar and double-click commands.
+
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 using System.Windows.Forms;
+using DevExpress.XtraBars;
 using DevExpress.XtraEditors;
 using DTO;
 
@@ -10,165 +16,71 @@ namespace PathoSoft
 {
     public class FormActionScanner
     {
-        private readonly HashSet<string> _uniqueKeys =
-            new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-
         public List<FunctionActionDto> ScanActions(Form formInstance)
         {
-            if (formInstance == null)
+            if (formInstance == null) return new List<FunctionActionDto>();
+            var actions = ScanActions(formInstance.GetType());
+            foreach (var action in actions)
             {
-                return new List<FunctionActionDto>();
+                var controls = formInstance.Controls.Find(action.ControlName, true);
+                if (controls.Length > 0 && !string.IsNullOrWhiteSpace(controls[0].Text))
+                    action.ActionName = controls[0].Text;
             }
-
-            _uniqueKeys.Clear();
-            List<FunctionActionDto> result = new List<FunctionActionDto>();
-            ScanControlsRecursive(formInstance, formInstance.GetType(), result);
-            return OrderActions(result);
+            return actions;
         }
 
         public List<FunctionActionDto> ScanActions(Type formType)
         {
-            if (formType == null)
+            if (formType == null || !typeof(Form).IsAssignableFrom(formType)) return new List<FunctionActionDto>();
+            var metadata = FormCommandMetadata.Read(formType);
+            var result = new List<FunctionActionDto>();
+            var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            for (Type current = formType; current != null && current != typeof(Form)
+                && current.Assembly == formType.Assembly; current = current.BaseType)
             {
-                return new List<FunctionActionDto>();
-            }
-
-            _uniqueKeys.Clear();
-            List<FunctionActionDto> result = new List<FunctionActionDto>();
-            ScanSimpleButtonFields(formType, result);
-            return OrderActions(result);
-        }
-
-        public void ScanControlsRecursive(Control parent, Type formType, List<FunctionActionDto> result)
-        {
-            if (parent == null || formType == null || result == null)
-            {
-                return;
-            }
-
-            foreach (Control control in parent.Controls)
-            {
-                SimpleButton simpleButton = control as SimpleButton;
-                if (simpleButton != null)
+                foreach (var field in current.GetFields(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.DeclaredOnly))
                 {
-                    AddAction(result, formType, simpleButton.Name, "Click", simpleButton.Text);
-                }
-
-                if (control.HasChildren)
-                {
-                    ScanControlsRecursive(control, formType, result);
-                }
-            }
-        }
-
-        private void ScanSimpleButtonFields(Type formType, List<FunctionActionDto> result)
-        {
-            for (Type currentType = formType;
-                 currentType != null && currentType != typeof(object);
-                 currentType = currentType.BaseType)
-            {
-                FieldInfo[] fields = currentType.GetFields(
-                    BindingFlags.Instance |
-                    BindingFlags.Public |
-                    BindingFlags.NonPublic |
-                    BindingFlags.DeclaredOnly);
-
-                foreach (FieldInfo field in fields)
-                {
-                    if (!typeof(SimpleButton).IsAssignableFrom(field.FieldType))
+                    string eventName = null;
+                    if (typeof(SimpleButton).IsAssignableFrom(field.FieldType) || typeof(Button).IsAssignableFrom(field.FieldType)
+                        || typeof(ToolStripItem).IsAssignableFrom(field.FieldType)) eventName = "Click";
+                    else if (typeof(BarButtonItem).IsAssignableFrom(field.FieldType)
+                        || typeof(BarSubItem).IsAssignableFrom(field.FieldType)) eventName = "ItemClick";
+                    else if (typeof(Control).IsAssignableFrom(field.FieldType))
+                        eventName = new[] { "DoubleClick", "Click", "LinkClicked", "ButtonClick" }
+                            .FirstOrDefault(e => metadata.Handlers.ContainsKey(field.Name + "." + e));
+                    if (eventName == null || !seen.Add(field.Name)) continue;
+                    string caption;
+                    MethodInfo handler;
+                    metadata.Captions.TryGetValue(field.Name, out caption);
+                    metadata.Handlers.TryGetValue(field.Name + "." + eventName, out handler);
+                    result.Add(new FunctionActionDto
                     {
-                        continue;
-                    }
-
-                    AddAction(result, formType, field.Name, "Click", field.Name);
+                        ActionCode = ResolveActionCode(formType, field.Name, eventName),
+                        ActionName = ResolveActionName(caption, field.Name, eventName),
+                        ControlName = field.Name, EventName = eventName,
+                        HandlerMethodName = handler == null ? ResolveHandlerMethodName(formType, field.Name, eventName) : handler.Name,
+                        IsActive = true
+                    });
                 }
             }
-        }
-
-        private List<FunctionActionDto> OrderActions(List<FunctionActionDto> actions)
-        {
-            return actions
-                .OrderBy(x => x.ControlName)
-                .ThenBy(x => x.EventName)
-                .ToList();
-        }
-
-        private void AddAction(List<FunctionActionDto> result, Type formType,
-            string controlName, string eventName, string caption)
-        {
-            if (string.IsNullOrWhiteSpace(controlName) || string.IsNullOrWhiteSpace(eventName))
-            {
-                return;
-            }
-
-            string actionCode = ResolveActionCode(formType, controlName, eventName);
-            if (string.IsNullOrWhiteSpace(actionCode) || !_uniqueKeys.Add(actionCode))
-            {
-                return;
-            }
-
-            result.Add(new FunctionActionDto
-            {
-                ActionCode = actionCode,
-                ActionName = ResolveActionName(caption, controlName, eventName),
-                ControlName = controlName,
-                EventName = eventName,
-                HandlerMethodName = ResolveHandlerMethodName(formType, controlName, eventName),
-                IsChecked = false,
-                IsExistsInDB = false,
-                IsActive = true
-            });
+            return result.OrderBy(a => a.ControlName).ThenBy(a => a.EventName).ToList();
         }
 
         public string ResolveActionCode(Type formType, string controlName, string eventName)
         {
-            if (formType == null)
-            {
-                return string.Empty;
-            }
-
-            return string.Format("{0}.{1}.{2}", formType.FullName, controlName, eventName);
+            return formType == null ? string.Empty : formType.FullName + "." + controlName + "." + eventName;
         }
 
         public string ResolveActionName(string caption, string controlName, string eventName)
         {
-            if (!string.IsNullOrWhiteSpace(caption))
-            {
-                return caption;
-            }
-
-            if (string.IsNullOrWhiteSpace(controlName))
-            {
-                return eventName ?? string.Empty;
-            }
-
-            return string.Format("{0} - {1}", controlName, eventName);
+            return string.IsNullOrWhiteSpace(caption) ? controlName + " - " + eventName : caption;
         }
 
         public string ResolveHandlerMethodName(Type formType, string controlName, string eventName)
         {
-            if (formType == null || string.IsNullOrWhiteSpace(controlName) || string.IsNullOrWhiteSpace(eventName))
-            {
-                return string.Empty;
-            }
-
-            string[] candidates =
-            {
-                string.Format("{0}_{1}", controlName, eventName),
-                string.Format("{0}{1}", controlName, eventName)
-            };
-
-            foreach (string candidate in candidates)
-            {
-                MethodInfo method = formType.GetMethod(candidate,
-                    BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
-                if (method != null)
-                {
-                    return method.Name;
-                }
-            }
-
-            return string.Empty;
+            return formType == null ? string.Empty : formType.GetMethods(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+                .Where(m => m.Name == controlName + "_" + eventName || m.Name == controlName + eventName)
+                .Select(m => m.Name).FirstOrDefault() ?? string.Empty;
         }
     }
 }

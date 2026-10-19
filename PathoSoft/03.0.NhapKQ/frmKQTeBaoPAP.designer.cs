@@ -1,7 +1,7 @@
 ﻿// File: PathoSoft/03.0.NhapKQ/frmKQTeBaoPAP.designer.cs
-// Version: v2026.10.15.20
-// Updated: 2026-10-15
-// Changes: Adopt the latest PAP layout supplied by the user; cancellation uses the existing btnGhiDe button.
+// Version: v2026.10.18.4
+// Updated: 2026-10-18
+// Changes: Add a docked DevExpress internal-note editor without changing existing result controls/events.
 
 namespace PathoSoft
 {
@@ -42,6 +42,8 @@ namespace PathoSoft
             DevExpress.XtraGrid.GridLevelNode gridLevelNode3 = new DevExpress.XtraGrid.GridLevelNode();
             DevExpress.XtraGrid.GridLevelNode gridLevelNode4 = new DevExpress.XtraGrid.GridLevelNode();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmKQTeBaoPAP));
+            this.grpGhiChuNoiBo = new DevExpress.XtraEditors.GroupControl();
+            this.memoGhiChuNoiBo = new DevExpress.XtraEditors.MemoEdit();
             DevExpress.Utils.SuperToolTip superToolTip6 = new DevExpress.Utils.SuperToolTip();
             DevExpress.Utils.ToolTipTitleItem toolTipTitleItem7 = new DevExpress.Utils.ToolTipTitleItem();
             DevExpress.Utils.ToolTipItem toolTipItem6 = new DevExpress.Utils.ToolTipItem();
@@ -213,6 +215,9 @@ namespace PathoSoft
             this.panelControl4.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.combsDuyetKQ.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.viewBSDuyetKQ)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.grpGhiChuNoiBo)).BeginInit();
+            this.grpGhiChuNoiBo.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.memoGhiChuNoiBo.Properties)).BeginInit();
             this.SuspendLayout();
             // 
             // groupControl2
@@ -1775,6 +1780,27 @@ namespace PathoSoft
             // panelControl4
             // 
             this.panelControl4.Controls.Add(this.pnlKQ);
+            //
+            // grpGhiChuNoiBo
+            //
+            this.grpGhiChuNoiBo.Controls.Add(this.memoGhiChuNoiBo);
+            this.grpGhiChuNoiBo.Dock = System.Windows.Forms.DockStyle.Bottom;
+            this.grpGhiChuNoiBo.Name = "grpGhiChuNoiBo";
+            this.grpGhiChuNoiBo.Size = new System.Drawing.Size(960, 78);
+            this.grpGhiChuNoiBo.TabIndex = 180;
+            this.grpGhiChuNoiBo.Text = "Ghi chú nội bộ";
+            //
+            // memoGhiChuNoiBo
+            //
+            this.memoGhiChuNoiBo.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.memoGhiChuNoiBo.Name = "memoGhiChuNoiBo";
+            this.memoGhiChuNoiBo.Properties.MaxLength = 2000;
+            this.memoGhiChuNoiBo.Properties.AccessibleName = "Ghi chú nội bộ";
+            this.memoGhiChuNoiBo.Size = new System.Drawing.Size(956, 52);
+            this.memoGhiChuNoiBo.TabIndex = 0;
+            this.memoGhiChuNoiBo.Tag = "text";
+            this.memoGhiChuNoiBo.ToolTip = "Thông tin nội bộ theo số tiêu bản; lưu bằng nút Lưu/Cập nhật của màn hình.";
+            this.panelControl4.Controls.Add(this.grpGhiChuNoiBo);
             this.panelControl4.Controls.Add(this.groupControl2);
             this.panelControl4.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panelControl4.Location = new System.Drawing.Point(0, 0);
@@ -1914,6 +1940,9 @@ namespace PathoSoft
             this.panelControl4.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.combsDuyetKQ.Properties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.viewBSDuyetKQ)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.memoGhiChuNoiBo.Properties)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.grpGhiChuNoiBo)).EndInit();
+            this.grpGhiChuNoiBo.ResumeLayout(false);
             this.ResumeLayout(false);
 
         }
@@ -2029,5 +2058,8 @@ namespace PathoSoft
         private DevExpress.XtraGrid.Columns.GridColumn gridColumn13;
         private DevExpress.XtraGrid.Columns.GridColumn gridColumn15;
         private DevExpress.XtraEditors.LabelControl lblBSDuyetKQ;
+        private DevExpress.XtraEditors.GroupControl grpGhiChuNoiBo;
+        private DevExpress.XtraEditors.MemoEdit memoGhiChuNoiBo;
+
     }
 }

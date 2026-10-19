@@ -1,7 +1,7 @@
 ﻿// File: PathoSoft/frmFormMain.cs
-// Version: v2026.10.14.18
-// Updated: 2026-10-14
-// Changes: Open the independent admin signing-user mapping screen from its own menu item.
+// Version: v2026.10.18.11
+// Updated: 2026-10-18
+// Changes: Open menu synchronization as a unique MDI tab and refresh menu permissions after a committed synchronization.
 
 using BUS;
 using DevExpress.XtraEditors;
@@ -31,13 +31,11 @@ namespace PathoSoft
         {
             InitializeComponent();
             _permissionService = new MainFormPermissionService();
-            this.MdiChildActivate += frmFromMain_MdiChildActivate;
         }
         public frmFromMain(UserDTO currentUser)
         {
             InitializeComponent();
             _permissionService = new MainFormPermissionService();
-            this.MdiChildActivate += frmFromMain_MdiChildActivate;
             
         }
 
@@ -48,21 +46,17 @@ namespace PathoSoft
 
         private void btnChupHinh_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
-            frmChupHinh_DS frm = new frmChupHinh_DS();
-            frm.Show();
+            OpenMdiForm<frmChupHinh_DS>();
         }
 
         private void btnTiepNhan_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
-            frmTiepNhan frm = new frmTiepNhan();
-            frm.FormClosed += RefreshSoMaxAfterChildClosed;
-            frm.Show();
+            OpenMdiForm<frmTiepNhan>();
         }
 
         private void btnPAP_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
-            frmKQTeBaoPAP frm = new frmKQTeBaoPAP();
-            frm.Show();
+            OpenMdiForm<frmKQTeBaoPAP>();
         }
 
         public static string _strConnectPK;
@@ -97,7 +91,7 @@ namespace PathoSoft
             try
             {
                 CnPKham();
-                DataTable dt = TTXacNhanBUS.GetDanhSachSoTiepTheo(conpk);
+                DataTable dt = DichVuConV2BUS.GetSummary(conpk);
                 grdSoMaxSummary.DataSource = dt;
                 grbSoMax.Text = dt == null || dt.Rows.Count == 0
                     ? "SỐ TIÊU BẢN TIẾP THEO - CHƯA CÓ DỮ LIỆU"
@@ -121,7 +115,8 @@ namespace PathoSoft
             if (grbSoMax == null)
                 return;
 
-            bool showSoMax = this.ActiveMdiChild == null;
+            bool showSoMax = ActiveMdiChild == null &&
+                !MdiChildren.Any(child => !child.IsDisposed && !child.Disposing && child.Visible);
             grbSoMax.Visible = showSoMax;
 
             if (showSoMax)
@@ -203,8 +198,7 @@ namespace PathoSoft
 
         private void frmMayIn_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
-            frm_MayIn frm = new frm_MayIn();
-            frm.Show();
+            OpenMdiForm<frm_MayIn>();
         }
 
         private void barCauHinhKetNoiHIS_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
@@ -257,52 +251,43 @@ namespace PathoSoft
 
         private void btnVietTat_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
-            frm_VietTat frm = new frm_VietTat();
-            frm.Show();
+            OpenMdiForm<frm_VietTat>();
         }
 
         private void btnChupHinh2_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
-            frmChupHinh_AF frm = new frmChupHinh_AF();
-            frm.Show();
+            OpenMdiForm<frmChupHinh_AF>();
         }
 
      
         private void btnNhapKQFNA_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
-            frmKetQuaFNA frm = new frmKetQuaFNA();
-            frm.Show();
+            OpenMdiForm<frmKetQuaFNA>();
         }
 
         private void btnKQGPB_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
-            frmKetQuaGPB frm = new frmKetQuaGPB();
-            frm.Show();
+            OpenMdiForm<frmKetQuaGPB>();
         }
 
         private void btnThuLaoKQ_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
-            frmBaoCaoThuLao_GPB frm = new frmBaoCaoThuLao_GPB();
-            
-            frm.Show();
+            OpenMdiForm<frmBaoCaoThuLao_GPB>();
         }
 
         private void barButtonItem3_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
-            frmBaoCaoThuLaoXN frm = new frmBaoCaoThuLaoXN();
-            frm.Show();
+            OpenMdiForm<frmBaoCaoThuLaoXN>();
         }
 
         private void barButtonItem1_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
-            frmUser frm = new frmUser();
-            frm.Show();
+            OpenMdiForm<frmUser>();
         }
 
         private void btnMatKhau_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
-            frmDoiMatKhau frm = new frmDoiMatKhau();
-            frm.Show();
+            OpenMdiForm<frmDoiMatKhau>();
         }
 
         private void barDangXuat_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
@@ -379,66 +364,81 @@ namespace PathoSoft
 
         private void btnThemBSCD_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
-            frm_ThemBsCD frm = new frm_ThemBsCD();
-            frm.Show();
+            OpenMdiForm<frm_ThemBsCD>();
         }
 
         private void btnThemDVGui_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
-            frm_ThemDVGui frm = new frm_ThemDVGui();
-            frm.Show();
+            OpenMdiForm<frm_ThemDVGui>();
         }
 
         private void barBCThuLaoTheoDVGuiMau_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
-            frmBaoCaoThuLao_GPB_DVGuiMau frm = new frmBaoCaoThuLao_GPB_DVGuiMau();
-
-            frm.Show();
+            OpenMdiForm<frmBaoCaoThuLao_GPB_DVGuiMau>();
         }
 
         private void barButtonItem2_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
-            frmBaoCaoThuLao_GPB_BSTH frm = new frmBaoCaoThuLao_GPB_BSTH();
-
-            frm.Show();
+            OpenMdiForm<frmBaoCaoThuLao_GPB_BSTH>();
         }
 
         private void btnTKThuLaoBSCD_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
-            frmBaoCaoThuLao_GPB_BSCD frm = new frmBaoCaoThuLao_GPB_BSCD();
-
-            frm.Show();
+            OpenMdiForm<frmBaoCaoThuLao_GPB_BSCD>();
         }
 
         private void barButtonItem4_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
-            frm_ThemDVu frm = new frm_ThemDVu();
-
-            frm.Show();
+            OpenMdiForm<frm_ThemDVu>();
         }
 
         private void barGiaDVu_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
-            frm_GiaDVu frm  = new frm_GiaDVu();
-
-            frm.Show(); 
+            OpenMdiForm<frm_GiaDVu>(); 
         }
 
         private void barLoaiDichVu_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
-            new frmLoaiDichVu().ShowDialog(this);
-            LoadDanhSachSoMax();
+            OpenMdiForm<frmLoaiDichVuV2>();
         }
 
         private void barPhanLoaiDichVu_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
-            new frmPhanLoaiDichVu().ShowDialog(this);
+            OpenMdiForm<frmDichVuConV2>();
         }
 
         private void barSoMax_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
-            new frmSoMax().ShowDialog(this);
-            LoadDanhSachSoMax();
+            OpenMdiForm<frmSoMax>();
+        }
+
+        private void OpenMdiForm<T>() where T : Form, new()
+        {
+            Form existing = MdiTabService.FindOpenForm(this, typeof(T));
+            if (existing != null)
+            {
+                MdiTabService.Activate(existing);
+                return;
+            }
+
+            T form = new T();
+            try
+            {
+                grbSoMax.Visible = false;
+                if (MdiTabService.IsResultForm(form))
+                    MdiTabService.PrepareResult(form, this, string.Empty);
+                else
+                    form.MdiParent = this;
+                form.WindowState = FormWindowState.Maximized;
+                form.FormClosed += RefreshSoMaxAfterChildClosed;
+                form.Show();
+            }
+            catch
+            {
+                form.Dispose();
+                UpdateSoMaxVisibility();
+                throw;
+            }
         }
 
         private void barNoiThucHien_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
@@ -461,33 +461,33 @@ namespace PathoSoft
 
         private void barThemPPMo_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
-            frm_ThemPPMo frm = new frm_ThemPPMo();
+            OpenMdiForm<frm_ThemPPMo>();
+        }
 
-            frm.Show();
+        private void barXemLogKySo_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+        {
+            try { OpenMdiForm<frmXemLogKySo>(); }
+            catch (Exception ex) { ShowError("Mở log ký số", ex); }
         }
 
         private void barXemLog_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
-            LogHistoryForm frm = new LogHistoryForm();
-            frm.Show();
+            OpenMdiForm<LogHistoryForm>();
         }
 
         private void barADDSaler_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
-            frm_ThemNVSale frm = new frm_ThemNVSale();
-            frm.Show();
+            OpenMdiForm<frm_ThemNVSale>();
         }
 
         private void barDMHoaChat_VatTu_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
-            frmHC_DanhMucHangHoa frm = new frmHC_DanhMucHangHoa();
-            frm.Show();
+            OpenMdiForm<frmHC_DanhMucHangHoa>();
         }
 
         private void barDVT_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
-            frm_HC_DanhMucDonViTinh frm = new frm_HC_DanhMucDonViTinh();
-            frm.Show();
+            OpenMdiForm<frm_HC_DanhMucDonViTinh>();
         }
 
         private void barTyLeQuyDoi_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
@@ -498,8 +498,7 @@ namespace PathoSoft
 
         private void barNCC_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
-            frm_HC_DanhMucNCC frm = new frm_HC_DanhMucNCC();
-            frm.Show();
+            OpenMdiForm<frm_HC_DanhMucNCC>();
         }
 
         private void barPPThanhToan_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
@@ -514,38 +513,32 @@ namespace PathoSoft
 
         private void bbiChupHinhV2_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
-            frmChupHinh_DSV2 frm = new frmChupHinh_DSV2();
-            frm.Show();
+            OpenMdiForm<frmChupHinh_DSV2>();
         }
 
         private void bbtPhieuDatHang_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
-            frm_HC_PhieuDatHang frm = new frm_HC_PhieuDatHang();
-            frm.Show();
+            OpenMdiForm<frm_HC_PhieuDatHang>();
         }
 
         private void barScanKQ_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
-            frmScanfileKQ frm = new frmScanfileKQ();    
-            frm.Show(); 
+            OpenMdiForm<frmScanfileKQ>(); 
         }
 
         private void barToupCam_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
-            FrmChupHinhToupCam frm = new FrmChupHinhToupCam();  
-            frm.Show(); 
+            OpenMdiForm<FrmChupHinhToupCam>(); 
         }
 
         private void barTheodoiLam_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
-            frmTheoDoiLame frm = new frmTheoDoiLame();
-            frm.Show();
+            OpenMdiForm<frmTheoDoiLame>();
         }
 
         private void barSettingTGTKQ_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
-            frm_Setting_ThoiGianTraKQ frm = new frm_Setting_ThoiGianTraKQ();    
-            frm.Show();
+            OpenMdiForm<frm_Setting_ThoiGianTraKQ>();
         }
 
         private void barDMTyLeQuyDoi_Lot_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
@@ -580,14 +573,12 @@ namespace PathoSoft
 
         private void bbiNhapKho_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
-            frm_HC_NhapKho frm = new frm_HC_NhapKho();
-            frm.Show();
+            OpenMdiForm<frm_HC_NhapKho>();
         }
 
         private void bbiXuatKho_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
-            frm_HC_XuatKho frm = new frm_HC_XuatKho();
-            frm.Show();
+            OpenMdiForm<frm_HC_XuatKho>();
         }
 
         private void bbiKiemKe_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
@@ -607,8 +598,7 @@ namespace PathoSoft
 
         private void bbiXemTon_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
-            frm_HC_XemTonKho frm = new frm_HC_XemTonKho();
-            frm.Show();
+            OpenMdiForm<frm_HC_XemTonKho>();
         }
 
         private void bbiTech_1_MoTaDaiThe_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
@@ -619,11 +609,7 @@ namespace PathoSoft
                 // nếu không control này có thể phủ lên màn hình Đại thể.
                 grbSoMax.Visible = false;
 
-                frmTech_1_MoTaDaiThe frm = new frmTech_1_MoTaDaiThe();
-                frm.MdiParent = this;
-                frm.WindowState = FormWindowState.Maximized;
-                frm.FormBorderStyle = FormBorderStyle.None;
-                frm.Show();
+                OpenMdiForm<frmTech_1_MoTaDaiThe>();
             }
             catch
             {
@@ -634,44 +620,37 @@ namespace PathoSoft
 
         private void Tech_2_XuLyMo_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
-            frmTech_2_XuLyMo frm = new frmTech_2_XuLyMo();
-            frm.Show();
+            OpenMdiForm<frmTech_2_XuLyMo>();
         }
 
         private void bbiTech_3_DucMau_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
-            frmTech_3_DucMau frm = new frmTech_3_DucMau();
-            frm.Show();
+            OpenMdiForm<frmTech_3_DucMau>();
         }
 
         private void bbiTech_4_CatLoc_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
-            frmTech_4_CatLoc frm = new frmTech_4_CatLoc();
-            frm.Show();
+            OpenMdiForm<frmTech_4_CatLoc>();
         }
 
         private void bbiTech_5_Nhuom_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
-            frmTech_5_Nhuom frm = new frmTech_5_Nhuom();
-            frm.Show();
+            OpenMdiForm<frmTech_5_Nhuom>();
         }
 
         private void bbiTech_BC_CheckPoint_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
-            frmTech_BC_CheckPoint frm = new frmTech_BC_CheckPoint();    
-            frm.Show();
+            OpenMdiForm<frmTech_BC_CheckPoint>();
         }
 
         private void bbiBCNVSale_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
-            frmBaoCaoTheoNVSaley frm = new frmBaoCaoTheoNVSaley();
-            frm.Show();
+            OpenMdiForm<frmBaoCaoTheoNVSaley>();
         }
 
         private void barDM_NSX_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
-            frm_HC_DanhMucNSX frm = new frm_HC_DanhMucNSX();  
-            frm.Show();
+            OpenMdiForm<frm_HC_DanhMucNSX>();
         }
 
         private void btnPhanQuyen_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
@@ -694,16 +673,17 @@ namespace PathoSoft
         {
             try
             {
-                using (FrmSoftwareFunction frm = new FrmSoftwareFunction())
-                {
-                    frm.StartPosition = FormStartPosition.CenterParent;
-                    frm.ShowDialog(this);
-                }
+                OpenMdiForm<FrmSoftwareFunction>();
             }
             catch (Exception ex)
             {
                 ShowError("Đồng bộ menu", ex);
             }
+        }
+
+        internal void RefreshMenuPermissions()
+        {
+            _permissionService.ApplyUserFunctionPermissionFromDb(ribbonControl1, null);
         }
 
         private void btnSyncAction_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
@@ -742,8 +722,7 @@ namespace PathoSoft
         {
             try
             {
-                frmTimKiemKQTiepNhan frm = new frmTimKiemKQTiepNhan();
-                frm.Show();
+                OpenMdiForm<frmTimKiemKQTiepNhan>();
             }
             catch (Exception ex)
             {
@@ -755,8 +734,7 @@ namespace PathoSoft
         {
             try
             {
-                frmDashboardLab frm = new frmDashboardLab();
-                frm.Show();
+                OpenMdiForm<frmDashboardLab>();
             }
             catch (Exception ex)
             {
@@ -775,8 +753,7 @@ namespace PathoSoft
 
         private void bar_HC_PhieuDeXuat_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
-            frm_HC_PhieuDeXuat frm = new frm_HC_PhieuDeXuat();
-            frm.Show();
+            OpenMdiForm<frm_HC_PhieuDeXuat>();
         }
 
         private void barTempDaiThe_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)

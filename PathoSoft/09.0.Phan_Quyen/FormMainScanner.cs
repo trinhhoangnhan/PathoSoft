@@ -1,8 +1,11 @@
+﻿// File: PathoSoft/09.0.Phan_Quyen/FormMainScanner.cs
+// Version: v2026.10.18.11
+// Updated: 2026-10-18
+// Changes: Scan hidden and visible Ribbon menus, resolve actual event/generic targets without constructors, and correct assembly names.
+
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Reflection;
-using System.Reflection.Emit;
 using System.Windows.Forms;
 using DevExpress.XtraBars;
 using DevExpress.XtraBars.Ribbon;
@@ -17,32 +20,7 @@ namespace PathoSoft
         private const string FunctionTypeGroup = "Group";
         private const string FunctionTypeMenuItem = "MenuItem";
 
-        private static readonly OpCode[] SingleByteOpCodes = new OpCode[0x100];
-        private static readonly OpCode[] MultiByteOpCodes = new OpCode[0x100];
-
         private Type _mainFormType;
-
-        static FormMainScanner()
-        {
-            foreach (FieldInfo fi in typeof(OpCodes).GetFields(BindingFlags.Public | BindingFlags.Static))
-            {
-                if (fi.FieldType != typeof(OpCode))
-                {
-                    continue;
-                }
-
-                OpCode op = (OpCode)fi.GetValue(null);
-                ushort value = (ushort)op.Value;
-                if (value < 0x100)
-                {
-                    SingleByteOpCodes[value] = op;
-                }
-                else if ((value & 0xFF00) == 0xFE00)
-                {
-                    MultiByteOpCodes[value & 0xFF] = op;
-                }
-            }
-        }
 
         public List<SoftwareFunctionDto> ScanFromMainForm(Form mainForm)
         {
@@ -67,7 +45,47 @@ namespace PathoSoft
             HashSet<string> uniqueKeys = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 
             ScanRibbonCategories(ribbon.PageCategories, result, uniqueKeys);
-            ScanRibbonPages(ribbon.Pages, string.Empty, result, uniqueKeys);
+            const string defaultKey = "Category::DEFAULT_CATEGORY";
+            if (ribbon.Pages.Cast<RibbonPage>().Any(p => p.Category == null))
+            {
+                TryAddFunction(result, uniqueKeys, new SoftwareFunctionDto
+                {
+                    FunctionType = FunctionTypeCategory, FunctionCode = "DEFAULT_CATEGORY",
+                    ControlName = "DEFAULT_CATEGORY", FunctionName = "Menu chung", NodeKey = defaultKey,
+                    ParentNodeKey = string.Empty, IsActive = true
+                });
+                ScanRibbonPages(ribbon.Pages, defaultKey, result, uniqueKeys);
+            }
+
+            // Ribbon.Items also contains quick-access/application commands and items not linked to a page group.
+            // Register them under a stable DB-only branch; scanning never adds links to the live Ribbon.
+            var registeredControls = new HashSet<string>(result.Where(n => n.FunctionType == FunctionTypeMenuItem)
+                .Select(n => n.ControlName), StringComparer.OrdinalIgnoreCase);
+            var unlinked = ribbon.Items.Cast<BarItem>().Where(item => (item is BarButtonItem || item is BarSubItem)
+                && !string.IsNullOrWhiteSpace(item.Name) && !registeredControls.Contains(item.Name)).ToList();
+            if (unlinked.Count > 0)
+            {
+                string categoryKey = BuildNodeKey(FunctionTypeCategory, "SYS_RIBBON_UNASSIGNED", "");
+                string pageKey = BuildNodeKey(FunctionTypePage, "SYS_RIBBON_COMMANDS", categoryKey);
+                string groupKey = BuildNodeKey(FunctionTypeGroup, "SYS_RIBBON_ITEMS", pageKey);
+                TryAddFunction(result, uniqueKeys, new SoftwareFunctionDto
+                {
+                    FunctionType = FunctionTypeCategory, FunctionCode = "SYS_RIBBON_UNASSIGNED", ControlName = "SYS_RIBBON_UNASSIGNED",
+                    FunctionName = "Lệnh Ribbon chưa gắn nhóm", NodeKey = categoryKey, ParentNodeKey = "", IsActive = true, SortOrder = 999
+                });
+                TryAddFunction(result, uniqueKeys, new SoftwareFunctionDto
+                {
+                    FunctionType = FunctionTypePage, FunctionCode = "SYS_RIBBON_COMMANDS", ControlName = "SYS_RIBBON_COMMANDS",
+                    FunctionName = "Lệnh hệ thống", NodeKey = pageKey, ParentNodeKey = categoryKey, IsActive = true
+                });
+                TryAddFunction(result, uniqueKeys, new SoftwareFunctionDto
+                {
+                    FunctionType = FunctionTypeGroup, FunctionCode = "SYS_RIBBON_ITEMS", ControlName = "SYS_RIBBON_ITEMS",
+                    FunctionName = "Menu chưa gắn nhóm", NodeKey = groupKey, ParentNodeKey = pageKey, IsActive = true
+                });
+                int order = 0;
+                foreach (var item in unlinked) ScanBarItemRecursive(item, groupKey, result, uniqueKeys, ref order);
+            }
 
             return result;
         }
@@ -84,7 +102,7 @@ namespace PathoSoft
             int sortOrder = 0;
             foreach (RibbonPageCategory category in categories)
             {
-                string categoryName = category.Text ?? category.Name;
+                string categoryName = string.IsNullOrWhiteSpace(category.Text) ? category.Name : category.Text;
                 string categoryCode = category.Name ?? categoryName;
                 string categoryKey = BuildNodeKey(FunctionTypeCategory, categoryCode, string.Empty);
                 if (TryAddFunction(result, uniqueKeys, new SoftwareFunctionDto
@@ -118,17 +136,17 @@ namespace PathoSoft
             int sortOrder = 0;
             foreach (RibbonPage page in pages)
             {
-                if (!string.IsNullOrEmpty(parentKey) && page.Category == null)
+                if (parentKey != "Category::DEFAULT_CATEGORY" && !string.IsNullOrEmpty(parentKey) && page.Category == null)
                 {
                     continue;
                 }
 
-                if (string.IsNullOrEmpty(parentKey) && page.Category != null)
+                if ((string.IsNullOrEmpty(parentKey) || parentKey == "Category::DEFAULT_CATEGORY") && page.Category != null)
                 {
                     continue;
                 }
 
-                string pageName = page.Text ?? page.Name;
+                string pageName = string.IsNullOrWhiteSpace(page.Text) ? page.Name : page.Text;
                 string pageCode = page.Name ?? pageName;
                 string pageKey = BuildNodeKey(FunctionTypePage, pageCode, parentKey);
                 if (TryAddFunction(result, uniqueKeys, new SoftwareFunctionDto
@@ -162,7 +180,7 @@ namespace PathoSoft
             int sortOrder = 0;
             foreach (RibbonPageGroup group in groups)
             {
-                string groupName = group.Text ?? group.Name;
+                string groupName = string.IsNullOrWhiteSpace(group.Text) ? group.Name : group.Text;
                 string groupCode = group.Name ?? groupName;
                 string groupKey = BuildNodeKey(FunctionTypeGroup, groupCode, parentKey);
                 if (TryAddFunction(result, uniqueKeys, new SoftwareFunctionDto
@@ -212,9 +230,9 @@ namespace PathoSoft
             }
 
             BarButtonItem buttonItem = item as BarButtonItem;
-            if (buttonItem != null)
+            if (buttonItem != null || item is BarSubItem)
             {
-                string itemName = item.Caption ?? item.Name;
+                string itemName = string.IsNullOrWhiteSpace(item.Caption) ? item.Name : item.Caption;
                 string itemCode = item.Name ?? itemName;
                 string itemKey = BuildNodeKey(FunctionTypeMenuItem, itemCode, parentKey);
                 SoftwareFunctionDto dto = new SoftwareFunctionDto
@@ -247,268 +265,30 @@ namespace PathoSoft
 
         public string ResolveTargetFormName(BarItem item)
         {
-            if (item == null)
-            {
-                return string.Empty;
-            }
-
-            if (item.Tag is Type type)
-            {
-                return type.Name;
-            }
-
-            if (item.Tag is string tagValue && !string.IsNullOrWhiteSpace(tagValue))
-            {
-                return tagValue.Trim();
-            }
-
-            // Fallback: tìm method theo convention `btnName_ItemClick` và ??c form type ???c new trong method.
-            string inferred = ResolveFormNameByItemClickHandler(item.Name);
-            return inferred ?? string.Empty;
+            Type target = ResolveTargetFormType(item);
+            return target == null ? string.Empty : target.Name;
         }
 
         public string ResolveAssemblyName(BarItem item)
         {
-            if (item == null || item.Tag == null)
-            {
-                return string.Empty;
-            }
-
-            if (item.Tag is Type type)
-            {
-                return type.Assembly.GetName().Name;
-            }
-
-            if (item.Tag is string)
-            {
-                return "PhanQuyen";
-            }
-
-            return string.Empty;
+            Type target = ResolveTargetFormType(item);
+            return target == null ? string.Empty : target.Assembly.GetName().Name;
         }
 
-        private string ResolveFormNameByItemClickHandler(string controlName)
+        private Type ResolveTargetFormType(BarItem item)
         {
-            if (_mainFormType == null || string.IsNullOrWhiteSpace(controlName))
+            if (item == null) return null;
+            Type typed = item.Tag as Type;
+            if (typed != null && typeof(Form).IsAssignableFrom(typed)) return typed;
+            string name = item.Tag as string;
+            if (!string.IsNullOrWhiteSpace(name) && _mainFormType != null)
             {
-                return null;
+                var matches = _mainFormType.Assembly.GetTypes().Where(t => typeof(Form).IsAssignableFrom(t)
+                    && (string.Equals(t.Name, name.Trim(), StringComparison.OrdinalIgnoreCase)
+                    || string.Equals(t.FullName, name.Trim(), StringComparison.OrdinalIgnoreCase))).ToList();
+                if (matches.Count == 1) return matches[0];
             }
-
-            MethodInfo handler = FindItemClickHandler(controlName);
-            if (handler == null)
-            {
-                return null;
-            }
-
-            Type formType = ResolveInstantiatedFormType(handler);
-            return formType != null ? formType.Name : null;
-        }
-
-        private MethodInfo FindItemClickHandler(string controlName)
-        {
-            BindingFlags flags = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
-
-            HashSet<string> candidates = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
-            {
-                controlName + "_ItemClick",
-                controlName.Replace("_HC_", "_") + "_ItemClick",
-                controlName.Replace("HC_", string.Empty) + "_ItemClick",
-                controlName.Replace("_", string.Empty) + "_ItemClick",
-                controlName.Replace("_HC_", string.Empty).Replace("_", string.Empty) + "_ItemClick"
-            };
-
-            foreach (string candidate in candidates)
-            {
-                MethodInfo method = _mainFormType.GetMethod(candidate, flags);
-                if (method != null)
-                {
-                    return method;
-                }
-            }
-
-            string controlKey = NormalizeHandlerKey(controlName);
-            MethodInfo[] methods = _mainFormType.GetMethods(flags)
-                .Where(x => x.Name.EndsWith("_ItemClick", StringComparison.OrdinalIgnoreCase))
-                .ToArray();
-
-            foreach (MethodInfo method in methods)
-            {
-                string methodKey = NormalizeHandlerKey(method.Name.Substring(0, method.Name.Length - "_ItemClick".Length));
-                if (string.Equals(methodKey, controlKey, StringComparison.OrdinalIgnoreCase))
-                {
-                    return method;
-                }
-            }
-
-            return null;
-        }
-
-        private string NormalizeHandlerKey(string value)
-        {
-            if (string.IsNullOrWhiteSpace(value))
-            {
-                return string.Empty;
-            }
-
-            return value
-                .Replace("_", string.Empty)
-                .Replace("HC", string.Empty)
-                .Replace("hc", string.Empty)
-                .Trim()
-                .ToLowerInvariant();
-        }
-
-        private Type ResolveInstantiatedFormType(MethodInfo method)
-        {
-            MethodBody body = method.GetMethodBody();
-            if (body == null)
-            {
-                return null;
-            }
-
-            Type localFormType = body.LocalVariables
-                .Select(x => x.LocalType)
-                .FirstOrDefault(t => t != null && typeof(Form).IsAssignableFrom(t));
-            if (localFormType != null)
-            {
-                return localFormType;
-            }
-
-            byte[] il = body.GetILAsByteArray();
-            if (il == null || il.Length == 0)
-            {
-                return null;
-            }
-
-            int i = 0;
-            while (i < il.Length)
-            {
-                OpCode op;
-                byte code = il[i++];
-                if (code != 0xFE)
-                {
-                    op = SingleByteOpCodes[code];
-                }
-                else
-                {
-                    if (i >= il.Length)
-                    {
-                        break;
-                    }
-
-                    op = MultiByteOpCodes[il[i++]];
-                }
-
-                if (op.Equals(OpCodes.Newobj))
-                {
-                    if (i + 4 > il.Length)
-                    {
-                        break;
-                    }
-
-                    int token = BitConverter.ToInt32(il, i);
-                    i += 4;
-
-                    MemberInfo member;
-                    try
-                    {
-                        member = method.Module.ResolveMember(token);
-                    }
-                    catch
-                    {
-                        member = null;
-                    }
-
-                    if (member == null)
-                    {
-                        try
-                        {
-                            MethodBase resolvedMethod = method.Module.ResolveMethod(token);
-                            member = resolvedMethod as MemberInfo;
-                        }
-                        catch
-                        {
-                        }
-                    }
-
-                    if (member == null)
-                    {
-                        try
-                        {
-                            Type resolvedType = method.Module.ResolveType(token);
-                            member = resolvedType;
-                        }
-                        catch
-                        {
-                        }
-                    }
-
-                    ConstructorInfo ctor = member as ConstructorInfo;
-                    Type createdType = ctor != null ? ctor.DeclaringType : null;
-                    if (createdType == null)
-                    {
-                        MethodBase methodBase = member as MethodBase;
-                        if (methodBase != null)
-                        {
-                            createdType = methodBase.DeclaringType;
-                        }
-                    }
-
-                    if (createdType == null)
-                    {
-                        createdType = member as Type;
-                    }
-
-                    if (createdType != null && typeof(Form).IsAssignableFrom(createdType))
-                    {
-                        return createdType;
-                    }
-
-                    continue;
-                }
-
-                i += GetOperandSize(op.OperandType, il, i);
-            }
-
-            return null;
-        }
-
-        private int GetOperandSize(OperandType operandType, byte[] il, int index)
-        {
-            switch (operandType)
-            {
-                case OperandType.InlineNone:
-                    return 0;
-                case OperandType.ShortInlineBrTarget:
-                case OperandType.ShortInlineI:
-                case OperandType.ShortInlineVar:
-                    return 1;
-                case OperandType.InlineVar:
-                    return 2;
-                case OperandType.InlineI:
-                case OperandType.InlineBrTarget:
-                case OperandType.InlineField:
-                case OperandType.InlineMethod:
-                case OperandType.InlineSig:
-                case OperandType.InlineString:
-                case OperandType.InlineTok:
-                case OperandType.InlineType:
-                case OperandType.ShortInlineR:
-                    return 4;
-                case OperandType.InlineI8:
-                case OperandType.InlineR:
-                    return 8;
-                case OperandType.InlineSwitch:
-                    if (index + 4 > il.Length)
-                    {
-                        return 0;
-                    }
-
-                    int count = BitConverter.ToInt32(il, index);
-                    return 4 + (count * 4);
-                default:
-                    return 0;
-            }
+            return _mainFormType == null ? null : FormCommandMetadata.ResolveTargetForm(_mainFormType, item.Name);
         }
 
         public string BuildFunctionCode(string functionType, string name, string parentKey)

@@ -1,3 +1,8 @@
+﻿// File: DAO/DanhMucSoTieuBanDAO.cs
+// Version: v2026.10.16.32
+// Updated: 2026-10-16
+// Changes: Synchronize annual numbering preview/counter DAO dependencies with the reissued BUS API.
+
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -65,6 +70,7 @@ namespace DAO
             {
                 command.CommandType = CommandType.StoredProcedure;
                 command.Parameters.Add("@IDCauHinhSTB", SqlDbType.Int).Value = item.IDCauHinhSTB;
+                command.Parameters.Add("@MaDaySo", SqlDbType.VarChar, 50).Value = DbText(item.MaDaySo);
                 command.Parameters.Add("@IDLoai", SqlDbType.Int).Value = item.IDLoai;
                 command.Parameters.Add("@IDNoiThucHien", SqlDbType.Int).Value = DbInt(item.IDNoiThucHien);
                 command.Parameters.Add("@IDKichThuocMau", SqlDbType.Int).Value = DbInt(item.IDKichThuocMau);
@@ -154,48 +160,67 @@ namespace DAO
             }
         }
 
+        public static int GetNamHeThong(SqlConnection connection)
+        {
+            EnsureOpen(connection);
+            using (SqlCommand command = new SqlCommand("SELECT YEAR(GETDATE());", connection))
+                return Convert.ToInt32(command.ExecuteScalar());
+        }
+
+        public static DataTable GetDaySo(SqlConnection connection)
+        {
+            using (SqlCommand command = new SqlCommand("dbo.usp_GPB_STB_DaySo_Get", connection))
+            {
+                command.CommandType = CommandType.StoredProcedure;
+                return Fill(command);
+            }
+        }
+
+        public static DataTable GetSoTieuBanDuKien(string dichVu, int noiThucHien,
+            int kichThuocMau, SqlConnection connection)
+        {
+            using (SqlCommand command = new SqlCommand("dbo.usp_GPB_STB_DuKien", connection))
+            {
+                command.CommandType = CommandType.StoredProcedure;
+                command.Parameters.Add("@DVuCode", SqlDbType.VarChar, 100).Value = dichVu ?? string.Empty;
+                command.Parameters.Add("@IDNoiThucHien", SqlDbType.Int).Value = DbInt(noiThucHien);
+                command.Parameters.Add("@IDKichThuocMau", SqlDbType.Int).Value = DbInt(kichThuocMau);
+                return Fill(command);
+            }
+        }
+
         public static DataTable GetSoMax(SqlConnection connection)
         {
-            const string sql = @"
-SELECT sm.LoaiSo, sm.Nam, sm.Thang, sm.SoMax,
-       COALESCE(l.TenLoai, sm.TenLoaiSo) AS TenLoaiSo,
-       l.FormatSTB, l.LengSTB
-FROM dbo.GPB_SOMAX sm
-LEFT JOIN dbo.GPB_LOAI l ON l.IDLoai = sm.LoaiSo
-ORDER BY sm.LoaiSo;";
-            using (SqlCommand command = new SqlCommand(sql, connection))
+            using (SqlCommand command = new SqlCommand("dbo.usp_GPB_STB_SoMax_Get", connection))
+            {
+                command.CommandType = CommandType.StoredProcedure;
                 return Fill(command);
+            }
         }
 
         public static void SaveSoMax(SoMaxDTO item, SqlConnection connection)
         {
-            const string sql = @"
-IF EXISTS (SELECT 1 FROM dbo.GPB_SOMAX WHERE LoaiSo = @LoaiSo)
-    UPDATE dbo.GPB_SOMAX
-    SET Nam = @Nam, Thang = @Thang, SoMax = @SoMax, TenLoaiSo = @TenLoaiSo
-    WHERE LoaiSo = @LoaiSo;
-ELSE
-    INSERT dbo.GPB_SOMAX (LoaiSo, Nam, Thang, SoMax, TenLoaiSo)
-    VALUES (@LoaiSo, @Nam, @Thang, @SoMax, @TenLoaiSo);";
-            using (SqlCommand command = new SqlCommand(sql, connection))
+            using (SqlCommand command = new SqlCommand("dbo.usp_GPB_STB_SoMax_Save", connection))
             {
-                command.Parameters.Add("@LoaiSo", SqlDbType.SmallInt).Value = item.LoaiSo;
+                command.CommandType = CommandType.StoredProcedure;
+                command.Parameters.Add("@MaDaySo", SqlDbType.VarChar, 50).Value = item.MaDaySo;
                 command.Parameters.Add("@Nam", SqlDbType.SmallInt).Value = item.Nam;
-                command.Parameters.Add("@Thang", SqlDbType.SmallInt).Value = item.Thang;
                 command.Parameters.Add("@SoMax", SqlDbType.BigInt).Value = item.SoMax;
-                command.Parameters.Add("@TenLoaiSo", SqlDbType.NVarChar, 100).Value =
-                    string.IsNullOrWhiteSpace(item.TenLoaiSo) ? (object)DBNull.Value : item.TenLoaiSo.Trim();
+                command.Parameters.Add("@TenDaySo", SqlDbType.NVarChar, 200).Value = DbText(item.TenLoaiSo);
+                command.Parameters.Add("@NguoiCapNhat", SqlDbType.NVarChar, 100).Value = UserDTO.LoginName ?? string.Empty;
                 EnsureOpen(connection);
                 command.ExecuteNonQuery();
             }
         }
 
-        public static void DeleteSoMax(short loaiSo, SqlConnection connection)
+        public static void DeleteSoMax(string maDaySo, short nam, SqlConnection connection)
         {
-            using (SqlCommand command = new SqlCommand(
-                "DELETE dbo.GPB_SOMAX WHERE LoaiSo = @LoaiSo;", connection))
+            using (SqlCommand command = new SqlCommand("dbo.usp_GPB_STB_SoMax_Delete", connection))
             {
-                command.Parameters.Add("@LoaiSo", SqlDbType.SmallInt).Value = loaiSo;
+                command.CommandType = CommandType.StoredProcedure;
+                command.Parameters.Add("@MaDaySo", SqlDbType.VarChar, 50).Value = maDaySo;
+                command.Parameters.Add("@Nam", SqlDbType.SmallInt).Value = nam;
+                command.Parameters.Add("@NguoiThucHien", SqlDbType.NVarChar, 100).Value = UserDTO.LoginName ?? string.Empty;
                 EnsureOpen(connection);
                 command.ExecuteNonQuery();
             }

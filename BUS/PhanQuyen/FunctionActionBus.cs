@@ -1,3 +1,8 @@
+﻿// File: BUS/PhanQuyen/FunctionActionBus.cs
+// Version: v2026.10.18.11
+// Updated: 2026-10-18
+// Changes: Save action batches through the GPB synchronization SP and grant SysAdmin in the same transaction.
+
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -37,7 +42,8 @@ namespace BUS
             List<FunctionActionDto> dbList = GetActionsByFunctionId(functionId);
             Dictionary<string, FunctionActionDto> dbMap = dbList
                 .Where(x => !string.IsNullOrWhiteSpace(x.ActionCode))
-                .ToDictionary(x => x.ActionCode, StringComparer.OrdinalIgnoreCase);
+                .GroupBy(x => x.ActionCode, StringComparer.OrdinalIgnoreCase)
+                .ToDictionary(g => g.Key, g => g.First(), StringComparer.OrdinalIgnoreCase);
 
             foreach (FunctionActionDto item in scannedList)
             {
@@ -82,7 +88,7 @@ namespace BUS
 
             try
             {
-                return _dao.SaveSelectedActions(functionId, toSave);
+                return toSave.Count == 0 ? 0 : new MenuSynchronizationBus().SynchronizeActions(functionId, toSave, UserDTO.LoginName);
             }
             catch
             {

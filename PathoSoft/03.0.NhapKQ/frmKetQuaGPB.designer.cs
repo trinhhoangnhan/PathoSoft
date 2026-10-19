@@ -1,7 +1,7 @@
 ﻿// File: PathoSoft/03.0.NhapKQ/frmKetQuaGPB.designer.cs
-// Version: v2026.10.14.13
-// Updated: 2026-10-14
-// Changes: Set override button caption to Huỹ ký số and initially hide it; retain existing event wiring.
+// Version: v2026.10.18.4
+// Updated: 2026-10-18
+// Changes: Add a docked DevExpress internal-note editor without changing existing result controls/events.
 
 namespace PathoSoft
 {
@@ -34,17 +34,19 @@ namespace PathoSoft
         private void InitializeComponent()
         {
             this.components = new System.ComponentModel.Container();
-            DevExpress.Utils.SuperToolTip superToolTip4 = new DevExpress.Utils.SuperToolTip();
-            DevExpress.Utils.ToolTipTitleItem toolTipTitleItem5 = new DevExpress.Utils.ToolTipTitleItem();
-            DevExpress.Utils.ToolTipItem toolTipItem4 = new DevExpress.Utils.ToolTipItem();
-            DevExpress.Utils.ToolTipTitleItem toolTipTitleItem6 = new DevExpress.Utils.ToolTipTitleItem();
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmKetQuaGPB));
             DevExpress.Utils.SuperToolTip superToolTip1 = new DevExpress.Utils.SuperToolTip();
             DevExpress.Utils.ToolTipTitleItem toolTipTitleItem1 = new DevExpress.Utils.ToolTipTitleItem();
             DevExpress.Utils.ToolTipItem toolTipItem1 = new DevExpress.Utils.ToolTipItem();
-            DevExpress.Utils.SuperToolTip superToolTip5 = new DevExpress.Utils.SuperToolTip();
             DevExpress.Utils.ToolTipTitleItem toolTipTitleItem2 = new DevExpress.Utils.ToolTipTitleItem();
-            DevExpress.Utils.ToolTipItem toolTipItem5 = new DevExpress.Utils.ToolTipItem();
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmKetQuaGPB));
+            this.grpGhiChuNoiBo = new DevExpress.XtraEditors.GroupControl();
+            this.memoGhiChuNoiBo = new DevExpress.XtraEditors.MemoEdit();
+            DevExpress.Utils.SuperToolTip superToolTip2 = new DevExpress.Utils.SuperToolTip();
+            DevExpress.Utils.ToolTipTitleItem toolTipTitleItem3 = new DevExpress.Utils.ToolTipTitleItem();
+            DevExpress.Utils.ToolTipItem toolTipItem2 = new DevExpress.Utils.ToolTipItem();
+            DevExpress.Utils.SuperToolTip superToolTip3 = new DevExpress.Utils.SuperToolTip();
+            DevExpress.Utils.ToolTipTitleItem toolTipTitleItem4 = new DevExpress.Utils.ToolTipTitleItem();
+            DevExpress.Utils.ToolTipItem toolTipItem3 = new DevExpress.Utils.ToolTipItem();
             this.groupControl2 = new DevExpress.XtraEditors.GroupControl();
             this.labelControl1 = new DevExpress.XtraEditors.LabelControl();
             this.labelControl15 = new DevExpress.XtraEditors.LabelControl();
@@ -295,6 +297,9 @@ namespace PathoSoft
             ((System.ComponentModel.ISupportInitialize)(this.groupControl7)).BeginInit();
             this.groupControl7.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.txtKetLuan_ENG.Properties)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.grpGhiChuNoiBo)).BeginInit();
+            this.grpGhiChuNoiBo.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.memoGhiChuNoiBo.Properties)).BeginInit();
             this.SuspendLayout();
             // 
             // groupControl2
@@ -1521,16 +1526,16 @@ namespace PathoSoft
             this.txtSoTieuBan.Properties.Appearance.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
             this.txtSoTieuBan.Properties.Appearance.TextOptions.VAlignment = DevExpress.Utils.VertAlignment.Center;
             this.txtSoTieuBan.Size = new System.Drawing.Size(231, 40);
-            superToolTip4.AllowHtmlText = DevExpress.Utils.DefaultBoolean.True;
-            toolTipTitleItem5.Text = "Số tiêu bản";
-            toolTipItem4.LeftIndent = 6;
-            toolTipItem4.Text = "Có thể nhập số tiêu bản với độ dài và định dạng bất kỳ.";
-            toolTipTitleItem6.LeftIndent = 6;
-            toolTipTitleItem6.Text = "Rời ô nhập để tải kết quả.";
-            superToolTip4.Items.Add(toolTipTitleItem5);
-            superToolTip4.Items.Add(toolTipItem4);
-            superToolTip4.Items.Add(toolTipTitleItem6);
-            this.txtSoTieuBan.SuperTip = superToolTip4;
+            superToolTip1.AllowHtmlText = DevExpress.Utils.DefaultBoolean.True;
+            toolTipTitleItem1.Text = "Số tiêu bản";
+            toolTipItem1.LeftIndent = 6;
+            toolTipItem1.Text = "Có thể nhập số tiêu bản với độ dài và định dạng bất kỳ.";
+            toolTipTitleItem2.LeftIndent = 6;
+            toolTipTitleItem2.Text = "Rời ô nhập để tải kết quả.";
+            superToolTip1.Items.Add(toolTipTitleItem1);
+            superToolTip1.Items.Add(toolTipItem1);
+            superToolTip1.Items.Add(toolTipTitleItem2);
+            this.txtSoTieuBan.SuperTip = superToolTip1;
             this.txtSoTieuBan.TabIndex = 0;
             this.txtSoTieuBan.Tag = "";
             this.txtSoTieuBan.ToolTipIconType = DevExpress.Utils.ToolTipIconType.Information;
@@ -1640,12 +1645,12 @@ namespace PathoSoft
             this.btnNext.Margin = new System.Windows.Forms.Padding(4);
             this.btnNext.Name = "btnNext";
             this.btnNext.Size = new System.Drawing.Size(68, 66);
-            toolTipTitleItem1.Text = "Phím tắt";
-            toolTipItem1.LeftIndent = 6;
-            toolTipItem1.Text = "F12\r\n";
-            superToolTip1.Items.Add(toolTipTitleItem1);
-            superToolTip1.Items.Add(toolTipItem1);
-            this.btnNext.SuperTip = superToolTip1;
+            toolTipTitleItem3.Text = "Phím tắt";
+            toolTipItem2.LeftIndent = 6;
+            toolTipItem2.Text = "F12\r\n";
+            superToolTip2.Items.Add(toolTipTitleItem3);
+            superToolTip2.Items.Add(toolTipItem2);
+            this.btnNext.SuperTip = superToolTip2;
             this.btnNext.TabIndex = 5;
             this.btnNext.ToolTip = "F12";
             this.btnNext.Click += new System.EventHandler(this.btnNext_Click);
@@ -1662,12 +1667,12 @@ namespace PathoSoft
             this.btnPrevious.Margin = new System.Windows.Forms.Padding(4);
             this.btnPrevious.Name = "btnPrevious";
             this.btnPrevious.Size = new System.Drawing.Size(68, 66);
-            toolTipTitleItem2.Text = "Phím tắt";
-            toolTipItem5.LeftIndent = 6;
-            toolTipItem5.Text = "F11\r\n";
-            superToolTip5.Items.Add(toolTipTitleItem2);
-            superToolTip5.Items.Add(toolTipItem5);
-            this.btnPrevious.SuperTip = superToolTip5;
+            toolTipTitleItem4.Text = "Phím tắt";
+            toolTipItem3.LeftIndent = 6;
+            toolTipItem3.Text = "F11\r\n";
+            superToolTip3.Items.Add(toolTipTitleItem4);
+            superToolTip3.Items.Add(toolTipItem3);
+            this.btnPrevious.SuperTip = superToolTip3;
             this.btnPrevious.TabIndex = 3;
             this.btnPrevious.ToolTip = "F11";
             this.btnPrevious.Click += new System.EventHandler(this.btnPrevious_Click);
@@ -2060,9 +2065,9 @@ namespace PathoSoft
             this.panelControl2.Name = "panelControl2";
             this.panelControl2.Size = new System.Drawing.Size(1149, 62);
             this.panelControl2.TabIndex = 1;
-            // 
+            //
             // btnXoatKQ
-            // 
+            //
             this.btnXoatKQ.Appearance.Font = new System.Drawing.Font("Tahoma", 9.5F, System.Drawing.FontStyle.Bold);
             this.btnXoatKQ.Appearance.ForeColor = System.Drawing.Color.Red;
             this.btnXoatKQ.Appearance.Options.UseFont = true;
@@ -2070,9 +2075,9 @@ namespace PathoSoft
             this.btnXoatKQ.Appearance.Options.UseTextOptions = true;
             this.btnXoatKQ.Appearance.TextOptions.VAlignment = DevExpress.Utils.VertAlignment.Center;
             this.btnXoatKQ.Appearance.TextOptions.WordWrap = DevExpress.Utils.WordWrap.Wrap;
-            this.btnXoatKQ.Enabled = false;
             this.btnXoatKQ.Location = new System.Drawing.Point(271, 7);
             this.btnXoatKQ.Margin = new System.Windows.Forms.Padding(4);
+            this.btnXoatKQ.Enabled = false;
             this.btnXoatKQ.Name = "btnXoatKQ";
             this.btnXoatKQ.Size = new System.Drawing.Size(115, 49);
             this.btnXoatKQ.TabIndex = 8;
@@ -2122,10 +2127,10 @@ namespace PathoSoft
             this.btnKyVaPhatHanh.Appearance.Options.UseForeColor = true;
             this.btnKyVaPhatHanh.Appearance.Options.UseTextOptions = true;
             this.btnKyVaPhatHanh.Appearance.TextOptions.WordWrap = DevExpress.Utils.WordWrap.Wrap;
-            this.btnKyVaPhatHanh.Location = new System.Drawing.Point(657, 9);
+            this.btnKyVaPhatHanh.Location = new System.Drawing.Point(654, 9);
             this.btnKyVaPhatHanh.Margin = new System.Windows.Forms.Padding(4);
             this.btnKyVaPhatHanh.Name = "btnKyVaPhatHanh";
-            this.btnKyVaPhatHanh.Size = new System.Drawing.Size(133, 48);
+            this.btnKyVaPhatHanh.Size = new System.Drawing.Size(128, 48);
             this.btnKyVaPhatHanh.TabIndex = 12;
             this.btnKyVaPhatHanh.Text = "Ký && phát hành";
             this.btnKyVaPhatHanh.Click += new System.EventHandler(this.btnKyVaPhatHanh_Click);
@@ -2136,7 +2141,7 @@ namespace PathoSoft
             this.btnGhiDe.Appearance.ForeColor = System.Drawing.Color.DarkOrange;
             this.btnGhiDe.Appearance.Options.UseFont = true;
             this.btnGhiDe.Appearance.Options.UseForeColor = true;
-            this.btnGhiDe.Location = new System.Drawing.Point(657, 9);
+            this.btnGhiDe.Location = new System.Drawing.Point(800, 9);
             this.btnGhiDe.Name = "btnGhiDe";
             this.btnGhiDe.Size = new System.Drawing.Size(133, 48);
             this.btnGhiDe.TabIndex = 21;
@@ -2369,6 +2374,27 @@ namespace PathoSoft
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1918, 1024);
             this.Controls.Add(this.xtraTabControl1);
+            //
+            // grpGhiChuNoiBo
+            //
+            this.grpGhiChuNoiBo.Controls.Add(this.memoGhiChuNoiBo);
+            this.grpGhiChuNoiBo.Dock = System.Windows.Forms.DockStyle.Bottom;
+            this.grpGhiChuNoiBo.Name = "grpGhiChuNoiBo";
+            this.grpGhiChuNoiBo.Size = new System.Drawing.Size(960, 78);
+            this.grpGhiChuNoiBo.TabIndex = 180;
+            this.grpGhiChuNoiBo.Text = "Ghi chú nội bộ";
+            //
+            // memoGhiChuNoiBo
+            //
+            this.memoGhiChuNoiBo.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.memoGhiChuNoiBo.Name = "memoGhiChuNoiBo";
+            this.memoGhiChuNoiBo.Properties.MaxLength = 2000;
+            this.memoGhiChuNoiBo.Properties.AccessibleName = "Ghi chú nội bộ";
+            this.memoGhiChuNoiBo.Size = new System.Drawing.Size(956, 52);
+            this.memoGhiChuNoiBo.TabIndex = 0;
+            this.memoGhiChuNoiBo.Tag = "text";
+            this.memoGhiChuNoiBo.ToolTip = "Thông tin nội bộ theo số tiêu bản; lưu bằng nút Lưu/Cập nhật của màn hình.";
+            this.Controls.Add(this.grpGhiChuNoiBo);
             this.Controls.Add(this.panelControl2);
             this.Controls.Add(this.groupControl2);
             this.Controls.Add(this.panelControl1);
@@ -2495,6 +2521,9 @@ namespace PathoSoft
             ((System.ComponentModel.ISupportInitialize)(this.groupControl7)).EndInit();
             this.groupControl7.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.txtKetLuan_ENG.Properties)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.memoGhiChuNoiBo.Properties)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.grpGhiChuNoiBo)).EndInit();
+            this.grpGhiChuNoiBo.ResumeLayout(false);
             this.ResumeLayout(false);
 
         }
@@ -2644,5 +2673,8 @@ namespace PathoSoft
         private DevExpress.XtraEditors.TextEdit txtIDChiTietChiDinh;
         private DevExpress.XtraGrid.Columns.GridColumn gridColumn7;
         private DevExpress.XtraGrid.Columns.GridColumn gridColumn8;
+        private DevExpress.XtraEditors.GroupControl grpGhiChuNoiBo;
+        private DevExpress.XtraEditors.MemoEdit memoGhiChuNoiBo;
+
     }
 }

@@ -1,9 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<!-- File: PathoSoft/PathoSoft.csproj
-Version: v2026.10.14.8
-Updated: 2026-10-14
-Changes: Include the new result-deletion workflow; preserve receiving cancellation and report configuration.
--->
+<!-- File: PathoSoft/PathoSoft.csproj | Version: v2026.10.18.14 | Changes: compile exactly the canonical FrmFunctionAction.Designer.cs with its code-behind. -->
+
+
 <Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <PropertyGroup>
     <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
@@ -133,6 +131,7 @@ Changes: Include the new result-deletion workflow; preserve receiving cancellati
     <Reference Include="DevExpress.XtraPrinting.v23.2, Version=23.2.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
       <Private>True</Private>
     </Reference>
+    <Reference Include="DevExpress.XtraDialogs.v23.2, Version=23.2.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
     <Reference Include="DevExpress.XtraGrid.v23.2, Version=23.2.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
       <Private>True</Private>
     </Reference>
@@ -252,6 +251,26 @@ Changes: Include the new result-deletion workflow; preserve receiving cancellati
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="09.0.Phan_Quyen\MenuSynchronizationScanner.cs" />
+    <Compile Include="09.0.Phan_Quyen\FormCommandMetadata.cs" />
+    <Compile Include="08.0.CauHinh\frmXemLogKySo.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="08.0.CauHinh\frmXemLogKySo.designer.cs">
+      <DependentUpon>frmXemLogKySo.cs</DependentUpon>
+    </Compile>
+    <Compile Include="08.0.CauHinh\frmDichVuConV2.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="08.0.CauHinh\frmDichVuConV2.designer.cs">
+      <DependentUpon>frmDichVuConV2.cs</DependentUpon>
+    </Compile>
+    <Compile Include="08.0.CauHinh\frmLoaiDichVuV2.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="08.0.CauHinh\frmLoaiDichVuV2.designer.cs">
+      <DependentUpon>frmLoaiDichVuV2.cs</DependentUpon>
+    </Compile>
     <Compile Include="Controls\ExtraGridView.cs">
       <SubType>Component</SubType>
     </Compile>
@@ -290,7 +309,7 @@ Changes: Include the new result-deletion workflow; preserve receiving cancellati
     <Compile Include="09.0.Phan_Quyen\FrmFunctionAction.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="09.0.Phan_Quyen\.Designer.cs">
+    <Compile Include="09.0.Phan_Quyen\FrmFunctionAction.Designer.cs">
       <DependentUpon>FrmFunctionAction.cs</DependentUpon>
       <SubType>Form</SubType>
     </Compile>
@@ -554,6 +573,12 @@ Changes: Include the new result-deletion workflow; preserve receiving cancellati
     <Compile Include="03.0.NhapKQ\frmKetQuaFNA.designer.cs">
       <DependentUpon>frmKetQuaFNA.cs</DependentUpon>
     </Compile>
+    <Compile Include="03.0.NhapKQ\frmChoKySo.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="03.0.NhapKQ\frmChoKySo.designer.cs">
+      <DependentUpon>frmChoKySo.cs</DependentUpon>
+    </Compile>
     <Compile Include="03.0.NhapKQ\frmKetQuaGPB.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -664,6 +689,7 @@ Changes: Include the new result-deletion workflow; preserve receiving cancellati
       <DependentUpon>frmLoaiDichVu.cs</DependentUpon>
     </Compile>
     <Compile Include="Helpers\KetQuaFormFactory.cs" />
+    <Compile Include="Helpers\MdiTabService.cs" />
     <Compile Include="08.0.CauHinh\frmPhanLoaiDichVu.cs">
       <SubType>Form</SubType>
     </Compile>

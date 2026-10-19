@@ -1,3 +1,8 @@
+﻿// File: DAO/GetThongTinSearchDAO.cs
+// Version: v2026.10.18.1
+// Updated: 2026-10-18
+// Changes: Read receiving records through the V2 clone so an unclassified HIS root cannot hide a V2 result.
+
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -110,7 +115,7 @@ namespace DAO
 
         public static DataTable SearchDaXacNhanBySoTB(string SoTieuBan, SqlConnection conpk)
         {
-            using (SqlCommand command = new SqlCommand("dbo.usp_GPB_GetDsDaNhanBySoTB", conpk))
+            using (SqlCommand command = new SqlCommand("dbo.usp_GPB_GetDsDaNhanBySoTB_V2", conpk))
             using (SqlDataAdapter adapter = new SqlDataAdapter(command))
             {
                 command.CommandType = CommandType.StoredProcedure;
@@ -126,10 +131,26 @@ namespace DAO
                     result.Columns.Add("IDChiDinh", typeof(long));
                 if (!result.Columns.Contains("IDChiTietChiDinh"))
                     result.Columns.Add("IDChiTietChiDinh", typeof(long));
+                if (!result.Columns.Contains("SoPhieuYeuCau"))
+                    result.Columns.Add("SoPhieuYeuCau", typeof(string));
                 if (!result.Columns.Contains("MaVaoVien"))
                     result.Columns.Add("MaVaoVien", typeof(string));
                 if (!result.Columns.Contains("SlgMau"))
                     result.Columns.Add("SlgMau", typeof(int));
+
+                if (!result.Columns.Contains("MaBacSiChiDinh"))
+                    result.Columns.Add("MaBacSiChiDinh", typeof(string));
+                if (!result.Columns.Contains("TenBacSiChiDinhNhanMau"))
+                    result.Columns.Add("TenBacSiChiDinhNhanMau", typeof(string));
+                foreach (DataRow row in result.Rows)
+                {
+                    string code = result.Columns.Contains("BSiChiDinh") ? Convert.ToString(row["BSiChiDinh"]).Trim()
+                        : (result.Columns.Contains("idbscd") ? Convert.ToString(row["idbscd"]).Trim() : string.Empty);
+                    if (code.Length == 0 || code == "0")
+                        code = result.Columns.Contains("ptvid") ? Convert.ToString(row["ptvid"]).Trim() : string.Empty;
+                    row["MaBacSiChiDinh"] = code;
+                    row["TenBacSiChiDinhNhanMau"] = string.Empty;
+                }
 
                 if (result.Rows.Count > 0)
                 {
@@ -141,13 +162,20 @@ namespace DAO
 
                         using (SqlCommand thongTinCommand = new SqlCommand(@"
 SELECT TOP (1)
-       ViTriLayMau,
-       IDChiDinh,
-       IDChiTietChiDinh,
-       SoNhapVien AS MaVaoVien,
-       SlgMau
-FROM dbo.GPB_NHANMAU
-WHERE SoTieuBan = @SoTieuBan;",
+       nm.ViTriLayMau,
+       nm.IDChiDinh,
+       nm.IDChiTietChiDinh,
+       nm.SoNhapVien AS MaVaoVien,
+       nm.SoPhieuYeuCau,
+       nm.SlgMau,
+       bs.MaBacSiChiDinh,
+       b.TenBacSi AS TenBacSiChiDinhNhanMau
+FROM dbo.GPB_NHANMAU AS nm
+OUTER APPLY (SELECT COALESCE(
+    NULLIF(NULLIF(LTRIM(RTRIM(nm.BSiChiDinh)), N''), N'0'),
+    NULLIF(LTRIM(RTRIM(nm.PTVien)), N'')) AS MaBacSiChiDinh) AS bs
+LEFT JOIN dbo.utb_DM_BacSi_BV AS b ON b.MaBSi = bs.MaBacSiChiDinh
+WHERE nm.SoTieuBan = @SoTieuBan;",
                             conpk))
                         {
                             thongTinCommand.Parameters.Add("@SoTieuBan", SqlDbType.VarChar, 50).Value =
@@ -159,8 +187,11 @@ WHERE SoTieuBan = @SoTieuBan;",
                                     result.Rows[0]["ViTriLayMau"] = DbValue(reader, "ViTriLayMau", string.Empty);
                                     result.Rows[0]["IDChiDinh"] = DbValue(reader, "IDChiDinh", DBNull.Value);
                                     result.Rows[0]["IDChiTietChiDinh"] = DbValue(reader, "IDChiTietChiDinh", DBNull.Value);
+                                    result.Rows[0]["SoPhieuYeuCau"] = DbValue(reader, "SoPhieuYeuCau", string.Empty);
                                     result.Rows[0]["MaVaoVien"] = DbValue(reader, "MaVaoVien", string.Empty);
                                     result.Rows[0]["SlgMau"] = DbValue(reader, "SlgMau", 1);
+                                    result.Rows[0]["MaBacSiChiDinh"] = DbValue(reader, "MaBacSiChiDinh", string.Empty);
+                                    result.Rows[0]["TenBacSiChiDinhNhanMau"] = DbValue(reader, "TenBacSiChiDinhNhanMau", string.Empty);
                                 }
                             }
                         }
@@ -395,24 +426,21 @@ ORDER BY CASE WHEN IDDoiTac = 0 THEN 0 ELSE 1 END, IDDoiTac;";
 
         public static DataTable GetDMDichVu(SqlConnection conpk)
         {
-            DataTable dtKQ = new DataTable();
-            string sp = "SELECT 								\n"
-                        + "	dv.DVuCode,							\n"
-                        + "	dv.TenDVu       AS TenDVuFull,		\n"
-                        + "	dv.TenDV_Short  AS TenDVu,			\n"
-                        + "	dv.DonGia,							\n"
-                        + "	dv.IDDDCoDinh,						\n"
-                        + "	dv.IDLoaiDVu,						\n"
-                        + "	dv.MaNhomDichVu, dv.TenNhomDichVu,\n"
-                        + "	dv.DonViTinh, dv.TrangThaiHIS,		\n"
-                        + "	dv.NgayCapNhatHIS, dv.NgayDongBoHIS\n"
-                        + "FROM 								\n"
-                        + "	dbo.GPB_DICHVU dv			        \n"
-                        + "WHERE 								\n"
-                        //+ "	pl.IDLoai IN (7,8)					\n"
-                        + "	 dv.Xoa =0						    \n";
-            dtKQ = Uit.it_SQL.getDataTable(sp, conpk);
-            return dtKQ;
+            const string sql = @"
+SELECT dv.DVuCode, dv.TenDVu AS TenDVuFull, dv.TenDV_Short AS TenDVu,
+       dv.DonGia, dv.IDDDCoDinh, dv.IDLoaiDVu,
+       dv.MaNhomDichVu, dv.TenNhomDichVu, dv.DonViTinh, dv.TrangThaiHIS,
+       dv.NgayCapNhatHIS, dv.NgayDongBoHIS,
+       dv.IDNoiThucHien, dv.IDMarkerMacDinh, dv.IDKichThuocMauMacDinh,
+       nth.TenNoiThucHien AS TenNoiThucHienMacDinh,
+       dd.TenDungDichCD AS TenDDCoDinhMacDinh,
+       kt.TenKichThuocMau AS TenKichThuocMauMacDinh
+FROM dbo.GPB_DICHVU dv
+LEFT JOIN dbo.GPB_DM_NOITHUCHIEN nth ON nth.IDNoiThucHien = dv.IDNoiThucHien
+LEFT JOIN dbo.utb_DM_GPB_DungDichCD dd ON dd.IDDungDichCD = dv.IDDDCoDinh
+LEFT JOIN dbo.GPB_DM_KICHTHUOCMAU kt ON kt.IDKichThuocMau = dv.IDKichThuocMauMacDinh
+WHERE dv.Xoa = 0;";
+            return Uit.it_SQL.getDataTable(sql, conpk);
         }
 
         public static DataTable GetDMGiaDichVu(int IDDoiTac, SqlConnection conpk)

@@ -1,4 +1,9 @@
-﻿using BUS;
+﻿// File: PathoSoft/02.0Tech_Lab/frmTech_1_MoTaDaiThe.cs
+// Version: v2026.10.18.2
+// Updated: 2026-10-18
+// Changes: Clear previous-case data on manual specimen search and prevent saving after lookup failure.
+
+using BUS;
 using DevExpress.CodeParser;
 using DevExpress.XtraEditors;
 using DevExpress.XtraEditors.Controls;
@@ -102,6 +107,11 @@ namespace PathoSoft
             txtSlgMau.Enabled = true;
             txtSLgBlock.Enabled = true;
             txtIDCassette.Enabled = true;
+
+            txtIDNguoiLamDaiThe.Text = string.Empty;
+            lblTenNguoiLamDaiThe.Text = string.Empty;
+            txtIDCassette.Text = string.Empty;
+            lblTenCassette.Text = string.Empty;
 
             txtSlgMau.Text = "1";
             txtSLgBlock.Text = "1";
@@ -291,9 +301,9 @@ namespace PathoSoft
 
         private void btngo_Click(object sender, EventArgs e)
         {
+            string soNhap = NormalizeSoTieuBan(txtSoTieuBan.Text);
             try
             {
-                string soNhap = NormalizeSoTieuBan(txtSoTieuBan.Text);
                 if (string.IsNullOrWhiteSpace(soNhap)) return;
 
                 CnPKham();
@@ -301,13 +311,12 @@ namespace PathoSoft
                 if (LoadMoTaDaiTheIfExists(soNhap))
                     return;
 
-                DataTable dtNhanMau = GetThongTinSearchBUS.SearchDaXacNhanBySoTB(soNhap, conpk);
                 _isLoadingData = true;
-                _currentMoTaDaiTheID = 0;
-                _currentIsLocked = false;
-                _currentTrangThaiXuLy = 0;
-                //radTrangThaiSoTieuBan.EditValue = _currentTrangThaiXuLy;
+                // A new specimen starts with empty blocks, images, temporary number and gross metadata.
+                // Keeping the previous case here could save its description/images under the new specimen.
+                InitDefaultControlState();
                 txtSoTieuBan.Text = soNhap;
+                DataTable dtNhanMau = GetThongTinSearchBUS.SearchDaXacNhanBySoTB(soNhap, conpk);
 
                 if (dtNhanMau != null && dtNhanMau.Rows.Count > 0)
                 {
@@ -333,7 +342,13 @@ namespace PathoSoft
             }
             catch (Exception ex)
             {
-                //XtraMessageBox.Show(this, "Lỗi tìm/load số tiêu bản: " + ex.Message, "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                _isLoadingData = true;
+                InitDefaultControlState();
+                txtSoTieuBan.Text = soNhap;
+                btnLuu.Enabled = false;
+                XtraMessageBox.Show(this, "Không thể nạp dữ liệu đại thể của số tiêu bản " + soNhap
+                    + ". Vui lòng tìm lại trước khi lưu. " + ex.Message,
+                    "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
             finally
             {
@@ -1908,6 +1923,7 @@ namespace PathoSoft
                 if (listBlock.Nodes.Count > 0) listBlock.FocusedNode = listBlock.Nodes[0];
                 LoadSelectedBlockToEditors(listBlock.FocusedNode);
                 if (ds.Tables.Count > 2) LoadImagesFromTable(ds.Tables[2]);
+                else ClearImageList();
 
                 bool chuaCap = _currentTrangThaiSoTieuBan == 0;
                 SetThongTinHCEditable(chuaCap && !_currentIsLocked);

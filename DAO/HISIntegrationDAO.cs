@@ -1,7 +1,7 @@
 ﻿// File: DAO/HISIntegrationDAO.cs
-// Version: v2026.10.13.1
-// Updated: 2026-10-13
-// Changes: Resolve the stored result doctor for both GPB and frozen-section lanes before deleting and withdrawing the HIS result; preserve existing HIS contracts and ptvid mapping.
+// Version: v2026.10.18.1
+// Updated: 2026-10-18
+// Changes: Preserve HIS root identities and GPB child settings by updating services in place during synchronization.
 
 using System;
 using System.Collections.Generic;
@@ -236,6 +236,8 @@ WHERE SoTieuBan = @SoTieuBan AND IDChiTietChiDinh IS NOT NULL;";
             }
         }
 
+        // Compatibility API for BUS versions that still resolve the concluding doctor.
+        // Reads the GPB result using the local connection; does not update HIS or delete data.
         public static string GetMaBacSiKetLuan(
             string soTieuBan, int lanKetQua, SqlConnection localConnection)
         {
@@ -407,9 +409,30 @@ ORDER BY CASE WHEN Lan = @LanKetQua THEN 0 ELSE 1 END;";
                         "SELECT DVuCode, IDNoiThucHien FROM dbo.GPB_DICHVU WHERE NgayDongBoHIS IS NOT NULL OR TrangThaiHIS IS NOT NULL;",
                         "DVuCode", "IDNoiThucHien", localConnection, transaction);
 
-                    result.DaXoa = DeleteDanhMucCu(
-                        "DELETE dbo.GPB_DICHVU WHERE NgayDongBoHIS IS NOT NULL OR TrangThaiHIS IS NOT NULL;",
-                        localConnection, transaction);
+                    Dictionary<string, int?> kichThuocMauCu = LoadNullableIntByCode(
+                        "SELECT DVuCode, IDKichThuocMauMacDinh FROM dbo.GPB_DICHVU WHERE NgayDongBoHIS IS NOT NULL OR TrangThaiHIS IS NOT NULL;",
+                        "DVuCode", "IDKichThuocMauMacDinh", localConnection, transaction);
+
+                    // Preserve locally configured staining defaults before HIS replaces its catalog rows.
+                    DataTable hoaChatNhuomCu = new DataTable();
+                    using (var command = new SqlCommand(
+                        "SELECT DVuCode, IDMarkerMacDinh FROM dbo.GPB_DICHVU WHERE NgayDongBoHIS IS NOT NULL OR TrangThaiHIS IS NOT NULL;",
+                        localConnection, transaction))
+                    using (var adapter = new SqlDataAdapter(command))
+                    {
+                        adapter.Fill(hoaChatNhuomCu);
+                    }
+                    var markerByCode = new Dictionary<string, object>(StringComparer.OrdinalIgnoreCase);
+                    foreach (DataRow row in hoaChatNhuomCu.Rows)
+                        markerByCode[Convert.ToString(row["DVuCode"])] = row["IDMarkerMacDinh"];
+
+                    // Preserve parent keys and all child settings during HIS synchronization.
+                    using (var prepare = new SqlCommand("dbo.usp_GPB_HIS_PrepareDichVuSync_V2", localConnection, transaction))
+                    {
+                        prepare.CommandType = CommandType.StoredProcedure;
+                        prepare.ExecuteNonQuery();
+                    }
+                    result.DaXoa = 0;
 
                     foreach (HISDichVuDTO item in items)
                     {
@@ -428,6 +451,30 @@ ORDER BY CASE WHEN Lan = @LanKetQua THEN 0 ELSE 1 END;";
 
                         if (ExecuteDichVuUpsert(item, localConnection, transaction)) result.ThemMoi++;
                         else result.CapNhat++;
+                        if (kichThuocMauCu.TryGetValue(item.MaDichVu, out value))
+                        {
+                            using (var setSize = new SqlCommand(
+                                "UPDATE dbo.GPB_DICHVU SET IDKichThuocMauMacDinh=@Size WHERE DVuCode=@Code",
+                                localConnection, transaction))
+                            {
+                                setSize.Parameters.Add("@Size", SqlDbType.Int).Value =
+                                    value.HasValue ? (object)value.Value : DBNull.Value;
+                                setSize.Parameters.Add("@Code", SqlDbType.VarChar, 20).Value = item.MaDichVu;
+                                setSize.ExecuteNonQuery();
+                            }
+                        }
+                        object markerIds;
+                        if (markerByCode.TryGetValue(item.MaDichVu, out markerIds))
+                        {
+                            using (var setMarkers = new SqlCommand(
+                                "UPDATE dbo.GPB_DICHVU SET IDMarkerMacDinh=@MarkerIds WHERE DVuCode=@Code",
+                                localConnection, transaction))
+                            {
+                                setMarkers.Parameters.Add("@MarkerIds", SqlDbType.NVarChar, 500).Value = markerIds;
+                                setMarkers.Parameters.Add("@Code", SqlDbType.VarChar, 20).Value = item.MaDichVu;
+                                setMarkers.ExecuteNonQuery();
+                            }
+                        }
                         if (noiThucHienCu.TryGetValue(item.MaDichVu, out value) && value.HasValue)
                         {
                             using (var setPlace = new SqlCommand(
@@ -576,10 +623,12 @@ WHERE n.SoTieuBan = @SoTieuBan;";
 
             SqlConnectionStringBuilder expected = new SqlConnectionStringBuilder(
                 PathoSoftDatabase.GetHisConnectionString());
-            if (string.Equals(expected.InitialCatalog, PathoSoftDatabase.DatabaseName,
-                    StringComparison.OrdinalIgnoreCase))
+            SqlConnectionStringBuilder gpb = new SqlConnectionStringBuilder(
+                PathoSoftDatabase.GetConnectionString());
+            if (string.Equals(expected.DataSource, gpb.DataSource, StringComparison.OrdinalIgnoreCase)
+                && string.Equals(expected.InitialCatalog, gpb.InitialCatalog, StringComparison.OrdinalIgnoreCase))
                 throw new InvalidOperationException(
-                    "ConnectHIS đang trỏ vào database GPB_PathoSoft. " +
+                    "ConnectHIS đang trỏ cùng server/database với kết nối GPB. " +
                     "Vui lòng cấu hình đúng server và database HIS.");
 
             if (!string.Equals(connection.DataSource, expected.DataSource,

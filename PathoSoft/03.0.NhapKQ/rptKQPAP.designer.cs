@@ -1,7 +1,7 @@
 ﻿// File: PathoSoft/03.0.NhapKQ/rptKQPAP.designer.cs
-// Version: v2026.10.14.9
-// Updated: 2026-10-14
-// Changes: Show result-reader and reviewer names below the signature; keep both name labels inside the signature footer.
+// Version: v2026.10.18.8
+// Updated: 2026-10-18
+// Changes: Merge the supplied current design; expose lblKetQuanLan in the existing lower-left result footer.
 
 namespace PathoSoft
 {
@@ -107,9 +107,8 @@ namespace PathoSoft
             this.txtngaygioin = new DevExpress.XtraReports.UI.XRLabel();
             this.xrPageInfo1 = new DevExpress.XtraReports.UI.XRPageInfo();
             this.xrLabel16 = new DevExpress.XtraReports.UI.XRLabel();
+            this.lblphanhoi = new DevExpress.XtraReports.UI.XRLabel();
             this.ReportHeader = new DevExpress.XtraReports.UI.ReportHeaderBand();
-            this.xrLabel1 = new DevExpress.XtraReports.UI.XRLabel();
-            this.xrPictureBox1 = new DevExpress.XtraReports.UI.XRPictureBox();
             this.xrLabel4 = new DevExpress.XtraReports.UI.XRLabel();
             this.xrLabel20 = new DevExpress.XtraReports.UI.XRLabel();
             this.xrLabel12 = new DevExpress.XtraReports.UI.XRLabel();
@@ -125,12 +124,14 @@ namespace PathoSoft
             this.txtketluan = new DevExpress.XtraReports.UI.XRRichText();
             this.xrLabel14 = new DevExpress.XtraReports.UI.XRLabel();
             this.PageFooter = new DevExpress.XtraReports.UI.PageFooterBand();
+            this.lblKetQuanLan = new DevExpress.XtraReports.UI.XRLabel();
             this.lblBSCD = new DevExpress.XtraReports.UI.XRLabel();
             this.xrLabel10 = new DevExpress.XtraReports.UI.XRLabel();
             this.picBSCD_HinhChuKy = new DevExpress.XtraReports.UI.XRPictureBox();
             this.txtbsthuchien = new DevExpress.XtraReports.UI.XRLabel();
             this.lblchuky = new DevExpress.XtraReports.UI.XRLabel();
-            this.lblphanhoi = new DevExpress.XtraReports.UI.XRLabel();
+            this.xrPictureBox1 = new DevExpress.XtraReports.UI.XRPictureBox();
+            this.xrLabel11 = new DevExpress.XtraReports.UI.XRLabel();
             ((System.ComponentModel.ISupportInitialize)(this.xrTable2)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtketluan)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this)).BeginInit();
@@ -947,11 +948,27 @@ namespace PathoSoft
             this.xrLabel16.Text = "Trang:";
             this.xrLabel16.TextAlignment = DevExpress.XtraPrinting.TextAlignment.TopRight;
             // 
+            // lblphanhoi
+            // 
+            this.lblphanhoi.AutoWidth = true;
+            this.lblphanhoi.Borders = DevExpress.XtraPrinting.BorderSide.Bottom;
+            this.lblphanhoi.CanShrink = true;
+            this.lblphanhoi.Dpi = 96F;
+            this.lblphanhoi.Font = new DevExpress.Drawing.DXFont("Times New Roman", 7F, DevExpress.Drawing.DXFontStyle.Italic);
+            this.lblphanhoi.LocationFloat = new DevExpress.Utils.PointFloat(0F, 0F);
+            this.lblphanhoi.Name = "lblphanhoi";
+            this.lblphanhoi.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 96F);
+            this.lblphanhoi.SizeF = new System.Drawing.SizeF(704.2226F, 13.08008F);
+            this.lblphanhoi.StylePriority.UseBorders = false;
+            this.lblphanhoi.StylePriority.UseFont = false;
+            this.lblphanhoi.StylePriority.UseTextAlignment = false;
+            this.lblphanhoi.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleLeft;
+            // 
             // ReportHeader
             // 
             this.ReportHeader.Controls.AddRange(new DevExpress.XtraReports.UI.XRControl[] {
-            this.xrLabel1,
             this.xrPictureBox1,
+            this.xrLabel11,
             this.xrLabel4,
             this.xrLabel20,
             this.xrLabel12,
@@ -961,29 +978,6 @@ namespace PathoSoft
             this.ReportHeader.Dpi = 96F;
             this.ReportHeader.HeightF = 133F;
             this.ReportHeader.Name = "ReportHeader";
-            // 
-            // xrLabel1
-            // 
-            this.xrLabel1.Dpi = 96F;
-            this.xrLabel1.Font = new DevExpress.Drawing.DXFont("Times New Roman", 10.5F, DevExpress.Drawing.DXFontStyle.Bold);
-            this.xrLabel1.LocationFloat = new DevExpress.Utils.PointFloat(1.448828F, 60F);
-            this.xrLabel1.Name = "xrLabel1";
-            this.xrLabel1.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 0, 0, 0, 96F);
-            this.xrLabel1.SizeF = new System.Drawing.SizeF(253.7393F, 17.28F);
-            this.xrLabel1.StylePriority.UseFont = false;
-            this.xrLabel1.StylePriority.UsePadding = false;
-            this.xrLabel1.StylePriority.UseTextAlignment = false;
-            this.xrLabel1.Text = "KHOA GIẢI PHẪU BỆNH";
-            this.xrLabel1.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleCenter;
-            // 
-            // xrPictureBox1
-            // 
-            this.xrPictureBox1.Dpi = 96F;
-            this.xrPictureBox1.ImageAlignment = DevExpress.XtraPrinting.ImageAlignment.MiddleCenter;
-            this.xrPictureBox1.LocationFloat = new DevExpress.Utils.PointFloat(0F, 0F);
-            this.xrPictureBox1.Name = "xrPictureBox1";
-            this.xrPictureBox1.SizeF = new System.Drawing.SizeF(358.4999F, 59.99999F);
-            this.xrPictureBox1.Sizing = DevExpress.XtraPrinting.ImageSizeMode.ZoomImage;
             // 
             // xrLabel4
             // 
@@ -1164,6 +1158,7 @@ namespace PathoSoft
             // PageFooter
             // 
             this.PageFooter.Controls.AddRange(new DevExpress.XtraReports.UI.XRControl[] {
+            this.lblKetQuanLan,
             this.lblBSCD,
             this.xrLabel10,
             this.picBSCD_HinhChuKy,
@@ -1175,12 +1170,24 @@ namespace PathoSoft
             this.PageFooter.HeightF = 110.8845F;
             this.PageFooter.Name = "PageFooter";
             // 
+            // lblKetQuanLan
+            // 
+            this.lblKetQuanLan.CanGrow = false;
+            this.lblKetQuanLan.Dpi = 96F;
+            this.lblKetQuanLan.Font = new DevExpress.Drawing.DXFont("Times New Roman", 8F, DevExpress.Drawing.DXFontStyle.Italic);
+            this.lblKetQuanLan.LocationFloat = new DevExpress.Utils.PointFloat(1.555554F, 94.24453F);
+            this.lblKetQuanLan.Name = "lblKetQuanLan";
+            this.lblKetQuanLan.SizeF = new System.Drawing.SizeF(292.6364F, 16.63998F);
+            this.lblKetQuanLan.Text = "Kết quả ban hành lần 1";
+            this.lblKetQuanLan.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleLeft;
+            this.lblKetQuanLan.Visible = false;
+            // 
             // lblBSCD
             // 
             this.lblBSCD.Dpi = 96F;
             this.lblBSCD.Font = new DevExpress.Drawing.DXFont("Times New Roman", 11F, DevExpress.Drawing.DXFontStyle.Bold);
             this.lblBSCD.ForeColor = System.Drawing.Color.Navy;
-            this.lblBSCD.LocationFloat = new DevExpress.Utils.PointFloat(1.865479F, 88.36912F);
+            this.lblBSCD.LocationFloat = new DevExpress.Utils.PointFloat(1.865479F, 76.47979F);
             this.lblBSCD.Name = "lblBSCD";
             this.lblBSCD.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 96F);
             this.lblBSCD.SizeF = new System.Drawing.SizeF(292.3265F, 18.08001F);
@@ -1194,10 +1201,10 @@ namespace PathoSoft
             this.xrLabel10.Dpi = 96F;
             this.xrLabel10.Font = new DevExpress.Drawing.DXFont("Times New Roman", 11F);
             this.xrLabel10.ForeColor = System.Drawing.Color.Black;
-            this.xrLabel10.LocationFloat = new DevExpress.Utils.PointFloat(30.76392F, 11.88933F);
+            this.xrLabel10.LocationFloat = new DevExpress.Utils.PointFloat(1.865479F, 0F);
             this.xrLabel10.Name = "xrLabel10";
             this.xrLabel10.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 96F);
-            this.xrLabel10.SizeF = new System.Drawing.SizeF(209.5065F, 17.27986F);
+            this.xrLabel10.SizeF = new System.Drawing.SizeF(292.3265F, 17.27986F);
             this.xrLabel10.StylePriority.UseFont = false;
             this.xrLabel10.StylePriority.UseForeColor = false;
             this.xrLabel10.StylePriority.UseTextAlignment = false;
@@ -1207,7 +1214,7 @@ namespace PathoSoft
             // picBSCD_HinhChuKy
             // 
             this.picBSCD_HinhChuKy.Dpi = 96F;
-            this.picBSCD_HinhChuKy.LocationFloat = new DevExpress.Utils.PointFloat(30.76394F, 29.16924F);
+            this.picBSCD_HinhChuKy.LocationFloat = new DevExpress.Utils.PointFloat(95.31648F, 18.61914F);
             this.picBSCD_HinhChuKy.Name = "picBSCD_HinhChuKy";
             this.picBSCD_HinhChuKy.SizeF = new System.Drawing.SizeF(209.5065F, 59.19992F);
             this.picBSCD_HinhChuKy.Sizing = DevExpress.XtraPrinting.ImageSizeMode.StretchImage;
@@ -1243,21 +1250,29 @@ namespace PathoSoft
             this.lblchuky.Text = "chuky";
             this.lblchuky.TextAlignment = DevExpress.XtraPrinting.TextAlignment.TopCenter;
             // 
-            // lblphanhoi
+            // xrPictureBox1
             // 
-            this.lblphanhoi.AutoWidth = true;
-            this.lblphanhoi.Borders = DevExpress.XtraPrinting.BorderSide.Bottom;
-            this.lblphanhoi.CanShrink = true;
-            this.lblphanhoi.Dpi = 96F;
-            this.lblphanhoi.Font = new DevExpress.Drawing.DXFont("Times New Roman", 7F, DevExpress.Drawing.DXFontStyle.Italic);
-            this.lblphanhoi.LocationFloat = new DevExpress.Utils.PointFloat(0F, 0F);
-            this.lblphanhoi.Name = "lblphanhoi";
-            this.lblphanhoi.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 96F);
-            this.lblphanhoi.SizeF = new System.Drawing.SizeF(704.2226F, 13.08008F);
-            this.lblphanhoi.StylePriority.UseBorders = false;
-            this.lblphanhoi.StylePriority.UseFont = false;
-            this.lblphanhoi.StylePriority.UseTextAlignment = false;
-            this.lblphanhoi.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleLeft;
+            this.xrPictureBox1.Dpi = 96F;
+            this.xrPictureBox1.ImageAlignment = DevExpress.XtraPrinting.ImageAlignment.MiddleCenter;
+            this.xrPictureBox1.ImageSource = new DevExpress.XtraPrinting.Drawing.ImageSource("img", resources.GetString("xrPictureBox1.ImageSource"));
+            this.xrPictureBox1.LocationFloat = new DevExpress.Utils.PointFloat(0F, 0F);
+            this.xrPictureBox1.Name = "xrPictureBox1";
+            this.xrPictureBox1.SizeF = new System.Drawing.SizeF(282.992F, 45.64F);
+            this.xrPictureBox1.Sizing = DevExpress.XtraPrinting.ImageSizeMode.StretchImage;
+            // 
+            // xrLabel11
+            // 
+            this.xrLabel11.Dpi = 96F;
+            this.xrLabel11.Font = new DevExpress.Drawing.DXFont("Times New Roman", 11F, DevExpress.Drawing.DXFontStyle.Bold);
+            this.xrLabel11.LocationFloat = new DevExpress.Utils.PointFloat(61.30288F, 39.87999F);
+            this.xrLabel11.Name = "xrLabel11";
+            this.xrLabel11.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 0, 0, 0, 96F);
+            this.xrLabel11.SizeF = new System.Drawing.SizeF(178.0056F, 17.27999F);
+            this.xrLabel11.StylePriority.UseFont = false;
+            this.xrLabel11.StylePriority.UsePadding = false;
+            this.xrLabel11.StylePriority.UseTextAlignment = false;
+            this.xrLabel11.Text = "KHOA GIẢI PHẪU BỆNH";
+            this.xrLabel11.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleCenter;
             // 
             // rptKQPAP
             // 
@@ -1368,12 +1383,10 @@ namespace PathoSoft
         public DevExpress.XtraReports.UI.XRCheckBox xrCheckBox5;
         public DevExpress.XtraReports.UI.XRCheckBox xrCheckBox4;
         public DevExpress.XtraReports.UI.XRCheckBox xrCheckBox3;
-        private DevExpress.XtraReports.UI.XRPictureBox xrPictureBox1;
         private DevExpress.XtraReports.UI.XRLabel xrLabel8;
         private DevExpress.XtraReports.UI.XRLabel xrLabel9;
         private DevExpress.XtraReports.UI.XRLabel lblchuky;
         public DevExpress.XtraReports.UI.XRLabel txtbsthuchien;
-        public DevExpress.XtraReports.UI.XRLabel xrLabel1;
         private DevExpress.XtraReports.UI.XRTableRow xrTableRow3;
         private DevExpress.XtraReports.UI.XRTableCell xrTableCell4;
         private DevExpress.XtraReports.UI.XRTableCell xrTableCell9;
@@ -1384,5 +1397,8 @@ namespace PathoSoft
         public DevExpress.XtraReports.UI.XRPictureBox picBSCD_HinhChuKy;
         public DevExpress.XtraReports.UI.XRLabel lblBSCD;
         public DevExpress.XtraReports.UI.XRLabel lblphanhoi;
+        public DevExpress.XtraReports.UI.XRLabel lblKetQuanLan;
+        private DevExpress.XtraReports.UI.XRPictureBox xrPictureBox1;
+        public DevExpress.XtraReports.UI.XRLabel xrLabel11;
     }
 }

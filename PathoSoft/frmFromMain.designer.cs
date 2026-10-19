@@ -1,7 +1,7 @@
 ﻿// File: PathoSoft/frmFromMain.designer.cs
-// Version: v2026.10.14.18
-// Updated: 2026-10-14
-// Changes: Declare/wire the permission-controlled Mapping ky so item under He thong/Nguoi dung.
+// Version: v2026.10.18.10
+// Updated: 2026-10-18
+// Changes: Configure DevExpress tabbed MDI with document groups; keep target-form permission metadata explicit for generic menu navigation.
 
 namespace PathoSoft
 {
@@ -33,7 +33,10 @@ namespace PathoSoft
         /// </summary>
         private void InitializeComponent()
         {
+            this.components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmFromMain));
+            this.mdiDocumentManager = new DevExpress.XtraBars.Docking2010.DocumentManager(this.components);
+            this.mdiTabbedView = new DevExpress.XtraBars.Docking2010.Views.Tabbed.TabbedView(this.components);
             this.ribbonControl1 = new DevExpress.XtraBars.Ribbon.RibbonControl();
             this.btnChupHinh = new DevExpress.XtraBars.BarButtonItem();
             this.btnPAP = new DevExpress.XtraBars.BarButtonItem();
@@ -85,6 +88,7 @@ namespace PathoSoft
             this.barCauHinhLuuTruHinh = new DevExpress.XtraBars.BarButtonItem();
             this.barButtonItem23 = new DevExpress.XtraBars.BarButtonItem();
             this.barXemLog2 = new DevExpress.XtraBars.BarButtonItem();
+            this.barXemLogKySo = new DevExpress.XtraBars.BarButtonItem();
             this.bbiBCTTSuDung = new DevExpress.XtraBars.BarButtonItem();
             this.bbi_HC_KiemKe = new DevExpress.XtraBars.BarButtonItem();
             this.bbi_HC_TheKho = new DevExpress.XtraBars.BarButtonItem();
@@ -181,6 +185,8 @@ namespace PathoSoft
             this.colSummaryTenLoai = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colSummarySoTiepTheo = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colSummarySoMax = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            ((System.ComponentModel.ISupportInitialize)(this.mdiDocumentManager)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.mdiTabbedView)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.ribbonControl1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.grbSoMax)).BeginInit();
             this.grbSoMax.SuspendLayout();
@@ -244,6 +250,7 @@ namespace PathoSoft
             this.barCauHinhLuuTruHinh,
             this.barButtonItem23,
             this.barXemLog2,
+            this.barXemLogKySo,
             this.bbiBCTTSuDung,
             this.bbi_HC_KiemKe,
             this.bbi_HC_TheKho,
@@ -300,7 +307,7 @@ namespace PathoSoft
             this.barTimKiemKetQua});
             this.ribbonControl1.Location = new System.Drawing.Point(0, 0);
             this.ribbonControl1.Margin = new System.Windows.Forms.Padding(4);
-            this.ribbonControl1.MaxItemId = 131;
+            this.ribbonControl1.MaxItemId = 132;
             this.ribbonControl1.Name = "ribbonControl1";
             this.ribbonControl1.OptionsMenuMinWidth = 385;
             this.ribbonControl1.PageCategories.AddRange(new DevExpress.XtraBars.Ribbon.RibbonPageCategory[] {
@@ -316,6 +323,7 @@ namespace PathoSoft
             this.btnChupHinh.Caption = "Chụp hình DS";
             this.btnChupHinh.Id = 1;
             this.btnChupHinh.Name = "btnChupHinh";
+            this.btnChupHinh.Tag = typeof(frmChupHinh_DS);
             this.btnChupHinh.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.btnChupHinh_ItemClick);
             // 
             // btnPAP
@@ -325,6 +333,7 @@ namespace PathoSoft
             this.btnPAP.ImageOptions.Image = global::PathoSoft.Properties.Resources.cells;
             this.btnPAP.ImageOptions.LargeImage = global::PathoSoft.Properties.Resources.cells;
             this.btnPAP.Name = "btnPAP";
+            this.btnPAP.Tag = typeof(frmKQTeBaoPAP);
             this.btnPAP.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.btnPAP_ItemClick);
             // 
             // btnKQGPB
@@ -333,6 +342,7 @@ namespace PathoSoft
             this.btnKQGPB.Id = 3;
             this.btnKQGPB.ImageOptions.LargeImage = global::PathoSoft.Properties.Resources.biological;
             this.btnKQGPB.Name = "btnKQGPB";
+            this.btnKQGPB.Tag = typeof(frmKetQuaGPB);
             this.btnKQGPB.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.btnKQGPB_ItemClick);
             // 
             // btnNhapKQFNA
@@ -341,6 +351,7 @@ namespace PathoSoft
             this.btnNhapKQFNA.Id = 4;
             this.btnNhapKQFNA.ImageOptions.LargeImage = global::PathoSoft.Properties.Resources.innovation;
             this.btnNhapKQFNA.Name = "btnNhapKQFNA";
+            this.btnNhapKQFNA.Tag = typeof(frmKetQuaFNA);
             this.btnNhapKQFNA.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.btnNhapKQFNA_ItemClick);
             // 
             // btnTiepNhan
@@ -349,6 +360,7 @@ namespace PathoSoft
             this.btnTiepNhan.Id = 6;
             this.btnTiepNhan.ImageOptions.LargeImage = global::PathoSoft.Properties.Resources._185042_edit_modify_icon;
             this.btnTiepNhan.Name = "btnTiepNhan";
+            this.btnTiepNhan.Tag = typeof(frmTiepNhan);
             this.btnTiepNhan.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.btnTiepNhan_ItemClick);
             // 
             // barButtonItem1
@@ -356,6 +368,7 @@ namespace PathoSoft
             this.barButtonItem1.Caption = "Tạo người dùng";
             this.barButtonItem1.Id = 7;
             this.barButtonItem1.Name = "barButtonItem1";
+            this.barButtonItem1.Tag = typeof(frmUser);
             this.barButtonItem1.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.barButtonItem1_ItemClick);
             // 
             // btnMatKhau
@@ -363,6 +376,7 @@ namespace PathoSoft
             this.btnMatKhau.Caption = "Quản lý mật khẩu";
             this.btnMatKhau.Id = 8;
             this.btnMatKhau.Name = "btnMatKhau";
+            this.btnMatKhau.Tag = typeof(frmDoiMatKhau);
             this.btnMatKhau.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.btnMatKhau_ItemClick);
             // 
             // frmMayIn
@@ -370,6 +384,7 @@ namespace PathoSoft
             this.frmMayIn.Caption = "Cấu hình máy in ";
             this.frmMayIn.Id = 9;
             this.frmMayIn.Name = "frmMayIn";
+            this.frmMayIn.Tag = typeof(frm_MayIn);
             this.frmMayIn.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.frmMayIn_ItemClick);
             // 
             // btnVietTat
@@ -377,6 +392,7 @@ namespace PathoSoft
             this.btnVietTat.Caption = "Viết tắt";
             this.btnVietTat.Id = 10;
             this.btnVietTat.Name = "btnVietTat";
+            this.btnVietTat.Tag = typeof(frm_VietTat);
             this.btnVietTat.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.btnVietTat_ItemClick);
             // 
             // btnChupHinh2
@@ -384,6 +400,7 @@ namespace PathoSoft
             this.btnChupHinh2.Caption = "Chụp hình AF";
             this.btnChupHinh2.Id = 11;
             this.btnChupHinh2.Name = "btnChupHinh2";
+            this.btnChupHinh2.Tag = typeof(frmChupHinh_AF);
             this.btnChupHinh2.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.btnChupHinh2_ItemClick);
             // 
             // btnThuLaoKQ
@@ -391,6 +408,7 @@ namespace PathoSoft
             this.btnThuLaoKQ.Caption = "Thù lao theo ngày kết quả";
             this.btnThuLaoKQ.Id = 15;
             this.btnThuLaoKQ.Name = "btnThuLaoKQ";
+            this.btnThuLaoKQ.Tag = typeof(frmBaoCaoThuLao_GPB);
             this.btnThuLaoKQ.Visibility = DevExpress.XtraBars.BarItemVisibility.Never;
             this.btnThuLaoKQ.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.btnThuLaoKQ_ItemClick);
             // 
@@ -399,6 +417,7 @@ namespace PathoSoft
             this.barButtonItem3.Caption = "Thù lao theo ngày nhận mẫu";
             this.barButtonItem3.Id = 16;
             this.barButtonItem3.Name = "barButtonItem3";
+            this.barButtonItem3.Tag = typeof(frmBaoCaoThuLaoXN);
             this.barButtonItem3.Visibility = DevExpress.XtraBars.BarItemVisibility.Never;
             this.barButtonItem3.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.barButtonItem3_ItemClick);
             // 
@@ -408,6 +427,7 @@ namespace PathoSoft
             this.btnThemBSCD.Id = 17;
             this.btnThemBSCD.ImageOptions.LargeImage = global::PathoSoft.Properties.Resources.user;
             this.btnThemBSCD.Name = "btnThemBSCD";
+            this.btnThemBSCD.Tag = typeof(frm_ThemBsCD);
             this.btnThemBSCD.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.btnThemBSCD_ItemClick);
             // 
             // btnThemDVGui
@@ -416,6 +436,7 @@ namespace PathoSoft
             this.btnThemDVGui.Id = 18;
             this.btnThemDVGui.ImageOptions.LargeImage = global::PathoSoft.Properties.Resources.chemistry;
             this.btnThemDVGui.Name = "btnThemDVGui";
+            this.btnThemDVGui.Tag = typeof(frm_ThemDVGui);
             this.btnThemDVGui.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.btnThemDVGui_ItemClick);
             // 
             // barBCThuLaoTheoDVGuiMau
@@ -424,6 +445,7 @@ namespace PathoSoft
             this.barBCThuLaoTheoDVGuiMau.Id = 19;
             this.barBCThuLaoTheoDVGuiMau.ImageOptions.LargeImage = global::PathoSoft.Properties.Resources.check;
             this.barBCThuLaoTheoDVGuiMau.Name = "barBCThuLaoTheoDVGuiMau";
+            this.barBCThuLaoTheoDVGuiMau.Tag = typeof(frmBaoCaoThuLao_GPB_DVGuiMau);
             this.barBCThuLaoTheoDVGuiMau.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.barBCThuLaoTheoDVGuiMau_ItemClick);
             // 
             // barButtonItem2
@@ -432,6 +454,7 @@ namespace PathoSoft
             this.barButtonItem2.Id = 20;
             this.barButtonItem2.ImageOptions.LargeImage = global::PathoSoft.Properties.Resources.user;
             this.barButtonItem2.Name = "barButtonItem2";
+            this.barButtonItem2.Tag = typeof(frmBaoCaoThuLao_GPB_BSTH);
             this.barButtonItem2.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.barButtonItem2_ItemClick);
             // 
             // btnTKThuLaoBSCD
@@ -440,6 +463,7 @@ namespace PathoSoft
             this.btnTKThuLaoBSCD.Id = 21;
             this.btnTKThuLaoBSCD.ImageOptions.LargeImage = global::PathoSoft.Properties.Resources.ux_1055666_32;
             this.btnTKThuLaoBSCD.Name = "btnTKThuLaoBSCD";
+            this.btnTKThuLaoBSCD.Tag = typeof(frmBaoCaoThuLao_GPB_BSCD);
             this.btnTKThuLaoBSCD.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.btnTKThuLaoBSCD_ItemClick);
             // 
             // barButtonItem4
@@ -448,6 +472,7 @@ namespace PathoSoft
             this.barButtonItem4.Id = 22;
             this.barButtonItem4.ImageOptions.LargeImage = global::PathoSoft.Properties.Resources.check1;
             this.barButtonItem4.Name = "barButtonItem4";
+            this.barButtonItem4.Tag = typeof(frm_ThemDVu);
             this.barButtonItem4.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.barButtonItem4_ItemClick);
             // 
             // barGiaDVu
@@ -456,6 +481,7 @@ namespace PathoSoft
             this.barGiaDVu.Id = 23;
             this.barGiaDVu.ImageOptions.LargeImage = global::PathoSoft.Properties.Resources.coin;
             this.barGiaDVu.Name = "barGiaDVu";
+            this.barGiaDVu.Tag = typeof(frm_GiaDVu);
             this.barGiaDVu.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.barGiaDVu_ItemClick);
             // 
             // barThemPPMo
@@ -464,6 +490,7 @@ namespace PathoSoft
             this.barThemPPMo.Id = 24;
             this.barThemPPMo.ImageOptions.LargeImage = global::PathoSoft.Properties.Resources.surgery;
             this.barThemPPMo.Name = "barThemPPMo";
+            this.barThemPPMo.Tag = typeof(frm_ThemPPMo);
             this.barThemPPMo.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.barThemPPMo_ItemClick);
             // 
             // barADDSaler
@@ -471,6 +498,7 @@ namespace PathoSoft
             this.barADDSaler.Caption = "Thên NV Sale";
             this.barADDSaler.Id = 26;
             this.barADDSaler.Name = "barADDSaler";
+            this.barADDSaler.Tag = typeof(frm_ThemNVSale);
             this.barADDSaler.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.barADDSaler_ItemClick);
             // 
             // bar_HC_DMHoaChat_VatTu
@@ -479,6 +507,7 @@ namespace PathoSoft
             this.bar_HC_DMHoaChat_VatTu.Id = 27;
             this.bar_HC_DMHoaChat_VatTu.ImageOptions.LargeImage = global::PathoSoft.Properties.Resources._60168_catalog_icon;
             this.bar_HC_DMHoaChat_VatTu.Name = "bar_HC_DMHoaChat_VatTu";
+            this.bar_HC_DMHoaChat_VatTu.Tag = typeof(frmHC_DanhMucHangHoa);
             this.bar_HC_DMHoaChat_VatTu.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.barDMHoaChat_VatTu_ItemClick);
             // 
             // bar_HC_DVT
@@ -487,6 +516,7 @@ namespace PathoSoft
             this.bar_HC_DVT.Id = 28;
             this.bar_HC_DVT.ImageOptions.Image = global::PathoSoft.Properties.Resources.Gartoon_Team_Gartoon_Apps_Gnome_tetravex_512;
             this.bar_HC_DVT.Name = "bar_HC_DVT";
+            this.bar_HC_DVT.Tag = typeof(frm_HC_DanhMucDonViTinh);
             this.bar_HC_DVT.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.barDVT_ItemClick);
             // 
             // bar_HC_TyLeQuyDoi
@@ -504,6 +534,7 @@ namespace PathoSoft
             this.bar_HC_NCC.Id = 30;
             this.bar_HC_NCC.ImageOptions.Image = global::PathoSoft.Properties.Resources.ux_1055666;
             this.bar_HC_NCC.Name = "bar_HC_NCC";
+            this.bar_HC_NCC.Tag = typeof(frm_HC_DanhMucNCC);
             this.bar_HC_NCC.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.barNCC_ItemClick);
             // 
             // bbi_HC_NhapKho
@@ -512,6 +543,7 @@ namespace PathoSoft
             this.bbi_HC_NhapKho.Id = 31;
             this.bbi_HC_NhapKho.ImageOptions.LargeImage = global::PathoSoft.Properties.Resources.Browser_icon;
             this.bbi_HC_NhapKho.Name = "bbi_HC_NhapKho";
+            this.bbi_HC_NhapKho.Tag = typeof(frm_HC_NhapKho);
             this.bbi_HC_NhapKho.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.bbiNhapKho_ItemClick);
             // 
             // bbi_HC_XuatKho
@@ -520,6 +552,7 @@ namespace PathoSoft
             this.bbi_HC_XuatKho.Id = 32;
             this.bbi_HC_XuatKho.ImageOptions.LargeImage = global::PathoSoft.Properties.Resources.Bookshelf_icon;
             this.bbi_HC_XuatKho.Name = "bbi_HC_XuatKho";
+            this.bbi_HC_XuatKho.Tag = typeof(frm_HC_XuatKho);
             this.bbi_HC_XuatKho.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.bbiXuatKho_ItemClick);
             // 
             // bbi_HC_ThanhToan
@@ -617,6 +650,7 @@ namespace PathoSoft
             this.barNguoiDung.Id = 47;
             this.barNguoiDung.ImageOptions.LargeImage = global::PathoSoft.Properties.Resources.user;
             this.barNguoiDung.Name = "barNguoiDung";
+            this.barNguoiDung.Tag = typeof(frmUser);
             this.barNguoiDung.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.barButtonItem1_ItemClick);
             // 
             // barNhanVienGPB
@@ -640,6 +674,7 @@ namespace PathoSoft
             this.barDangXuat.Name = "barDangXuat";
             this.barDangXuat.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.barDangXuat_ItemClick);
             this.btnMatKhau1.Name = "btnMatKhau1";
+            this.btnMatKhau1.Tag = typeof(frmDoiMatKhau);
             this.btnMatKhau1.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.btnMatKhau_ItemClick);
             // 
             // barMayIn
@@ -648,11 +683,12 @@ namespace PathoSoft
             this.barMayIn.Id = 49;
             this.barMayIn.ImageOptions.LargeImage = global::PathoSoft.Properties.Resources.printer;
             this.barMayIn.Name = "barMayIn";
+            this.barMayIn.Tag = typeof(frm_MayIn);
             this.barMayIn.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.frmMayIn_ItemClick);
             // 
             // barCauHinhKetNoiHIS
             // 
-            this.barCauHinhKetNoiHIS.Caption = "Kết nối HIS";
+            this.barCauHinhKetNoiHIS.Caption = "Kết nối HIS / GPB";
             this.barCauHinhKetNoiHIS.Id = 118;
             this.barCauHinhKetNoiHIS.Name = "barCauHinhKetNoiHIS";
             this.barCauHinhKetNoiHIS.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.barCauHinhKetNoiHIS_ItemClick);
@@ -688,11 +724,18 @@ namespace PathoSoft
             // 
             // barXemLog2
             // 
+            // barXemLogKySo
+            this.barXemLogKySo.Caption = "Log ký số";
+            this.barXemLogKySo.Id = 131;
+            this.barXemLogKySo.Name = "barXemLogKySo";
+            this.barXemLogKySo.Tag = "frmXemLogKySo";
+            this.barXemLogKySo.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.barXemLogKySo_ItemClick);
             this.barXemLog2.Caption = "Xem log";
             this.barXemLog2.Id = 52;
             this.barXemLog2.ImageOptions.Image = ((System.Drawing.Image)(resources.GetObject("barXemLog2.ImageOptions.Image")));
             this.barXemLog2.ImageOptions.LargeImage = ((System.Drawing.Image)(resources.GetObject("barXemLog2.ImageOptions.LargeImage")));
             this.barXemLog2.Name = "barXemLog2";
+            this.barXemLog2.Tag = typeof(LogHistoryForm);
             this.barXemLog2.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.barXemLog_ItemClick);
             // 
             // bbiBCTTSuDung
@@ -731,6 +774,7 @@ namespace PathoSoft
             this.bar_HC_PhieuDeXuat.Id = 57;
             this.bar_HC_PhieuDeXuat.ImageOptions.LargeImage = global::PathoSoft.Properties.Resources.Document_icon;
             this.bar_HC_PhieuDeXuat.Name = "bar_HC_PhieuDeXuat";
+            this.bar_HC_PhieuDeXuat.Tag = typeof(frm_HC_PhieuDeXuat);
             this.bar_HC_PhieuDeXuat.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.bar_HC_PhieuDeXuat_ItemClick);
             // 
             // bbt_HC_PhieuDatHang
@@ -739,6 +783,7 @@ namespace PathoSoft
             this.bbt_HC_PhieuDatHang.Id = 58;
             this.bbt_HC_PhieuDatHang.ImageOptions.LargeImage = global::PathoSoft.Properties.Resources.Clipboard_icon;
             this.bbt_HC_PhieuDatHang.Name = "bbt_HC_PhieuDatHang";
+            this.bbt_HC_PhieuDatHang.Tag = typeof(frm_HC_PhieuDatHang);
             this.bbt_HC_PhieuDatHang.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.bbtPhieuDatHang_ItemClick);
             // 
             // bar_HC_HeSoQuyChuan
@@ -764,6 +809,7 @@ namespace PathoSoft
             this.bbiChupHinhV2.ImageOptions.Image = global::PathoSoft.Properties.Resources._3213278_computer_creative_media_photo_icon;
             this.bbiChupHinhV2.ImageOptions.LargeImage = global::PathoSoft.Properties.Resources._3213278_computer_creative_media_photo_icon;
             this.bbiChupHinhV2.Name = "bbiChupHinhV2";
+            this.bbiChupHinhV2.Tag = typeof(frmChupHinh_DSV2);
             this.bbiChupHinhV2.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.bbiChupHinhV2_ItemClick);
             // 
             // barScanKQ
@@ -771,6 +817,7 @@ namespace PathoSoft
             this.barScanKQ.Caption = "ScanKQ";
             this.barScanKQ.Id = 62;
             this.barScanKQ.Name = "barScanKQ";
+            this.barScanKQ.Tag = typeof(frmScanfileKQ);
             this.barScanKQ.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.barScanKQ_ItemClick);
             // 
             // barToupCam
@@ -780,6 +827,7 @@ namespace PathoSoft
             this.barToupCam.ImageOptions.Image = global::PathoSoft.Properties.Resources.capture_8428546;
             this.barToupCam.ImageOptions.LargeImage = global::PathoSoft.Properties.Resources.capture_8428546;
             this.barToupCam.Name = "barToupCam";
+            this.barToupCam.Tag = typeof(FrmChupHinhToupCam);
             this.barToupCam.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.barToupCam_ItemClick);
             // 
             // barTheodoiLam
@@ -788,6 +836,7 @@ namespace PathoSoft
             this.barTheodoiLam.Id = 64;
             this.barTheodoiLam.ImageOptions.LargeImage = global::PathoSoft.Properties.Resources._3213271_business_clip_board_data_medical_report_icon;
             this.barTheodoiLam.Name = "barTheodoiLam";
+            this.barTheodoiLam.Tag = typeof(frmTheoDoiLame);
             this.barTheodoiLam.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.barTheodoiLam_ItemClick);
             // 
             // barSettingTGTKQ
@@ -797,6 +846,7 @@ namespace PathoSoft
             this.barSettingTGTKQ.ImageOptions.Image = ((System.Drawing.Image)(resources.GetObject("barSettingTGTKQ.ImageOptions.Image")));
             this.barSettingTGTKQ.ImageOptions.LargeImage = ((System.Drawing.Image)(resources.GetObject("barSettingTGTKQ.ImageOptions.LargeImage")));
             this.barSettingTGTKQ.Name = "barSettingTGTKQ";
+            this.barSettingTGTKQ.Tag = typeof(frm_Setting_ThoiGianTraKQ);
             this.barSettingTGTKQ.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.barSettingTGTKQ_ItemClick);
             // 
             // barThemSaler
@@ -804,6 +854,7 @@ namespace PathoSoft
             this.barThemSaler.Caption = "Thêm Saler";
             this.barThemSaler.Id = 66;
             this.barThemSaler.Name = "barThemSaler";
+            this.barThemSaler.Tag = typeof(frm_ThemNVSale);
             this.barThemSaler.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.barADDSaler_ItemClick);
             // 
             // bbi_HC_XemTon
@@ -812,6 +863,7 @@ namespace PathoSoft
             this.bbi_HC_XemTon.Id = 67;
             this.bbi_HC_XemTon.ImageOptions.LargeImage = global::PathoSoft.Properties.Resources.expense;
             this.bbi_HC_XemTon.Name = "bbi_HC_XemTon";
+            this.bbi_HC_XemTon.Tag = typeof(frm_HC_XemTonKho);
             this.bbi_HC_XemTon.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.bbiXemTon_ItemClick);
             // 
             // barButtonItem6
@@ -833,6 +885,7 @@ namespace PathoSoft
             this.bbiTech_1_MoTaDaiThe.ImageOptions.Image = global::PathoSoft.Properties.Resources.scientific;
             this.bbiTech_1_MoTaDaiThe.ImageOptions.LargeImage = global::PathoSoft.Properties.Resources.scientific;
             this.bbiTech_1_MoTaDaiThe.Name = "bbiTech_1_MoTaDaiThe";
+            this.bbiTech_1_MoTaDaiThe.Tag = typeof(frmTech_1_MoTaDaiThe);
             this.bbiTech_1_MoTaDaiThe.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.bbiTech_1_MoTaDaiThe_ItemClick);
             // 
             // barButtonItem9
@@ -859,6 +912,7 @@ namespace PathoSoft
             this.bbiTech_2_XuLyMo.Id = 74;
             this.bbiTech_2_XuLyMo.ImageOptions.LargeImage = global::PathoSoft.Properties.Resources.cells;
             this.bbiTech_2_XuLyMo.Name = "bbiTech_2_XuLyMo";
+            this.bbiTech_2_XuLyMo.Tag = typeof(frmTech_2_XuLyMo);
             this.bbiTech_2_XuLyMo.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.Tech_2_XuLyMo_ItemClick);
             // 
             // bbiTech_3_DucMau
@@ -867,6 +921,7 @@ namespace PathoSoft
             this.bbiTech_3_DucMau.Id = 75;
             this.bbiTech_3_DucMau.ImageOptions.LargeImage = global::PathoSoft.Properties.Resources.innovation;
             this.bbiTech_3_DucMau.Name = "bbiTech_3_DucMau";
+            this.bbiTech_3_DucMau.Tag = typeof(frmTech_3_DucMau);
             this.bbiTech_3_DucMau.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.bbiTech_3_DucMau_ItemClick);
             // 
             // bbiTech_5_Nhuom
@@ -875,6 +930,7 @@ namespace PathoSoft
             this.bbiTech_5_Nhuom.Id = 76;
             this.bbiTech_5_Nhuom.ImageOptions.LargeImage = global::PathoSoft.Properties.Resources.petri_dish;
             this.bbiTech_5_Nhuom.Name = "bbiTech_5_Nhuom";
+            this.bbiTech_5_Nhuom.Tag = typeof(frmTech_5_Nhuom);
             this.bbiTech_5_Nhuom.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.bbiTech_5_Nhuom_ItemClick);
             // 
             // bbiTech_4_CatLoc
@@ -883,6 +939,7 @@ namespace PathoSoft
             this.bbiTech_4_CatLoc.Id = 77;
             this.bbiTech_4_CatLoc.ImageOptions.LargeImage = global::PathoSoft.Properties.Resources.surgery;
             this.bbiTech_4_CatLoc.Name = "bbiTech_4_CatLoc";
+            this.bbiTech_4_CatLoc.Tag = typeof(frmTech_4_CatLoc);
             this.bbiTech_4_CatLoc.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.bbiTech_4_CatLoc_ItemClick);
             // 
             // barButtonItem17
@@ -985,16 +1042,18 @@ namespace PathoSoft
             // 
             // barLoaiDichVu
             // 
-            this.barLoaiDichVu.Caption = "Loại dịch vụ / Format STB";
+            this.barLoaiDichVu.Caption = "Loại dịch vụ / Số tiêu bản V2";
             this.barLoaiDichVu.Id = 120;
             this.barLoaiDichVu.Name = "barLoaiDichVu";
+            this.barLoaiDichVu.Tag = typeof(frmLoaiDichVuV2);
             this.barLoaiDichVu.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.barLoaiDichVu_ItemClick);
             // 
             // barPhanLoaiDichVu
             // 
-            this.barPhanLoaiDichVu.Caption = "Phân loại dịch vụ";
+            this.barPhanLoaiDichVu.Caption = "Dịch vụ tại khoa GPB (V2)";
             this.barPhanLoaiDichVu.Id = 121;
             this.barPhanLoaiDichVu.Name = "barPhanLoaiDichVu";
+            this.barPhanLoaiDichVu.Tag = typeof(frmDichVuConV2);
             this.barPhanLoaiDichVu.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.barPhanLoaiDichVu_ItemClick);
             // 
             // barSoMax
@@ -1002,6 +1061,7 @@ namespace PathoSoft
             this.barSoMax.Caption = "Số tiêu bản tối đa";
             this.barSoMax.Id = 122;
             this.barSoMax.Name = "barSoMax";
+            this.barSoMax.Tag = typeof(frmSoMax);
             this.barSoMax.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.barSoMax_ItemClick);
             // 
             // barNoiThucHien
@@ -1025,6 +1085,7 @@ namespace PathoSoft
             this.bbiBCNVSale.ImageOptions.Image = global::PathoSoft.Properties.Resources.Bank_Search_Money_icon;
             this.bbiBCNVSale.ImageOptions.LargeImage = global::PathoSoft.Properties.Resources.Bank_Search_Money_icon;
             this.bbiBCNVSale.Name = "bbiBCNVSale";
+            this.bbiBCNVSale.Tag = typeof(frmBaoCaoTheoNVSaley);
             this.bbiBCNVSale.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.bbiBCNVSale_ItemClick);
             // 
             // bar_HC_DM_NSX
@@ -1032,6 +1093,7 @@ namespace PathoSoft
             this.bar_HC_DM_NSX.Caption = "Danh mục nhà sản xuất";
             this.bar_HC_DM_NSX.Id = 96;
             this.bar_HC_DM_NSX.Name = "bar_HC_DM_NSX";
+            this.bar_HC_DM_NSX.Tag = typeof(frm_HC_DanhMucNSX);
             this.bar_HC_DM_NSX.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.barDM_NSX_ItemClick);
             // 
             // btnPhanQuyen
@@ -1075,6 +1137,7 @@ namespace PathoSoft
             this.barDashboardLab.Caption = "Dashboard LAB";
             this.barDashboardLab.Id = 116;
             this.barDashboardLab.Name = "barDashboardLab";
+            this.barDashboardLab.Tag = typeof(frmDashboardLab);
             this.barDashboardLab.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.barDashboardLab_ItemClick);
             // 
             // barTimKiemKetQua
@@ -1082,6 +1145,7 @@ namespace PathoSoft
             this.barTimKiemKetQua.Caption = "Tìm kiếm KQ / tiếp nhận";
             this.barTimKiemKetQua.Id = 117;
             this.barTimKiemKetQua.Name = "barTimKiemKetQua";
+            this.barTimKiemKetQua.Tag = typeof(frmTimKiemKQTiepNhan);
             this.barTimKiemKetQua.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.barTimKiemKetQua_ItemClick);
             // 
             // CatQLKetQua
@@ -1383,6 +1447,7 @@ namespace PathoSoft
             // groupDuLieu
             // 
             this.groupDuLieu.ItemLinks.Add(this.barXemLog2);
+            this.groupDuLieu.ItemLinks.Add(this.barXemLogKySo);
             this.groupDuLieu.Name = "groupDuLieu";
             this.groupDuLieu.Text = "Dữ liệu";
             // 
@@ -1472,6 +1537,16 @@ namespace PathoSoft
             this.colSummarySoMax.FillWeight = 24F;
             this.colSummarySoMax.HeaderText = "Số max";
             this.colSummarySoMax.ReadOnly = true;
+            //
+            // mdiDocumentManager / mdiTabbedView
+            //
+            this.mdiDocumentManager.MdiParent = this;
+            this.mdiDocumentManager.MenuManager = this.ribbonControl1;
+            this.mdiDocumentManager.View = this.mdiTabbedView;
+            this.mdiDocumentManager.ViewCollection.AddRange(new DevExpress.XtraBars.Docking2010.Views.BaseView[] {
+                this.mdiTabbedView});
+            this.mdiTabbedView.DocumentProperties.AllowFloat = false;
+            this.mdiTabbedView.DocumentProperties.AllowClose = true;
             // 
             // frmFromMain
             // 
@@ -1487,6 +1562,9 @@ namespace PathoSoft
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.frmFromMain_FormClosing);
             this.FormClosed += new System.Windows.Forms.FormClosedEventHandler(this.frmFromMain_FormClosed);
             this.Load += new System.EventHandler(this.frmFromMain_Load);
+            this.MdiChildActivate += new System.EventHandler(this.frmFromMain_MdiChildActivate);
+            ((System.ComponentModel.ISupportInitialize)(this.mdiTabbedView)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.mdiDocumentManager)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.ribbonControl1)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.grbSoMax)).EndInit();
             this.grbSoMax.ResumeLayout(false);
@@ -1498,6 +1576,8 @@ namespace PathoSoft
 
         #endregion
 
+        private DevExpress.XtraBars.Docking2010.DocumentManager mdiDocumentManager;
+        private DevExpress.XtraBars.Docking2010.Views.Tabbed.TabbedView mdiTabbedView;
         private DevExpress.XtraBars.Ribbon.RibbonControl ribbonControl1;
         private DevExpress.XtraBars.Ribbon.RibbonPage PageNhapKQ;
         private DevExpress.XtraBars.Ribbon.RibbonPage PageBC_KQ_GPB;
@@ -1572,6 +1652,7 @@ namespace PathoSoft
         private DevExpress.XtraBars.BarButtonItem barButtonItem23;
         private DevExpress.XtraBars.Ribbon.RibbonPageGroup groupDuLieu;
         private DevExpress.XtraBars.BarButtonItem barXemLog2;
+        private DevExpress.XtraBars.BarButtonItem barXemLogKySo;
         private DevExpress.XtraBars.BarButtonItem bbiBCTTSuDung;
         private DevExpress.XtraBars.BarButtonItem bbi_HC_KiemKe;
         private DevExpress.XtraBars.BarButtonItem bbi_HC_TheKho;

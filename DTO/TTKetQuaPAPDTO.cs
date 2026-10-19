@@ -1,3 +1,8 @@
+﻿// File: DTO/TTKetQuaPAPDTO.cs
+// Version: v2026.10.18.4
+// Updated: 2026-10-18
+// Changes: Carry the internal note saved in GPB_NHANMAU with the receiving/result transaction.
+
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -6,6 +11,9 @@ namespace DTO
 {
     public class TTKetQuaPAPDTO
     {
+        // Null keeps the existing note; empty text clears it when explicitly saved.
+        public string GhiChuNoiBo { get; set; }
+
         string _SoTBan;
         public string SoTBan
         {

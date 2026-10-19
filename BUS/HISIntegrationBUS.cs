@@ -1,7 +1,7 @@
 ﻿// File: BUS/HISIntegrationBUS.cs
-// Version: v2026.10.10.9
-// Updated: 2026-10-10
-// Changes: Skip individual signature conversion/storage failures, continue every remaining doctor and sync doctors with a null failed-image path.
+// Version: v2026.10.16.32
+// Updated: 2026-10-16
+// Changes: Map optional HIS SoPhieuYeuCau as text without changing existing required columns or result workflows.
 
 using System;
 using System.Collections.Generic;
@@ -101,6 +101,8 @@ namespace BUS
                     "SoHoSo", "SoBN", "MaNguoiBenh", "SoBenhNhan"));
                 target["SoNhapVien"] = ToText(GetValue(source,
                     "SoNhapVien", "MaVaoVien", "MaTiepNhan"));
+                // Keep the HIS request number as text, independently of patient/admission IDs.
+                target["SoPhieuYeuCau"] = ToText(GetValue(source, "SoPhieuYeuCau"));
                 target["dvucode"] = maDichVu;
                 target["TenDVu"] = tenDichVu;
                 target["TenDV_Short"] = tenDichVu;
@@ -201,27 +203,7 @@ namespace BUS
                 hisConnection);
         }
 
-        public static bool KiemTraThongTinXoaKetQuaHIS(
-            string soTieuBan, int lanKetQua, SqlConnection localConnection,
-            out long idChiTietChiDinh, out string maBacSiKetLuan)
-        {
-            idChiTietChiDinh = 0;
-            maBacSiKetLuan = string.Empty;
-            if (string.IsNullOrWhiteSpace(soTieuBan))
-                throw new ArgumentException("Chưa có số tiêu bản để xóa kết quả.");
-
-            long? id = HISIntegrationDAO.GetIDChiTietChiDinh(soTieuBan, localConnection);
-            if (!id.HasValue || id.Value <= 0)
-                return false; // Hồ sơ tạo nội bộ không cần đồng bộ HIS.
-
-            RequireHisId(id.Value);
-            idChiTietChiDinh = id.Value;
-            maBacSiKetLuan = HISIntegrationDAO.GetMaBacSiKetLuan(
-                soTieuBan, lanKetQua, localConnection);
-            RequirePositiveInt(maBacSiKetLuan, "MaBacSiKetLuan");
-            return true;
-        }
-
+        // Required by digital-signature cancellation to withdraw the completed HIS status.
         public static void XoaKetQua(
             long idChiTietChiDinh, string maBacSiKetLuan,
             SqlConnection hisConnection)
@@ -509,6 +491,7 @@ namespace BUS
             AddColumn<string>(table, "sohs");
             AddColumn<string>(table, "sobn");
             AddColumn<string>(table, "SoNhapVien");
+            AddColumn<string>(table, "SoPhieuYeuCau");
             AddColumn<string>(table, "dvucode");
             AddColumn<string>(table, "TenDVu");
             AddColumn<string>(table, "TenDV_Short");

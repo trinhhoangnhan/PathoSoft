@@ -1,4 +1,6 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
+<!-- File: DTO/DTO.csproj | Version: v2026.10.18.11 | Changes: compile menu/form/action synchronization components. -->
+
 <Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <PropertyGroup>
     <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
@@ -57,6 +59,10 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="PhanQuyen\MenuSynchronizationDto.cs" />
+    <Compile Include="NhatKyKySoDTO.cs" />
+    <Compile Include="NhanMauBoSungDTO.cs" />
+    <Compile Include="DichVuConV2DTO.cs" />
     <Compile Include="BienLaiDto.cs" />
     <Compile Include="DigitalSignatureDTO.cs" />
     <Compile Include="ImageStorageSettingDTO.cs" />

@@ -1,4 +1,9 @@
-﻿using System;
+﻿// File: PathoSoft/08.0.CauHinh/frm_ThemDVu.cs
+// Version: v2026.10.18.1
+// Updated: 2026-10-18
+// Changes: Explain preservation of root service keys and department child settings during HIS synchronization.
+
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -8,6 +13,7 @@ using System.Windows.Forms;
 using DevExpress.XtraEditors;
 using BUS;
 using DevExpress.XtraGrid.Views.Grid;
+using DevExpress.XtraEditors.Controls;
 using System.Data.SqlClient;
 using System.Diagnostics;
 using DTO;
@@ -26,7 +32,7 @@ namespace PathoSoft
             if (XtraMessageBox.Show(
                     "Đồng bộ danh mục dịch vụ từ HIS?\r\n" +
                     "Chỉ dữ liệu có trạng thái \"Đang sử dụng\" được đồng bộ.\r\n" +
-                    "Dịch vụ chưa có giá sẽ được tạo giá 0 cho đối tác 100.",
+                    "Giữ nguyên mã dịch vụ và các cấu hình dịch vụ con GPB đã khai báo.",
                     "Xác nhận", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
                 return;
 
@@ -80,12 +86,67 @@ namespace PathoSoft
             grdDSDV.DataSource = GetThongTinSearchBUS.GetDMDichVu(conpk);
             comDDCoDinh.Properties.DataSource = GetThongTinSearchBUS.GetMDDungDichCD(conpk);
             comLoaiDvu.Properties.DataSource = GetThongTinSearchBUS.GetAllLoai(conpk);
+            comNoiThucHienMacDinh.Properties.DataSource = DanhMucTiepNhanBUS.GetDanhSach(
+                LoaiDanhMucTiepNhan.NoiThucHien, false, conpk);
+            comKichThuocMauMacDinh.Properties.DataSource = DanhMucTiepNhanBUS.GetDanhSach(
+                LoaiDanhMucTiepNhan.KichThuocMau, false, conpk);
+            LoadHoaChatNhuomMacDinh();
+
+            // Tạo mới phải xóa lựa chọn cũ, tránh sao chép mặc định từ dịch vụ trước.
+            dr = null;
+            txtTenDvuShort.Text = string.Empty;
+            comDDCoDinh.EditValue = null;
+            comLoaiDvu.EditValue = null;
+            comNoiThucHienMacDinh.EditValue = null;
+            comKichThuocMauMacDinh.EditValue = null;
+            comHoaChatNhuomMacDinh.SetEditValue(string.Empty);
 
             txtMaDV.Text = "";
             txtTenDVu.Text = "";
             lblFlatDaCo.Text = "0";
         }
 
+
+        private void LoadHoaChatNhuomMacDinh()
+        {
+            using (var command = new SqlCommand("USP_LayDanhSachMarker", conpk))
+            using (var adapter = new SqlDataAdapter(command))
+            {
+                command.CommandType = CommandType.StoredProcedure;
+                command.Parameters.Add("@TinhTrang", SqlDbType.Int).Value = 0;
+                var table = new DataTable();
+                adapter.Fill(table);
+                comHoaChatNhuomMacDinh.Properties.Items.Clear();
+                foreach (DataRow row in table.Rows)
+                {
+                    string text = string.Format("{0} - {1}", row["IDMarker"], row["TenMarker"]);
+                    comHoaChatNhuomMacDinh.Properties.Items.Add(
+                        new CheckedListBoxItem(row["IDMarker"], text));
+                }
+            }
+        }
+
+        private string GetHoaChatNhuomMacDinh()
+        {
+            var ids = new List<string>();
+            foreach (CheckedListBoxItem item in comHoaChatNhuomMacDinh.Properties.Items)
+                if (item.CheckState == CheckState.Checked && item.Value != null)
+                    ids.Add(Convert.ToString(item.Value));
+            return string.Join(",", ids);
+        }
+
+        private void AddThamSoMacDinhDichVu(SqlCommand command)
+        {
+            int noiThucHien = Uit.it_Parse.ToInteger(comNoiThucHienMacDinh.EditValue);
+            command.Parameters.Add("@IDNoiThucHien", SqlDbType.Int).Value =
+                noiThucHien > 0 ? (object)noiThucHien : DBNull.Value;
+            int kichThuocMau = Uit.it_Parse.ToInteger(comKichThuocMauMacDinh.EditValue);
+            command.Parameters.Add("@IDKichThuocMauMacDinh", SqlDbType.Int).Value =
+                kichThuocMau > 0 ? (object)kichThuocMau : DBNull.Value;
+            string markerIds = GetHoaChatNhuomMacDinh();
+            command.Parameters.Add("@IDMarkerMacDinh", SqlDbType.NVarChar, 500).Value =
+                string.IsNullOrWhiteSpace(markerIds) ? (object)DBNull.Value : markerIds;
+        }
 
         private bool CheckPreSave()
         {
@@ -117,6 +178,12 @@ namespace PathoSoft
                 return false;
             }
 
+            if (GetHoaChatNhuomMacDinh().Length > 500)
+            {
+                XtraMessageBox.Show("Danh sách hóa chất nhuộm mặc định vượt quá 500 ký tự.");
+                return false;
+            }
+
             return RsCheck;
         }
 
@@ -140,13 +207,19 @@ namespace PathoSoft
                                 + "\n           ,TenDVu                 "
                                 + "\n           ,TenDV_Short            "
                                 + "\n           ,IDLoaiDVu              "
-                                + "\n           ,IDDDCoDinh )           "          
+                                + "\n           ,IDDDCoDinh              "
+                                + "\n           ,IDNoiThucHien           "
+                                + "\n           ,IDMarkerMacDinh          "
+                                + "\n           ,IDKichThuocMauMacDinh )  "          
                                 + "\n     VALUES                        "
                                 + "\n           (@DVuCode               "
                                 + "\n           ,@TenDVu                "
                                 + "\n           ,@TenDV_Short           "
                                 + "\n           ,@IDLoaiDVu             "
-                                + "\n           ,@IDDDCoDinh          ) ";
+                                + "\n           ,@IDDDCoDinh             "
+                                + "\n           ,@IDNoiThucHien          "
+                                + "\n           ,@IDMarkerMacDinh         "
+                                + "\n           ,@IDKichThuocMauMacDinh ) ";
 
                     using (SqlCommand cmd = new SqlCommand(sql, conpk))
                     {
@@ -170,6 +243,7 @@ namespace PathoSoft
                         cmd.Parameters.Add(TenDV_Short_Param);
                         cmd.Parameters.Add(DDCoDinh_Param);
                         cmd.Parameters.Add(IDLoaiDVu_Param);
+                        AddThamSoMacDinhDichVu(cmd);
 
                         var results = cmd.ExecuteNonQuery();
 
@@ -261,6 +335,7 @@ namespace PathoSoft
 
         private void simSA_Click(object sender, EventArgs e)
         {
+            if (!CheckPreSave()) return;
             if (dr != null)
             {
                 try
@@ -275,6 +350,9 @@ namespace PathoSoft
                                      + "\n   SET [TenDVu]       = @TenDVu         "
                                      + "\n   , [TenDV_Short]    = @TenDV_Short   "
                                      + "\n   , [IDDDCoDinh]     = @IDDDCoDinh   "
+                                     + "\n   , [IDNoiThucHien]  = @IDNoiThucHien "
+                                     + "\n   , [IDMarkerMacDinh] = @IDMarkerMacDinh "
+                                     + "\n   , [IDKichThuocMauMacDinh] = @IDKichThuocMauMacDinh "
                                      + "\n   , [IDLoaiDVu]      = @IDLoaiDVu     "
                                      + "\n WHERE [DVuCode]      = @DVuCode       ";
 
@@ -301,6 +379,7 @@ namespace PathoSoft
                             cmd.Parameters.Add(TenDV_Short_Param);
                             cmd.Parameters.Add(DDCoDinh_Param);
                             cmd.Parameters.Add(IDLoaiDVu_Param);
+                            AddThamSoMacDinhDichVu(cmd);
 
                             var results = cmd.ExecuteNonQuery();
 
@@ -370,6 +449,13 @@ namespace PathoSoft
                 txtTenDvuShort.Text = dr["TenDVu"].ToString();
                 comDDCoDinh.EditValue = Uit.it_Parse.ToInteger(dr["IDDDCoDinh"].ToString());
                 comLoaiDvu.EditValue = Uit.it_Parse.ToInteger(dr["IDLoaiDVu"].ToString());
+                comNoiThucHienMacDinh.EditValue = dr["IDNoiThucHien"] == DBNull.Value
+                    ? null : dr["IDNoiThucHien"];
+                comKichThuocMauMacDinh.EditValue = dr["IDKichThuocMauMacDinh"] == DBNull.Value
+                    ? null : dr["IDKichThuocMauMacDinh"];
+                comHoaChatNhuomMacDinh.SetEditValue(string.Join(", ", Array.ConvertAll(
+                    Convert.ToString(dr["IDMarkerMacDinh"]).Split(
+                        new[] { ',' }, StringSplitOptions.RemoveEmptyEntries), id => id.Trim())));
                 lblFlatDaCo.Text = "1";
             }
             else

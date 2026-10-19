@@ -1,3 +1,8 @@
+﻿// File: PathoSoft/09.0.Phan_Quyen/FrmFunctionAction.cs
+// Version: v2026.10.18.14
+// Updated: 2026-10-18
+// Changes: Pair the SearchLookUpEdit handler with the canonical Designer and ignore editor events during initialization.
+
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -17,15 +22,19 @@ namespace PathoSoft
         private readonly FormActionScanner _scanner;
         private List<SoftwareFunctionDto> _functions;
         private BindingList<FunctionActionDto> _actions;
+        private bool _loadingFunctions;
 
         public FrmFunctionAction()
         {
+            // Designer may raise editor events before services and binding lists are ready.
+            _loadingFunctions = true;
             InitializeComponent();
             _actionBus = new FunctionActionBus();
             _functionBus = new SoftwareFunctionBus();
             _scanner = new FormActionScanner();
             _functions = new List<SoftwareFunctionDto>();
             _actions = new BindingList<FunctionActionDto>();
+            _loadingFunctions = false;
         }
 
         private void FrmFunctionAction_Load(object sender, EventArgs e)
@@ -33,8 +42,9 @@ namespace PathoSoft
             LoadFunctions();
         }
 
-        private void cboFunction_SelectedIndexChanged(object sender, EventArgs e)
+        private void cboFunction_EditValueChanged(object sender, EventArgs e)
         {
+            if (_loadingFunctions) return;
             ScanSelectedFormActions();
         }
 
@@ -55,6 +65,7 @@ namespace PathoSoft
 
         private void LoadFunctions()
         {
+            _loadingFunctions = true;
             try
             {
                 _functions = _functionBus.GetAllFunctions()
@@ -62,30 +73,42 @@ namespace PathoSoft
                     .OrderBy(x => x.FunctionName)
                     .ToList();
 
-                cboFunction.DataSource = _functions;
-                cboFunction.DisplayMember = "FunctionName";
-                cboFunction.ValueMember = "FunctionID";
+                cboFunction.Properties.DataSource = _functions;
+                cboFunction.EditValue = _functions.Count == 0 ? null : (object)_functions[0].FunctionID;
             }
             catch (Exception ex)
             {
+                _functions = new List<SoftwareFunctionDto>();
+                cboFunction.Properties.DataSource = _functions;
+                cboFunction.EditValue = null;
                 ShowError("Tải danh sách chức năng", ex);
             }
+            finally
+            {
+                _loadingFunctions = false;
+            }
+            ScanSelectedFormActions();
         }
 
         private SoftwareFunctionDto GetSelectedFunction()
         {
-            return cboFunction.SelectedItem as SoftwareFunctionDto;
+            int functionId;
+            if (_functions == null || !int.TryParse(Convert.ToString(cboFunction.EditValue), out functionId))
+                return null;
+
+            return _functions.FirstOrDefault(x => x.FunctionID == functionId);
         }
 
         private void ScanSelectedFormActions()
         {
             try
             {
+                // Không giữ action của form cũ nếu lựa chọn mới không có form hoặc quét bị lỗi.
+                _actions = new BindingList<FunctionActionDto>();
+                grdActions.DataSource = _actions;
                 SoftwareFunctionDto selected = GetSelectedFunction();
                 if (selected == null || string.IsNullOrWhiteSpace(selected.FormName))
                 {
-                    _actions = new BindingList<FunctionActionDto>();
-                    grdActions.DataSource = _actions;
                     return;
                 }
 
@@ -96,19 +119,8 @@ namespace PathoSoft
                     return;
                 }
 
-                List<FunctionActionDto> scanned = new List<FunctionActionDto>();
-                Form formInstance = CreateFormInstance(formType);
-                if (formInstance != null)
-                {
-                    using (formInstance)
-                    {
-                        scanned = _scanner.ScanActions(formInstance);
-                    }
-                }
-                else
-                {
-                    scanned = _scanner.ScanActions(formType);
-                }
+                // Metadata only: never start camera/HIS/GPB work from a form constructor while scanning.
+                List<FunctionActionDto> scanned = _scanner.ScanActions(formType);
 
                 List<FunctionActionDto> merged = _actionBus.MergeScannedActionsWithDb(selected.FunctionID, scanned);
                 _actions = new BindingList<FunctionActionDto>(merged);
@@ -210,29 +222,6 @@ namespace PathoSoft
             }
 
             return formType;
-        }
-
-        private Form CreateFormInstance(Type formType)
-        {
-            if (formType == null)
-            {
-                return null;
-            }
-
-            ConstructorInfo ctor = formType.GetConstructor(Type.EmptyTypes);
-            if (ctor == null)
-            {
-                return null;
-            }
-
-            try
-            {
-                return Activator.CreateInstance(formType) as Form;
-            }
-            catch
-            {
-                return null;
-            }
         }
 
         private void ShowInfo(string message)

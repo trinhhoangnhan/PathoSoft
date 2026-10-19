@@ -1,7 +1,7 @@
 ﻿// File: BUS/InsertKQBUS.cs
-// Version: v2026.10.13.3
-// Updated: 2026-10-13
-// Changes: Expose result deletion with recoverable audit, HIS withdrawal logging and restoration using the current GPB login.
+// Version: v2026.10.18.6
+// Updated: 2026-10-18
+// Changes: Synchronize KQBUS with the current DAO by removing obsolete deletion/backup/restore calls; retain the active deletion flow and PAP detail replacement.
 
 using System;
 using System.Collections.Generic;
@@ -73,45 +73,7 @@ namespace BUS
             return ok;
         }
 
-        public static Boolean DeleteResultAndResetReceiving(
-            string soTieuBan, int lanKetQua, SqlConnection conpk)
-        {
-            return InsertKQDAO.DeleteResultAndResetReceiving(soTieuBan, lanKetQua, conpk);
-        }
-
-        public static long DeleteResultWithBackup(
-            string soTieuBan, int lanKetQua, string reason, SqlConnection conpk)
-        {
-            return InsertKQDAO.DeleteResultWithBackup(
-                soTieuBan, lanKetQua, UserDTO.LoginName, reason, conpk);
-        }
-
-        public static void UpdateResultDeleteHisStatus(
-            long logId, bool success, string message, SqlConnection conpk)
-        {
-            InsertKQDAO.UpdateResultDeleteHisStatus(logId, success, message, conpk);
-        }
-
-        public static void RestoreDeletedResult(long logId, string reason, SqlConnection conpk)
-        {
-            InsertKQDAO.RestoreDeletedResult(logId, UserDTO.LoginName, reason, conpk);
-        }
-
-        public static Boolean DeleteKQ(string SoTB, SqlConnection conpk)
-        {
-            bool ok = false;
-
-            ok = InsertKQDAO.DeleteKQ(SoTB, conpk);
-            return ok;
-        }
-
-        public static Boolean DeleteKQPAP(string SoTieuBan, SqlConnection conpk)
-        {
-            bool ok = false;
-            ok = InsertKQDAO.DeleteKQPAP(SoTieuBan, conpk);
-            return ok;
-        }
-
+        // Used only to replace the selected PAP disease details during a result update.
         public static Boolean DeleteKQPAP_dtl(string SoBN, SqlConnection conpk)
         {
             bool ok = false;

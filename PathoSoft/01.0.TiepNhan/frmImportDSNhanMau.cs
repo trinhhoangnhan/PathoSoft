@@ -1,4 +1,9 @@
-﻿using BUS;
+﻿// File: PathoSoft/01.0.TiepNhan/frmImportDSNhanMau.cs
+// Version: v2026.10.18.1
+// Updated: 2026-10-18
+// Changes: Load active HIS services for import without requiring configured partner prices.
+
+using BUS;
 using DevExpress.XtraEditors;
 using DTO;
 using PathoSoft.Helpers;
@@ -90,7 +95,7 @@ namespace PathoSoft
                     connection.Open();
 
                     // Dịch vụ: lấy đúng nguồn như comDichVu của frmTiepNhan.
-                    _lookupDichVu = GetThongTinSearchBUS.GetDsDVuCoGia(idDoiTac, connection)
+                    _lookupDichVu = DichVuConV2BUS.GetDichVuGoc(idDoiTac, false, connection)
                         ?? new DataTable();
 
                     // Bác sĩ: lấy đúng nguồn như comPTV của frmTiepNhan.

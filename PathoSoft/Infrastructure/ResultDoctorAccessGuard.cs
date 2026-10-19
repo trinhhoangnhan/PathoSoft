@@ -1,3 +1,8 @@
+﻿// File: PathoSoft/Infrastructure/ResultDoctorAccessGuard.cs
+// Version: v2026.10.17.45
+// Updated: 2026-10-17
+// Changes: Add saved-reviewer membership for GPB/FNA signature actions; preserve reader/reviewer editing and the PAP default.
+
 using System;
 using System.Collections.Generic;
 using System.Data.SqlClient;
@@ -21,26 +26,43 @@ namespace PathoSoft.Infrastructure
         }
 
         public static bool IsCurrentDoctor(ResultDoctorAccessDTO result,
-            SqlConnection connection)
+            SqlConnection connection, bool includeReviewer = false)
         {
             if (result == null || !result.HasResult ||
-                string.IsNullOrWhiteSpace(result.DoctorId) ||
                 string.IsNullOrWhiteSpace(UserDTO.LoginName)) return false;
             string currentDoctor = NhanVienGPBBUS.GetIDBacSiByLoginName(
                 UserDTO.LoginName, connection);
             return !string.IsNullOrWhiteSpace(currentDoctor) &&
-                string.Equals(currentDoctor.Trim(), result.DoctorId.Trim(),
+                (string.Equals(currentDoctor.Trim(), (result.DoctorId ?? string.Empty).Trim(),
+                    StringComparison.OrdinalIgnoreCase) ||
+                 (includeReviewer && string.Equals(currentDoctor.Trim(),
+                    (result.ReviewerId ?? string.Empty).Trim(), StringComparison.OrdinalIgnoreCase)));
+        }
+
+        public static bool IsCurrentReviewer(ResultDoctorAccessDTO result,
+            SqlConnection connection)
+        {
+            if (result == null || !result.HasResult ||
+                string.IsNullOrWhiteSpace(result.ReviewerId) ||
+                string.IsNullOrWhiteSpace(UserDTO.LoginName)) return false;
+            string currentDoctor = NhanVienGPBBUS.GetIDBacSiByLoginName(
+                UserDTO.LoginName, connection);
+            return !string.IsNullOrWhiteSpace(currentDoctor) &&
+                string.Equals(currentDoctor.Trim(), result.ReviewerId.Trim(),
                     StringComparison.OrdinalIgnoreCase);
         }
 
         public static string DeniedMessage(ResultDoctorAccessDTO result,
-            bool isCurrentDoctor)
+            bool isCurrentDoctor, bool includeReviewer = false)
         {
             if (result.IsSigned)
                 return isCurrentDoctor
-                    ? "Kết quả đã ký số. Hãy hủy ký trước khi sửa hoặc xóa kết quả."
+                    ? "Kết quả đã ký số. Hãy hủy ký trước khi sửa kết quả."
                     : "Kết quả đã ký số bởi bác sĩ thực hiện khác. " +
                       "Bạn có thể tra cứu số tiêu bản, xem và in PDF đã ký; nội dung kết quả chỉ đọc.";
+            if (includeReviewer)
+                return "Tài khoản đang đăng nhập không thuộc bác sĩ đọc hoặc bác sĩ duyệt của kết quả này. " +
+                    "Bạn có thể tra cứu số tiêu bản, xem và in; nội dung kết quả chỉ đọc.";
             return "Kết quả này thuộc bác sĩ thực hiện khác với tài khoản đang đăng nhập. " +
                 "Bạn có thể tra cứu số tiêu bản, xem và in; nội dung kết quả chỉ đọc.";
         }

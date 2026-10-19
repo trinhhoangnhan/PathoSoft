@@ -1,7 +1,7 @@
 ﻿// File: PathoSoft/03.0.NhapKQ/rptKQPAP.cs
-// Version: v2026.10.13.1
-// Updated: 2026-10-13
-// Changes: Preserve logo control height and derive width from the loaded original image aspect ratio; use ZoomImage for preview, print and signed PDF.
+// Version: v2026.10.18.8
+// Updated: 2026-10-18
+// Changes: Bind the publication text to lblKetQuanLan; retain the current report layout and doctor display policy.
 
 using System;
 using System.Drawing;
@@ -17,6 +17,12 @@ namespace PathoSoft
         {
             InitializeComponent();
             ConfigureLogoSize();
+        }
+
+        public void SetPublicationNumber(long publicationNumber)
+        {
+            if (publicationNumber < 1) throw new ArgumentOutOfRangeException(nameof(publicationNumber));
+            lblKetQuanLan.Text = "Kết quả ban hành lần " + publicationNumber.ToString();
         }
 
         public void SetHeaderData(string logoPath, string headerText, bool visible)

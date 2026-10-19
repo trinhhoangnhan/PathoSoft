@@ -1,7 +1,7 @@
 ﻿// File: PathoSoft/Infrastructure/DigitalSignatureCancellation.cs
-// Version: v2026.10.13.4
-// Updated: 2026-10-13
-// Changes: Perform HIS cancellation calls outside the UI thread while retaining resumable progress and truthful HIS completion states.
+// Version: v2026.10.17.45
+// Updated: 2026-10-17
+// Changes: Require the saved reviewer for GPB/FNA cancellation before external calls; log actor/reason and preserve resumable HSM/PDF/HIS/GPB handling.
 
 using System;
 using System.Data;
@@ -48,6 +48,7 @@ namespace PathoSoft.Infrastructure
                 }
             }
             catch (SqlException) { return false; }
+            catch (UnauthorizedAccessException) { return false; }
         }
 
         public static async Task<DigitalSignatureCancellationResult> CancelAsync(string soTieuBan, string loaiKetQua,
@@ -67,6 +68,8 @@ namespace PathoSoft.Infrastructure
                 if (signed == null)
                     throw new InvalidOperationException("Không có chữ ký hợp lệ để hủy.");
             }
+            Logger.Info("Bắt đầu hủy ký số | SoTieuBan=" + soTieuBan + " | LoaiKetQua=" + loaiKetQua +
+                " | LoginName=" + UserDTO.LoginName + " | LogID=" + signed.LogID + " | Lý do=" + reason);
             bool hasHisOrder = signed.IDChiTietChiDinh.HasValue && signed.IDChiTietChiDinh.Value > 0;
             if (hasHisOrder && (!signed.IDChiDinh.HasValue || signed.IDChiDinh.Value <= 0 ||
                 signed.NguoiHuy <= 0 || string.IsNullOrWhiteSpace(signed.ArchivedPdfPath)))
@@ -229,6 +232,14 @@ namespace PathoSoft.Infrastructure
 
         private static SignedResult ReadSignedResult(string specimen, string type, SqlConnection local)
         {
+            bool requiresReviewer = string.Equals(type, "GPB", StringComparison.OrdinalIgnoreCase) ||
+                string.Equals(type, "FNA", StringComparison.OrdinalIgnoreCase);
+            ResultDoctorAccessDTO access = requiresReviewer
+                ? ResultDoctorAccessGuard.Read(specimen, type, local) : null;
+            if (requiresReviewer && !ResultDoctorAccessGuard.IsCurrentReviewer(
+                access, local))
+                throw new UnauthorizedAccessException(
+                    "Chỉ tài khoản của bác sĩ duyệt đã lưu trên kết quả mới được hủy ký số.");
             using (SqlCommand cmd = new SqlCommand("usp_GPB_CKS_Cancel_Get", local))
             {
                 cmd.CommandType = CommandType.StoredProcedure;
@@ -246,7 +257,8 @@ namespace PathoSoft.Infrastructure
                         IDChiDinh = NullableLong(reader["IDChiDinh"]),
                         IDChiTietChiDinh = NullableLong(reader["IDChiTietChiDinh"]),
                         NguoiHuy = reader["NguoiHuy"] == DBNull.Value ? 0 : Convert.ToInt32(reader["NguoiHuy"]),
-                        MaBacSiKetLuan = Convert.ToString(reader["MaBacSiKetLuan"]),
+                        MaBacSiKetLuan = requiresReviewer ? access.ReviewerId.Trim()
+                            : Convert.ToString(reader["MaBacSiKetLuan"]),
                         Stage = Convert.ToInt32(reader["CancelStage"]),
                         HsmCancelSucceeded = reader["HsmCancelSucceeded"] == DBNull.Value
                             ? (bool?)null : Convert.ToBoolean(reader["HsmCancelSucceeded"]),

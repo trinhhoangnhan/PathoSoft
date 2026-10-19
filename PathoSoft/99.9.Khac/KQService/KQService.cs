@@ -97,8 +97,6 @@ namespace PathoSoft.Services
         public Task<bool> InsertKetQuaPAP_dtlAsync(string soTieuBan, int idBenh, int idNhomBenh, SqlConnection con)
             => Task.Run(() => KQBUS.InsertKetQuaPAP_dtl(soTieuBan, idBenh, idNhomBenh, con));
 
-        public Task<bool> DeleteKQPAPAsync(string soBN, SqlConnection con)
-            => Task.Run(() => KQBUS.DeleteKQPAP(soBN, con));
 
         public Task<bool> DeleteKQPAP_dtlAsync(string soTieuBan, SqlConnection con)
             => Task.Run(() => KQBUS.DeleteKQPAP_dtl(soTieuBan, con));

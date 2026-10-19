@@ -1,7 +1,7 @@
 ﻿// File: DTO/TTXacNhanDTO.cs
-// Version: v2026.10.14.15
-// Updated: 2026-10-14
-// Changes: Add optional NguoiGuiMau and OngPhong text properties for receiving information.
+// Version: v2026.10.18.4
+// Updated: 2026-10-18
+// Changes: Carry the internal note saved in GPB_NHANMAU with the receiving/result transaction.
 
 using System;
 using System.Collections.Generic;
@@ -11,8 +11,21 @@ namespace DTO
 {
     public class TTXacNhanDTO
     {
+        // Null keeps the existing note; empty text clears it when explicitly saved.
+        public string GhiChuNoiBo { get; set; }
+
+        public int IDDichVuConV2 { get; set; }
+        public string MaDichVuConV2 { get; set; }
+        public int IDLoaiDichVuV2 { get; set; }
+
+        public string MaDaySoCapSo { get; set; }
+        public int NamCapSo { get; set; }
+        public long SoThuTuCapSo { get; set; }
+        public int IDCauHinhSTBCapSo { get; set; }
+        public string FormatSTBCapSo { get; set; }
         public long? IDChiDinh { get; set; }
         public string CodeBenhPham { get; set; }
+        public string SoPhieuYeuCau { get; set; }
 
         long? _IDChiTietChiDinh;
         public long? IDChiTietChiDinh

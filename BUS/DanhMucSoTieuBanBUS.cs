@@ -1,3 +1,8 @@
+﻿// File: BUS/DanhMucSoTieuBanBUS.cs
+// Version: v2026.10.16.32
+// Updated: 2026-10-16
+// Changes: Synchronize annual numbering BUS API, including public GetSoTieuBanDuKien, with its DAO and DTO dependencies.
+
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -54,6 +59,10 @@ namespace BUS
             if (string.IsNullOrWhiteSpace(item.FormatSTB))
                 throw new ArgumentException("Format số tiêu bản không được để trống.");
 
+            item.MaDaySo = (item.MaDaySo ?? string.Empty).Trim().ToUpperInvariant();
+            if (item.MaDaySo.Length > 50 || (item.MaDaySo.Length > 0 &&
+                !System.Text.RegularExpressions.Regex.IsMatch(item.MaDaySo, "^[A-Z0-9_]+$")))
+                throw new ArgumentException("Mã dãy số tối đa 50 ký tự, gồm chữ, số và dấu gạch dưới.");
             item.FormatSTB = item.FormatSTB.Trim().ToUpperInvariant();
             item.LengSTB = Convert.ToInt16(LayDoDaiSoChay(item.FormatSTB));
             if (item.LengSTB <= 0)
@@ -125,16 +134,34 @@ namespace BUS
         public static void SaveSoMax(SoMaxDTO item, SqlConnection connection)
         {
             if (item == null) throw new ArgumentNullException("item");
-            if (item.LoaiSo <= 0) throw new ArgumentException("Loại số không hợp lệ.");
-            if (item.Nam < 0 || item.Nam > 99) throw new ArgumentException("Năm phải có 2 chữ số.");
-            if (item.Thang < 0 || item.Thang > 12) throw new ArgumentException("Tháng phải từ 0 đến 12.");
+            if (string.IsNullOrWhiteSpace(item.MaDaySo)) throw new ArgumentException("Hãy chọn mã dãy số.");
+            item.MaDaySo = item.MaDaySo.Trim().ToUpperInvariant();
+            if (item.Nam < 1000 || item.Nam > 9999) throw new ArgumentException("Năm phải đủ 4 chữ số.");
             if (item.SoMax < 0) throw new ArgumentException("Số max không được âm.");
             DanhMucSoTieuBanDAO.SaveSoMax(item, connection);
         }
 
-        public static void DeleteSoMax(short loaiSo, SqlConnection connection)
+        public static void DeleteSoMax(string maDaySo, short nam, SqlConnection connection)
         {
-            DanhMucSoTieuBanDAO.DeleteSoMax(loaiSo, connection);
+            if (string.IsNullOrWhiteSpace(maDaySo) || nam < 1000 || nam > 9999)
+                throw new ArgumentException("Hãy chọn dãy số và năm hợp lệ.");
+            DanhMucSoTieuBanDAO.DeleteSoMax(maDaySo, nam, connection);
+        }
+
+        public static int GetNamHeThong(SqlConnection connection)
+        {
+            return DanhMucSoTieuBanDAO.GetNamHeThong(connection);
+        }
+
+        public static DataTable GetDaySo(SqlConnection connection)
+        {
+            return DanhMucSoTieuBanDAO.GetDaySo(connection);
+        }
+
+        public static DataTable GetSoTieuBanDuKien(string dichVu, int noiThucHien,
+            int kichThuocMau, SqlConnection connection)
+        {
+            return DanhMucSoTieuBanDAO.GetSoTieuBanDuKien(dichVu, noiThucHien, kichThuocMau, connection);
         }
 
         public static string TaoSoTieuBan(
@@ -150,20 +177,18 @@ namespace BUS
             if (string.IsNullOrWhiteSpace(formatSTB))
                 throw new ArgumentException("FormatSTB chưa được cấu hình.");
 
-            string result = formatSTB.Trim().ToUpperInvariant();
-            result = result.Replace("YYYY", ngay.ToString("yyyy"));
-            result = result.Replace("YY", ngay.ToString("yy"));
-            result = result.Replace("MM", ngay.ToString("MM"));
-
-            int end = result.LastIndexOf('0');
-            if (end < 0)
-                throw new ArgumentException("FormatSTB không có vùng số chạy.");
-            int start = end;
-            while (start > 0 && result[start - 1] == '0')
-                start--;
-
-            string number = soThuTu.ToString(new string('0', lengSTB));
-            return result.Substring(0, start) + number + result.Substring(end + 1);
+            string format = formatSTB.Trim().ToUpperInvariant();
+            int start = format.IndexOf('0');
+            if (start < 0) throw new ArgumentException("FormatSTB không có vùng số chạy.");
+            int end = start;
+            while (end + 1 < format.Length && format[end + 1] == '0') end++;
+            if (end - start + 1 != lengSTB || format.IndexOf('0', end + 1) >= 0)
+                throw new ArgumentException("FormatSTB phải có đúng một vùng số chạy theo LengSTB.");
+            string prefix = format.Substring(0, start);
+            string suffix = format.Substring(end + 1);
+            prefix = prefix.Replace("YYYY", ngay.ToString("yyyy")).Replace("YY", ngay.ToString("yy")).Replace("MM", ngay.ToString("MM"));
+            suffix = suffix.Replace("YYYY", ngay.ToString("yyyy")).Replace("YY", ngay.ToString("yy")).Replace("MM", ngay.ToString("MM"));
+            return prefix + soThuTu.ToString(new string('0', lengSTB)) + suffix;
         }
 
         public static int LayDoDaiSoChay(string formatSTB)

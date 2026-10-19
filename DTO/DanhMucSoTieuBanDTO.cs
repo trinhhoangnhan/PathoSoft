@@ -1,3 +1,8 @@
+﻿// File: DTO/DanhMucSoTieuBanDTO.cs
+// Version: v2026.10.16.32
+// Updated: 2026-10-16
+// Changes: Synchronize MaDaySo configuration/counter DTO contracts required by the annual numbering BUS/DAO.
+
 namespace DTO
 {
     public class LoaiDichVuDTO
@@ -15,6 +20,7 @@ namespace DTO
 
     public class CauHinhSoTieuBanDTO
     {
+        public string MaDaySo { get; set; }
         public int IDCauHinhSTB { get; set; }
         public int IDLoai { get; set; }
         public int? IDNoiThucHien { get; set; }
@@ -27,6 +33,7 @@ namespace DTO
 
     public class SoMaxDTO
     {
+        public string MaDaySo { get; set; }
         public short LoaiSo { get; set; }
         public short Nam { get; set; }
         public short Thang { get; set; }

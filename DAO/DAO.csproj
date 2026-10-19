@@ -1,4 +1,6 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
+<!-- File: DAO/DAO.csproj | Version: v2026.10.18.11 | Changes: compile menu/form/action synchronization components. -->
+
 <Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <PropertyGroup>
     <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
@@ -68,6 +70,10 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="PhanQuyen\MenuSynchronizationDao.cs" />
+    <Compile Include="NhatKyKySoDAO.cs" />
+    <Compile Include="NhanMauBoSungDAO.cs" />
+    <Compile Include="DichVuConV2DAO.cs" />
     <Compile Include="BienLaiDao.cs" />
     <Compile Include="DigitalSignatureDAO.cs" />
     <Compile Include="ImageStorageSettingDAO.cs" />

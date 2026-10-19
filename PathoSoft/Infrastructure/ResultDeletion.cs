@@ -1,7 +1,7 @@
 ﻿// File: PathoSoft/Infrastructure/ResultDeletion.cs
-// Version: v2026.10.14.10
-// Updated: 2026-10-14
-// Changes: Use the dedicated FNA delete procedure, consume trigger result sets safely and verify the physical FNA row is absent before HIS or success.
+// Version: v2026.10.17.44
+// Updated: 2026-10-17
+// Changes: Recheck saved reader/reviewer permission for GPB/FNA deletion; preserve signed-result blocking, PAP rules, stored-procedure contract and HIS flow.
 
 using System;
 using System.Data;
@@ -86,8 +86,11 @@ namespace PathoSoft.Infrastructure
                         throw new InvalidOperationException("Không còn kết quả để xóa. Hãy tải lại hồ sơ.");
                     if (state.IsSigned)
                         throw new InvalidOperationException("Kết quả đã ký số. Phải hủy ký trước khi xóa.");
-                    if (!ResultDoctorAccessGuard.IsCurrentDoctor(state, local))
-                        throw new InvalidOperationException("Bác sĩ thực hiện đã thay đổi. Hãy tải lại hồ sơ và kiểm tra quyền thao tác.");
+                    bool includeReviewer = resultType == "GPB" || resultType == "FNA";
+                    if (!ResultDoctorAccessGuard.IsCurrentDoctor(state, local, includeReviewer))
+                        throw new InvalidOperationException(includeReviewer
+                            ? "Bác sĩ đọc hoặc bác sĩ duyệt đã thay đổi. Hãy tải lại hồ sơ và kiểm tra quyền thao tác."
+                            : "Bác sĩ thực hiện đã thay đổi. Hãy tải lại hồ sơ và kiểm tra quyền thao tác.");
                     ResultOverrideService.SetAuditActor(local);
 
                     string procedure = resultType == "FNA"

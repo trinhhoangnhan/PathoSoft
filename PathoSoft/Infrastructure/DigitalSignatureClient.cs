@@ -1,7 +1,7 @@
-// File: PathoSoft/Infrastructure/DigitalSignatureClient.cs
-// Version: v2026.10.10.5
-// Updated: 2026-10-10
-// Changes: Serialize cancellation audit identifiers as JSON strings and retain the entered override reason.
+﻿// File: PathoSoft/Infrastructure/DigitalSignatureClient.cs
+// Version: v2026.10.16.27
+// Updated: 2026-10-16
+// Changes: Log redacted HTTP request bodies/results for SSO/HSM, including failed responses and detailed transport errors.
 
 using System;
 using System.Collections.Generic;
@@ -35,6 +35,8 @@ namespace PathoSoft.Infrastructure
         private string ssoCertificateError;
         private string hsmCertificateError;
         private bool hsmCertificateRejected;
+        private readonly object logSecretsSync = new object();
+        private readonly HashSet<string> logSecrets = new HashSet<string>(StringComparer.Ordinal);
         private static readonly object signatureLogSync = new object();
 
         // Một file mỗi ngày, nằm cạnh PathoSoft.exe/log. Lỗi ghi log không được làm hỏng quá trình ký.
@@ -60,8 +62,8 @@ namespace PathoSoft.Infrastructure
             }
         }
 
-        // Chỉ dùng với mã/thông điệp ngắn của API, tuyệt đối không truyền request, token hay PDF.
-        private string SafeLogText(string value)
+        // Che thông điệp ngắn/bản xem trước text; payload JSON dùng LogJsonPayload để giữ cấu trúc.
+        private string SafeLogText(string value, int maxLength = 300)
         {
             if (string.IsNullOrWhiteSpace(value)) return "(trống)";
             foreach (string marker in new[] { "password", "secret", "token", "bearer",
@@ -69,13 +71,11 @@ namespace PathoSoft.Infrastructure
                 if (value.IndexOf(marker, StringComparison.OrdinalIgnoreCase) >= 0)
                     return "[ẩn thông tin nhạy cảm]";
             string oneLine = value.Replace('\r', ' ').Replace('\n', ' ').Replace('|', '/');
-            foreach (string secret in new[] { configuration.ClientSecret,
-                configuration.SsoPassword, configuration.SystemSsoPassword,
-                configuration.SignaturePassword })
+            foreach (string secret in GetLogSecrets())
                 if (!string.IsNullOrEmpty(secret))
                     oneLine = oneLine.Replace(secret, "[ẩn]");
             oneLine = Regex.Replace(oneLine, @"[A-Za-z0-9+/=_-]{40,}", "[ẩn chuỗi dài]");
-            return oneLine.Length > 300 ? oneLine.Substring(0, 300) + "..." : oneLine;
+            return oneLine.Length > maxLength ? oneLine.Substring(0, maxLength) + "..." : oneLine;
         }
 
         // Ghi toàn bộ cấu trúc profile, chỉ che bí mật và dữ liệu ảnh/chữ ký.
@@ -85,18 +85,31 @@ namespace PathoSoft.Infrastructure
             LogJsonPayload(logId, "Lấy hồ sơ người ký", "NỘI DUNG PROFILE", "profile", profile);
         }
 
-        private void LogJsonPayload(string logId, string step, string status, string label, JObject payload)
+        private void RememberLogSecret(string value)
+        {
+            if (string.IsNullOrEmpty(value)) return;
+            lock (logSecretsSync) logSecrets.Add(value);
+        }
+
+        private string[] GetLogSecrets()
+        {
+            lock (logSecretsSync)
+                return logSecrets.Concat(new[] { configuration.ClientSecret,
+                    configuration.SsoPassword, configuration.SystemSsoPassword,
+                    configuration.SignaturePassword, configuration.FileSharePassword })
+                    .Where(x => !string.IsNullOrEmpty(x)).Distinct(StringComparer.Ordinal)
+                    .OrderByDescending(x => x.Length).ToArray();
+        }
+
+        private void LogJsonPayload(string logId, string step, string status, string label, JToken payload)
         {
             if (logId == null || payload == null) return;
             try
             {
-                JObject snapshot = (JObject)payload.DeepClone();
-                List<JProperty> properties = snapshot.Descendants().OfType<JProperty>().ToList();
-                HashSet<string> secrets = new HashSet<string>(StringComparer.Ordinal);
-                foreach (string secret in new[] { configuration.ClientSecret,
-                    configuration.SsoPassword, configuration.SystemSsoPassword,
-                    configuration.SignaturePassword })
-                    if (!string.IsNullOrEmpty(secret)) secrets.Add(secret);
+                JToken snapshot = payload.DeepClone();
+                JContainer container = snapshot as JContainer;
+                List<JProperty> properties = container == null ? new List<JProperty>() :
+                    container.Descendants().OfType<JProperty>().ToList();
                 foreach (JProperty property in properties)
                 {
                     string field = new string(property.Name.Where(char.IsLetterOrDigit).ToArray())
@@ -105,22 +118,32 @@ namespace PathoSoft.Infrastructure
                         field == "pwd" || field.Contains("secret") || field.Contains("token") ||
                         field.Contains("authorization") || field.Contains("privatekey") ||
                         field.Contains("apikey") || field.Contains("cookie") ||
-                        field == "bearer" || field == "pin" || field == "otp";
-                    bool isBinary = field.Contains("signatureimage") ||
-                        field.Contains("signingfiledata") || field.Contains("signedfiledata") ||
-                        field == "signedvalue";
+                        field.Contains("assertion") || field == "bearer" || field == "pin" || field == "otp";
+                    bool isBinary = field.Contains("signatureimage") || field.Contains("hinhchuky") ||
+                        field.Contains("filedata") || field.Contains("filebytes") ||
+                        field.Contains("filecontent") || field.Contains("base64") ||
+                        field.Contains("imagedata") || field == "image" || field == "signature" ||
+                        field == "signedvalue" || field == "signaturevalue";
                     if (!isSecret && !isBinary) continue;
-                    if (isSecret && property.Value.Type == JTokenType.String)
+                    if (isSecret)
                     {
-                        string secret = property.Value.Value<string>();
-                        if (!string.IsNullOrEmpty(secret)) secrets.Add(secret);
+                        if (property.Value.Type == JTokenType.String)
+                            RememberLogSecret(property.Value.Value<string>());
+                        JContainer secretContainer = property.Value as JContainer;
+                        if (secretContainer != null)
+                            foreach (JValue secret in secretContainer.Descendants().OfType<JValue>())
+                                if (secret.Type == JTokenType.String)
+                                    RememberLogSecret(secret.Value<string>());
                     }
                     if (property.Value.Type != JTokenType.Null)
                         property.Value = isSecret ? "[đã ẩn]" :
                             DescribeBinaryPayloadForLog(property.Value);
                 }
-                // Che cả giá trị bí mật nếu HSM lặp lại chúng trong trường văn bản khác.
-                foreach (JValue value in snapshot.Descendants().OfType<JValue>())
+                // Che cả bí mật SSO/profile nếu API lặp chúng trong trường khác ở request/result sau.
+                string[] secrets = GetLogSecrets();
+                IEnumerable<JValue> values = container == null
+                    ? new[] { snapshot }.OfType<JValue>() : container.Descendants().OfType<JValue>();
+                foreach (JValue value in values)
                 {
                     if (value.Type == JTokenType.Bytes)
                     {
@@ -129,20 +152,117 @@ namespace PathoSoft.Infrastructure
                     }
                     if (value.Type != JTokenType.String) continue;
                     string text = value.Value<string>();
-                    foreach (string secret in secrets.OrderByDescending(x => x.Length))
+                    if (text == null) continue;
+                    foreach (string secret in secrets)
                         text = secret.Length < 4
-                            ? (text == secret ? "[đã ẩn]" : text)
+                            ? Regex.Replace(text, @"(?<![\p{L}\p{N}_])" + Regex.Escape(secret) +
+                                @"(?![\p{L}\p{N}_])", "[đã ẩn]")
                             : text.Replace(secret, "[đã ẩn]");
-                    value.Value = text;
+                    text = Regex.Replace(text, @"\bBearer\s+[A-Za-z0-9._~+/=\-]+", "Bearer [đã ẩn]",
+                        RegexOptions.IgnoreCase);
+                    text = Regex.Replace(text, @"\beyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\b", "[đã ẩn token]");
+                    value.Value = container == null ? SafeLogText(text, 4000) : text;
                 }
-                // JSON một dòng: giữ đủ nội dung, không dùng SafeLogText (giới hạn 300 ký tự).
+                // Giữ đủ cấu trúc JSON, kiểu dữ liệu và thông tin nghiệp vụ trên một dòng.
                 LogSigning(logId, step, status, label + "=" + snapshot.ToString(Formatting.None));
             }
             catch (Exception ex)
             {
-                // Chẩn đoán không được làm thất bại thao tác ký hoặc lộ JSON nguyên gốc.
+                // Lỗi ghi log không làm thất bại thao tác và không được ghi payload chưa che.
                 LogSigning(logId, step, "KHÔNG GHI ĐƯỢC " + label.ToUpperInvariant(),
                     "errorType=" + ex.GetType().Name);
+            }
+        }
+
+        private void LogHttpPayload(string logId, string step, string status, string label,
+            string raw, string contentType)
+        {
+            if (logId == null) return;
+            try
+            {
+                if (string.IsNullOrWhiteSpace(raw))
+                {
+                    LogSigning(logId, step, status, label + "=null; emptyBody=True");
+                    return;
+                }
+                if (string.Equals(contentType, "application/pdf", StringComparison.OrdinalIgnoreCase) ||
+                    string.Equals(contentType, "application/octet-stream", StringComparison.OrdinalIgnoreCase) ||
+                    (!string.IsNullOrEmpty(contentType) && contentType.StartsWith("image/", StringComparison.OrdinalIgnoreCase)))
+                {
+                    LogSigning(logId, step, status, label + "=[đã ẩn dữ liệu PDF/ảnh/tệp]; rawCharacters=" + raw.Length);
+                    return;
+                }
+                JToken payload;
+                if (string.Equals(contentType, "application/x-www-form-urlencoded",
+                    StringComparison.OrdinalIgnoreCase))
+                {
+                    JObject form = new JObject();
+                    foreach (string pair in raw.Split('&'))
+                    {
+                        int separator = pair.IndexOf('=');
+                        string key = WebUtility.UrlDecode(separator < 0 ? pair : pair.Substring(0, separator));
+                        string value = separator < 0 ? string.Empty : WebUtility.UrlDecode(pair.Substring(separator + 1));
+                        JToken existing = form[key];
+                        if (existing == null) form[key] = value;
+                        else
+                        {
+                            JArray duplicates = existing as JArray;
+                            if (duplicates == null)
+                            {
+                                duplicates = new JArray(existing.DeepClone());
+                                form[key] = duplicates;
+                            }
+                            duplicates.Add(value);
+                        }
+                    }
+                    payload = form;
+                }
+                else
+                {
+                    try { payload = JToken.Parse(raw); }
+                    catch (JsonException)
+                    {
+                        // Gateway có thể trả HTML/text; giới hạn bản xem trước và không ghi bí mật.
+                        LogSigning(logId, step, status, label + "=" +
+                            JsonConvert.SerializeObject(SafeLogText(raw, 4000)) +
+                            "; rawCharacters=" + raw.Length + "; previewLimit=4000");
+                        return;
+                    }
+                }
+                LogJsonPayload(logId, step, status, label, payload);
+            }
+            catch (Exception ex)
+            {
+                LogSigning(logId, step, "KHÔNG GHI ĐƯỢC " + label.ToUpperInvariant(),
+                    "errorType=" + ex.GetType().Name);
+            }
+        }
+
+        private async Task LogHttpRequestAsync(HttpRequestMessage request, string logId, string step)
+        {
+            if (logId == null) return;
+            try
+            {
+                if (request.Headers.Authorization != null)
+                    RememberLogSecret(request.Headers.Authorization.Parameter);
+                // Không ghi Authorization/header bí mật, user-info, query string hoặc fragment trong URL.
+                UriBuilder endpoint = new UriBuilder(request.RequestUri)
+                {
+                    UserName = string.Empty, Password = string.Empty,
+                    Query = string.Empty, Fragment = string.Empty
+                };
+                string contentType = request.Content == null || request.Content.Headers.ContentType == null
+                    ? string.Empty : request.Content.Headers.ContentType.MediaType;
+                LogSigning(logId, step, "HTTP REQUEST", "method=" + request.Method.Method +
+                    "; url=" + SafeLogText(endpoint.Uri.AbsoluteUri, 1000) + "; contentType=" + contentType);
+                // Các request hiện tại đều dùng StringContent/FormUrlEncodedContent có buffer sẵn.
+                string body = request.Content == null ? string.Empty :
+                    await request.Content.ReadAsStringAsync().ConfigureAwait(false);
+                LogHttpPayload(logId, step, "BODY GỬI", "body", body, contentType);
+            }
+            catch (Exception ex)
+            {
+                LogSigning(logId, step, "KHÔNG GHI ĐƯỢC BODY", "errorType=" + ex.GetType().Name);
             }
         }
 
@@ -237,8 +357,9 @@ namespace PathoSoft.Infrastructure
 
         public async Task<string> TestConnectionAsync()
         {
-            string token = await LoginAsync().ConfigureAwait(false);
-            JObject profile = await GetUserProfileAsync(token).ConfigureAwait(false);
+            string logId = Guid.NewGuid().ToString("N");
+            string token = await LoginAsync(logId).ConfigureAwait(false);
+            JObject profile = await GetUserProfileAsync(token, logId).ConfigureAwait(false);
             string name = GetString(profile, "userFullName");
             string userId = GetString(profile, "userId");
             return string.IsNullOrWhiteSpace(name) ? userId : name + " (" + userId + ")";
@@ -246,11 +367,13 @@ namespace PathoSoft.Infrastructure
 
         public async Task<JArray> GetActiveSignatureTypesAsync()
         {
-            string token = await LoginAsync().ConfigureAwait(false);
+            string logId = Guid.NewGuid().ToString("N");
+            string token = await LoginAsync(logId).ConfigureAwait(false);
             using (HttpRequestMessage request = CreateBearerRequest(
                 HttpMethod.Get, BuildUrl(configuration.HsmApiUrl, "api/hsm-hub"), token))
             {
-                JObject response = await SendForJsonAsync(request).ConfigureAwait(false);
+                JObject response = await SendForJsonAsync(request, false, logId, "HSM loại chữ ký")
+                    .ConfigureAwait(false);
                 EnsureSucceeded(response, "Không lấy được danh sách loại chữ ký HSM.");
                 return response["data"] as JArray ?? new JArray();
             }
@@ -687,6 +810,8 @@ namespace PathoSoft.Infrastructure
         private async Task<JObject> SendForJsonAsync(HttpRequestMessage request, bool isSso = false,
             string logId = null, string apiStep = null)
         {
+            await LogHttpRequestAsync(request, logId, apiStep ?? "HTTP").ConfigureAwait(false);
+            Stopwatch httpElapsed = Stopwatch.StartNew();
             HttpResponseMessage httpResponse;
             try
             {
@@ -720,17 +845,33 @@ namespace PathoSoft.Infrastructure
                     LogSigning(logId, apiStep ?? "HTTP", "LỖI KẾT NỐI",
                         "errorType=" + reportedError.GetType().Name +
                         "; certificateRejected=" + (certificateError != null) +
+                        "; result=null; responseReceived=False; httpElapsedMs=" + httpElapsed.ElapsedMilliseconds +
                         "; detail=" + DescribeConnectionFailure(ex));
                 if (!object.ReferenceEquals(reportedError, ex)) throw reportedError;
                 throw;
             }
+            httpElapsed.Stop();
             using (HttpResponseMessage response = httpResponse)
             {
-                string raw = await response.Content.ReadAsStringAsync().ConfigureAwait(false);
+                string raw;
+                try { raw = await response.Content.ReadAsStringAsync().ConfigureAwait(false); }
+                catch (Exception ex)
+                {
+                    if (logId != null)
+                        LogSigning(logId, apiStep ?? "HTTP", "LỖI ĐỌC RESULT",
+                            "httpStatus=" + (int)response.StatusCode +
+                            "; result=null; responseReceived=True; detail=" + DescribeConnectionFailure(ex));
+                    throw;
+                }
+                string contentType = response.Content.Headers.ContentType == null ? string.Empty :
+                    response.Content.Headers.ContentType.MediaType;
                 if (logId != null)
                     LogSigning(logId, apiStep ?? "HTTP", "PHẢN HỒI",
                         "httpStatus=" + (int)response.StatusCode + "; responseBytes=" +
-                        Encoding.UTF8.GetByteCount(raw));
+                        Encoding.UTF8.GetByteCount(raw) + "; contentType=" + contentType +
+                        "; httpElapsedMs=" + httpElapsed.ElapsedMilliseconds);
+                // Ghi result trước khi kiểm tra HTTP/JSON để không mất body lỗi 400/500.
+                LogHttpPayload(logId, apiStep ?? "HTTP", "RESULT NHẬN", "result", raw, contentType);
                 JObject json;
                 try { json = string.IsNullOrWhiteSpace(raw) ? new JObject() : JObject.Parse(raw); }
                 catch (JsonException)
@@ -836,20 +977,23 @@ namespace PathoSoft.Infrastructure
                 return BitConverter.ToString(md5.ComputeHash(Encoding.UTF8.GetBytes(value))).Replace("-", "");
         }
 
-        private static string DescribeConnectionFailure(Exception error)
+        private string DescribeConnectionFailure(Exception error)
         {
-            string detail = string.Empty;
-            for (Exception current = error; current != null; current = current.InnerException)
+            List<string> details = new List<string>();
+            for (Exception current = error; current != null && details.Count < 10; current = current.InnerException)
             {
-                if (detail.Length > 0) detail += ">";
-                detail += current.GetType().Name;
+                string detail = current.GetType().Name + "[hresult=" +
+                    current.HResult.ToString("X8", CultureInfo.InvariantCulture);
                 WebException web = current as WebException;
-                if (web != null) detail += "(" + web.Status + ")";
+                if (web != null) detail += "; webStatus=" + web.Status;
                 SocketException socket = current as SocketException;
-                if (socket != null) detail += "(" + socket.SocketErrorCode + ")";
-                if (detail.Length > 200) break;
+                if (socket != null) detail += "; socketError=" + socket.SocketErrorCode +
+                    "; nativeErrorCode=" + socket.NativeErrorCode;
+                detail += "; message=" + SafeLogText(current.Message, 500) + "]";
+                details.Add(detail);
             }
-            return detail.Length > 200 ? detail.Substring(0, 200) : detail;
+            string result = string.Join(">", details);
+            return result.Length > 6000 ? result.Substring(0, 6000) + "..." : result;
         }
 
         private static IEnumerable<string> GetLocalIpAddresses()

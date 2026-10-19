@@ -1,7 +1,7 @@
 ﻿// File: PathoSoft/03.0.NhapKQ/rptPhieuKQ.cs
-// Version: v2026.10.13.1
-// Updated: 2026-10-13
-// Changes: Preserve logo control height and derive width from the loaded original image aspect ratio; use ZoomImage for preview, print and signed PDF.
+// Version: v2026.10.18.8
+// Updated: 2026-10-18
+// Changes: Bind the publication text to lblKetQuanLan; retain the current report layout and doctor display policy.
 
 using System;
 using System.Drawing;
@@ -19,6 +19,42 @@ namespace PathoSoft
             InitializeComponent();
             ConfigureLogoSize();
             ConfigureGrossImageSection();
+        }
+
+        /// <summary>
+        /// So sánh mã bác sĩ đã lưu, tên là fallback. Trùng bác sĩ chỉ in BS duyệt.
+        /// Mỗi lần gán đều phục hồi Visible nếu hai bác sĩ khác nhau.
+        /// </summary>
+        public void SetResultDoctors(string readerName, string reviewerName, string readerDisplayName)
+        {
+            SetResultDoctors(readerName, reviewerName, readerDisplayName, null, null);
+        }
+
+        public void SetResultDoctors(string readerName, string reviewerName, string readerDisplayName,
+            string readerId, string reviewerId)
+        {
+            txtbsthuchien.Text = readerDisplayName ?? readerName ?? string.Empty;
+            txtBSDuyetKQ.Text = reviewerName ?? string.Empty;
+            string reader = NormalizeResultDoctorName(readerName);
+            string reviewer = NormalizeResultDoctorName(reviewerName);
+            bool haveIds = !string.IsNullOrWhiteSpace(readerId) && !string.IsNullOrWhiteSpace(reviewerId);
+            bool sameDoctor = haveIds
+                ? string.Equals(readerId.Trim(), reviewerId.Trim(), StringComparison.OrdinalIgnoreCase)
+                : reader.Length > 0 && string.Equals(reader, reviewer, StringComparison.OrdinalIgnoreCase);
+            txtbsthuchien.Visible = !sameDoctor;
+            txtBSDuyetKQ.Visible = true;
+        }
+
+        public void SetPublicationNumber(long publicationNumber)
+        {
+            if (publicationNumber < 1) throw new ArgumentOutOfRangeException(nameof(publicationNumber));
+            lblKetQuanLan.Text = "Kết quả ban hành lần " + publicationNumber.ToString();
+        }
+
+        private static string NormalizeResultDoctorName(string value)
+        {
+            return System.Text.RegularExpressions.Regex.Replace(
+                value ?? string.Empty, @"\s+", " ").Trim();
         }
 
         public void SetHeaderData(string logoPath, string headerText, bool visible)

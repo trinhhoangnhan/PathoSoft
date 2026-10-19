@@ -1,7 +1,7 @@
 ﻿// File: BUS/TTXacNhanBUS.cs
-// Version: v2026.10.14.5
-// Updated: 2026-10-14
-// Changes: Allow internal specimens without HIS identifiers; expose atomic cancellation with captured image metadata.
+// Version: v2026.10.18.1
+// Updated: 2026-10-18
+// Changes: Expose explicit atomic receiving V2 while keeping legacy public APIs compatible.
 
 using System;
 using System.Collections.Generic;
@@ -14,6 +14,12 @@ namespace BUS
 {
     public class TTXacNhanBUS
     {
+        public static bool XacNhanMauV2(TTXacNhanDTO item, SqlConnection connection)
+        {
+            item.ThanhTien = item.DonGia;
+            return TTXacNhanDAO.XacNhanMauV2(item, connection);
+        }
+
         public static Boolean InsertDaXacNhan(TTXacNhanDTO tt, SqlConnection conpk)
         {
             tt.ThanhTien = tt.DonGia;// *tt.SlgMau;
@@ -41,20 +47,7 @@ namespace BUS
         {
             tt.ThanhTien = tt.DonGia;// *tt.SlgMau;
 
-            if (capNhatSoMax)
-            {
-                if (loai <= 0 || idCauHinhSTB <= 0)
-                    throw new InvalidOperationException(
-                        "Chưa xác định được cấu hình số tiêu bản.");
-
-                string soTieuBan = DanhMucSoTieuBanBUS.TaoSoTieuBan(
-                    formatSTB, lengSTB, max, DateTime.Today);
-                if (!string.Equals(soTieuBan, tt.SoTieuBan,
-                    StringComparison.OrdinalIgnoreCase))
-                    throw new InvalidOperationException(
-                        "Số tiêu bản không còn phù hợp với cấu hình đang chọn. Hãy tạo lại số tiêu bản.");
-            }
-
+            // Số đang hiển thị chỉ là preview. DAO cấp lại số trong transaction bằng cấu hình DB hiện hành.
             return TTXacNhanDAO.XacNhanMau(
                 tt, loai, idCauHinhSTB, formatSTB, lengSTB,
                 nam, thang, max, capNhatSoMax, conpk);

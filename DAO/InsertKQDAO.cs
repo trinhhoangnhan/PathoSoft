@@ -1,7 +1,7 @@
 ﻿// File: DAO/InsertKQDAO.cs
-// Version: v2026.10.14.2
-// Updated: 2026-10-14
-// Changes: Route deletion to each result-table stored procedure; keep existing BUS signatures and connection ownership.
+// Version: v2026.10.18.4
+// Updated: 2026-10-18
+// Changes: Save GPB/FNA/PAP result masters and the shared receiving note in one transaction.
 
 using System;
 using System.Collections.Generic;
@@ -14,6 +14,39 @@ namespace DAO
 {
     public class InsertKQDAO
     {
+        private static bool ExecuteResultWithReceivingNote(SqlCommand command,
+            string soTieuBan, string note, Action<SqlTransaction> afterSave = null)
+        {
+            // Existing callers that do not supply a note retain their original behavior.
+            if (note == null)
+            {
+                bool saved = command.ExecuteNonQuery() > 0;
+                if (saved && afterSave != null) afterSave(null);
+                return saved;
+            }
+            using (var transaction = command.Connection.BeginTransaction())
+            {
+                command.Transaction = transaction;
+                try
+                {
+                    if (command.ExecuteNonQuery() <= 0)
+                    {
+                        transaction.Rollback();
+                        return false;
+                    }
+                    if (afterSave != null) afterSave(transaction);
+                    NhanMauBoSungDAO.SaveGhiChuNoiBo(soTieuBan, note, command.Connection, transaction);
+                    transaction.Commit();
+                    return true;
+                }
+                catch
+                {
+                    try { transaction.Rollback(); } catch { }
+                    throw;
+                }
+            }
+        }
+
         public static Boolean InsertKetQua(TTKetQuaDTO tt, SqlConnection conpk)
         {
             bool shouldClose = false;
@@ -56,7 +89,7 @@ namespace DAO
 
                     cmd.Parameters.Add("@IDBacSiDuyet", SqlDbType.VarChar, 50).Value =
                         string.IsNullOrWhiteSpace(tt.IDBacSiDuyet) ? (object)DBNull.Value : tt.IDBacSiDuyet;
-                    return cmd.ExecuteNonQuery() > 0;
+                    return ExecuteResultWithReceivingNote(cmd, tt.SoTBan, tt.GhiChuNoiBo);
                 }
             }
             finally
@@ -99,10 +132,8 @@ namespace DAO
                     cmd.Parameters.Add(new SqlParameter("@p15", SqlDbType.NVarChar, -1) { Value = (object)tt.KetLuan_ENGRtf ?? DBNull.Value });
                     cmd.Parameters.Add("@IDBacSiDuyet", SqlDbType.VarChar, 50).Value =
                         string.IsNullOrWhiteSpace(tt.IDBacSiDuyet) ? (object)DBNull.Value : tt.IDBacSiDuyet;
-                    int affected = cmd.ExecuteNonQuery();
-                    if (affected > 0)
-                        UpdateChatLuongPhet(conpk, null, tt.SoTBan, tt.ChatLuongPhet);
-                    return affected > 0;
+                    return ExecuteResultWithReceivingNote(cmd, tt.SoTBan, tt.GhiChuNoiBo,
+                        transaction => UpdateChatLuongPhet(conpk, transaction, tt.SoTBan, tt.ChatLuongPhet));
                 }
             }
             finally
@@ -228,8 +259,7 @@ namespace DAO
 
                     cmd.Parameters.Add("@IDBacSiDuyet", SqlDbType.VarChar, 50).Value =
                         string.IsNullOrWhiteSpace(tt.IDBacSiDuyet) ? (object)DBNull.Value : tt.IDBacSiDuyet;
-                    int affected = cmd.ExecuteNonQuery();
-                    return affected > 0;
+                    return ExecuteResultWithReceivingNote(cmd, tt.SoTBan, tt.GhiChuNoiBo);
                 }
             }
             finally
@@ -266,10 +296,8 @@ namespace DAO
                     cmd.Parameters.Add(new SqlParameter("@p10", SqlDbType.NVarChar, 4000) { Value = (object)tt.KetLuanRtf ?? DBNull.Value });
                     cmd.Parameters.Add("@IDBacSiDuyet", SqlDbType.VarChar, 50).Value =
                         string.IsNullOrWhiteSpace(tt.IDBacSiDuyet) ? (object)DBNull.Value : tt.IDBacSiDuyet;
-                    int affected = cmd.ExecuteNonQuery();
-                    if (affected > 0)
-                        UpdateChatLuongPhet(conpk, null, tt.SoTBan, tt.ChatLuongPhet);
-                    return affected > 0;
+                    return ExecuteResultWithReceivingNote(cmd, tt.SoTBan, tt.GhiChuNoiBo,
+                        transaction => UpdateChatLuongPhet(conpk, transaction, tt.SoTBan, tt.ChatLuongPhet));
                 }
             }
             finally
@@ -293,137 +321,7 @@ namespace DAO
             return ok;
         }
         
-        public static Boolean DeleteResultAndResetReceiving(
-            string soTieuBan, int lanKetQua, SqlConnection conpk)
-        {
-            return DeleteResultWithBackup(soTieuBan, lanKetQua,
-                UserDTO.LoginName, "Xóa kết quả GPB/FNA/PAP", conpk) > 0;
-        }
-
-        public static long DeleteResultWithBackup(
-            string soTieuBan, int lanKetQua, string deletedBy,
-            string reason, SqlConnection conpk)
-        {
-            soTieuBan = (soTieuBan ?? string.Empty).Trim();
-            deletedBy = (deletedBy ?? string.Empty).Trim();
-            if (soTieuBan.Length == 0 || soTieuBan.Length > 20)
-                throw new ArgumentException("Số tiêu bản để xóa kết quả không hợp lệ.");
-            if (lanKetQua != 0 && lanKetQua != 2 && lanKetQua != 3)
-                throw new ArgumentException("Loại kết quả để xóa không hợp lệ.");
-            if (deletedBy.Length == 0 || deletedBy.Length > 100)
-                throw new ArgumentException("Không xác định được người xóa để ghi log khôi phục.");
-            if (reason != null && reason.Length > 1000)
-                throw new ArgumentException("Ghi chú xóa kết quả vượt quá 1000 ký tự.");
-            if (conpk == null)
-                throw new ArgumentNullException("conpk");
-
-            bool shouldClose = conpk.State != ConnectionState.Open;
-            if (shouldClose) conpk.Open();
-            try
-            {
-                string procedure = lanKetQua == 0
-                    ? "dbo.usp_GPB_KQBENHPAP_Delete"
-                    : "dbo.usp_GPB_KETQUAGPB_Delete";
-                using (SqlCommand command = new SqlCommand(procedure, conpk))
-                {
-                    command.CommandType = CommandType.StoredProcedure;
-                    command.CommandTimeout = 120;
-                    command.Parameters.Add("@SoTieuBan", SqlDbType.VarChar, 20).Value = soTieuBan;
-                    if (lanKetQua != 0)
-                        command.Parameters.Add("@LanKetQua", SqlDbType.Int).Value = lanKetQua;
-                    command.Parameters.Add("@DeletedBy", SqlDbType.NVarChar, 100).Value = deletedBy;
-                    command.Parameters.Add("@Reason", SqlDbType.NVarChar, 1000).Value =
-                        string.IsNullOrWhiteSpace(reason) ? (object)DBNull.Value : reason;
-                    command.Parameters.Add("@ClientVersion", SqlDbType.NVarChar, 50).Value = "v2026.10.14.2";
-                    SqlParameter logId = command.Parameters.Add("@LogID", SqlDbType.BigInt);
-                    logId.Direction = ParameterDirection.Output;
-                    command.ExecuteNonQuery();
-                    if (logId.Value == null || logId.Value == DBNull.Value || Convert.ToInt64(logId.Value) <= 0)
-                        throw new InvalidOperationException("Không nhận được mã log xóa kết quả. Kiểm tra lịch sử xóa theo số tiêu bản trước khi thao tác lại.");
-                    return Convert.ToInt64(logId.Value);
-                }
-            }
-            finally
-            {
-                if (shouldClose) conpk.Close();
-            }
-        }
-
-        public static void UpdateResultDeleteHisStatus(
-            long logId, bool success, string message, SqlConnection conpk)
-        {
-            if (logId <= 0) throw new ArgumentOutOfRangeException("logId");
-            if (conpk == null) throw new ArgumentNullException("conpk");
-            bool shouldClose = conpk.State != ConnectionState.Open;
-            if (shouldClose) conpk.Open();
-            try
-            {
-                using (SqlCommand command = new SqlCommand("dbo.usp_GPB_ResultDelete_HisStatus_Update", conpk))
-                {
-                    command.CommandType = CommandType.StoredProcedure;
-                    command.Parameters.Add("@LogID", SqlDbType.BigInt).Value = logId;
-                    command.Parameters.Add("@Success", SqlDbType.Bit).Value = success;
-                    command.Parameters.Add("@Message", SqlDbType.NVarChar, 4000).Value = message == null
-                        ? (object)DBNull.Value : message.Substring(0, Math.Min(message.Length, 4000));
-                    command.ExecuteNonQuery();
-                }
-            }
-            finally
-            {
-                if (shouldClose) conpk.Close();
-            }
-        }
-
-        public static void RestoreDeletedResult(
-            long logId, string restoredBy, string reason, SqlConnection conpk)
-        {
-            if (logId <= 0) throw new ArgumentOutOfRangeException("logId");
-            restoredBy = (restoredBy ?? string.Empty).Trim();
-            if (restoredBy.Length == 0 || restoredBy.Length > 100)
-                throw new ArgumentException("Không xác định được người khôi phục.");
-            if (reason != null && reason.Length > 1000)
-                throw new ArgumentException("Ghi chú khôi phục vượt quá 1000 ký tự.");
-            if (conpk == null) throw new ArgumentNullException("conpk");
-            bool shouldClose = conpk.State != ConnectionState.Open;
-            if (shouldClose) conpk.Open();
-            try
-            {
-                using (SqlCommand command = new SqlCommand("dbo.usp_GPB_ResultDelete_Restore", conpk))
-                {
-                    command.CommandType = CommandType.StoredProcedure;
-                    command.CommandTimeout = 120;
-                    command.Parameters.Add("@LogID", SqlDbType.BigInt).Value = logId;
-                    command.Parameters.Add("@RestoredBy", SqlDbType.NVarChar, 100).Value = restoredBy;
-                    command.Parameters.Add("@Reason", SqlDbType.NVarChar, 1000).Value =
-                        string.IsNullOrWhiteSpace(reason) ? (object)DBNull.Value : reason;
-                    command.ExecuteNonQuery();
-                }
-            }
-            finally
-            {
-                if (shouldClose) conpk.Close();
-            }
-        }
-
-        public static Boolean DeleteKQ(string SoTB, SqlConnection conpk)
-        {
-            bool ok = false;
-
-            string sp = "usp_GPB_DeleteKQGPB_FNA ";
-            sp += String.Format(" '{0}'", SoTB);
-            ok = Uit.it_SQL.ExecuteNonQuery(sp,  conpk);
-            return ok;
-        }
-
-        public static Boolean DeleteKQPAP(string SoTieuBan, SqlConnection conpk)
-        {
-            bool ok = false;
-            string sp = "usp_GPB_DeleteKQPAP ";
-            sp += String.Format(" '{0}'", SoTieuBan);
-            ok = Uit.it_SQL.ExecuteNonQuery(sp,  conpk);
-            return ok;
-        }
-
+        // Used only to replace the selected PAP disease details during a result update.
         public static Boolean DeleteKQPAP_dtl(string SoTieuBan, SqlConnection conpk)
         {
             bool ok = false;

@@ -1,7 +1,7 @@
 ﻿// File: PathoSoft/Infrastructure/DigitalSignatureWorkflow.cs
-// Version: v2026.10.14.2
-// Updated: 2026-10-14
-// Changes: Remove automatic retry of earlier deletions before signing; retain asynchronous HIS publish preflight.
+// Version: v2026.10.17.45
+// Updated: 2026-10-17
+// Changes: Authorize GPB/FNA signing against the saved reviewer and selected reviewer; keep login-owned HSM configuration and PAP authorization.
 
 using System;
 using System.Data.SqlClient;
@@ -41,7 +41,19 @@ namespace PathoSoft.Infrastructure
                     soTieuBan, loaiKetQua, local);
                 string currentDoctor = NhanVienGPBBUS.GetIDBacSiByLoginName(
                     UserDTO.LoginName, local);
-                if (!access.HasResult || access.IsSigned ||
+                bool requiresReviewer = string.Equals(loaiKetQua, "GPB", StringComparison.OrdinalIgnoreCase) ||
+                    string.Equals(loaiKetQua, "FNA", StringComparison.OrdinalIgnoreCase);
+                if (requiresReviewer)
+                {
+                    // GPB/FNA: the active login signs with its own HSM mapping as the saved reviewer.
+                    if (access.IsSigned || !ResultDoctorAccessGuard.IsCurrentReviewer(access, local) ||
+                        !string.Equals((maBacSiKetLuan ?? string.Empty).Trim(),
+                            (access.ReviewerId ?? string.Empty).Trim(), StringComparison.OrdinalIgnoreCase))
+                        throw new InvalidOperationException(
+                            "Chỉ tài khoản của bác sĩ duyệt đã lưu trên kết quả chưa ký mới được ký và phát hành. " +
+                            "Hãy kiểm tra và lưu bác sĩ duyệt trước khi ký.");
+                }
+                else if (!access.HasResult || access.IsSigned ||
                     !string.Equals(access.DoctorId, currentDoctor,
                         StringComparison.OrdinalIgnoreCase) ||
                     !string.Equals(maBacSiKetLuan, currentDoctor,

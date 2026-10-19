@@ -1,7 +1,7 @@
 ﻿// File: PathoSoft/03.0.NhapKQ/frmKQTeBaoPAP.cs
-// Version: v2026.10.10.10
-// Updated: 2026-10-10
-// Changes: Cache SignedPdfRootPath on form load, construct the PNG path using the current PTV ID and set the public report picture directly during data binding.
+// Version: v2026.10.18.9
+// Updated: 2026-10-18
+// Changes: Display receiving birth year and recorded age as yyyy (age) on every result report binding path.
 
 using BUS;
 using DevExpress.XtraEditors;
@@ -249,7 +249,9 @@ namespace PathoSoft
                 
         private void loadKQ()
         {
-            resultAccessGuard.Restore();          
+            resultAccessGuard.Restore();
+            memoGhiChuNoiBo.Text = string.Empty;
+            memoGhiChuNoiBo.Properties.ReadOnly = true;          
             //load lai kq
             DataTable dt = KQBUS.GetKetQuaPAP(txtSoTieuBan.Text, txtSoHS.Text, conpk);
             DataTable dtListBenh = GetThongTinSearchBUS.GetDsBenhPAP(conpk);
@@ -321,6 +323,11 @@ namespace PathoSoft
             }
             else//neu chua co ket qua
             {
+                flagLuu = 0;
+                flagKQ = 0;
+                btnSuaKQ.Visible = true;
+                btnCapnhat.Visible = false;
+                txtKetLuan1.ReadOnly = false;
                 radioGroup1.EditValue = 1;
                 lan = 1;
                 txtKetLuan1.SetRtf("");
@@ -342,6 +349,7 @@ namespace PathoSoft
             }
             gridConListBenh.DataSource = dtListBenh;
             gridVDSBenh.ExpandAllGroups();
+            memoGhiChuNoiBo.Text = NhanMauBoSungBUS.Get(txtSoTieuBan.Text).GhiChuNoiBo;
             RefreshHuyKySo();
         }
         private void processPhatHanh(bool status)
@@ -364,7 +372,6 @@ namespace PathoSoft
             // Update button should only be enabled in edit mode (handled in btnSuaKQ_Click)
             btnCapnhat.Enabled = !btnLuuKetQua.Enabled;
 
-            btnXoatKQ.Enabled = !btnLuuKetQua.Enabled;
 
             // Printing-related buttons enabled when has result
             btnInKQ.Enabled = !btnLuuKetQua.Enabled;
@@ -636,31 +643,12 @@ namespace PathoSoft
         {
             try
             {
-                if (flagKQ == 0)
-                {
-                    DialogResult result = MessageBox.Show("Bạn Chưa lưu kết quả./n" +
-                        " Bạn có muốn lưu kết quả không ?", "Thông báo", MessageBoxButtons.YesNo,
-                        MessageBoxIcon.Warning);
-                    if (result == DialogResult.Yes)
-                    {
-                        btnLuuKetQua_Click(sender, e);
-                    }
-                }
-                ClearHinh(ref pic1,ref bmHinh1);
-                ClearHinh(ref pic2, ref bmHinh2);
-                
-                this.Close();
+                Close();
             }
             catch (Exception ex)
             {
                 MessageBox.Show(ex.Message.ToString(), "Thông Báo");
-            }          
-        }
-
-        private void btnXoatKQ_Click(object sender, EventArgs e)
-        {
-            if (!MayChangeResult()) return;
-            btnXoaKQ_Click(sender, e);
+            }
         }
 
         private void CreateDir()
@@ -823,6 +811,7 @@ namespace PathoSoft
 
                     kqPAP.IDDoiTac = Uit.it_Parse.ToInteger(comDSDoiTac.EditValue);
                     //insert master
+                    kqPAP.GhiChuNoiBo = memoGhiChuNoiBo.Text;
                     rs = KQBUS.InsertKetQuaPAP(kqPAP, conpk); 
                     if (rs)
                     {
@@ -1013,7 +1002,7 @@ namespace PathoSoft
                             XtraMessageBox.Show("Bạn chưa nhập kết luận!", "Thông báo");
                             return;
                         }
-                        rptKQ.Print();
+                        rptKQ.ShowPreviewDialog();
                     }
                 }
                 else
@@ -1047,14 +1036,13 @@ namespace PathoSoft
             bool owner = ResultDoctorAccessGuard.IsCurrentDoctor(state, conpk);
             if (!state.IsSigned && owner)
             {
-                // Keep the doctor in the database authoritative even if a combo was edited.
-                comBacSi.EditValue = state.DoctorId;
+                // Check access against the saved doctor; preserve the user's selection for saving.
                 Infrastructure.ResultOverrideService.SetAuditActor(conpk);
                 return true;
             }
             var profile = Infrastructure.ResultOverrideService.GetProfile(conpk);
-            string message = Infrastructure.ResultOverrideService.MayTakeover(state, profile)
-                ? "Kết quả cần được tiếp quản trước khi sửa. Hãy dùng nút Ghi đè kết quả và ghi lý do."
+            string message = state.IsSigned && Infrastructure.ResultOverrideService.MayTakeover(state, profile)
+                ? "Kết quả cần được tiếp quản trước khi sửa. Hãy dùng nút Huỹ ký số và ghi lý do."
                 : ResultDoctorAccessGuard.DeniedMessage(state, owner);
             XtraMessageBox.Show(message, "Quyền thao tác kết quả",
                 MessageBoxButtons.OK, MessageBoxIcon.Warning);
@@ -1063,14 +1051,21 @@ namespace PathoSoft
 
         private void RefreshHuyKySo()
         {
+            // Doctor selections stay editable for every result state, including an empty form.
+            comBacSi.Enabled = true;
+            comBacSi.Properties.ReadOnly = false;
+            combsDuyetKQ.Enabled = true;
+            combsDuyetKQ.Properties.ReadOnly = false;
+
             string specimen = (txtSoTieuBan.Text ?? string.Empty).Trim();
             if (string.IsNullOrWhiteSpace(specimen))
             {
+                btnXoatKQ.Enabled = false;
                 resultAccessGuard.Restore();
                 txtKetLuan1.ReadOnly = false;
+                memoGhiChuNoiBo.Properties.ReadOnly = false;
                 btnKyVaPhatHanh.Visible = true;
-                btnHuyKySo.Visible = false;
-                btnHuyKySo.Enabled = false;
+                btnGhiDe.Visible = false;
                 btnGhiDe.Enabled = false;
                 return;
             }
@@ -1088,22 +1083,19 @@ namespace PathoSoft
             bool mayTakeover = Infrastructure.ResultOverrideService.MayTakeover(state, profile);
             bool restricted = state.HasResult && (state.IsSigned || !owner);
             txtKetLuan1.ReadOnly = restricted || (state.HasResult && !btnCapnhat.Visible);
+            memoGhiChuNoiBo.Properties.ReadOnly = txtKetLuan1.ReadOnly;
             resultAccessGuard.SetLocked(this, restricted,
                 btnPrintRevew, btnInKQ, btnThoat, btngo, btnPrevious, btnNext,
-                state.IsSigned && owner ? btnHuyKySo : null,
                 mayTakeover ? btnGhiDe : null);
             btnGhiDe.Enabled = mayTakeover;
+            btnXoatKQ.Enabled = !dangXoaKetQua && !dangKyKetQua && state.HasResult && !state.IsSigned && owner;
             btnKyVaPhatHanh.Visible = !state.IsSigned;
-            btnHuyKySo.Visible = state.IsSigned;
-            btnKyVaPhatHanh.Enabled = state.HasResult && !state.IsSigned && owner &&
+            btnGhiDe.Visible = state.IsSigned;
+            btnKyVaPhatHanh.Enabled = !dangKyKetQua && !dangXoaKetQua && state.HasResult && !state.IsSigned && owner &&
                 flagKQ == 1 && flagLuu == 1 &&
                 NhanVienGPBBUS.CanUseDigitalSignature(UserDTO.LoginName, conpk);
-            btnHuyKySo.Enabled = state.IsSigned && owner &&
-                Infrastructure.DigitalSignatureCancellation.CanCancel(specimen, "PAP");
             btnPrintRevew.Enabled = state.HasResult;
             btnInKQ.Enabled = state.HasResult;
-            comBacSi.Enabled = !state.HasResult;
-            combsDuyetKQ.Enabled = !state.IsSigned && (!state.HasResult || owner);
 
             string notice = state.HasResult && !owner
                 ? specimen + ":" + state.DoctorId + ":" + state.IsSigned : null;
@@ -1111,8 +1103,8 @@ namespace PathoSoft
                 StringComparison.OrdinalIgnoreCase))
             {
                 lastDoctorNotice = notice;
-                XtraMessageBox.Show(mayTakeover
-                    ? "Bác sĩ thực hiện khác với tài khoản đang đăng nhập. Hãy dùng nút Ghi đè kết quả để tiếp quản và ghi nhật ký trước khi sửa."
+                XtraMessageBox.Show(state.IsSigned && mayTakeover
+                    ? "Bác sĩ thực hiện khác với tài khoản đang đăng nhập. Hãy dùng nút Huỹ ký số để tiếp quản và ghi nhật ký trước khi sửa."
                     : ResultDoctorAccessGuard.DeniedMessage(state, owner),
                     "Quyền thao tác kết quả", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
@@ -1126,18 +1118,18 @@ namespace PathoSoft
             var profile = Infrastructure.ResultOverrideService.GetProfile(conpk);
             if (!Infrastructure.ResultOverrideService.MayTakeover(state, profile))
             {
-                XtraMessageBox.Show("Quyền ghi đè hoặc trạng thái kết quả đã thay đổi. Vui lòng tải lại.",
-                    "Ghi đè kết quả", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                XtraMessageBox.Show("Quyền hủy ký số hoặc trạng thái kết quả đã thay đổi. Vui lòng tải lại.",
+                    "Huỹ ký số", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 RefreshHuyKySo();
                 return;
             }
             string warning = state.IsSigned
                 ? "Kết quả đã ký số. Hệ thống sẽ thử hủy HSM, xóa PDF và rút phát hành HIS/GPB trước khi tiếp quản; vẫn thực hiện khi HSM báo lỗi. Tiếp tục?"
                 : "Tiếp quản kết quả của bác sĩ khác? Bản gốc sẽ được lưu để tra soát và hoàn tác.";
-            if (XtraMessageBox.Show(warning, "Xác nhận ghi đè",
+            if (XtraMessageBox.Show(warning, "Xác nhận hủy ký số",
                 MessageBoxButtons.YesNo, MessageBoxIcon.Warning) != DialogResult.Yes) return;
             string reason = Convert.ToString(XtraInputBox.Show(
-                "Nhập lý do ghi đè kết quả:", "Lý do ghi đè", ""));
+                "Nhập lý do hủy ký số:", "Lý do hủy ký số", ""));
             if (string.IsNullOrWhiteSpace(reason)) return;
             btnGhiDe.Enabled = false;
             string cancellationWarning = null;
@@ -1151,7 +1143,7 @@ namespace PathoSoft
                 XtraMessageBox.Show("Đã tiếp quản kết quả cho bác sĩ đang đăng nhập. Mã nhật ký: " + auditId +
                     "\r\nCác chỉnh sửa tiếp theo được ghi vào nhật ký đối soát." +
                     (string.IsNullOrEmpty(cancellationWarning) ? string.Empty : "\r\n" + cancellationWarning),
-                    "Ghi đè kết quả", MessageBoxButtons.OK,
+                    "Huỹ ký số", MessageBoxButtons.OK,
                     string.IsNullOrEmpty(cancellationWarning) ? MessageBoxIcon.Information : MessageBoxIcon.Warning);
             }
             catch (Exception ex)
@@ -1163,45 +1155,13 @@ namespace PathoSoft
                     Infrastructure.Logger.Error("Không tải lại được trạng thái PAP sau lỗi ghi đè.", refreshError);
                 }
                 XtraMessageBox.Show(ex.Message,
-                    "Ghi đè chưa hoàn tất", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
-        }
-
-        private async void btnHuyKySo_Click(object sender, EventArgs e)
-        {
-            var signedState = ResultDoctorAccessGuard.Read(
-                txtSoTieuBan.Text, "PAP", conpk);
-            if (!signedState.HasResult || !signedState.IsSigned ||
-                !ResultDoctorAccessGuard.IsCurrentDoctor(signedState, conpk))
-            {
-                XtraMessageBox.Show("Chỉ bác sĩ thực hiện của kết quả đã ký số mới được hủy ký.",
-                    "Quyền hủy ký", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
-            if (XtraMessageBox.Show("Xóa PDF ký số và rút phát hành kết quả này? Hệ thống vẫn tiếp tục nếu HSM báo lỗi.",
-                "Xác nhận hủy ký", MessageBoxButtons.YesNo, MessageBoxIcon.Warning)
-                != DialogResult.Yes) return;
-            btnHuyKySo.Enabled = false;
-            try
-            {
-                var cancellation = await Infrastructure.DigitalSignatureCancellation.CancelAsync(
-                    txtSoTieuBan.Text, "PAP");
-                loadKQ();
-                XtraMessageBox.Show(cancellation.Message,
-                    "Ký số", MessageBoxButtons.OK,
-                    cancellation.HsmCancelled ? MessageBoxIcon.Information : MessageBoxIcon.Warning);
-            }
-            catch (Exception ex)
-            {
-                RefreshHuyKySo();
-                XtraMessageBox.Show(ex.Message +
-                    "\r\nNếu bước hủy đã được ghi nhận, hãy nhấn lại nút để hoàn tất các bước còn thiếu.",
                     "Hủy ký số chưa hoàn tất", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
         private async void btnKyVaPhatHanh_Click(object sender, EventArgs e)
         {
+            if (dangKyKetQua || dangXoaKetQua) return;
             if (!MayChangeResult()) return;
             if (flagKQ == 0)
             {
@@ -1214,20 +1174,25 @@ namespace PathoSoft
                 return;
             }
 
+            dangKyKetQua = true;
+            btnXoatKQ.Enabled = false;
             btnKyVaPhatHanh.Enabled = false;
             try
             {
-                string pdfPath = Infrastructure.DigitalSignatureWorkflow.GetUnsignedPdfPath(txtSoTieuBan.Text);
-                using (rptKQPAP report = new rptKQPAP())
-                {
-                    if (SerDataToReport(report) != 0)
-                        throw new InvalidOperationException("Bạn chưa nhập kết luận.");
-                    report.ExportToPdf(pdfPath);
-                }
                 DigitalSignaturePublishResultDTO result =
-                    await Infrastructure.DigitalSignatureWorkflow.SignAndPublishAsync(
-                        GetIDChiDinhKySo(), txtSoTieuBan.Text, "PAP", pdfPath,
-                        Convert.ToString(comBacSi.EditValue), "chuky");
+                    await frmChoKySo.RunAsync(this, async () =>
+                    {
+                        string pdfPath = Infrastructure.DigitalSignatureWorkflow.GetUnsignedPdfPath(txtSoTieuBan.Text);
+                        using (rptKQPAP report = new rptKQPAP())
+                        {
+                            if (SerDataToReport(report) != 0)
+                                throw new InvalidOperationException("Bạn chưa nhập kết luận.");
+                            report.ExportToPdf(pdfPath);
+                        }
+                        return await Infrastructure.DigitalSignatureWorkflow.SignAndPublishAsync(
+                            GetIDChiDinhKySo(), txtSoTieuBan.Text, "PAP", pdfPath,
+                            Convert.ToString(comBacSi.EditValue), "chuky");
+                    });
                 processPhatHanh(false);
                 RefreshHuyKySo();
                 XtraMessageBox.Show("Ký và phát hành thành công.\r\nPDF đã ký: " +
@@ -1242,6 +1207,15 @@ namespace PathoSoft
                 RefreshHuyKySo();
                 XtraMessageBox.Show(ex.Message, "Ký và phát hành thất bại",
                     MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            finally
+            {
+                dangKyKetQua = false;
+                if (!IsDisposed && !Disposing)
+                {
+                    try { RefreshHuyKySo(); }
+                    catch (Exception ex) { Infrastructure.Logger.Error("Không tải lại được trạng thái sau ký số.", ex); }
+                }
             }
         }
 
@@ -1348,6 +1322,8 @@ namespace PathoSoft
             if (dt.Rows.Count > 0)
             {
                 rptKQ.txtSoTieuBan.Text = dt.Rows[0]["SoTieuBan"].ToString().ToUpper();
+                rptKQ.SetPublicationNumber(NhanMauBoSungBUS.Get(
+                    Convert.ToString(dt.Rows[0]["SoTieuBan"])).LanBanHanhPAP);
                 // MaBenhNhan từ HIS được lưu tại SoHS.
                 rptKQ.SetSoBienNhan(!string.IsNullOrWhiteSpace(Xn.SoHS)
                     ? Xn.SoHS.Trim() : (Xn.SoBN ?? string.Empty).Trim());
@@ -1369,6 +1345,7 @@ namespace PathoSoft
                 else
                     rptKQ.txtketluan.Text = Convert.ToString(dt.Rows[0]["KetLuan"]);
                 rptKQ.txtBSChiDinh.Text = comPTVien.Text;
+                rptKQ.lblBSCD.Text = comPTVien.Text;
                 rptKQ.txtNgayChiDinh.Text = lblNgayChiDinh.Text;
                 rptKQ.txtDVChiDinh.Text = comDVChiDinh.Text;
                 checkKQ(rptKQ, dt);
@@ -1380,8 +1357,12 @@ namespace PathoSoft
 
             rptKQ.txthoten.Text = Xn.HoTen.ToUpper();
             rptKQ.txtGioiTinh.Text = Xn.Para;
-            rptKQ.txttuoi.Text = dt.Rows[0]["NamSinh"].ToString();
-                                //+ "(" + dt.Rows[0]["Tuoi"].ToString() + " Tuổi)";
+            // These columns come from GPB_NHANMAU joined by this result's SoTieuBan.
+            // Preserve the recorded age; do not recalculate it at preview/signing time.
+            string namSinhNhanMau = Convert.ToString(dt.Rows[0]["NamSinh"]).Trim();
+            string tuoiNhanMau = Convert.ToString(dt.Rows[0]["Tuoi"]).Trim();
+            rptKQ.txttuoi.Text = tuoiNhanMau.Length == 0 ? namSinhNhanMau
+                : namSinhNhanMau + " (" + tuoiNhanMau + ")";
             rptKQ.txtchuandoan.Text = Xn.ChuanDoan;
             rptKQ.txtngaylaymau.Text = FormatSampleDate(Xn.NgayLayMau);
             rptKQ.txtngaynhanmau.Text = FormatSampleDate(Xn.NgayNhan);
@@ -1410,7 +1391,6 @@ namespace PathoSoft
 
             rptKQ.txtngaygioin.Text = DateTime.Now.ToString("dd/MM/yyyy, HH:mm:ss");
             rptKQ.txtbsthuchien.Text = comBacSi.Text;
-            rptKQ.txtBSDuyetKQ.Text = combsDuyetKQ.Text;
             //rptKQ.txtketluan.Rtf = kqPAP.KetLuanRtf;   
             Bitmap signatureImage = LoadDoctorSignatureImage(comPTVien.EditValue);
             rptKQ.picBSCD_HinhChuKy.Image = signatureImage;
@@ -1454,8 +1434,24 @@ namespace PathoSoft
 
         private void frmKetQua_FormClosing(object sender, FormClosingEventArgs e)
         {
+            if (dangKyKetQua && !Enabled)
+            {
+                e.Cancel = true;
+                return;
+            }
+            if (e.CloseReason == CloseReason.UserClosing &&
+                XtraMessageBox.Show(this, "Bạn có muốn thoát màn hình nhập kết quả không?",
+                    "Xác nhận thoát", MessageBoxButtons.YesNo, MessageBoxIcon.Question)
+                    != DialogResult.Yes)
+            {
+                e.Cancel = true;
+                return;
+            }
+
             try
             {
+                ClearHinh(ref pic1, ref bmHinh1);
+                ClearHinh(ref pic2, ref bmHinh2);
                 // Disconnect camera to release native resources promptly
                 try { ucl_ToupcamViewerControl1?.Disconnect(); } catch { }
 
@@ -1471,7 +1467,7 @@ namespace PathoSoft
         }
                
         /// <summary>
-        /// xoa hinh kho xoa ketqua
+        /// Xóa hình vi thể đang chọn.
         /// </summary>
         /// <param name="kqLan">hinh ket qua lan thu i</param>
         /// <param name="loaiHinh">loai hinh x100 hay x400</param>
@@ -1497,62 +1493,73 @@ namespace PathoSoft
             }
         }
 
-        private void btnXoaKQ_Click(object sender, EventArgs e)
+        private bool dangXoaKetQua;
+        private bool dangKyKetQua;
+
+        private async void btnXoatKQ_Click(object sender, EventArgs e)
         {
-            if (!MayChangeResult()) return;
-            bool daXoaLocal = false;
+            if (dangXoaKetQua || dangKyKetQua) return;
+            bool wasEnabled = Enabled;
+            Infrastructure.ResultDeletionResult deletion = null;
+            string specimen = (txtSoTieuBan.Text ?? string.Empty).Trim();
             try
             {
-                string soTieuBan = (txtSoTieuBan.Text ?? string.Empty).Trim();
-                long idChiTietChiDinh;
-                string maBacSi;
-                bool coChiDinhHIS = HISIntegrationBUS.KiemTraThongTinXoaKetQuaHIS(
-                    soTieuBan, 0, conpk, out idChiTietChiDinh, out maBacSi);
-
-                //xoa database
-                bool rs = KQBUS.DeleteKQPAP(soTieuBan, conpk);
-
-                if (rs)
+                if (specimen.Length == 0)
                 {
-                    daXoaLocal = true;
-                    //xoa hinh
-                    //xoaHinh(ref picCL1, ref bmHinh1, txtsotieuban.Text, "X100");
-                    //xoaHinh(ref picCL2, ref bmHinh2, txtsotieuban.Text, "X400");
-                    //xoa detail
-                    bool rsdel = false;
-                    rsdel = KQBUS.DeleteKQPAP_dtl(soTieuBan, conpk);
-
-                    //update xac nhan
-                    bool kqup = false;
-                    kqup = KQBUS.UpdateXacNhan(GetSoBenhNhan(), soTieuBan, 0, 1, conpk);
-                    if (kqup)
-                    {
-                        if (coChiDinhHIS)
-                        {
-                            using (SqlConnection conHis = HISDatabase.OpenConnection())
-                                HISIntegrationBUS.XoaKetQua(
-                                    idChiTietChiDinh, maBacSi, conHis);
-                        }
-                        //dataTran[0]: lan ; dataTran[1]: 1=reload 0=No reload
-                        dataTran[0] = 0;
-                        dataTran[1] = 1;
-                        flagLuu = 0;
-                        flagKQ = 0;
-                        btngo_Click(sender, e);
-                    }
-                    else
-                        throw new InvalidOperationException(
-                            "Không cập nhật được trạng thái nhận mẫu trong GPB.");
+                    XtraMessageBox.Show(this, "Vui lòng chọn số tiêu bản cần xóa kết quả.",
+                        "Xóa kết quả", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    return;
                 }
-                else
-                    throw new InvalidOperationException("Không xóa được kết quả PAP trong database.");
+                if (!MayChangeResult()) return;
+                if (XtraMessageBox.Show(this,
+                    "Xóa toàn bộ kết quả PAP của số tiêu bản " + specimen + "?",
+                    "Xác nhận xóa kết quả", MessageBoxButtons.YesNo,
+                    MessageBoxIcon.Warning) != DialogResult.Yes) return;
+
+                dangXoaKetQua = true;
+                Enabled = false;
+                UseWaitCursor = true;
+                deletion = await Infrastructure.ResultDeletion.DeleteAsync(
+                    specimen, "PAP", UserDTO.LoginName);
+                if (IsDisposed || Disposing) return;
+
+                dataTran[0] = 0;
+                dataTran[1] = 1;
+                flagLuu = 0;
+                flagKQ = 0;
+                XtraMessageBox.Show(this, deletion.Message, "Xóa kết quả",
+                    MessageBoxButtons.OK, deletion.HasWarning ? MessageBoxIcon.Warning : MessageBoxIcon.Information);
+                txtSoTieuBan.Text = specimen;
+                btngo_Click(sender, EventArgs.Empty);
             }
             catch (Exception ex)
             {
-                MessageBox.Show((daXoaLocal
-                    ? "Kết quả PAP đã xóa trong GPB; trạng thái HIS có thể chưa được cập nhật. Cần đối soát chỉ định trước khi thao tác tiếp.\r\n\r\n"
-                    : "Không thể xóa kết quả.\r\n\r\n") + ex.Message,
-                    "Lỗi xóa kết quả", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                Infrastructure.Logger.Error("Xóa kết quả PAP | SoTieuBan=" + specimen +
+                    (deletion == null ? string.Empty : " | LogID=" + deletion.LogID), ex);
+                if (!IsDisposed && !Disposing)
+                    XtraMessageBox.Show(this,
+                        (deletion == null ? "Không hoàn tất thao tác xóa kết quả." :
+                            "Đã xóa kết quả nhưng chưa tải lại được form. Mã log: " + deletion.LogID) +
+                        "\r\n\r\n" + ex.Message,
+                        "Xóa kết quả", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            finally
+            {
+                if (dangXoaKetQua)
+                {
+                    dangXoaKetQua = false;
+                    if (!IsDisposed && !Disposing)
+                    {
+                        UseWaitCursor = false;
+                        Enabled = wasEnabled;
+                        try { RefreshHuyKySo(); }
+                        catch (Exception ex)
+                        {
+                            btnXoatKQ.Enabled = false;
+                            Infrastructure.Logger.Error("Không tải lại được trạng thái nút xóa PAP.", ex);
+                        }
+                    }
+                }
             }
         }
 
@@ -1569,6 +1576,7 @@ namespace PathoSoft
                 // Enable Update only in edit mode
                 btnCapnhat.Enabled = true;
                 txtKetLuan1.ReadOnly = false;
+                memoGhiChuNoiBo.Properties.ReadOnly = false;
             }
             catch (Exception ex)
             {
@@ -1623,6 +1631,7 @@ namespace PathoSoft
                     {
                         bool rsUpMas = false;
                         kqPAP.IDDoiTac = Uit.it_Parse.ToInteger(comDSDoiTac.EditValue);
+                        kqPAP.GhiChuNoiBo = memoGhiChuNoiBo.Text;
                         rsUpMas = KQBUS.UpdateKetQuaPAP(kqPAP, conpk);
                     }
                     //cap nhat cac ket qua detail
@@ -1647,6 +1656,7 @@ namespace PathoSoft
                             btnSuaKQ.Visible = true;
                             btnCapnhat.Visible = false;
                             txtKetLuan1.ReadOnly = true;
+                            memoGhiChuNoiBo.Properties.ReadOnly = true;
                            // pnlKQ.Enabled = false;
                             flagLuu = 1;
                             flagKQ = 1;
@@ -1780,6 +1790,7 @@ namespace PathoSoft
                 return;
             txtSoTieuBan.Text = SoTieuBan;
             Xn = new TTXacNhanDTO();
+            Xn.SoTieuBan = SoTieuBan;
             DataTable dt = GetThongTinSearchBUS.SearchDaXacNhanBySoTB(SoTieuBan, conpk);
             if (dt != null)
             {
@@ -2219,10 +2230,15 @@ namespace PathoSoft
 
         private void mnuLoadHinh_Click(object sender, EventArgs e)
         {
+            LoadResultImageFromFile(_pictureDangChon);
+        }
+
+        private void LoadResultImageFromFile(PictureEdit picture)
+        {
             if (!MayChangeResult()) return;
             try
             {
-                if (_pictureDangChon == null) return;
+                if (!ReferenceEquals(picture, pic1) && !ReferenceEquals(picture, pic2)) return;
                 if (string.IsNullOrWhiteSpace(txtSoTieuBan.Text))
                     throw new InvalidOperationException("Chưa có số tiêu bản để lưu hình.");
 
@@ -2233,8 +2249,22 @@ namespace PathoSoft
                     dialog.Multiselect = false;
                     if (dialog.ShowDialog(this) != DialogResult.OK) return;
 
-                    LoadHinh(_pictureDangChon, dialog.FileName);
-                    bool isFirstImage = ReferenceEquals(_pictureDangChon, pic1);
+                    // Decode before replacing the current image; a bad file must not save the old image again.
+                    Bitmap loadedImage = PathoSoft.Helpers.ImageHelper.SafeLoadBitmap(dialog.FileName);
+                    if (loadedImage == null)
+                        throw new InvalidOperationException("Không thể đọc file hình đã chọn. Vui lòng chọn file hình hợp lệ.");
+
+                    bool isFirstImage = ReferenceEquals(picture, pic1);
+                    if (isFirstImage)
+                    {
+                        bmHinh1 = loadedImage;
+                        LoadHinh(pic1, ref bmHinh1);
+                    }
+                    else
+                    {
+                        bmHinh2 = loadedImage;
+                        LoadHinh(pic2, ref bmHinh2);
+                    }
                     LuuImage(isFirstImage ? "\\x100_" : "\\x400_", isFirstImage ? 1 : 2);
                     XtraMessageBox.Show("Đã tải và lưu hình thành công.", "Hình kết quả",
                         MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -2253,9 +2283,11 @@ namespace PathoSoft
             {
                 if (ucl_ToupcamViewerControl1 == null || !ucl_ToupcamViewerControl1.IsConnected)
                 {
-                    XtraMessageBox.Show("Camera chưa kết nối.");
+                    LoadResultImageFromFile(pic1);
                     return;
                 }
+
+                if (!MayChangeResult()) return;
 
                 using (var captured = ucl_ToupcamViewerControl1.CaptureAndNotify(5000))
                 {
@@ -2284,9 +2316,11 @@ namespace PathoSoft
             {
                 if (ucl_ToupcamViewerControl1 == null || !ucl_ToupcamViewerControl1.IsConnected)
                 {
-                    XtraMessageBox.Show("Camera chưa kết nối.");
+                    LoadResultImageFromFile(pic2);
                     return;
                 }
+
+                if (!MayChangeResult()) return;
 
                 using (var captured = ucl_ToupcamViewerControl1.CaptureAndNotify(5000))
                 {

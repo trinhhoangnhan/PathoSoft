@@ -1,3 +1,8 @@
+﻿// File: DAO/MieuTaDaiTheDAO.cs
+// Version: v2026.10.18.2
+// Updated: 2026-10-18
+// Changes: Use the V2 specimen reader shared with GPB results; retain existing save/update/delete/report/numbering SQL.
+
 using DTO;
 using System;
 using System.Data;
@@ -51,7 +56,8 @@ namespace DAO
         public static DataSet GetBySoTieuBan(string soTieuBan, SqlConnection con)
         {
             EnsureOpen(con);
-            using (SqlCommand cmd = new SqlCommand("dbo.usp_GPB_TECH_MoTaDaiThe_GetBySoTieuBan", con))
+            // V2 selects one gross case by the exact specimen number before using a legacy temporary number.
+            using (SqlCommand cmd = new SqlCommand("dbo.usp_GPB_TECH_MoTaDaiThe_GetBySoTieuBan_V2", con))
             {
                 cmd.CommandType = CommandType.StoredProcedure;
                 cmd.Parameters.Add("@SoTieuBan", SqlDbType.NVarChar, 50).Value = Db(soTieuBan);
