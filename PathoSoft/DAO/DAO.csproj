@@ -1,0 +1,129 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!-- File: DAO/DAO.csproj | Version: v2026.10.18.11 | Changes: compile menu/form/action synchronization components. -->
+
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>9.0.21022</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{FF85F1FB-AA90-48C9-8087-2C0FEFCDB05A}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>DAO</RootNamespace>
+    <AssemblyName>DAO</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <FileUpgradeFlags>
+    </FileUpgradeFlags>
+    <UpgradeBackupLocation>
+    </UpgradeBackupLocation>
+    <OldToolsVersion>3.5</OldToolsVersion>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System">
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Core">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Xml.Linq">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Data.DataSetExtensions">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Data">
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Xml">
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Uit, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\lib\Uit.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="PhanQuyen\MenuSynchronizationDao.cs" />
+    <Compile Include="NhatKyKySoDAO.cs" />
+    <Compile Include="NhanMauBoSungDAO.cs" />
+    <Compile Include="DichVuConV2DAO.cs" />
+    <Compile Include="BienLaiDao.cs" />
+    <Compile Include="DigitalSignatureDAO.cs" />
+    <Compile Include="ImageStorageSettingDAO.cs" />
+    <Compile Include="NhanVienGPBDAO.cs" />
+    <Compile Include="GPBDSYeuCauDichVuImportDAO.cs" />
+    <Compile Include="HISIntegrationDAO.cs" />
+    <Compile Include="DanhMucTiepNhanDAO.cs" />
+    <Compile Include="DanhMucSoTieuBanDAO.cs" />
+    <Compile Include="TimKiemKQTiepNhanDAO.cs" />
+    <Compile Include="KetQuaDaiTheDAO.cs" />
+    <Compile Include="LabDashboardDAO.cs" />
+    <Compile Include="MieuTaDaiTheDAO.cs" />
+    <Compile Include="PhanQuyen\CopyUserPermissionDao.cs" />
+    <Compile Include="PhanQuyen\FunctionActionDao.cs" />
+    <Compile Include="HC_VT\HC_PhieuNhapKho_CT_DAO.cs" />
+    <Compile Include="HC_VT\HC_PhieuNhapKho_DAO.cs" />
+    <Compile Include="HC_VT\HC_TonKho_DAO.cs" />
+    <Compile Include="HC_VT\HC_PhieuDatHang_DAO.cs" />
+    <Compile Include="HC_VT\HC_DMNhaSanXuat_DAO.cs" />
+    <Compile Include="HC_VT\HC_DMPhanLoai_DAO.cs" />
+    <Compile Include="DonVi_DAO.cs" />
+    <Compile Include="GetThongTinSearchDAO.cs" />
+    <Compile Include="HC_VT\HC_DanhmucDonViTinh_DAO.cs" />
+    <Compile Include="HC_VT\HC_DMHangHoa_DAO.cs" />
+    <Compile Include="HC_VT\HC_NhaCungCap_DAO.cs" />
+    <Compile Include="InsertKQDAO.cs" />
+    <Compile Include="NhanVienService.cs" />
+    <Compile Include="HC_VT\HC_PhieuDeXuat_DAO.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="ScanFileDAO.cs" />
+    <Compile Include="PhanQuyen\SoftwareFunctionDao.cs" />
+    <Compile Include="SqlCommandDebug.cs" />
+    <Compile Include="ThongKeDAO.cs" />
+    <Compile Include="TTXacNhanDAO.cs" />
+    <Compile Include="UpdateDataDAO.cs" />
+    <Compile Include="PhanQuyen\UserPermissionDao.cs" />
+    <Compile Include="VietTatDAO.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\DTO\DTO.csproj">
+      <Project>{5B3C850D-C408-4DDF-BD98-5A5B1BCAA533}</Project>
+      <Name>DTO</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

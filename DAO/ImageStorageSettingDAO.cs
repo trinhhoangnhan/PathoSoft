@@ -1,3 +1,8 @@
+// File: DAO/ImageStorageSettingDAO.cs
+// Version: v2026.10.19.10
+// Updated: 2026-10-19
+// Changes: Add an owned GPB connection overload for background image-storage settings reads.
+
 using System;
 using System.Data;
 using System.Data.SqlClient;
@@ -7,6 +12,16 @@ namespace DAO
 {
     public static class ImageStorageSettingDAO
     {
+        // Background operations own their connection; never borrow a WinForms connection.
+        public static ImageStorageSettingDTO Get()
+        {
+            using (var connection = new SqlConnection(PathoSoftDatabase.GetConnectionString()))
+            {
+                connection.Open();
+                return Get(connection);
+            }
+        }
+
         public static ImageStorageSettingDTO Get(SqlConnection connection)
         {
             if (connection == null) throw new ArgumentNullException("connection");

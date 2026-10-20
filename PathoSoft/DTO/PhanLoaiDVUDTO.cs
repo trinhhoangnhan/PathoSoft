@@ -1,0 +1,13 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+
+namespace DTO
+{
+    public class PhanLoaiDVUDTO
+    {
+        public string DvuCode { get; set; }
+        public int IDLoai { get; set; }
+    }
+}

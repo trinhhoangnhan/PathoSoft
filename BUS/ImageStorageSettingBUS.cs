@@ -1,3 +1,8 @@
+// File: BUS/ImageStorageSettingBUS.cs
+// Version: v2026.10.19.10
+// Updated: 2026-10-19
+// Changes: Expose an owned-connection settings read for background image authentication.
+
 using System;
 using System.Data.SqlClient;
 using DAO;
@@ -7,6 +12,11 @@ namespace BUS
 {
     public static class ImageStorageSettingBUS
     {
+        public static ImageStorageSettingDTO Get()
+        {
+            return ImageStorageSettingDAO.Get();
+        }
+
         public static ImageStorageSettingDTO Get(SqlConnection connection)
         {
             return ImageStorageSettingDAO.Get(connection);

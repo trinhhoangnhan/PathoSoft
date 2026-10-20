@@ -1,0 +1,116 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!-- File: DTO/DTO.csproj | Version: v2026.10.18.11 | Changes: compile menu/form/action synchronization components. -->
+
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>9.0.21022</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{5B3C850D-C408-4DDF-BD98-5A5B1BCAA533}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>DTO</RootNamespace>
+    <AssemblyName>DTO</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+    <Prefer32Bit>false</Prefer32Bit>
+    <UseWinFormsOutOfProcDesigner>True</UseWinFormsOutOfProcDesigner>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+    <Prefer32Bit>false</Prefer32Bit>
+    <UseWinFormsOutOfProcDesigner>True</UseWinFormsOutOfProcDesigner>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Xml.Linq">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Data.DataSetExtensions">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Data" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Xml" />
+    <Reference Include="Uit, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\lib\Uit.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="PhanQuyen\MenuSynchronizationDto.cs" />
+    <Compile Include="NhatKyKySoDTO.cs" />
+    <Compile Include="NhanMauBoSungDTO.cs" />
+    <Compile Include="DichVuConV2DTO.cs" />
+    <Compile Include="BienLaiDto.cs" />
+    <Compile Include="DigitalSignatureDTO.cs" />
+    <Compile Include="ImageStorageSettingDTO.cs" />
+    <Compile Include="NhanVienGPBDTO.cs" />
+    <Compile Include="GPBDSYeuCauDichVuImportDTO.cs" />
+    <Compile Include="HISDatabase.cs" />
+    <Compile Include="HISIntegrationDTO.cs" />
+    <Compile Include="DanhMucTiepNhanDTO.cs" />
+    <Compile Include="DanhMucSoTieuBanDTO.cs" />
+    <Compile Include="TimKiemKQTiepNhanDTO.cs" />
+    <Compile Include="MieuTaDaiTheDTO.cs" />
+    <Compile Include="PathoSoftDatabase.cs" />
+    <Compile Include="PhanQuyen\CopyUserPermissionDto.cs" />
+    <Compile Include="PhanQuyen\FunctionActionDto.cs" />
+    <Compile Include="GetThongTinSearchDTO.cs" />
+    <Compile Include="HC_PhieuNhapKho_CT_DTO.cs" />
+    <Compile Include="HC_PhieuNhapKho_DTO.cs" />
+    <Compile Include="HC_TonKho_DTO.cs" />
+    <Compile Include="HC_VT\HC_PhieuDatHangCT_DTO.cs" />
+    <Compile Include="HC_VT\HC_PhieuDatHang_DTO.cs" />
+    <Compile Include="HC_VT\HC_PhanLoai_DTO.cs" />
+    <Compile Include="HC_VT\HC_NhaCungCap_DTO.cs" />
+    <Compile Include="HC_VT\HC_PhieuDeXuatCT_DTO.cs" />
+    <Compile Include="HC_VT\HC_TyLeQuyDoi_DTO.cs" />
+    <Compile Include="HC_VT\HC_DonViTinh_DTO.cs" />
+    <Compile Include="HC_VT\HC_HoachatVattu_DTO.cs" />
+    <Compile Include="HC_VT\HC_NhaSanXuat_DTO.cs" />
+    <Compile Include="PhanLoaiDVUDTO.cs" />
+    <Compile Include="HC_VT\HC_PhieuDeXuat_DTO.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="PhanQuyen\SoftwareFunctionDto.cs" />
+    <Compile Include="TK_ThuLaoTH.cs" />
+    <Compile Include="TTBenhNhanDTO.cs" />
+    <Compile Include="TTKetQuaDTO.cs" />
+    <Compile Include="TTKetQuaPAPDTO.cs" />
+    <Compile Include="TTPhieuKS.cs" />
+    <Compile Include="TTXacNhanDTO.cs" />
+    <Compile Include="PhanQuyen\UserActionPermissionDto.cs" />
+    <Compile Include="UserDTO.cs" />
+    <Compile Include="PhanQuyen\UserFunctionPermissionDto.cs" />
+    <Compile Include="PhanQuyen\UserPermissionTreeDto.cs" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

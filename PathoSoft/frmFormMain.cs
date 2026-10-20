@@ -1,7 +1,7 @@
 ﻿// File: PathoSoft/frmFormMain.cs
-// Version: v2026.10.18.11
-// Updated: 2026-10-18
-// Changes: Open menu synchronization as a unique MDI tab and refresh menu permissions after a committed synchronization.
+// Version: v2026.10.19.10
+// Updated: 2026-10-19
+// Changes: Start silent background image-share authentication at main load; cancel its lifecycle after accepted close while retaining v2026.10.19.9 shutdown handling.
 
 using BUS;
 using DevExpress.XtraEditors;
@@ -27,6 +27,8 @@ namespace PathoSoft
     {
         private readonly MainFormPermissionService _permissionService;
         private bool _isSigningOut;
+        private bool _imageAuthenticationWarmupStarted;
+        private System.Threading.CancellationTokenSource _imageAuthenticationWarmupCancellation;
         public frmFromMain()
         {
             InitializeComponent();
@@ -149,8 +151,51 @@ namespace PathoSoft
             }
         }
 
+        // Start once per main, without awaiting settings/SMB on the UI thread.
+        // The service owns its GPB connection and primes the same cache used by children.
+        private async void StartImageAuthenticationWarmup()
+        {
+            if (_imageAuthenticationWarmupStarted || IsDisposed || Disposing) return;
+            _imageAuthenticationWarmupStarted = true;
+            var cancellation = new System.Threading.CancellationTokenSource();
+            _imageAuthenticationWarmupCancellation = cancellation;
+            Disposed += MainImageAuthenticationDisposed;
+            try
+            {
+                await Infrastructure.ImageStorageService.WarmUpAuthenticationAsync(cancellation.Token);
+            }
+            catch (OperationCanceledException)
+            {
+                // Accepted main close/sign-out: the service suppresses remaining steps.
+            }
+            catch (Exception)
+            {
+                // The service logs safe timing/error diagnostics. Authentication failure
+                // must not interrupt main load; child image workers retain their retry path.
+            }
+            finally
+            {
+                if (ReferenceEquals(_imageAuthenticationWarmupCancellation, cancellation))
+                    _imageAuthenticationWarmupCancellation = null;
+                cancellation.Dispose();
+            }
+        }
+
+        private void StopImageAuthenticationWarmup()
+        {
+            var cancellation = _imageAuthenticationWarmupCancellation;
+            if (cancellation != null) cancellation.Cancel();
+        }
+
+        private void MainImageAuthenticationDisposed(object sender, EventArgs e)
+        {
+            StopImageAuthenticationWarmup();
+        }
+
         private void frmFromMain_Load(object sender, EventArgs e)
         {
+            StartImageAuthenticationWarmup();
+
             getConnectStringPK();
             CnPKham();
             DataTable dtsetting = new DataTable();
@@ -346,19 +391,30 @@ namespace PathoSoft
 
         private void frmFromMain_FormClosing(object sender, FormClosingEventArgs e)
         {
-            if (_isSigningOut)
-            {
+            // MDI child cancellation is propagated to this event by WinForms.
+            // Do not call Environment.Exit, Application.Exit or Close again here.
+            if (e.Cancel || _isSigningOut)
                 return;
-            }
 
-            Environment.Exit(0);
+            // Allow the current close request to finish. The startup login owns application lifetime.
         }
 
         private void frmFromMain_FormClosed(object sender, FormClosedEventArgs e)
         {
-            if (!_isSigningOut)
+            StopImageAuthenticationWarmup();
+
+            // This event is reached only after closing has been accepted.
+            // The startup login's main-closed handler decides whether to end its message loop.
+            SqlConnection[] connections = new[] { conpk, sqlConnMain };
+            conpk = null;
+            sqlConnMain = null;
+            foreach (SqlConnection connection in connections.Where(item => item != null).Distinct())
             {
-                Environment.Exit(0);
+                try { connection.Dispose(); }
+                catch (Exception ex)
+                {
+                    Infrastructure.Logger.Error("Không giải phóng được kết nối khi đóng màn hình chính.", ex);
+                }
             }
         }
 
