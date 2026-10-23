@@ -13,6 +13,7 @@ namespace DTO
     {
         // Null keeps the existing note; empty text clears it when explicitly saved.
         public string GhiChuNoiBo { get; set; }
+        public string NguoiLayMau { get; set; }
 
         public int IDDichVuConV2 { get; set; }
         public string MaDichVuConV2 { get; set; }

@@ -59,6 +59,8 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="UnsignedResultImageDeleteDTO.cs" />
+    <Compile Include="ResultClinicalInfoDTO.cs" />
     <Compile Include="PhanQuyen\MenuSynchronizationDto.cs" />
     <Compile Include="NhatKyKySoDTO.cs" />
     <Compile Include="NhanMauBoSungDTO.cs" />

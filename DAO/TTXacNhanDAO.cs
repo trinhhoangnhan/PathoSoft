@@ -246,6 +246,7 @@ namespace DAO
                 UpdateHisMetadata(conn, transaction, dto);
                 UpdateViTriLayMau(conn, transaction, dto.SoTieuBan, dto.ViTriLayMau);
                 NhanMauBoSungDAO.SaveGhiChuNoiBo(dto.SoTieuBan, dto.GhiChuNoiBo, conn, transaction);
+                ResultClinicalInfoDAO.SaveNguoiLayMau(dto.SoTieuBan, dto.NguoiLayMau, conn, transaction);
                 return true;
             }
         }
@@ -591,6 +592,7 @@ WHERE SoTieuBan = @SoTieuBan;", connection, transaction))
 
                 cmd.ExecuteNonQuery();
                 NhanMauBoSungDAO.SaveGhiChuNoiBo(tt.SoTieuBan, tt.GhiChuNoiBo, conpk, transaction);
+                ResultClinicalInfoDAO.SaveNguoiLayMau(tt.SoTieuBan, tt.NguoiLayMau, conpk, transaction);
                 transaction.Commit();
                 return true;
             }

@@ -27,6 +27,7 @@ namespace DAO
                     return new NhanMauBoSungDTO
                     {
                         GhiChuNoiBo = Convert.ToString(reader["GhiChuNoiBo"]),
+                        NguoiLayMau = Convert.ToString(reader["NguoiLayMau"]),
                         SoLanHuyKySoGPB = Convert.ToInt64(reader["SoLanHuyKySoGPB"]),
                         SoLanHuyKySoFNA = Convert.ToInt64(reader["SoLanHuyKySoFNA"]),
                         SoLanHuyKySoPAP = Convert.ToInt64(reader["SoLanHuyKySoPAP"]),

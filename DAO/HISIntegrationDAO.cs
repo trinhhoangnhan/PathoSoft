@@ -623,13 +623,8 @@ WHERE n.SoTieuBan = @SoTieuBan;";
 
             SqlConnectionStringBuilder expected = new SqlConnectionStringBuilder(
                 PathoSoftDatabase.GetHisConnectionString());
-            SqlConnectionStringBuilder gpb = new SqlConnectionStringBuilder(
-                PathoSoftDatabase.GetConnectionString());
-            if (string.Equals(expected.DataSource, gpb.DataSource, StringComparison.OrdinalIgnoreCase)
-                && string.Equals(expected.InitialCatalog, gpb.InitialCatalog, StringComparison.OrdinalIgnoreCase))
-                throw new InvalidOperationException(
-                    "ConnectHIS đang trỏ cùng server/database với kết nối GPB. " +
-                    "Vui lòng cấu hình đúng server và database HIS.");
+            // v2026.10.22.7: HIS và GPB có thể cùng server và cùng database.
+            // Vẫn xác minh kết nối được truyền vào đúng ConnectHIS đã cấu hình.
 
             if (!string.Equals(connection.DataSource, expected.DataSource,
                     StringComparison.OrdinalIgnoreCase))

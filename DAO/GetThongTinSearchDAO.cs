@@ -271,6 +271,7 @@ WHERE nm.SoTieuBan = @SoTieuBan;",
         public static DataTable GetGPBPersonnelByRole(bool doctors, SqlConnection connection)
         {
             const string sql = @"SELECT b.IDBS AS IDNhanVien,
+              COALESCE(NULLIF(b.MaNhanVien,''),b.IDBS) AS MaNhanVien,
               LTRIM(RTRIM(COALESCE(NULLIF(b.ChucDanh,N'')+N' ',N'')+b.HoTen)) AS HoTen
               FROM dbo.GPB_DM_BACSI b
               JOIN dbo.GPB_DM_PHANLOAINHANVIEN p

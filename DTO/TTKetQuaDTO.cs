@@ -13,6 +13,8 @@ namespace DTO
     {
         // Null keeps the existing note; empty text clears it when explicitly saved.
         public string GhiChuNoiBo { get; set; }
+        // Null: caller cũ giữ nguyên metadata đã lưu.
+        public ResultClinicalInfoDTO ClinicalInfo { get; set; }
 
         string _SoTBan;
         public string SoTBan

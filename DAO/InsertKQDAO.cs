@@ -15,10 +15,11 @@ namespace DAO
     public class InsertKQDAO
     {
         private static bool ExecuteResultWithReceivingNote(SqlCommand command,
-            string soTieuBan, string note, Action<SqlTransaction> afterSave = null)
+            string soTieuBan, string note, Action<SqlTransaction> afterSave = null,
+            ResultClinicalInfoDTO info = null, string resultType = null, int resultLan = 0)
         {
             // Existing callers that do not supply a note retain their original behavior.
-            if (note == null)
+            if (note == null && info == null)
             {
                 bool saved = command.ExecuteNonQuery() > 0;
                 if (saved && afterSave != null) afterSave(null);
@@ -29,12 +30,15 @@ namespace DAO
                 command.Transaction = transaction;
                 try
                 {
+                    if (info != null)
+                        ResultClinicalInfoDAO.GuardUnsigned(soTieuBan, resultType, resultLan, command.Connection, transaction);
                     if (command.ExecuteNonQuery() <= 0)
                     {
                         transaction.Rollback();
                         return false;
                     }
                     if (afterSave != null) afterSave(transaction);
+                    ResultClinicalInfoDAO.Save(soTieuBan, resultType, resultLan, info, command.Connection, transaction);
                     NhanMauBoSungDAO.SaveGhiChuNoiBo(soTieuBan, note, command.Connection, transaction);
                     transaction.Commit();
                     return true;
@@ -89,7 +93,8 @@ namespace DAO
 
                     cmd.Parameters.Add("@IDBacSiDuyet", SqlDbType.VarChar, 50).Value =
                         string.IsNullOrWhiteSpace(tt.IDBacSiDuyet) ? (object)DBNull.Value : tt.IDBacSiDuyet;
-                    return ExecuteResultWithReceivingNote(cmd, tt.SoTBan, tt.GhiChuNoiBo);
+                    return ExecuteResultWithReceivingNote(cmd, tt.SoTBan, tt.GhiChuNoiBo,
+                        info: tt.ClinicalInfo, resultType: tt.Lan == 3 ? "FNA" : "GPB", resultLan: tt.Lan);
                 }
             }
             finally
@@ -133,7 +138,8 @@ namespace DAO
                     cmd.Parameters.Add("@IDBacSiDuyet", SqlDbType.VarChar, 50).Value =
                         string.IsNullOrWhiteSpace(tt.IDBacSiDuyet) ? (object)DBNull.Value : tt.IDBacSiDuyet;
                     return ExecuteResultWithReceivingNote(cmd, tt.SoTBan, tt.GhiChuNoiBo,
-                        transaction => UpdateChatLuongPhet(conpk, transaction, tt.SoTBan, tt.ChatLuongPhet));
+                        transaction => UpdateChatLuongPhet(conpk, transaction, tt.SoTBan, tt.ChatLuongPhet),
+                        tt.ClinicalInfo, "PAP", 0);
                 }
             }
             finally
@@ -259,7 +265,8 @@ namespace DAO
 
                     cmd.Parameters.Add("@IDBacSiDuyet", SqlDbType.VarChar, 50).Value =
                         string.IsNullOrWhiteSpace(tt.IDBacSiDuyet) ? (object)DBNull.Value : tt.IDBacSiDuyet;
-                    return ExecuteResultWithReceivingNote(cmd, tt.SoTBan, tt.GhiChuNoiBo);
+                    return ExecuteResultWithReceivingNote(cmd, tt.SoTBan, tt.GhiChuNoiBo,
+                        info: tt.ClinicalInfo, resultType: tt.Lan == 3 ? "FNA" : "GPB", resultLan: tt.Lan);
                 }
             }
             finally
@@ -297,7 +304,8 @@ namespace DAO
                     cmd.Parameters.Add("@IDBacSiDuyet", SqlDbType.VarChar, 50).Value =
                         string.IsNullOrWhiteSpace(tt.IDBacSiDuyet) ? (object)DBNull.Value : tt.IDBacSiDuyet;
                     return ExecuteResultWithReceivingNote(cmd, tt.SoTBan, tt.GhiChuNoiBo,
-                        transaction => UpdateChatLuongPhet(conpk, transaction, tt.SoTBan, tt.ChatLuongPhet));
+                        transaction => UpdateChatLuongPhet(conpk, transaction, tt.SoTBan, tt.ChatLuongPhet),
+                        tt.ClinicalInfo, "PAP", 0);
                 }
             }
             finally

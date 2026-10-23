@@ -10,6 +10,7 @@ namespace DTO
     public sealed class NhanMauBoSungDTO
     {
         public string GhiChuNoiBo { get; set; } = string.Empty;
+        public string NguoiLayMau { get; set; } = string.Empty;
         public long SoLanHuyKySoFNA { get; set; }
         public long SoLanHuyKySoPAP { get; set; }
         public long LanBanHanhFNA { get { return checked(SoLanHuyKySoFNA + 1); } }

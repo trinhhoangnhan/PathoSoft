@@ -30,6 +30,7 @@ namespace BUS
 
         public static Boolean InsertKetQua(TTKetQuaDTO tt, SqlConnection conpk)
         {
+            ResultClinicalInfoBUS.Validate(tt.ClinicalInfo);
             bool ok = false;
             tt.KQDaiThe = tt.KQDaiThe == "" ?"":tt.KQDaiThe;
             tt.KQViThe = tt.KQViThe == "" ? "" : tt.KQViThe;
@@ -43,6 +44,7 @@ namespace BUS
 
         public static Boolean InsertKetQuaPAP(TTKetQuaPAPDTO tt, SqlConnection conpk)
         {
+            ResultClinicalInfoBUS.Validate(tt.ClinicalInfo);
             bool ok = false;
             ok = InsertKQDAO.InsertKetQuaPAP(tt, conpk);
 
@@ -59,6 +61,7 @@ namespace BUS
 
         public static Boolean UpdateKetQua(TTKetQuaDTO tt, SqlConnection conpk)
         {
+            ResultClinicalInfoBUS.Validate(tt.ClinicalInfo);
             bool ok = false;
 
             ok = InsertKQDAO.UpdateKetQua(tt,  conpk);
@@ -67,6 +70,7 @@ namespace BUS
 
         public static Boolean UpdateKetQuaPAP(TTKetQuaPAPDTO tt,  SqlConnection conpk)
         {
+            ResultClinicalInfoBUS.Validate(tt.ClinicalInfo);
             bool ok = false;
 
             ok = InsertKQDAO.UpdateKetQuaPAP(tt, conpk);
