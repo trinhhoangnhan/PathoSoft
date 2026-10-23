@@ -209,10 +209,29 @@ namespace PathoSoft
                 : DateTime.Today;
         }
 
-        private void contextMenuHinh_Opening(object sender, CancelEventArgs e)
+        private async void contextMenuHinh_Opening(object sender, CancelEventArgs e)
         {
             _pictureDangChon = contextMenuHinh.SourceControl as PictureEdit;
             e.Cancel = _pictureDangChon == null;
+            mnuXoaHinh.Enabled = false;
+            if (e.Cancel || _pictureDangChon.Image == null || dangXoaHinhMenu) return;
+            string specimen = txtSoTieuBan.Text;
+            var picture = _pictureDangChon;
+            try
+            {
+                var decision = await UnsignedResultImageDeleteBUS.CheckAsync(BuildImageDeleteRequest(picture));
+                if (!IsDisposed && !Disposing && contextMenuHinh.Visible &&
+                    ReferenceEquals(contextMenuHinh.SourceControl, picture) &&
+                    string.Equals(specimen, txtSoTieuBan.Text, StringComparison.OrdinalIgnoreCase))
+                {
+                    mnuXoaHinh.Enabled = decision.Allowed && !dangXoaHinhMenu;
+                    mnuXoaHinh.ToolTipText = decision.Reason;
+                }
+            }
+            catch (Exception ex)
+            {
+                if (!IsDisposed) mnuXoaHinh.ToolTipText = "Không kiểm tra được trạng thái kết quả: " + ex.Message;
+            }
         }
 
         private void mnuLoadHinh_Click(object sender, EventArgs e)
@@ -372,6 +391,7 @@ namespace PathoSoft
             resultAccessGuard.Restore();
             memoGhiChuNoiBo.Text = string.Empty;
             memoGhiChuNoiBo.Properties.ReadOnly = true;
+            txtMaQuyTrinh.Properties.ReadOnly = true;
             //load lai kq
             DataTable dt = KQBUS.GetKetQua(GetSoBenhNhan(), txtSoHS.Text, txtSoTieuBan.Text,3, conpk);          
             if (dt.Rows.Count > 0)
@@ -464,6 +484,8 @@ namespace PathoSoft
                     txtSoTieuBan.Text = Xn.SoTieuBan;
             }                       
             memoGhiChuNoiBo.Text = NhanMauBoSungBUS.Get(txtSoTieuBan.Text).GhiChuNoiBo;
+            LoadClinicalInfo();
+            MdiTabService.SetResultSpecimen(this, txtSoTieuBan.Text);
             RefreshHuyKySo();
         }
 
@@ -832,6 +854,7 @@ namespace PathoSoft
                 kq.SoLamHM = 0;
                 //kq.GhiChu = txtGhiChu.Text;
                 kq.GhiChuNoiBo = memoGhiChuNoiBo.Text;
+                kq.ClinicalInfo = CaptureClinicalInfo();
                 rs = KQBUS.InsertKetQua(kq,conpk);
 
                 if (rs)
@@ -928,6 +951,7 @@ namespace PathoSoft
         private void SetResultEditorsReadOnly(bool readOnly)
         {
             memoGhiChuNoiBo.Properties.ReadOnly = readOnly;
+            txtMaQuyTrinh.Properties.ReadOnly = readOnly;
             pnlKQ.Enabled = true;
             pnlKQ_ENG.Enabled = true;
             txtDaiThe_VIE.Properties.ReadOnly = readOnly;
@@ -1319,6 +1343,7 @@ SELECT IDMarker, TenMarker FROM dbo.GPB_DM_MARKER ORDER BY IDMarker;";
             rptKQ.picBSCD_HinhChuKy.Visible = signatureImage != null;
             if (signatureImage != null)
                 rptKQ.Disposed += (sender, args) => signatureImage.Dispose();
+            rptKQ.SetClinicalInfo(ResultClinicalInfoBUS.Get(txtSoTieuBan.Text, "FNA", 3, conpk));
             return 0;
         }
 
@@ -1538,6 +1563,7 @@ SELECT IDMarker, TenMarker FROM dbo.GPB_DM_MARKER ORDER BY IDMarker;";
                 kq.SoLamHM = 0;
                 kq.SoMauCat = Math.Max(0, Uit.it_Parse.ToInteger(txtSlgBlock.Text));
                 kq.GhiChuNoiBo = memoGhiChuNoiBo.Text;
+                kq.ClinicalInfo = CaptureClinicalInfo();
                 rs = KQBUS.UpdateKetQua(kq, conpk);
 
                 ////update status to his
@@ -2096,5 +2122,70 @@ SELECT IDMarker, TenMarker FROM dbo.GPB_DM_MARKER ORDER BY IDMarker;";
 
         // ==================== Camera UI ====================
         #endregion
+
+        private bool dangXoaHinhMenu;
+
+        private UnsignedResultImageDeleteRequestDTO BuildImageDeleteRequest(PictureEdit picture)
+        {
+            if (!ReferenceEquals(picture, pic1) && !ReferenceEquals(picture, pic2))
+                throw new InvalidOperationException("Chỉ xóa hình ở ô hình 01 hoặc 02.");
+            return new UnsignedResultImageDeleteRequestDTO
+            {
+                Specimen = txtSoTieuBan.Text, ResultType = "FNA", LoginName = UserDTO.LoginName,
+                Slot = ReferenceEquals(picture, pic1) ? 1 : 2,
+                ImageDate = GetImageStorageDate(), StartupPath = Application.StartupPath
+            };
+        }
+
+        private async void mnuXoaHinh_Click(object sender, EventArgs e)
+        {
+            if (dangXoaHinhMenu || dangKyKetQua || dangXoaKetQua) return;
+            var picture = _pictureDangChon;
+            if (picture == null || picture.Image == null) return;
+            if (XtraMessageBox.Show("Xóa hình đang chọn khỏi kết quả và thư mục lưu trữ?", "Xóa hình",
+                MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes) return;
+            try
+            {
+                var request = BuildImageDeleteRequest(picture);
+                dangXoaHinhMenu = true;
+                Enabled = false;
+                await UnsignedResultImageDeleteBUS.DeleteAsync(request,
+                    ImageStorageService.EnsureAuthenticatedSession, ImageStorageService.EnterImageWriteScope);
+                if (!IsDisposed && !Disposing && string.Equals(request.Specimen, txtSoTieuBan.Text, StringComparison.OrdinalIgnoreCase))
+                {
+                    if (request.Slot == 1) PathoSoft.Helpers.ImageHelper.ClearPicture(ref pic1, ref bmHinh1);
+                    else PathoSoft.Helpers.ImageHelper.ClearPicture(ref pic2, ref bmHinh2);
+                }
+            }
+            catch (Exception ex)
+            {
+                if (!IsDisposed) XtraMessageBox.Show(ex.Message, "Không thể xóa hình", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            finally
+            {
+                dangXoaHinhMenu = false;
+                if (!IsDisposed && !Disposing) Enabled = true;
+            }
+        }
+
+        private void ResultCaption_Changed(object sender, EventArgs e)
+        {
+            MdiTabService.SetResultSpecimen(this, txtSoTieuBan.Text);
+        }
+
+        private ResultClinicalInfoDTO CaptureClinicalInfo()
+        {
+            return new ResultClinicalInfoDTO
+            {
+                MaQuyTrinh = txtMaQuyTrinh.Text.Trim()
+            };
+        }
+
+        private void LoadClinicalInfo()
+        {
+            txtMaQuyTrinh.Text = string.Empty;
+            var info = ResultClinicalInfoBUS.Get(txtSoTieuBan.Text, "FNA", 3, conpk);
+            txtMaQuyTrinh.Text = info.MaQuyTrinh;
+        }
     }
 }

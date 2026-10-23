@@ -33,6 +33,9 @@ namespace PathoSoft
         /// </summary>
         private void InitializeComponent()
         {
+            this.txtNguoiLayMau = new DevExpress.XtraEditors.TextEdit();
+            this.lblNguoiLayMau = new DevExpress.XtraEditors.LabelControl();
+
             this.components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmTiepNhan));
             this.grpGhiChuNoiBo = new DevExpress.XtraEditors.GroupControl();
@@ -1344,11 +1347,11 @@ namespace PathoSoft
             // 
             this.chkGiuNguoiLayMau.Location = new System.Drawing.Point(512, 312);
             this.chkGiuNguoiLayMau.Name = "chkGiuNguoiLayMau";
-            this.chkGiuNguoiLayMau.Properties.AccessibleName = "Giữ người lấy mẫu";
+            this.chkGiuNguoiLayMau.Properties.AccessibleName = "Giữ bác sĩ chỉ định";
             this.chkGiuNguoiLayMau.Properties.Caption = "";
             this.chkGiuNguoiLayMau.Size = new System.Drawing.Size(22, 24);
             this.chkGiuNguoiLayMau.TabIndex = 136;
-            this.chkGiuNguoiLayMau.ToolTip = "Giữ người lấy mẫu hiện tại khi chọn bệnh nhân khác ở trạng thái Chưa xác nhận. Đã" +
+            this.chkGiuNguoiLayMau.ToolTip = "Giữ bác sĩ chỉ định hiện tại khi chọn bệnh nhân khác ở trạng thái Chưa xác nhận. Đã" +
     " nhận/Đã có kết quả vẫn nạp theo hồ sơ. Vẫn có thể sửa trực tiếp.";
             // 
             // chkGiuViTriLayMau
@@ -2737,6 +2740,24 @@ namespace PathoSoft
             ((System.ComponentModel.ISupportInitialize)(this.datNgayLayMau.Properties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtNS.Properties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtHoTen.Properties)).EndInit();
+            // Người lấy mẫu: nhập tự do, độc lập bác sĩ chỉ định.
+            this.lblNguoiLayMau.Name = "lblNguoiLayMau";
+            this.lblNguoiLayMau.Location = new System.Drawing.Point(6, 516);
+            this.lblNguoiLayMau.Text = "Người lấy mẫu:";
+            this.lblNguoiLayMau.Appearance.Font = new System.Drawing.Font("Tahoma", 11F);
+            this.lblNguoiLayMau.Appearance.Options.UseFont = true;
+            this.txtNguoiLayMau.Name = "txtNguoiLayMau";
+            this.txtNguoiLayMau.Location = new System.Drawing.Point(154, 511);
+            this.txtNguoiLayMau.Properties.Appearance.Font = new System.Drawing.Font("Tahoma", 11F);
+            this.txtNguoiLayMau.Properties.Appearance.Options.UseFont = true;
+            this.txtNguoiLayMau.Properties.MaxLength = 500;
+            this.txtNguoiLayMau.Size = new System.Drawing.Size(800, 28);
+            this.txtNguoiLayMau.TabIndex = 151;
+            this.txtNguoiLayMau.Tag = "text";
+            this.groupControl2.Controls.Add(this.lblNguoiLayMau);
+            this.groupControl2.Controls.Add(this.txtNguoiLayMau);
+            this.panelControl1.Height = 553;
+
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -2918,5 +2939,7 @@ namespace PathoSoft
         private DevExpress.XtraEditors.GroupControl grpGhiChuNoiBo;
         private DevExpress.XtraEditors.MemoEdit memoGhiChuNoiBo;
 
+        private DevExpress.XtraEditors.TextEdit txtNguoiLayMau;
+        private DevExpress.XtraEditors.LabelControl lblNguoiLayMau;
     }
 }

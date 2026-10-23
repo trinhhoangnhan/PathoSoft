@@ -35,6 +35,10 @@ namespace PathoSoft
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(rptPhieuKQ));
             DevExpress.XtraReports.UI.XRWatermark xrWatermark1 = new DevExpress.XtraReports.UI.XRWatermark();
+            this.txtTenDichVuHIS = new DevExpress.XtraReports.UI.XRLabel();
+            this.txtMaQuyTrinh = new DevExpress.XtraReports.UI.XRLabel();
+            this.lblKTVPhauTich = new DevExpress.XtraReports.UI.XRLabel();
+            this.txtKTVPhauTich = new DevExpress.XtraReports.UI.XRLabel();
             this.Detail = new DevExpress.XtraReports.UI.DetailBand();
             this.lblViThe = new DevExpress.XtraReports.UI.XRLabel();
             this.txtVithe = new DevExpress.XtraReports.UI.XRLabel();
@@ -77,6 +81,8 @@ namespace PathoSoft
             this.PageFooter = new DevExpress.XtraReports.UI.PageFooterBand();
             this.xrControlStyle1 = new DevExpress.XtraReports.UI.XRControlStyle();
             this.PageHeader = new DevExpress.XtraReports.UI.PageHeaderBand();
+            this.xrPictureBox1 = new DevExpress.XtraReports.UI.XRPictureBox();
+            this.xrLabel24 = new DevExpress.XtraReports.UI.XRLabel();
             this.xrLabel22 = new DevExpress.XtraReports.UI.XRLabel();
             this.txtDDCoDinhBenhPham = new DevExpress.XtraReports.UI.XRLabel();
             this.txtPPNhuom = new DevExpress.XtraReports.UI.XRLabel();
@@ -105,6 +111,8 @@ namespace PathoSoft
             this.xrLabel9 = new DevExpress.XtraReports.UI.XRLabel();
             this.xrLabel6 = new DevExpress.XtraReports.UI.XRLabel();
             this.GroupHeader3 = new DevExpress.XtraReports.UI.GroupHeaderBand();
+            this.txtTrangThietBi = new DevExpress.XtraReports.UI.XRLabel();
+            this.xrLabel27 = new DevExpress.XtraReports.UI.XRLabel();
             this.xrLabel25 = new DevExpress.XtraReports.UI.XRLabel();
             this.xrLabel26 = new DevExpress.XtraReports.UI.XRLabel();
             this.txtdaithe = new DevExpress.XtraReports.UI.XRLabel();
@@ -116,11 +124,41 @@ namespace PathoSoft
             this.picDT1 = new DevExpress.XtraReports.UI.XRPictureBox();
             this.picDT2 = new DevExpress.XtraReports.UI.XRPictureBox();
             this.GroupHeader4 = new DevExpress.XtraReports.UI.GroupHeaderBand();
-            this.xrPictureBox1 = new DevExpress.XtraReports.UI.XRPictureBox();
-            this.xrLabel24 = new DevExpress.XtraReports.UI.XRLabel();
-            this.xrLabel27 = new DevExpress.XtraReports.UI.XRLabel();
-            this.txtTrangThietBi = new DevExpress.XtraReports.UI.XRLabel();
+            this.xrLabel28 = new DevExpress.XtraReports.UI.XRLabel();
+            this.xrLabel30 = new DevExpress.XtraReports.UI.XRLabel();
             ((System.ComponentModel.ISupportInitialize)(this)).BeginInit();
+            // 
+            // txtTenDichVuHIS
+            // 
+            this.txtTenDichVuHIS.Font = new DevExpress.Drawing.DXFont("Times New Roman", 10F);
+            this.txtTenDichVuHIS.LocationFloat = new DevExpress.Utils.PointFloat(55.99557F, 289.2499F);
+            this.txtTenDichVuHIS.Name = "txtTenDichVuHIS";
+            this.txtTenDichVuHIS.SizeF = new System.Drawing.SizeF(677.5698F, 16.75009F);
+            // 
+            // txtMaQuyTrinh
+            // 
+            this.txtMaQuyTrinh.Font = new DevExpress.Drawing.DXFont("Times New Roman", 10F);
+            this.txtMaQuyTrinh.LocationFloat = new DevExpress.Utils.PointFloat(533.6058F, 215.5837F);
+            this.txtMaQuyTrinh.Name = "txtMaQuyTrinh";
+            this.txtMaQuyTrinh.SizeF = new System.Drawing.SizeF(199.9594F, 16.75008F);
+            // 
+            // lblKTVPhauTich
+            // 
+            this.lblKTVPhauTich.Font = new DevExpress.Drawing.DXFont("Times New Roman", 8.25F, DevExpress.Drawing.DXFontStyle.Bold);
+            this.lblKTVPhauTich.LocationFloat = new DevExpress.Utils.PointFloat(1.943207F, 21.00002F);
+            this.lblKTVPhauTich.Name = "lblKTVPhauTich";
+            this.lblKTVPhauTich.SizeF = new System.Drawing.SizeF(89.58753F, 18.83335F);
+            this.lblKTVPhauTich.StylePriority.UseFont = false;
+            this.lblKTVPhauTich.StylePriority.UseTextAlignment = false;
+            this.lblKTVPhauTich.Text = "KTV phẫu tích:";
+            this.lblKTVPhauTich.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleLeft;
+            // 
+            // txtKTVPhauTich
+            // 
+            this.txtKTVPhauTich.Font = new DevExpress.Drawing.DXFont("Times New Roman", 8.25F);
+            this.txtKTVPhauTich.LocationFloat = new DevExpress.Utils.PointFloat(92.13721F, 21.00002F);
+            this.txtKTVPhauTich.Name = "txtKTVPhauTich";
+            this.txtKTVPhauTich.SizeF = new System.Drawing.SizeF(344.8284F, 18.83335F);
             // 
             // Detail
             // 
@@ -180,11 +218,11 @@ namespace PathoSoft
             // xrLabel10
             // 
             this.xrLabel10.Font = new DevExpress.Drawing.DXFont("Times New Roman", 11F, ((DevExpress.Drawing.DXFontStyle)((DevExpress.Drawing.DXFontStyle.Bold | DevExpress.Drawing.DXFontStyle.Italic))));
-            this.xrLabel10.LocationFloat = new DevExpress.Utils.PointFloat(0.7853826F, 62.875F);
+            this.xrLabel10.LocationFloat = new DevExpress.Utils.PointFloat(0.7853826F, 84.87498F);
             this.xrLabel10.Multiline = true;
             this.xrLabel10.Name = "xrLabel10";
             this.xrLabel10.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
-            this.xrLabel10.SizeF = new System.Drawing.SizeF(320.1831F, 22.29169F);
+            this.xrLabel10.SizeF = new System.Drawing.SizeF(201.2605F, 22.29169F);
             this.xrLabel10.StylePriority.UseFont = false;
             this.xrLabel10.StylePriority.UseTextAlignment = false;
             this.xrLabel10.Text = "Đại Thể (Gross Description): ";
@@ -193,10 +231,10 @@ namespace PathoSoft
             // txtNguoiCatLoc
             // 
             this.txtNguoiCatLoc.Font = new DevExpress.Drawing.DXFont("Times New Roman", 8.25F);
-            this.txtNguoiCatLoc.LocationFloat = new DevExpress.Utils.PointFloat(204.3821F, 0F);
+            this.txtNguoiCatLoc.LocationFloat = new DevExpress.Utils.PointFloat(92.13721F, 0F);
             this.txtNguoiCatLoc.Name = "txtNguoiCatLoc";
             this.txtNguoiCatLoc.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
-            this.txtNguoiCatLoc.SizeF = new System.Drawing.SizeF(232.5835F, 18.83335F);
+            this.txtNguoiCatLoc.SizeF = new System.Drawing.SizeF(344.8284F, 18.83335F);
             this.txtNguoiCatLoc.StylePriority.UseFont = false;
             this.txtNguoiCatLoc.StylePriority.UseTextAlignment = false;
             this.txtNguoiCatLoc.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleLeft;
@@ -204,7 +242,7 @@ namespace PathoSoft
             // xrLabel19
             // 
             this.xrLabel19.Font = new DevExpress.Drawing.DXFont("Times New Roman", 8.25F, DevExpress.Drawing.DXFontStyle.Bold);
-            this.xrLabel19.LocationFloat = new DevExpress.Utils.PointFloat(0.7916768F, 39.94274F);
+            this.xrLabel19.LocationFloat = new DevExpress.Utils.PointFloat(0.7916768F, 61.94274F);
             this.xrLabel19.Name = "xrLabel19";
             this.xrLabel19.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
             this.xrLabel19.SizeF = new System.Drawing.SizeF(249.49F, 18.83342F);
@@ -216,7 +254,7 @@ namespace PathoSoft
             // txtNgayLam
             // 
             this.txtNgayLam.Font = new DevExpress.Drawing.DXFont("Times New Roman", 8.25F);
-            this.txtNgayLam.LocationFloat = new DevExpress.Utils.PointFloat(250.2816F, 39.94273F);
+            this.txtNgayLam.LocationFloat = new DevExpress.Utils.PointFloat(250.2816F, 61.94273F);
             this.txtNgayLam.Name = "txtNgayLam";
             this.txtNgayLam.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
             this.txtNgayLam.SizeF = new System.Drawing.SizeF(131.1375F, 18.83342F);
@@ -227,7 +265,7 @@ namespace PathoSoft
             // xrLabel15
             // 
             this.xrLabel15.Font = new DevExpress.Drawing.DXFont("Times New Roman", 8.25F, DevExpress.Drawing.DXFontStyle.Bold);
-            this.xrLabel15.LocationFloat = new DevExpress.Utils.PointFloat(0.7916768F, 19.97141F);
+            this.xrLabel15.LocationFloat = new DevExpress.Utils.PointFloat(0.7916768F, 41.97141F);
             this.xrLabel15.Name = "xrLabel15";
             this.xrLabel15.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
             this.xrLabel15.SizeF = new System.Drawing.SizeF(217.1789F, 18.83341F);
@@ -239,7 +277,7 @@ namespace PathoSoft
             // txtSoLam
             // 
             this.txtSoLam.Font = new DevExpress.Drawing.DXFont("Times New Roman", 8.25F);
-            this.txtSoLam.LocationFloat = new DevExpress.Utils.PointFloat(589.2247F, 39.94278F);
+            this.txtSoLam.LocationFloat = new DevExpress.Utils.PointFloat(584.2247F, 61.94278F);
             this.txtSoLam.Name = "txtSoLam";
             this.txtSoLam.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
             this.txtSoLam.SizeF = new System.Drawing.SizeF(40.39923F, 18.83335F);
@@ -250,7 +288,7 @@ namespace PathoSoft
             // txtSoMau
             // 
             this.txtSoMau.Font = new DevExpress.Drawing.DXFont("Times New Roman", 8.25F);
-            this.txtSoMau.LocationFloat = new DevExpress.Utils.PointFloat(481.5603F, 39.94278F);
+            this.txtSoMau.LocationFloat = new DevExpress.Utils.PointFloat(471.5598F, 61.94278F);
             this.txtSoMau.Name = "txtSoMau";
             this.txtSoMau.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
             this.txtSoMau.SizeF = new System.Drawing.SizeF(36.78918F, 18.8334F);
@@ -261,10 +299,10 @@ namespace PathoSoft
             // txtNgayCat
             // 
             this.txtNgayCat.Font = new DevExpress.Drawing.DXFont("Times New Roman", 8.25F);
-            this.txtNgayCat.LocationFloat = new DevExpress.Utils.PointFloat(628.6778F, 0F);
+            this.txtNgayCat.LocationFloat = new DevExpress.Utils.PointFloat(628.6778F, 21.00001F);
             this.txtNgayCat.Name = "txtNgayCat";
             this.txtNgayCat.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
-            this.txtNgayCat.SizeF = new System.Drawing.SizeF(100.3152F, 18.83335F);
+            this.txtNgayCat.SizeF = new System.Drawing.SizeF(108.6485F, 18.83335F);
             this.txtNgayCat.StylePriority.UseFont = false;
             this.txtNgayCat.StylePriority.UseTextAlignment = false;
             this.txtNgayCat.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleLeft;
@@ -272,7 +310,7 @@ namespace PathoSoft
             // xrLabel3
             // 
             this.xrLabel3.Font = new DevExpress.Drawing.DXFont("Times New Roman", 8.25F, DevExpress.Drawing.DXFontStyle.Bold);
-            this.xrLabel3.LocationFloat = new DevExpress.Utils.PointFloat(452.4414F, 0F);
+            this.xrLabel3.LocationFloat = new DevExpress.Utils.PointFloat(452.4414F, 20.99999F);
             this.xrLabel3.Name = "xrLabel3";
             this.xrLabel3.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
             this.xrLabel3.SizeF = new System.Drawing.SizeF(176.2364F, 18.83341F);
@@ -287,19 +325,19 @@ namespace PathoSoft
             this.xrLabel1.LocationFloat = new DevExpress.Utils.PointFloat(0.7916768F, 0F);
             this.xrLabel1.Name = "xrLabel1";
             this.xrLabel1.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
-            this.xrLabel1.SizeF = new System.Drawing.SizeF(201.2542F, 18.83341F);
+            this.xrLabel1.SizeF = new System.Drawing.SizeF(89.58758F, 18.83341F);
             this.xrLabel1.StylePriority.UseFont = false;
             this.xrLabel1.StylePriority.UseTextAlignment = false;
-            this.xrLabel1.Text = "Người cắt lọc bệnh phẩm (Grossed by): ";
+            this.xrLabel1.Text = "Bác sĩ phẫu tích: ";
             this.xrLabel1.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleLeft;
             // 
             // xrLabel8
             // 
             this.xrLabel8.Font = new DevExpress.Drawing.DXFont("Times New Roman", 8.25F, DevExpress.Drawing.DXFontStyle.Bold);
-            this.xrLabel8.LocationFloat = new DevExpress.Utils.PointFloat(394.2199F, 39.94275F);
+            this.xrLabel8.LocationFloat = new DevExpress.Utils.PointFloat(394.2199F, 61.94275F);
             this.xrLabel8.Name = "xrLabel8";
             this.xrLabel8.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
-            this.xrLabel8.SizeF = new System.Drawing.SizeF(87.3399F, 18.83336F);
+            this.xrLabel8.SizeF = new System.Drawing.SizeF(77.3399F, 18.83336F);
             this.xrLabel8.StylePriority.UseFont = false;
             this.xrLabel8.StylePriority.UseTextAlignment = false;
             this.xrLabel8.Text = "Số mẫu nhận:";
@@ -308,10 +346,10 @@ namespace PathoSoft
             // xrLabel11
             // 
             this.xrLabel11.Font = new DevExpress.Drawing.DXFont("Times New Roman", 8.25F, DevExpress.Drawing.DXFontStyle.Bold);
-            this.xrLabel11.LocationFloat = new DevExpress.Utils.PointFloat(530.058F, 39.94275F);
+            this.xrLabel11.LocationFloat = new DevExpress.Utils.PointFloat(530.058F, 61.94275F);
             this.xrLabel11.Name = "xrLabel11";
             this.xrLabel11.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
-            this.xrLabel11.SizeF = new System.Drawing.SizeF(59.16669F, 18.83336F);
+            this.xrLabel11.SizeF = new System.Drawing.SizeF(54.16669F, 18.83336F);
             this.xrLabel11.StylePriority.UseFont = false;
             this.xrLabel11.StylePriority.UseTextAlignment = false;
             this.xrLabel11.Text = "Số block:";
@@ -320,7 +358,7 @@ namespace PathoSoft
             // txtNguoiLamTB
             // 
             this.txtNguoiLamTB.Font = new DevExpress.Drawing.DXFont("Times New Roman", 8.25F);
-            this.txtNguoiLamTB.LocationFloat = new DevExpress.Utils.PointFloat(220.7547F, 19.97141F);
+            this.txtNguoiLamTB.LocationFloat = new DevExpress.Utils.PointFloat(220.7547F, 41.97141F);
             this.txtNguoiLamTB.Name = "txtNguoiLamTB";
             this.txtNguoiLamTB.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
             this.txtNguoiLamTB.SizeF = new System.Drawing.SizeF(230.0948F, 18.83335F);
@@ -474,7 +512,6 @@ namespace PathoSoft
             this.lblKetQuanLan.SizeF = new System.Drawing.SizeF(304.5779F, 18.33333F);
             this.lblKetQuanLan.Text = "Kết quả ban hành lần 1";
             this.lblKetQuanLan.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleLeft;
-            this.lblKetQuanLan.Visible = false;
             // 
             // lblBSCD
             // 
@@ -622,6 +659,8 @@ namespace PathoSoft
             // PageHeader
             // 
             this.PageHeader.Controls.AddRange(new DevExpress.XtraReports.UI.XRControl[] {
+            this.xrLabel30,
+            this.xrLabel28,
             this.xrPictureBox1,
             this.xrLabel24,
             this.xrLabel22,
@@ -653,14 +692,38 @@ namespace PathoSoft
             this.xrLabel6,
             this.xrLabel4,
             this.txtSoTieuBan,
-            this.xrLabel12});
-            this.PageHeader.HeightF = 286.584F;
+            this.xrLabel12,
+            this.txtTenDichVuHIS,
+            this.txtMaQuyTrinh});
+            this.PageHeader.HeightF = 306F;
             this.PageHeader.Name = "PageHeader";
+            // 
+            // xrPictureBox1
+            // 
+            this.xrPictureBox1.ImageAlignment = DevExpress.XtraPrinting.ImageAlignment.MiddleCenter;
+            this.xrPictureBox1.ImageSource = new DevExpress.XtraPrinting.Drawing.ImageSource("img", resources.GetString("xrPictureBox1.ImageSource"));
+            this.xrPictureBox1.LocationFloat = new DevExpress.Utils.PointFloat(0F, 0F);
+            this.xrPictureBox1.Name = "xrPictureBox1";
+            this.xrPictureBox1.SizeF = new System.Drawing.SizeF(294.7833F, 47.54167F);
+            this.xrPictureBox1.Sizing = DevExpress.XtraPrinting.ImageSizeMode.StretchImage;
+            // 
+            // xrLabel24
+            // 
+            this.xrLabel24.Font = new DevExpress.Drawing.DXFont("Times New Roman", 11F, DevExpress.Drawing.DXFontStyle.Bold);
+            this.xrLabel24.LocationFloat = new DevExpress.Utils.PointFloat(63.85716F, 41.54166F);
+            this.xrLabel24.Name = "xrLabel24";
+            this.xrLabel24.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 0, 0, 0, 100F);
+            this.xrLabel24.SizeF = new System.Drawing.SizeF(185.4225F, 17.99999F);
+            this.xrLabel24.StylePriority.UseFont = false;
+            this.xrLabel24.StylePriority.UsePadding = false;
+            this.xrLabel24.StylePriority.UseTextAlignment = false;
+            this.xrLabel24.Text = "KHOA GIẢI PHẪU BỆNH";
+            this.xrLabel24.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleCenter;
             // 
             // xrLabel22
             // 
             this.xrLabel22.Font = new DevExpress.Drawing.DXFont("Times New Roman", 10F);
-            this.xrLabel22.LocationFloat = new DevExpress.Utils.PointFloat(361.3346F, 269.8339F);
+            this.xrLabel22.LocationFloat = new DevExpress.Utils.PointFloat(361.3346F, 270.8339F);
             this.xrLabel22.Name = "xrLabel22";
             this.xrLabel22.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 0, 0, 0, 100F);
             this.xrLabel22.SizeF = new System.Drawing.SizeF(144.8858F, 16.75009F);
@@ -673,10 +736,10 @@ namespace PathoSoft
             // txtDDCoDinhBenhPham
             // 
             this.txtDDCoDinhBenhPham.Font = new DevExpress.Drawing.DXFont("Times New Roman", 10F);
-            this.txtDDCoDinhBenhPham.LocationFloat = new DevExpress.Utils.PointFloat(506.2203F, 269.8339F);
+            this.txtDDCoDinhBenhPham.LocationFloat = new DevExpress.Utils.PointFloat(506.2203F, 270.8339F);
             this.txtDDCoDinhBenhPham.Name = "txtDDCoDinhBenhPham";
             this.txtDDCoDinhBenhPham.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 0, 0, 0, 100F);
-            this.txtDDCoDinhBenhPham.SizeF = new System.Drawing.SizeF(230.5708F, 16.75003F);
+            this.txtDDCoDinhBenhPham.SizeF = new System.Drawing.SizeF(228.1305F, 16.75003F);
             this.txtDDCoDinhBenhPham.StylePriority.UseFont = false;
             this.txtDDCoDinhBenhPham.StylePriority.UsePadding = false;
             this.txtDDCoDinhBenhPham.StylePriority.UseTextAlignment = false;
@@ -685,7 +748,7 @@ namespace PathoSoft
             // txtPPNhuom
             // 
             this.txtPPNhuom.Font = new DevExpress.Drawing.DXFont("Times New Roman", 10F);
-            this.txtPPNhuom.LocationFloat = new DevExpress.Utils.PointFloat(176.124F, 269.8339F);
+            this.txtPPNhuom.LocationFloat = new DevExpress.Utils.PointFloat(176.124F, 270.8339F);
             this.txtPPNhuom.Name = "txtPPNhuom";
             this.txtPPNhuom.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 0, 0, 0, 100F);
             this.txtPPNhuom.SizeF = new System.Drawing.SizeF(172.2644F, 16.75003F);
@@ -697,7 +760,7 @@ namespace PathoSoft
             // xrLabel21
             // 
             this.xrLabel21.Font = new DevExpress.Drawing.DXFont("Times New Roman", 10F);
-            this.xrLabel21.LocationFloat = new DevExpress.Utils.PointFloat(1.943207F, 269.8339F);
+            this.xrLabel21.LocationFloat = new DevExpress.Utils.PointFloat(1.943207F, 270.8339F);
             this.xrLabel21.Name = "xrLabel21";
             this.xrLabel21.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 0, 0, 0, 100F);
             this.xrLabel21.SizeF = new System.Drawing.SizeF(167.3857F, 16.75009F);
@@ -726,7 +789,7 @@ namespace PathoSoft
             this.txtViTriLayMau.LocationFloat = new DevExpress.Utils.PointFloat(92.13721F, 215.5836F);
             this.txtViTriLayMau.Name = "txtViTriLayMau";
             this.txtViTriLayMau.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 0, 0, 0, 100F);
-            this.txtViTriLayMau.SizeF = new System.Drawing.SizeF(647.8627F, 16.75005F);
+            this.txtViTriLayMau.SizeF = new System.Drawing.SizeF(344.8283F, 16.75005F);
             this.txtViTriLayMau.StylePriority.UseFont = false;
             this.txtViTriLayMau.StylePriority.UsePadding = false;
             this.txtViTriLayMau.StylePriority.UseTextAlignment = false;
@@ -786,10 +849,10 @@ namespace PathoSoft
             // txtchuandoan
             // 
             this.txtchuandoan.Font = new DevExpress.Drawing.DXFont("Times New Roman", 10F);
-            this.txtchuandoan.LocationFloat = new DevExpress.Utils.PointFloat(189.5536F, 251.0839F);
+            this.txtchuandoan.LocationFloat = new DevExpress.Utils.PointFloat(189.5536F, 253.0839F);
             this.txtchuandoan.Name = "txtchuandoan";
             this.txtchuandoan.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 0, 0, 0, 100F);
-            this.txtchuandoan.SizeF = new System.Drawing.SizeF(547.2375F, 16.75003F);
+            this.txtchuandoan.SizeF = new System.Drawing.SizeF(544.7972F, 16.75002F);
             this.txtchuandoan.StylePriority.UseFont = false;
             this.txtchuandoan.StylePriority.UsePadding = false;
             this.txtchuandoan.StylePriority.UseTextAlignment = false;
@@ -798,7 +861,7 @@ namespace PathoSoft
             // xrLabel39
             // 
             this.xrLabel39.Font = new DevExpress.Drawing.DXFont("Times New Roman", 10F);
-            this.xrLabel39.LocationFloat = new DevExpress.Utils.PointFloat(1.943207F, 251.0839F);
+            this.xrLabel39.LocationFloat = new DevExpress.Utils.PointFloat(1.943207F, 253.0839F);
             this.xrLabel39.Name = "xrLabel39";
             this.xrLabel39.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 0, 0, 0, 100F);
             this.xrLabel39.SizeF = new System.Drawing.SizeF(187.6104F, 16.75003F);
@@ -811,10 +874,10 @@ namespace PathoSoft
             // txtngaynhanmau
             // 
             this.txtngaynhanmau.Font = new DevExpress.Drawing.DXFont("Times New Roman", 10F);
-            this.txtngaynhanmau.LocationFloat = new DevExpress.Utils.PointFloat(548.5404F, 232.3338F);
+            this.txtngaynhanmau.LocationFloat = new DevExpress.Utils.PointFloat(548.5404F, 234.3338F);
             this.txtngaynhanmau.Name = "txtngaynhanmau";
             this.txtngaynhanmau.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 0, 0, 0, 100F);
-            this.txtngaynhanmau.SizeF = new System.Drawing.SizeF(178.843F, 16.75003F);
+            this.txtngaynhanmau.SizeF = new System.Drawing.SizeF(185.0248F, 16.75003F);
             this.txtngaynhanmau.StylePriority.UseFont = false;
             this.txtngaynhanmau.StylePriority.UsePadding = false;
             this.txtngaynhanmau.StylePriority.UseTextAlignment = false;
@@ -823,7 +886,7 @@ namespace PathoSoft
             // xrLabel37
             // 
             this.xrLabel37.Font = new DevExpress.Drawing.DXFont("Times New Roman", 10F);
-            this.xrLabel37.LocationFloat = new DevExpress.Utils.PointFloat(348.3884F, 232.3338F);
+            this.xrLabel37.LocationFloat = new DevExpress.Utils.PointFloat(348.5165F, 234.3338F);
             this.xrLabel37.Name = "xrLabel37";
             this.xrLabel37.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 0, 0, 0, 100F);
             this.xrLabel37.SizeF = new System.Drawing.SizeF(200.152F, 16.75F);
@@ -837,7 +900,7 @@ namespace PathoSoft
             // 
             this.txtngaylaymau.BorderColor = System.Drawing.Color.Black;
             this.txtngaylaymau.Font = new DevExpress.Drawing.DXFont("Times New Roman", 10F);
-            this.txtngaylaymau.LocationFloat = new DevExpress.Utils.PointFloat(204.3821F, 232.3338F);
+            this.txtngaylaymau.LocationFloat = new DevExpress.Utils.PointFloat(207.6622F, 234.3338F);
             this.txtngaylaymau.Name = "txtngaylaymau";
             this.txtngaylaymau.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 0, 0, 0, 100F);
             this.txtngaylaymau.SizeF = new System.Drawing.SizeF(140.8543F, 16.75003F);
@@ -850,7 +913,7 @@ namespace PathoSoft
             // xrLabel35
             // 
             this.xrLabel35.Font = new DevExpress.Drawing.DXFont("Times New Roman", 10F);
-            this.xrLabel35.LocationFloat = new DevExpress.Utils.PointFloat(1.943207F, 232.3337F);
+            this.xrLabel35.LocationFloat = new DevExpress.Utils.PointFloat(1.943207F, 234.3337F);
             this.xrLabel35.Name = "xrLabel35";
             this.xrLabel35.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 0, 0, 0, 100F);
             this.xrLabel35.SizeF = new System.Drawing.SizeF(205.719F, 16.75009F);
@@ -1021,15 +1084,40 @@ namespace PathoSoft
             this.txtNguoiLamTB,
             this.xrLabel8,
             this.xrLabel11,
-            this.xrLabel1});
-            this.GroupHeader3.HeightF = 107.4584F;
+            this.xrLabel1,
+            this.lblKTVPhauTich,
+            this.txtKTVPhauTich});
+            this.GroupHeader3.HeightF = 129.4584F;
             this.GroupHeader3.Level = 2;
             this.GroupHeader3.Name = "GroupHeader3";
+            // 
+            // txtTrangThietBi
+            // 
+            this.txtTrangThietBi.Font = new DevExpress.Drawing.DXFont("Times New Roman", 8.25F);
+            this.txtTrangThietBi.LocationFloat = new DevExpress.Utils.PointFloat(531.6057F, 0F);
+            this.txtTrangThietBi.Name = "txtTrangThietBi";
+            this.txtTrangThietBi.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
+            this.txtTrangThietBi.SizeF = new System.Drawing.SizeF(205.7206F, 18.83335F);
+            this.txtTrangThietBi.StylePriority.UseFont = false;
+            this.txtTrangThietBi.StylePriority.UseTextAlignment = false;
+            this.txtTrangThietBi.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleLeft;
+            // 
+            // xrLabel27
+            // 
+            this.xrLabel27.Font = new DevExpress.Drawing.DXFont("Times New Roman", 8.25F, DevExpress.Drawing.DXFontStyle.Bold);
+            this.xrLabel27.LocationFloat = new DevExpress.Utils.PointFloat(452.4414F, 0F);
+            this.xrLabel27.Name = "xrLabel27";
+            this.xrLabel27.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
+            this.xrLabel27.SizeF = new System.Drawing.SizeF(78.73639F, 18.83341F);
+            this.xrLabel27.StylePriority.UseFont = false;
+            this.xrLabel27.StylePriority.UseTextAlignment = false;
+            this.xrLabel27.Text = "Trang thiết bị:";
+            this.xrLabel27.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleLeft;
             // 
             // xrLabel25
             // 
             this.xrLabel25.Font = new DevExpress.Drawing.DXFont("Times New Roman", 8.25F, DevExpress.Drawing.DXFontStyle.Bold);
-            this.xrLabel25.LocationFloat = new DevExpress.Utils.PointFloat(638.5151F, 39.94283F);
+            this.xrLabel25.LocationFloat = new DevExpress.Utils.PointFloat(638.5151F, 61.94283F);
             this.xrLabel25.Name = "xrLabel25";
             this.xrLabel25.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
             this.xrLabel25.SizeF = new System.Drawing.SizeF(48.33337F, 18.83337F);
@@ -1041,7 +1129,7 @@ namespace PathoSoft
             // xrLabel26
             // 
             this.xrLabel26.Font = new DevExpress.Drawing.DXFont("Times New Roman", 8.25F);
-            this.xrLabel26.LocationFloat = new DevExpress.Utils.PointFloat(686.8485F, 39.94283F);
+            this.xrLabel26.LocationFloat = new DevExpress.Utils.PointFloat(686.8485F, 61.94283F);
             this.xrLabel26.Name = "xrLabel26";
             this.xrLabel26.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
             this.xrLabel26.SizeF = new System.Drawing.SizeF(40.53485F, 18.83335F);
@@ -1055,7 +1143,7 @@ namespace PathoSoft
             this.txtdaithe.CanShrink = true;
             this.txtdaithe.Font = new DevExpress.Drawing.DXFont("Times New Roman", 11.25F, DevExpress.Drawing.DXFontStyle.Regular, DevExpress.Drawing.DXGraphicsUnit.Point, new DevExpress.Drawing.DXFontAdditionalProperty[] {
             new DevExpress.Drawing.DXFontAdditionalProperty("GdiCharSet", ((byte)(0)))});
-            this.txtdaithe.LocationFloat = new DevExpress.Utils.PointFloat(21.87672F, 85.16668F);
+            this.txtdaithe.LocationFloat = new DevExpress.Utils.PointFloat(21.87672F, 107.1667F);
             this.txtdaithe.Multiline = true;
             this.txtdaithe.Name = "txtdaithe";
             this.txtdaithe.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
@@ -1129,50 +1217,31 @@ namespace PathoSoft
             this.GroupHeader4.Level = 1;
             this.GroupHeader4.Name = "GroupHeader4";
             // 
-            // xrPictureBox1
+            // xrLabel28
             // 
-            this.xrPictureBox1.ImageAlignment = DevExpress.XtraPrinting.ImageAlignment.MiddleCenter;
-            this.xrPictureBox1.ImageSource = new DevExpress.XtraPrinting.Drawing.ImageSource("img", resources.GetString("xrPictureBox1.ImageSource"));
-            this.xrPictureBox1.LocationFloat = new DevExpress.Utils.PointFloat(0F, 0F);
-            this.xrPictureBox1.Name = "xrPictureBox1";
-            this.xrPictureBox1.SizeF = new System.Drawing.SizeF(294.7833F, 47.54167F);
-            this.xrPictureBox1.Sizing = DevExpress.XtraPrinting.ImageSizeMode.StretchImage;
+            this.xrLabel28.Font = new DevExpress.Drawing.DXFont("Times New Roman", 10F);
+            this.xrLabel28.LocationFloat = new DevExpress.Utils.PointFloat(438.0054F, 215.5837F);
+            this.xrLabel28.Name = "xrLabel28";
+            this.xrLabel28.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 0, 0, 0, 100F);
+            this.xrLabel28.SizeF = new System.Drawing.SizeF(93.17242F, 16.75008F);
+            this.xrLabel28.StylePriority.UseFont = false;
+            this.xrLabel28.StylePriority.UsePadding = false;
+            this.xrLabel28.StylePriority.UseTextAlignment = false;
+            this.xrLabel28.Text = "Mã Quy trình:";
+            this.xrLabel28.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleLeft;
             // 
-            // xrLabel24
+            // xrLabel30
             // 
-            this.xrLabel24.Font = new DevExpress.Drawing.DXFont("Times New Roman", 11F, DevExpress.Drawing.DXFontStyle.Bold);
-            this.xrLabel24.LocationFloat = new DevExpress.Utils.PointFloat(63.85716F, 41.54166F);
-            this.xrLabel24.Name = "xrLabel24";
-            this.xrLabel24.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 0, 0, 0, 100F);
-            this.xrLabel24.SizeF = new System.Drawing.SizeF(185.4225F, 17.99999F);
-            this.xrLabel24.StylePriority.UseFont = false;
-            this.xrLabel24.StylePriority.UsePadding = false;
-            this.xrLabel24.StylePriority.UseTextAlignment = false;
-            this.xrLabel24.Text = "KHOA GIẢI PHẪU BỆNH";
-            this.xrLabel24.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleCenter;
-            // 
-            // xrLabel27
-            // 
-            this.xrLabel27.Font = new DevExpress.Drawing.DXFont("Times New Roman", 8.25F, DevExpress.Drawing.DXFontStyle.Bold);
-            this.xrLabel27.LocationFloat = new DevExpress.Utils.PointFloat(452.4414F, 19.97138F);
-            this.xrLabel27.Name = "xrLabel27";
-            this.xrLabel27.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
-            this.xrLabel27.SizeF = new System.Drawing.SizeF(78.73639F, 18.83341F);
-            this.xrLabel27.StylePriority.UseFont = false;
-            this.xrLabel27.StylePriority.UseTextAlignment = false;
-            this.xrLabel27.Text = "Trang thiết bị:";
-            this.xrLabel27.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleLeft;
-            // 
-            // txtTrangThietBi
-            // 
-            this.txtTrangThietBi.Font = new DevExpress.Drawing.DXFont("Times New Roman", 8.25F);
-            this.txtTrangThietBi.LocationFloat = new DevExpress.Utils.PointFloat(531.6057F, 19.97141F);
-            this.txtTrangThietBi.Name = "txtTrangThietBi";
-            this.txtTrangThietBi.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
-            this.txtTrangThietBi.SizeF = new System.Drawing.SizeF(197.3873F, 18.83335F);
-            this.txtTrangThietBi.StylePriority.UseFont = false;
-            this.txtTrangThietBi.StylePriority.UseTextAlignment = false;
-            this.txtTrangThietBi.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleLeft;
+            this.xrLabel30.Font = new DevExpress.Drawing.DXFont("Times New Roman", 10F);
+            this.xrLabel30.LocationFloat = new DevExpress.Utils.PointFloat(1.943207F, 289.2499F);
+            this.xrLabel30.Name = "xrLabel30";
+            this.xrLabel30.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 0, 0, 0, 100F);
+            this.xrLabel30.SizeF = new System.Drawing.SizeF(54.05236F, 16.75006F);
+            this.xrLabel30.StylePriority.UseFont = false;
+            this.xrLabel30.StylePriority.UsePadding = false;
+            this.xrLabel30.StylePriority.UseTextAlignment = false;
+            this.xrLabel30.Text = "Dịch vụ:";
+            this.xrLabel30.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleLeft;
             // 
             // rptPhieuKQ
             // 
@@ -1292,5 +1361,11 @@ namespace PathoSoft
         public DevExpress.XtraReports.UI.XRLabel xrLabel24;
         private DevExpress.XtraReports.UI.XRLabel xrLabel27;
         public DevExpress.XtraReports.UI.XRLabel txtTrangThietBi;
+        public DevExpress.XtraReports.UI.XRLabel txtTenDichVuHIS;
+        public DevExpress.XtraReports.UI.XRLabel txtMaQuyTrinh;
+        public DevExpress.XtraReports.UI.XRLabel lblKTVPhauTich;
+        public DevExpress.XtraReports.UI.XRLabel txtKTVPhauTich;
+        private DevExpress.XtraReports.UI.XRLabel xrLabel30;
+        private DevExpress.XtraReports.UI.XRLabel xrLabel28;
     }
 }

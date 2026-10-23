@@ -217,8 +217,11 @@ namespace PathoSoft
                     FileInfo oFileInfo = new FileInfo(ExecutablePath);
                     string sFileInfo = " Ver: " + oFileInfo.LastWriteTime.ToString("dd/MM/yyy HH:mm");
                     //lblInfor.Text =string.Concat("Bạn đang đăng nhập tại phòng khám: \n", dtsetting.Rows[0]["GiaTri"].ToString());
-                    this.Text = string.Concat("Phần mềm GPB ", dtsetting.Rows[0]["GiaTri"].ToString(), sFileInfo);
+                    this.Text = string.Concat("Phần mềm GPB ", dtsetting.Rows[0]["GiaTri"].ToString());
                 }
+
+            this.Text = this.Text + " | User: " + UserDTO.LoginName + " | Ver: " +
+                System.Diagnostics.FileVersionInfo.GetVersionInfo(Application.ExecutablePath).FileVersion;
 
             _permissionService.ApplyUserFunctionPermissionFromDb(ribbonControl1, null);
             barDangXuat.Visibility = DevExpress.XtraBars.BarItemVisibility.Always;

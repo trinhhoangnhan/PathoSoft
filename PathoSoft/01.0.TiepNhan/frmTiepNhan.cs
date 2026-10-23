@@ -124,9 +124,15 @@ namespace PathoSoft
         private void LoadGhiChuNoiBoNhanMau(string soTieuBan)
         {
             memoGhiChuNoiBo.Text = string.Empty;
+            txtNguoiLayMau.Text = string.Empty;
             memoGhiChuNoiBo.Properties.ReadOnly = GetTrangThaiGetData() != 0;
+            txtNguoiLayMau.Properties.ReadOnly = GetTrangThaiGetData() != 0;
             if (GetTrangThaiGetData() != 0 && !string.IsNullOrWhiteSpace(soTieuBan))
-                memoGhiChuNoiBo.Text = NhanMauBoSungBUS.Get(soTieuBan).GhiChuNoiBo;
+            {
+                var info = NhanMauBoSungBUS.Get(soTieuBan);
+                memoGhiChuNoiBo.Text = info.GhiChuNoiBo;
+                txtNguoiLayMau.Text = info.NguoiLayMau;
+            }
         }
 
         private void SetOngPhong(string value)
@@ -276,7 +282,9 @@ namespace PathoSoft
             colKetLuanKetQua.Visible = trangThai == 2 || trangThai == 3;
             colBacSiDuyetKetQua.Visible = trangThai == 2 || trangThai == 3;
             memoGhiChuNoiBo.Text = string.Empty;
+            txtNguoiLayMau.Text = string.Empty;
             memoGhiChuNoiBo.Properties.ReadOnly = trangThai != 0;
+            txtNguoiLayMau.Properties.ReadOnly = trangThai != 0;
 
             SetSelectedMarkersByIDString("2");
             _selectedYeuCauId = 0;
@@ -425,6 +433,7 @@ namespace PathoSoft
             xn.NguoiGuiMau = txtNguoiGuiMau.Text.Trim();
             xn.OngPhong = GetOngPhongValue();
             xn.GhiChuNoiBo = memoGhiChuNoiBo.Text;
+            xn.NguoiLayMau = txtNguoiLayMau.Text;
             return xn;
         }
 
@@ -1206,7 +1215,9 @@ namespace PathoSoft
                     txtSoTieuBan.Text = string.Empty;
                     txtSoPhieuYeuCau.Text = string.Empty;
                     memoGhiChuNoiBo.Text = string.Empty;
+            txtNguoiLayMau.Text = string.Empty;
                     memoGhiChuNoiBo.Properties.ReadOnly = true;
+            txtNguoiLayMau.Properties.ReadOnly = true;
                 }
             }
             catch (Exception ex)
@@ -1227,6 +1238,7 @@ namespace PathoSoft
             btnUpdInf_BN.Enabled = false;
             btnHuyXacNhan.Enabled = false;
             memoGhiChuNoiBo.Properties.ReadOnly = GetTrangThaiGetData() != 0;
+            txtNguoiLayMau.Properties.ReadOnly = GetTrangThaiGetData() != 0;
             if (GetTrangThaiGetData() == 0 ||
                 string.IsNullOrWhiteSpace(txtSoTieuBan.Text))
                 return;
@@ -1235,6 +1247,7 @@ namespace PathoSoft
             TrangThaiTiepNhanDTO trangThai = LayTrangThaiTiepNhanMoiNhat();
             btnUpdInf_BN.Enabled = trangThai.TonTai && !trangThai.DaPhatHanh;
             memoGhiChuNoiBo.Properties.ReadOnly = !btnUpdInf_BN.Enabled;
+            txtNguoiLayMau.Properties.ReadOnly = !btnUpdInf_BN.Enabled;
             btnHuyXacNhan.Enabled = !dangBoXacNhan && trangThai.TonTai &&
                 !trangThai.CoKetQua && !trangThai.DaPhatHanh;
         }

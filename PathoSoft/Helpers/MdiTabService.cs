@@ -131,8 +131,12 @@ namespace PathoSoft
 
         private static void SetCaption(Form form, ResultTabState state)
         {
-            form.Text = state.Specimen.Length == 0 ? state.BaseCaption
-                : state.BaseCaption + " - " + state.Specimen;
+            string title = form is frmKetQuaGPB ? "KQ GPB" : form is frmKetQuaFNA ? "KQ FNA" : "KQ PAP";
+            Control[] names = form.Controls.Find("txtHoTen", true);
+            string patient = names.Length == 0 ? string.Empty : PatientNameFormatter.Abbreviate(names[0].Text);
+            form.Text = title + (state.Specimen.Length == 0 ? string.Empty : " | " + state.Specimen)
+                + (patient.Length == 0 ? string.Empty : " | " + patient);
         }
+
     }
 }

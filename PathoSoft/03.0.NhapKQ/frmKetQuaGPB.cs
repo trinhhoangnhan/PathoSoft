@@ -166,7 +166,7 @@ namespace PathoSoft
             if (dtsetting != null)
                 if (dtsetting.Rows.Count > 0)
                 {                    
-                    this.Text = string.Concat("Phần mềm GPB ", dtsetting.Rows[0]["GiaTri"].ToString());
+                    MdiTabService.SetResultSpecimen(this, txtSoTieuBan.Text);
                 }
         }
 
@@ -231,10 +231,29 @@ namespace PathoSoft
                 : DateTime.Today;
         }
 
-        private void contextMenuHinh_Opening(object sender, CancelEventArgs e)
+        private async void contextMenuHinh_Opening(object sender, CancelEventArgs e)
         {
             _pictureDangChon = contextMenuHinh.SourceControl as PictureEdit;
             e.Cancel = _pictureDangChon == null;
+            mnuXoaHinh.Enabled = false;
+            if (e.Cancel || _pictureDangChon.Image == null || dangXoaHinhMenu) return;
+            string specimen = txtSoTieuBan.Text;
+            var picture = _pictureDangChon;
+            try
+            {
+                var decision = await UnsignedResultImageDeleteBUS.CheckAsync(BuildImageDeleteRequest(picture));
+                if (!IsDisposed && !Disposing && contextMenuHinh.Visible &&
+                    ReferenceEquals(contextMenuHinh.SourceControl, picture) &&
+                    string.Equals(specimen, txtSoTieuBan.Text, StringComparison.OrdinalIgnoreCase))
+                {
+                    mnuXoaHinh.Enabled = decision.Allowed && !dangXoaHinhMenu;
+                    mnuXoaHinh.ToolTipText = decision.Reason;
+                }
+            }
+            catch (Exception ex)
+            {
+                if (!IsDisposed) mnuXoaHinh.ToolTipText = "Không kiểm tra được trạng thái kết quả: " + ex.Message;
+            }
         }
 
         private void mnuLoadHinh_Click(object sender, EventArgs e)
@@ -315,6 +334,7 @@ namespace PathoSoft
             comPPNhuom.Properties.Items[0].Enabled  = false;
             DataTable dtNgCat = GetThongTinSearchBUS.GetGPBPersonnelByRole(true, conpk);
             comNguoiCatLoc.Properties.DataSource    = dtNgCat;
+            comKTVPhauTich.Properties.DataSource = GetThongTinSearchBUS.GetGPBPersonnelByRole(false, conpk);
             datNgayCatLoc.DateTime                  = DateTime.Now.Date;
             datNgayLenLam.DateTime                  = DateTime.Now.Date;
             //end add            
@@ -420,6 +440,9 @@ namespace PathoSoft
             resultAccessGuard.Restore();
             memoGhiChuNoiBo.Text = string.Empty;
             memoGhiChuNoiBo.Properties.ReadOnly = true;
+            txtMaQuyTrinh.Properties.ReadOnly = true;
+            comKTVPhauTich.Properties.ReadOnly = true;
+            comNguoiCatLoc.Properties.ReadOnly = true;
             ptnButtonLXS.Enabled = true;            
             //load lai kq
             //lan = 2 la gpb 1 la cat lanh
@@ -546,6 +569,8 @@ namespace PathoSoft
             // Every entry path (open, search, navigation, reload) reads the saved gross case by specimen.
             LoadMoTaDaiTheForKetQuaGPB(txtSoTieuBan.Text, flagKQ == 0);
             memoGhiChuNoiBo.Text = NhanMauBoSungBUS.Get(txtSoTieuBan.Text).GhiChuNoiBo;
+            LoadClinicalInfo();
+            MdiTabService.SetResultSpecimen(this, txtSoTieuBan.Text);
             RefreshHuyKySo();
         }
     
@@ -1009,13 +1034,12 @@ namespace PathoSoft
                
                 kq.SoLam = Convert.ToInt32(txtSlgLam.Text);
                 kq.SoMauCat = Convert.ToInt32(txtSlgBlock.Text);
-                if (comNguoiCatLoc.EditValue.ToString() == "")
+                if (Convert.ToString(comNguoiCatLoc.EditValue) == "")
                 {
                     kq.IDNguoiCat = "0";
-                    return;
                 }
                 else
-                    kq.IDNguoiCat = Uit.it_Parse.ToString(comNguoiCatLoc.EditValue.ToString());
+                    kq.IDNguoiCat = Uit.it_Parse.ToString(Convert.ToString(comNguoiCatLoc.EditValue));
                 
                 kq.NgayCat      = (DateTime)datNgayCatLoc.EditValue;
                 kq.NgayLenLam   = (DateTime)datNgayLenLam.EditValue;
@@ -1025,6 +1049,7 @@ namespace PathoSoft
 
                 //chèn kết quả xuống DB
                 kq.GhiChuNoiBo = memoGhiChuNoiBo.Text;
+                kq.ClinicalInfo = CaptureClinicalInfo();
                 rs              = KQBUS.InsertKetQua(kq, conpk);
              
                 string SoNhapVien   = Xn.SoNV;
@@ -1150,6 +1175,9 @@ namespace PathoSoft
         private void SetResultEditorsReadOnly(bool readOnly)
         {
             memoGhiChuNoiBo.Properties.ReadOnly = readOnly;
+            txtMaQuyTrinh.Properties.ReadOnly = readOnly;
+            comKTVPhauTich.Properties.ReadOnly = readOnly;
+            comNguoiCatLoc.Properties.ReadOnly = readOnly;
             pnlKQ.Enabled = true;
             pnlKQ_ENG.Enabled = true;
             txtDaiThe_VIE.Properties.ReadOnly = readOnly;
@@ -1890,14 +1918,13 @@ WHERE nm.SoTieuBan = @SoTieuBan;";
                 kq.SoLam        = Convert.ToInt32(txtSlgLam.Text);
                 kq.SoMauCat     = Convert.ToInt32(txtSlgBlock.Text);
                 
-                if (comNguoiCatLoc.EditValue.ToString() == "")
+                if (Convert.ToString(comNguoiCatLoc.EditValue) == "")
                 {
                     kq.IDNguoiCat = "0";
-                    return;
                 }
                 else
                 {
-                    kq.IDNguoiCat = Uit.it_Parse.ToString(comNguoiCatLoc.EditValue.ToString());
+                    kq.IDNguoiCat = Uit.it_Parse.ToString(Convert.ToString(comNguoiCatLoc.EditValue));
                 }
                 
                 kq.NgayCat = (DateTime)datNgayCatLoc.EditValue;
@@ -1918,6 +1945,7 @@ WHERE nm.SoTieuBan = @SoTieuBan;";
                 kq.DoiTac = Uit.it_Parse.ToInteger(comDSDoiTac.EditValue);
                 //update kết quả xuống DB
                 kq.GhiChuNoiBo = memoGhiChuNoiBo.Text;
+                kq.ClinicalInfo = CaptureClinicalInfo();
                 rs = KQBUS.UpdateKetQua(kq, conpk);
                      
                 if (rs )
@@ -2411,7 +2439,8 @@ WHERE nm.SoTieuBan = @SoTieuBan;";
             string soLam = dr["SoLam"].ToString();
             rptKQ.txtSoLam.Text = soLam;
             rptKQ.xrLabel26.Text = soLam;
-            rptKQ.txtNguoiCatLoc.Text = dr["HoTenCat"].ToString();
+            var clinical = ResultClinicalInfoBUS.Get(txtSoTieuBan.Text, "GPB", 2, conpk);
+            rptKQ.SetClinicalInfo(clinical);
             if(dr["NgayCat"].ToString()!="")
                 rptKQ.txtNgayCat.Text = Convert.ToDateTime(dr["NgayCat"]).ToString("dd/MM/yyyy");
             else
@@ -3509,14 +3538,15 @@ WHERE MoTaDaiTheID = @MoTaDaiTheID
 
             // Gross entry can reference a technician or inactive employee missing from the doctor-only lookup.
             // Add only this saved employee to this control; do not change result/signing doctor lists.
-            DataTable lookup = new DataTable();
-            lookup.Columns.Add("IDNhanVien", typeof(string));
-            lookup.Columns.Add("HoTen", typeof(string));
-            if (people != null)
-                foreach (DataRow person in people.Rows)
-                    lookup.Rows.Add(SafeString(SafeColumnValue(person, "IDNhanVien")),
-                        SafeString(SafeColumnValue(person, "HoTen")));
-            lookup.Rows.Add(id, name);
+            DataTable lookup = people == null ? new DataTable() : people.Copy();
+            if (!lookup.Columns.Contains("IDNhanVien")) lookup.Columns.Add("IDNhanVien", typeof(string));
+            if (!lookup.Columns.Contains("HoTen")) lookup.Columns.Add("HoTen", typeof(string));
+            if (!lookup.Columns.Contains("MaNhanVien")) lookup.Columns.Add("MaNhanVien", typeof(string));
+            DataRow savedPerson = lookup.NewRow();
+            savedPerson["IDNhanVien"] = id;
+            savedPerson["HoTen"] = name;
+            savedPerson["MaNhanVien"] = id;
+            lookup.Rows.Add(savedPerson);
             object selected = comNguoiCatLoc.EditValue;
             comNguoiCatLoc.Properties.DataSource = lookup;
             comNguoiCatLoc.EditValue = selected;
@@ -3688,6 +3718,91 @@ WHERE MoTaDaiTheID = @MoTaDaiTheID
         {
             // v4.18: Không còn load mô tả đại thể tại event này.
             // Việc load đại thể được thực hiện trong btngo_Click, sau khi xác định số tiêu bản chưa có kết quả GPB.
+        }
+
+        private bool dangXoaHinhMenu;
+
+        private UnsignedResultImageDeleteRequestDTO BuildImageDeleteRequest(PictureEdit picture)
+        {
+            if (!ReferenceEquals(picture, pic1) && !ReferenceEquals(picture, pic2))
+                throw new InvalidOperationException("Chỉ xóa hình ở ô hình 01 hoặc 02.");
+            return new UnsignedResultImageDeleteRequestDTO
+            {
+                Specimen = txtSoTieuBan.Text, ResultType = "GPB", LoginName = UserDTO.LoginName,
+                Slot = ReferenceEquals(picture, pic1) ? 1 : 2,
+                ImageDate = GetImageStorageDate(), StartupPath = Application.StartupPath
+            };
+        }
+
+        private async void mnuXoaHinh_Click(object sender, EventArgs e)
+        {
+            if (dangXoaHinhMenu || dangKyKetQua || dangXoaKetQua) return;
+            var picture = _pictureDangChon;
+            if (picture == null || picture.Image == null) return;
+            if (XtraMessageBox.Show("Xóa hình đang chọn khỏi kết quả và thư mục lưu trữ?", "Xóa hình",
+                MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes) return;
+            try
+            {
+                var request = BuildImageDeleteRequest(picture);
+                dangXoaHinhMenu = true;
+                Enabled = false;
+                await UnsignedResultImageDeleteBUS.DeleteAsync(request,
+                    ImageStorageService.EnsureAuthenticatedSession, ImageStorageService.EnterImageWriteScope);
+                if (!IsDisposed && !Disposing && string.Equals(request.Specimen, txtSoTieuBan.Text, StringComparison.OrdinalIgnoreCase))
+                {
+                    if (request.Slot == 1) PathoSoft.Helpers.ImageHelper.ClearPicture(ref pic1, ref bmHinh1);
+                    else PathoSoft.Helpers.ImageHelper.ClearPicture(ref pic2, ref bmHinh2);
+                }
+            }
+            catch (Exception ex)
+            {
+                if (!IsDisposed) XtraMessageBox.Show(ex.Message, "Không thể xóa hình", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            finally
+            {
+                dangXoaHinhMenu = false;
+                if (!IsDisposed && !Disposing) Enabled = true;
+            }
+        }
+
+        private void ResultCaption_Changed(object sender, EventArgs e)
+        {
+            MdiTabService.SetResultSpecimen(this, txtSoTieuBan.Text);
+        }
+
+        private ResultClinicalInfoDTO CaptureClinicalInfo()
+        {
+            return new ResultClinicalInfoDTO
+            {
+                MaQuyTrinh = txtMaQuyTrinh.Text.Trim(),
+                IDBacSiPhauTich = Convert.ToString(comNguoiCatLoc.EditValue).Trim(),
+                IDKTVPhauTich = Convert.ToString(comKTVPhauTich.EditValue).Trim()
+            };
+        }
+
+        private void LoadClinicalInfo()
+        {
+            txtMaQuyTrinh.Text = string.Empty;
+            comKTVPhauTich.EditValue = null;
+            var info = ResultClinicalInfoBUS.Get(txtSoTieuBan.Text, "GPB", 2, conpk);
+            txtMaQuyTrinh.Text = info.MaQuyTrinh;
+            if (flagKQ != 0)
+            {
+                comNguoiCatLoc.EditValue = string.IsNullOrWhiteSpace(info.IDBacSiPhauTich) ? null : (object)info.IDBacSiPhauTich;
+                comKTVPhauTich.EditValue = string.IsNullOrWhiteSpace(info.IDKTVPhauTich) ? null : (object)info.IDKTVPhauTich;
+            }
+            else
+            {
+                // Đại thể cũ chỉ có một người: đưa KTV vào đúng ô mới, không gán KTV làm BS.
+                string oldId = Convert.ToString(comNguoiCatLoc.EditValue);
+                var technicians = comKTVPhauTich.Properties.DataSource as DataTable;
+                if (technicians != null && technicians.AsEnumerable().Any(r =>
+                    string.Equals(Convert.ToString(r["IDNhanVien"]), oldId, StringComparison.OrdinalIgnoreCase)))
+                {
+                    comKTVPhauTich.EditValue = oldId;
+                    comNguoiCatLoc.EditValue = null;
+                }
+            }
         }
     }
 }

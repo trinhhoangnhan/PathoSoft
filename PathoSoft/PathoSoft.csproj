@@ -251,6 +251,7 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Helpers\PatientNameFormatter.cs" />
     <Compile Include="09.0.Phan_Quyen\MenuSynchronizationScanner.cs" />
     <Compile Include="09.0.Phan_Quyen\FormCommandMetadata.cs" />
     <Compile Include="08.0.CauHinh\frmXemLogKySo.cs">

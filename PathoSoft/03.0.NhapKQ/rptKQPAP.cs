@@ -125,5 +125,13 @@ namespace PathoSoft
                 // ignore errors, sizing will still prevent overflow
             }
         }
+
+        public void SetClinicalInfo(DTO.ResultClinicalInfoDTO info)
+        {
+            info = info ?? new DTO.ResultClinicalInfoDTO();
+            txtTenDichVuHIS.Text = "Dịch vụ xét nghiệm (HIS): " + info.TenDichVuHIS;
+            txtMaQuyTrinh.Text = "Mã số quy trình: " + info.MaQuyTrinh;
+            txtViTriLayMau.Text = "Vị trí lấy mẫu: " + info.ViTriLayMau;
+        }
     }
 }
